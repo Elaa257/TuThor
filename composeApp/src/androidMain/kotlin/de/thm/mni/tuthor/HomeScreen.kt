@@ -13,35 +13,33 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.thm.mni.tuthor.components.SmallButton
+import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.theme.TuThorBackground
-import de.thm.mni.tuthor.theme.TuThorCards
 import de.thm.mni.tuthor.theme.lightText
-import org.jetbrains.compose.resources.painterResource
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Chat
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.ui.res.painterResource
+import de.thm.mni.tuthor.theme.turquoiseAccent
 
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(modifier: Modifier = Modifier) {
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(TuThorBackground)
             .padding(horizontal = 24.dp)
@@ -50,53 +48,62 @@ fun HomeScreen() {
         Spacer(Modifier.height(40.dp))
 
         // Logo + Blitze
-        Box(Modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(180.dp)
+        ) {
             /*
-            Icon(
-                painter = painterResource("ic_bolt.xml"),
-                contentDescription = null,
-                tint = turquoiseAccent,
-                modifier = Modifier
-                    .size(28.dp)
-                    .align(Alignment.TopStart)
-            )*/
+           Icon(
+               painter = painterResource("ic_bolt.xml"),
+               contentDescription = null,
+               tint = turquoiseAccent,
+               modifier = Modifier
+                   .size(28.dp)
+                   .align(Alignment.TopStart)
+           )*/
+
             Image(
                 painter = painterResource(id = R.drawable.logo),
-                contentDescription = "App Logo",
+                contentDescription = "Logo",
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(120.dp)
+                    .align(Alignment.CenterEnd)
+                    .size(160.dp)
+                    .padding(end = 10.dp)
+            )
+
+            Text(
+                text = "TuThor",
+                color = lightText,
+                fontSize = 36.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 12.dp, bottom = 16.dp)
             )
         }
 
-        Spacer(Modifier.height(32.dp))
-
-        Text(
-            "TuThor",
-            color = lightText,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold
-        )
+        Spacer(Modifier.height(20.dp))
 
         Text(
             "Finde dein perfektes\nNachhilfe-Match",
             color = lightText,
-            fontSize = 20.sp
+            fontSize = 23.sp,
+            fontWeight = FontWeight.Bold,
+            lineHeight = 32.sp,
+            modifier = Modifier.padding(start = 12.dp)
         )
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(30.dp))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .background(TuThorCards, RoundedCornerShape(10.dp)),
-            contentAlignment = Alignment.Center
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Jetzt TuThor finden", color = lightText, fontSize = 18.sp)
+            TuThorButton("Jetzt TuThor finden", backgroundColor = turquoiseAccent, onClick = { /*TODO: Navigation zu Search */ })
         }
 
-        Spacer(Modifier.height(30.dp))
+        Spacer(Modifier.height(50.dp))
 
         Text(
             "Meist gesuchte Fächer",
@@ -105,24 +112,21 @@ fun HomeScreen() {
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(14.dp))
 
         FlowRow(
-            modifier = Modifier.padding(12.dp)
+            modifier = Modifier.padding(11.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            /*TODO: Get most searched modules*/
             listOf(
                 "Lineare Algebra",
                 "Mathe 1",
                 "Softwareengineering",
                 "Java"
             ).forEach { subject ->
-                Box(
-                    modifier = Modifier
-                        .background(TuThorCards, RoundedCornerShape(10.dp))
-                        .padding(horizontal = 16.dp, vertical = 10.dp)
-                ) {
-                    Text(subject, color = lightText)
-                }
+                SmallButton(subject, onClick = { /*TODO: Navigate to filtered Search */ })
             }
         }
 
@@ -135,10 +139,10 @@ fun HomeScreen() {
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(22.dp))
 
         Row(
-            Modifier.fillMaxWidth(),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -151,6 +155,13 @@ fun HomeScreen() {
                 Text("Fach\nwählen", color = lightText, textAlign = TextAlign.Center)
             }
 
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = "Arrow",
+                tint = lightText,
+                modifier = Modifier.size(24.dp).align(Alignment.CenterVertically)
+            )
+
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
                     imageVector = Icons.Default.Person,
@@ -160,6 +171,13 @@ fun HomeScreen() {
                 )
                 Text("TuThor\nauswählen", color = lightText, textAlign = TextAlign.Center)
             }
+
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = "Arrow",
+                tint = lightText,
+                modifier = Modifier.size(24.dp).align(Alignment.CenterVertically)
+            )
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
@@ -173,17 +191,5 @@ fun HomeScreen() {
         }
 
         Spacer(Modifier.weight(1f))
-
-        // Bottom Navigation
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            Icon(imageVector = Icons.Filled.Search, "Search", tint = lightText, modifier = Modifier.size(28.dp))
-            Icon(imageVector = Icons.AutoMirrored.Default.Chat, "Chat", tint = lightText, modifier = Modifier.size(28.dp))
-            Icon(imageVector = Icons.Default.Person, "User", tint = lightText, modifier = Modifier.size(28.dp))
-        }
     }
 }
