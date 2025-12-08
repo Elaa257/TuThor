@@ -12,3 +12,4 @@ val darkText = Color(0xFF2B2B2B)
 
 val TuThorCards = Color(0xFF414651)
 val borderCards = Color(0xFFC0C0C0)
+val focusedContainer = Color(0xFF3A3F48)

@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import de.thm.mni.tuthor.theme.TuThorCards
 import de.thm.mni.tuthor.theme.lightText
 
@@ -20,6 +21,7 @@ import de.thm.mni.tuthor.theme.lightText
 fun TuThorButton(
     text: String = "Jetzt TuThor finden",
     backgroundColor: Color = TuThorCards,
+    size: Dp = 5.dp,
     textColor: Color = lightText,
     onClick: () -> Unit
 ) {
@@ -28,18 +30,18 @@ fun TuThorButton(
             .fillMaxWidth(0.8f)
             .height(52.dp)
             .shadow(
-                elevation = 8.dp,                  // Schattengröße
-                shape = RoundedCornerShape(5.dp),
+                elevation = 8.dp,
+                shape = RoundedCornerShape(size),
                 clip = false
             )
-            .background(backgroundColor, RoundedCornerShape(5.dp))
+            .background(backgroundColor, RoundedCornerShape(size))
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
             color = textColor,
-            fontSize = 20.sp,
+            fontSize = 19.sp,
             fontWeight = FontWeight.Bold,
         )
     }
