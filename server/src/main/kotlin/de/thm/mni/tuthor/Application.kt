@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor
 
+import de.thm.mni.tuthor.university.UniversityController
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
@@ -21,7 +22,7 @@ fun main() {
     }
     transaction {
         val task1 = Task.new {
-            title = "New Task 1"
+            name = "New Task 1"
             description = "This is a description"
         }
     }
@@ -29,7 +30,7 @@ fun main() {
         val allTasks = Task.all()
 
         for (task in allTasks) {
-            print(task.title)
+            print(task.name)
         }
     }
 
@@ -42,9 +43,12 @@ fun main() {
 
 fun Application.module() {
     routing {
-        get("/") {
-            call.respondText("Ktor: ${Greeting().greet()}")
-        }
+        val universityController = UniversityController()
+            universityController.universityRoutes(this)
+            get("/") {
+                call.respondText("Ktor: ${Greeting().greet()}")
+            }
+
 
     }
 }
