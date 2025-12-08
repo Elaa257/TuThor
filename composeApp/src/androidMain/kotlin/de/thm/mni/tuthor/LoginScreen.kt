@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -31,9 +30,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.thm.mni.tuthor.components.TuThorButton
+import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.theme.TuThorBackground
 import de.thm.mni.tuthor.theme.lightText
+import de.thm.mni.tuthor.theme.secondLightText
 import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
@@ -73,7 +74,7 @@ fun LoginScreen(
 
         Text(
             text = "Melde dich mit deinem Konto an",
-            color = Color(0xFFBFC3CC),
+            color = secondLightText,
             fontSize = 16.sp
         )
 
@@ -82,12 +83,7 @@ fun LoginScreen(
         // E-Mail FIELD
         var email by remember { mutableStateOf("") }
 
-        Text(
-            text = "E-Mail",
-            color = lightText,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium
-        )
+        TuThorText("E-Mail")
 
         Spacer(Modifier.height(6.dp))
 
@@ -102,12 +98,7 @@ fun LoginScreen(
         var password by remember { mutableStateOf("") }
         var passwordVisible by remember { mutableStateOf(false) }
 
-        Text(
-            text = "Passwort",
-            color = lightText,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium
-        )
+        TuThorText("Passwort")
 
         Spacer(Modifier.height(6.dp))
 
@@ -133,7 +124,7 @@ fun LoginScreen(
         TuThorButton(
             text = "Einloggen",
             backgroundColor = turquoiseAccent,
-            size = 12.dp,
+            corners = 12.dp,
             onClick = {onLoginClick(/*TODO: Implement login*/)}
         )
 

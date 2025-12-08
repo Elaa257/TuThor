@@ -21,7 +21,7 @@ import de.thm.mni.tuthor.theme.lightText
 fun TuThorButton(
     text: String = "Jetzt TuThor finden",
     backgroundColor: Color = TuThorCards,
-    size: Dp = 5.dp,
+    corners: Dp = 5.dp,
     textColor: Color = lightText,
     onClick: () -> Unit
 ) {
@@ -31,10 +31,10 @@ fun TuThorButton(
             .height(52.dp)
             .shadow(
                 elevation = 8.dp,
-                shape = RoundedCornerShape(size),
+                shape = RoundedCornerShape(corners),
                 clip = false
             )
-            .background(backgroundColor, RoundedCornerShape(size))
+            .background(backgroundColor, RoundedCornerShape(corners))
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
