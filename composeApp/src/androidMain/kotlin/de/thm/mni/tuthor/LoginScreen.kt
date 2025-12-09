@@ -26,9 +26,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
@@ -38,10 +38,9 @@ import de.thm.mni.tuthor.theme.secondLightText
 import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
-@Preview
 fun LoginScreen(
     onLoginClick: () -> Unit = {},
-    onRegisterClick: () -> Unit = {}
+    navController: NavController
 ) {
     Column(
         modifier = Modifier
@@ -138,7 +137,9 @@ fun LoginScreen(
                 text = "Konto erstellen",
                 color = turquoiseAccent,
                 fontWeight = FontWeight.Medium,
-                modifier = Modifier.clickable { onRegisterClick(/*TODO: Switch to register screen*/) }
+                modifier = Modifier.clickable {
+                    navController.navigate("register")
+                }
             )
         }
     }

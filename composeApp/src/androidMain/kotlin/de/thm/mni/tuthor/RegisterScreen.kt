@@ -28,9 +28,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
@@ -42,11 +42,10 @@ import de.thm.mni.tuthor.theme.tuThorGrey
 import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
-@Preview
 fun RegisterScreenMultiStep(
     //onRegisterClick: (String, String, String, String, String, Uri?) -> Unit = { _, _, _, _, _, _ -> },
     onRegisterClick: () -> Unit = {},
-    onLoginClick: () -> Unit = {},
+    navController: NavController
 ) {
     var step by remember { mutableStateOf(1) }
 
@@ -82,6 +81,8 @@ fun RegisterScreenMultiStep(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         item {
+            Spacer(Modifier.height(40.dp))
+
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo",
@@ -98,16 +99,6 @@ fun RegisterScreenMultiStep(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 24.dp)
             )
-/*
-            TuThorText(
-                text = "Erstelle dein Konto",
-                textColor = secondLightText,
-                fontSize = 20.sp
-            )
-
-
- */
-            //Spacer(Modifier.height(45.dp))
         }
 
         when (step) {
@@ -164,7 +155,9 @@ fun RegisterScreenMultiStep(
                             text = "Anmelden",
                             color = turquoiseAccent,
                             fontWeight = FontWeight.Medium,
-                            modifier = Modifier.clickable { onLoginClick(/*TODO: Switch to login screen*/) }
+                            modifier = Modifier.clickable {
+                                navController.navigate("login")
+                            }
                         )
                     }
                 }
