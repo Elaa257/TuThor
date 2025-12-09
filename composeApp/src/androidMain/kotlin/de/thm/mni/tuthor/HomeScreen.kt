@@ -26,9 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.theme.TuThorBackground
@@ -37,11 +37,10 @@ import de.thm.mni.tuthor.theme.turquoiseAccent
 
 
 @Composable
-@Preview
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun HomeScreen(navController: NavController) {
 
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(TuThorBackground)
             .padding(horizontal = 24.dp)
@@ -49,22 +48,12 @@ fun HomeScreen(modifier: Modifier = Modifier) {
 
         Spacer(Modifier.height(40.dp))
 
-        // Logo + Blitze
+        // Logo
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(180.dp)
         ) {
-            /*
-           Icon(
-               painter = painterResource("ic_bolt.xml"),
-               contentDescription = null,
-               tint = turquoiseAccent,
-               modifier = Modifier
-                   .size(28.dp)
-                   .align(Alignment.TopStart)
-           )*/
-
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo",
@@ -102,7 +91,12 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxWidth()
         ) {
-            TuThorButton("Jetzt TuThor finden", backgroundColor = turquoiseAccent, onClick = { /*TODO: Navigation zu Search */ })
+            TuThorButton(
+                "Jetzt TuThor finden",
+                backgroundColor = turquoiseAccent,
+                onClick = { /*TODO: Navigation zu Search */
+                    navController.navigate("login")
+                })
         }
 
         Spacer(Modifier.height(50.dp))

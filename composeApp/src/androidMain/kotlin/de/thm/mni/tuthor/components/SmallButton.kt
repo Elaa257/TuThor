@@ -10,20 +10,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import de.thm.mni.tuthor.theme.TuThorCards
 import de.thm.mni.tuthor.theme.lightText
 
 @Composable
 fun SmallButton(
-    text: String = "Beliebiges Fach",
+    text: String = "",
     backgroundColor: Color = TuThorCards,
+    corners: Dp = 4.dp,
     textColor: Color = lightText,
+    fontSize: TextUnit = 14.sp,
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
             .sizeIn(minWidth = 130.dp)
-            .background(backgroundColor, RoundedCornerShape(4.dp))
+            .background(backgroundColor, RoundedCornerShape(corners))
             .padding(horizontal = 16.dp, vertical = 11.dp)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
@@ -31,6 +36,7 @@ fun SmallButton(
         Text(
             text = text,
             color = textColor,
+            fontSize = fontSize
         )
     }
 }

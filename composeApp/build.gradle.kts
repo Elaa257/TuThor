@@ -1,4 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -20,6 +19,8 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation("androidx.compose.material:material-icons-extended:1.6.0")
+            val nav_version = "2.9.6"
+            implementation("androidx.navigation:navigation-compose:$nav_version")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
