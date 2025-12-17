@@ -2,7 +2,7 @@ package de.thm.mni.tuthor
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -19,7 +19,7 @@ fun App() {
         bottomBar = {
             BottomNavBar(
                 onSearchClick = { navController.navigate("home") },
-                onChatClick = { /*TODO: Navigation zu ChatScreen */ },
+                onChatClick = { navController.navigate("messages") },
                 onUserClick = { /*TODO: Navigation zu UserScreen */ }
             )
         }
@@ -31,6 +31,8 @@ fun App() {
             modifier = Modifier.padding(padding)
         ) {
             composable("home") { HomeScreen(navController) }
+            composable("messages") { MessagesScreen(navController) }
+            composable ("chat"){/*TODO: navigate to specific chat*/ }
             composable("login") { LoginScreen(navController = navController) }
             composable("register") { RegisterScreenMultiStep(navController = navController) }
         }

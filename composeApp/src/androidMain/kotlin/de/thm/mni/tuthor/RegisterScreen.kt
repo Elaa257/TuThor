@@ -261,39 +261,6 @@ fun RegisterScreenMultiStep(
 
                     Spacer(Modifier.height(30.dp))
 
-                    // Profilbild
-                    /*
-                    Text("Profilbild (optional)")
-                    Spacer(Modifier.height(8.dp))
-                    Box(
-                        modifier = Modifier
-                            .size(120.dp)
-                            .clip(CircleShape)
-                            .background(Color.Gray.copy(alpha = 0.3f))
-                            .clickable { imagePickerLauncher.launch("image/*") },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (profileImageUri != null) {
-                            Image(
-                                painter = rememberAsyncImagePainter(profileImageUri),
-                                contentDescription = "Profilbild",
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Default.CameraAlt,
-                                contentDescription = "Profilbild auswählen",
-                                tint = Color.White,
-                                modifier = Modifier.size(40.dp)
-                            )
-                        }
-                    }
-
-                    Spacer(Modifier.height(24.dp))
-                    */
-                     */
-
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
