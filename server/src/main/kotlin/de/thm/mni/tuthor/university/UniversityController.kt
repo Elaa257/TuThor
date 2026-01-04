@@ -1,22 +1,11 @@
 package de.thm.mni.tuthor.university
-import de.thm.mni.tuthor.Greeting
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.application.*
-import io.ktor.server.engine.*
-import io.ktor.server.netty.*
-import io.ktor.server.response.*
+import de.thm.mni.tuthor.templates.Controller
 import io.ktor.server.routing.*
 
-class UniversityController {
-    val service = UniversityService()
-    fun universityRoutes(route : Route) {
-        route.route("/university") {
-            get("/{id}"){
-                val id = call.parameters["id"]?.toIntOrNull()
-                    ?: return@get call.respond(HttpStatusCode.BadRequest, "Invalid or missing ID")
-                val universityDTO = service.getById(id) ?: return@get call.respond(HttpStatusCode.NotFound, "University not found")
-                call.respond(universityDTO.toString())
-            }
-        }
-    }
+class UniversityController(route: Route) : Controller<University, UniversityDTO>(route) {
+    override val service = UniversityService()
+    override val path = "universities"
+    override val entityName = "university"
+
+
 }

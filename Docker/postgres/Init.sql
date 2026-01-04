@@ -19,12 +19,12 @@ CREATE TABLE "ratings" (
 
 CREATE TABLE "universities" (
                                 "id" SERIAL PRIMARY KEY,
-                                "name" varchar UNIQUE NOT NULL
+                                "name" varchar NOT NULL
 );
 
 CREATE TABLE "courses" (
                            "id" SERIAL PRIMARY KEY,
-                           "name" varchar UNIQUE NOT NULL,
+                           "name" varchar NOT NULL,
                            "field_of_study" int NOT NULL
 );
 

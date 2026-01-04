@@ -1,13 +1,20 @@
 package de.thm.mni.tuthor.templates
 
-import org.jetbrains.exposed.v1.dao.IntEntity
 
-abstract class Service<E : IntEntity, D>(
-    protected val repository: Repository<E>,
-    protected val toDTO: (E) -> D
+abstract class Service<E : DataTable>(
+    protected val repository: Repository<E>
 ){
-    fun getById(id: Int): D? {
+    fun getById(id: Int): DTO? {
         val row = repository.getById(id) ?: return null
-        return toDTO(row)
+        val dto = row.toDTO()
+        print(dto)
+        return dto
+    }
+
+    fun create(data : DTO ): DTO {
+        val dto = repository.create(data).toDTO()
+        print(dto)
+        return dto
+
     }
 }
