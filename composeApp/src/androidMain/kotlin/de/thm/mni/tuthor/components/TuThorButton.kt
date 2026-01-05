@@ -23,12 +23,15 @@ fun TuThorButton(
     backgroundColor: Color = TuThorCards,
     corners: Dp = 5.dp,
     textColor: Color = lightText,
+    fontWeight: FontWeight = FontWeight.Bold,
+    maxWidth: Float = 0.8f,
+    height: Dp = 52.dp,
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
-            .fillMaxWidth(0.8f)
-            .height(52.dp)
+            .fillMaxWidth(maxWidth)
+            .height(height)
             .shadow(
                 elevation = 8.dp,
                 shape = RoundedCornerShape(corners),
@@ -42,7 +45,7 @@ fun TuThorButton(
             text = text,
             color = textColor,
             fontSize = 19.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = fontWeight,
         )
     }
 }
