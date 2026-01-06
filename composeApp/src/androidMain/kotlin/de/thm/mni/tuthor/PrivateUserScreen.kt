@@ -2,18 +2,24 @@ package de.thm.mni.tuthor
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,9 +31,11 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorCard
+import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.theme.darkText
+import de.thm.mni.tuthor.theme.purpleAccent
 import de.thm.mni.tuthor.theme.turquoiseAccent
 
 
@@ -44,6 +52,8 @@ class User(
 fun PrivateUserScreen(navController: NavController) {
     val user = User(1)
 
+    var expanded by remember { mutableStateOf(false) }
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -55,14 +65,61 @@ fun PrivateUserScreen(navController: NavController) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Row {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(130.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier.size(160.dp), // etwas größer als das Bild
+                            contentAlignment = Alignment.Center
+                        ) {
+
+                            // 🔵 Kreis 1 (links oben)
+                            Box(
+                                modifier = Modifier
+                                    .size(150.dp)
+                                    .offset(x = (-12).dp, y = (-8).dp)
+                                    .background(color = turquoiseAccent, shape = CircleShape)
+                            )
+
+                            // 🟣 Kreis 2 (rechts unten)
+                            Box(
+                                modifier = Modifier
+                                    .size(150.dp)
+                                    .offset(x = 12.dp, y = 10.dp)
+                                    .background(color = purpleAccent, shape = CircleShape)
+                            )
+
+                            // ⚪ Profilbild (oben)
+                            Image(
+                                painter = painterResource(id = R.drawable.drachenfrucht),
+                                contentDescription = "Profilbild",
+                                modifier = Modifier
+                                    .size(130.dp)
+                                    .clip(CircleShape)
+                            )
+                        }
+
+                        /*
                         Image(
                             painter = painterResource(id = R.drawable.drachenfrucht),
                             contentDescription = "Profilbild",
                             modifier = Modifier
                                 .size(130.dp)
                                 .clip(CircleShape)
-                        )
+                                .align(Alignment.Center)
+                        )*/
+
+                        Box (
+                            modifier = Modifier.align(Alignment.TopEnd)
+                        ){
+                            TuThorMenu(
+                                menuItems = listOf("Profil bearbeiten", "Abmelden", "Account löschen"),
+                                onMenuItemClick =
+                                    { /*TODO: add function*/ }
+                            )
+                        }
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Row {
