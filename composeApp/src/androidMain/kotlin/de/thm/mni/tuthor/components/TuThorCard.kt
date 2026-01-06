@@ -23,7 +23,6 @@ fun TuThorCard(
             .padding(top = 16.dp)
     ) {
         Box(
-            modifier = Modifier.padding(20.dp),
             content = content
         )
     }

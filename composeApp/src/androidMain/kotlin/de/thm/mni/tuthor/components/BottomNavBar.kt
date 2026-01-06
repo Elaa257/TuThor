@@ -28,12 +28,15 @@ fun BottomNavBar(
     onChatClick: () -> Unit = {},
     onUserClick: () -> Unit = {}
 ) {
-    Column {
+    Column (
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+    ){
         HorizontalDivider(thickness = 1.dp, color = darkText)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
                 .background(TuThorBackground)
                 .padding(vertical = 18.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
@@ -63,5 +66,6 @@ fun BottomNavBar(
                     .clickable { onUserClick() }
             )
         }
+        HorizontalDivider(thickness = 1.dp, color = darkText)
     }
 }
