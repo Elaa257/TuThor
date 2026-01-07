@@ -33,30 +33,16 @@ import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
+import de.thm.mni.tuthor.testData.User
 import de.thm.mni.tuthor.theme.darkBlueAccent
 import de.thm.mni.tuthor.theme.darkDetails
 import de.thm.mni.tuthor.theme.darkText
 import de.thm.mni.tuthor.theme.lightText
 import de.thm.mni.tuthor.theme.turquoiseAccent
 
-
-/*TODO: Replace*/
-class User(
-    val id : Int,
-    val name: String = "Max Mustermann",
-    val fieldOfStudy: String = "Master Informatik",
-    val university: String = "Technische Hochschule Mittelhessen",
-    val isTuThor: Boolean = false /*TODO: check whether user has modules etc.*/,
-    val stars: Float = 4.0f,
-    val numberOfReviews: Int = 15,
-    val payPerHour: Int = 20,
-    val commonSkills: List<String> = listOf("Mathematik", "LaTex"),
-    val modules: List<String> = listOf("Lineare Algebra", "Softwaretechnik")
-    )
-
 @Composable
 fun PrivateUserScreen(navController: NavController) {
-    val user = User(1)
+    val user = User(1) /*TODO: get current user*/
 
     LazyColumn(
         modifier = Modifier

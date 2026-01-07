@@ -65,7 +65,7 @@ fun ProfileImage() {
 
         // profile image
         Image(
-            painter = painterResource(id = R.drawable.drachenfrucht),
+            painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
             contentDescription = "Profilbild",
             contentScale = ContentScale.Crop,
             modifier = Modifier
