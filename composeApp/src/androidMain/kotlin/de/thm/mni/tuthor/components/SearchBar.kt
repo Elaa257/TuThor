@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +28,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
+import de.thm.mni.tuthor.theme.darkDetails
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,7 +46,6 @@ fun SearchBar(
     supportingContent: (@Composable (String) -> Unit)? = null,
     leadingContent: (@Composable () -> Unit)? = null,
 ) {
-    // Track expanded state of search bar
     var expanded by rememberSaveable { mutableStateOf(false) }
 
     Box(
@@ -54,10 +55,10 @@ fun SearchBar(
     ) {
         SearchBar(
             modifier = Modifier
+                .background(darkDetails)
                 .align(Alignment.TopCenter)
                 .semantics { traversalIndex = 0f },
             inputField = {
-                // Customizable input field implementation
                 SearchBarDefaults.InputField(
                     query = query,
                     onQueryChange = onQueryChange,
@@ -75,7 +76,6 @@ fun SearchBar(
             expanded = expanded,
             onExpandedChange = { expanded = it },
         ) {
-            // Show search results in a lazy column for better performance
             LazyColumn {
                 items(count = searchResults.size) { index ->
                     val resultText = searchResults[index]
