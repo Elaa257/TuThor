@@ -10,7 +10,7 @@ import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 object Universities : IntIdTable("universities") {
-    val name = varchar("name", 128).uniqueIndex("University_name")
+    val name = varchar("name", 128).uniqueIndex()
 }
 
 class University(id: EntityID<Int>) : IntEntity(id) {
@@ -29,5 +29,5 @@ data class UniversityResponseDTO(val id : Int, val name : String)
 @Serializable
 data class UniversityCreateDTO(val name : String)
 @Serializable
-data class UniversityUpdateDTO(val id : Int, val name : String?)
+data class UniversityUpdateDTO(val id : Int, val name : String? = null)
 

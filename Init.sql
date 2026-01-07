@@ -7,7 +7,8 @@ CREATE TABLE "users" (
                          "pricing_rate" money DEFAULT 0,
                          "created_at" timestamp DEFAULT (now()),
                          "updated_at" timestamp DEFAULT (now()),
-                         "profile_picture" varchar
+                         "profile_picture" varchar,
+                         "name" varchar
 );
 
 CREATE TABLE "ratings" (
