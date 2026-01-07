@@ -1,18 +1,30 @@
 package de.thm.mni.tuthor.university
-import de.thm.mni.tuthor.templates.DTO
 import de.thm.mni.tuthor.templates.Repository
-import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.like
+import org.jetbrains.exposed.v1.core.lowerCase
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
-class UniversityRepo: Repository<University>(University) {
-    fun findByName(name: String): University? =
+class UniversityRepo : Repository<University>{
+    override val entityClass = University
 
-        transaction {
-            University.find { Universities.name eq name }.firstOrNull()
+    fun create(dto : UniversityCreateDTO): University? {
+             return transaction { University.new { name = dto.name } }
+
+    }
+
+    fun findByName(name : String) : List<University>{
+       return transaction { University.find { Universities.name.lowerCase() like "%$name%".lowercase() }
+           .orderBy(Universities.id to SortOrder.ASC)
+           .toList() }
+    }
+
+     fun update(dto: UniversityUpdateDTO): University? {
+
+
+        return transaction{ University.findByIdAndUpdate(dto.id) {
+            it.name = dto.name ?: it.name
         }
-
-    override fun create(entity : DTO): University {
-        require (entity is UniversityDTO){ "Expected UniversityDTO, got ${entity::class}"}
-        return transaction{ University.new {name = entity.name }}
+        }
     }
 }

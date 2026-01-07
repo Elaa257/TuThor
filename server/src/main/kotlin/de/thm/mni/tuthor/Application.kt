@@ -1,20 +1,16 @@
 package de.thm.mni.tuthor
 
-import de.thm.mni.tuthor.templates.DTO
+
 import de.thm.mni.tuthor.university.UniversityController
-import de.thm.mni.tuthor.university.UniversityDTO
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
-
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
-
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
-import kotlinx.serialization.modules.polymorphic
 import org.jetbrains.exposed.v1.jdbc.Database
 
 
@@ -35,24 +31,21 @@ fun main() {
 
 
 fun Application.module() {
+    install(IgnoreTrailingSlash)
     install(ContentNegotiation) {
         json(Json {
             prettyPrint = true
             encodeDefaults = true
             isLenient = true
             serializersModule = SerializersModule {
-                polymorphic(DTO::class) {
-                    subclass(UniversityDTO::class, UniversityDTO.serializer())
-                }
             }
-            classDiscriminator = "type"
         })
 
         clearIgnoredTypes()
     }
     routing {
         val universityController = UniversityController(this)
-            universityController.routes()
+        universityController.routes()
 
 
 
