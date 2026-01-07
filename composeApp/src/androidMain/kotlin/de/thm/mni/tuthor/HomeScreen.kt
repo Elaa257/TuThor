@@ -16,19 +16,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
@@ -64,11 +62,10 @@ fun HomeScreen(navController: NavController) {
                         .padding(end = 10.dp)
                 )
 
-                Text(
+                Text(/*TODO: tuthortext*/
                     text = "TuThor",
+                    style = MaterialTheme.typography.displayLarge,
                     color = lightText,
-                    fontSize = 36.sp,
-                    fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(start = 12.dp, bottom = 16.dp)
@@ -77,12 +74,10 @@ fun HomeScreen(navController: NavController) {
 
             Spacer(Modifier.height(20.dp))
 
-            Text(
+            Text(/*TODO: tuthortext*/
                 "Finde dein perfektes\nNachhilfe-Match",
                 color = lightText,
-                fontSize = 23.sp,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 32.sp,
+                style = MaterialTheme.typography.displaySmall,
                 modifier = Modifier.padding(start = 12.dp)
             )
 
@@ -102,11 +97,10 @@ fun HomeScreen(navController: NavController) {
 
             Spacer(Modifier.height(50.dp))
 
-            Text(
+            Text( /*TODO: tuthortext*/
                 "Meist gesuchte Fächer",
                 color = lightText,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.titleMedium,
             )
 
             Spacer(Modifier.height(14.dp))
@@ -123,17 +117,19 @@ fun HomeScreen(navController: NavController) {
                     "Softwareengineering",
                     "Java"
                 ).forEach { subject ->
-                    SmallButton(subject, onClick = { /*TODO: Navigate to filtered Search */ })
+                    SmallButton(
+                        text = subject,
+                        shape = MaterialTheme.shapes.extraSmall,
+                        onClick = { /*TODO: Navigate to filtered Search */ })
                 }
             }
 
             Spacer(Modifier.height(32.dp))
 
-            Text(
+            Text(/*TODO: tuthortext*/
                 "So funktioniert's",
                 color = lightText,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.titleMedium,
             )
 
             Spacer(Modifier.height(22.dp))
@@ -149,6 +145,7 @@ fun HomeScreen(navController: NavController) {
                         tint = lightText,
                         modifier = Modifier.size(28.dp)
                     )
+                    /*TODO: tuthortext*/
                     Text("Fach\nwählen", color = lightText, textAlign = TextAlign.Center)
                 }
 
@@ -166,6 +163,7 @@ fun HomeScreen(navController: NavController) {
                         tint = lightText,
                         modifier = Modifier.size(28.dp)
                     )
+                    /*TODO: tuthortext*/
                     Text("TuThor\nauswählen", color = lightText, textAlign = TextAlign.Center)
                 }
 
@@ -178,11 +176,12 @@ fun HomeScreen(navController: NavController) {
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Default.Chat,
+                        painter = painterResource(R.drawable.chat),
                         "Chat",
                         tint = lightText,
                         modifier = Modifier.size(28.dp)
                     )
+                    /*TODO: tuthortext*/
                     Text("Anfrage\nsenden", color = lightText, textAlign = TextAlign.Center)
                 }
             }

@@ -18,7 +18,7 @@ fun TuThorTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = DarkColors,
         typography = AppTypography,
-       // shapes = Shapes,
+        shapes = TuThorShapes,
         content = content
     )
 }

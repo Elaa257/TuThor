@@ -20,7 +20,7 @@ fun App() {
             BottomNavBar(
                 onSearchClick = { navController.navigate("home") },
                 onChatClick = { navController.navigate("messages") },
-                onUserClick = { /*TODO: Navigation zu UserScreen */ }
+                onUserClick = { navController.navigate("privateUser") }
             )
         }
     ) { padding ->
@@ -32,6 +32,7 @@ fun App() {
         ) {
             composable("home") { HomeScreen(navController) }
             composable("messages") { MessagesScreen(navController) }
+            composable("privateUser") { PrivateUserScreen(navController) }
             composable ("chat"){/*TODO: navigate to specific chat*/ }
             composable("login") { LoginScreen(navController = navController) }
             composable("register") { RegisterScreenMultiStep(navController = navController) }
