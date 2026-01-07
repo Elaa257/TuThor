@@ -50,7 +50,11 @@ fun TuThorMenu(
                     HorizontalDivider(color = tuThorGrey)
                 }
                 DropdownMenuItem(
-                    text = { Text(label) },
+                    text = {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.bodyLarge
+                    ) },
                     onClick = {
                         expanded = false
                         onMenuItemClick(label)

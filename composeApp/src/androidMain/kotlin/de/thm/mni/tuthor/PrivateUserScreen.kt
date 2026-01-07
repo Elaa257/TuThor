@@ -46,7 +46,7 @@ class User(
     val name: String = "Max Mustermann",
     val fieldOfStudy: String = "Master Informatik",
     val university: String = "Technische Hochschule Mittelhessen",
-    val isTuThor: Boolean = true /*TODO: check whether user has modules etc.*/,
+    val isTuThor: Boolean = false /*TODO: check whether user has modules etc.*/,
     val stars: Float = 4.0f,
     val numberOfReviews: Int = 15,
     val payPerHour: Int = 20,
@@ -257,7 +257,7 @@ fun PrivateUserScreen(navController: NavController) {
                     }
                 } else {
                     Column (
-                        modifier = Modifier.fillMaxWidth().padding(20.dp),
+                        modifier = Modifier.fillMaxWidth().padding(top = 15.dp, bottom = 10.dp, start = 10.dp, end = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ){
                         TuThorOutlinedCard {

@@ -2,7 +2,6 @@ package de.thm.mni.tuthor.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
@@ -18,9 +17,7 @@ import de.thm.mni.tuthor.theme.lightText
 
 @Composable
 fun TuThorTopBar(
-    text: String = "",
-    menuItems: List<String> = listOf(""),
-    onMenuItemClick: (String) -> Unit
+    text: String = ""
 ) {
     Row(
         modifier = Modifier
@@ -33,13 +30,6 @@ fun TuThorTopBar(
             text = text,
             color = lightText,
             style = MaterialTheme.typography.titleLarge,
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        TuThorMenu (
-            menuItems = menuItems,
-            onMenuItemClick = onMenuItemClick
         )
     }
 
