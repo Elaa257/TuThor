@@ -26,12 +26,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
+import de.thm.mni.tuthor.theme.darkBlueAccent
 import de.thm.mni.tuthor.theme.darkDetails
 import de.thm.mni.tuthor.theme.darkText
 import de.thm.mni.tuthor.theme.lightText
@@ -59,7 +61,7 @@ fun PrivateUserScreen(navController: NavController) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = 18.dp)
     ) {
         item {
             TuThorCard {
@@ -106,7 +108,7 @@ fun PrivateUserScreen(navController: NavController) {
             TuThorCard {
                 if(user.isTuThor) {
                     Column (
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)
                     ) {
                         Row (
                             modifier = Modifier.fillMaxWidth().padding(start = 10.dp, top = 10.dp, bottom = 7.dp),
@@ -126,7 +128,7 @@ fun PrivateUserScreen(navController: NavController) {
                         )
 
                         Column (
-                            modifier = Modifier.fillMaxWidth().padding(20.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp, start = 10.dp, end = 10.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             TuThorOutlinedCard (
@@ -164,7 +166,7 @@ fun PrivateUserScreen(navController: NavController) {
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            painter = painterResource(R.drawable.money_bag),
+                                            painter = painterResource(R.drawable.discount),
                                             contentDescription = "Pay per hour",
                                             tint = lightText,
                                             modifier = Modifier
@@ -181,28 +183,74 @@ fun PrivateUserScreen(navController: NavController) {
 
                             }
 
-                            Spacer(modifier = Modifier.height(20.dp))
+                            Spacer(modifier = Modifier.height(15.dp))
 
                             Row (
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 TuThorOutlinedCard (
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    TuThorText(
-                                        text = "Allgemein",
-                                        style = MaterialTheme.typography.bodyMedium
+                                    modifier = Modifier.weight(1f),
+                                    contentPadding = PaddingValues(
+                                        start = 8.dp,
+                                        top = 10.dp,
+                                        end = 5.dp,
+                                        bottom = 20.dp
                                     )
+                                ) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 4.dp)
+                                    ) {
+                                        TuThorText(
+                                            text = "Allgemein",
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Column(
+                                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            user.commonSkills.forEach { skill ->
+                                                InfoChip(
+                                                    text = skill
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
 
                                 TuThorOutlinedCard (
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    TuThorText(
-                                        text = "Fachspezifisch",
-                                        style = MaterialTheme.typography.bodyMedium
+                                    modifier = Modifier.weight(1f),
+                                    contentPadding = PaddingValues(
+                                        start = 8.dp,
+                                        top = 10.dp,
+                                        end = 5.dp,
+                                        bottom = 20.dp
                                     )
+                                ) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                    ) {
+                                        TuThorText(
+                                            text = "Fachspezifisch",
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Column(
+                                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            user.modules.forEach { module ->
+                                                InfoChip(
+                                                    text = module,
+                                                    color = darkBlueAccent
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
