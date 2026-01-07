@@ -90,8 +90,8 @@ fun HomeScreen(navController: NavController) {
                 TuThorButton(
                     "Jetzt TuThor finden",
                     backgroundColor = turquoiseAccent,
-                    onClick = { /*TODO: Navigation zu Search */
-                        navController.navigate("login")
+                    onClick = {
+                        navController.navigate("search")
                     })
             }
 

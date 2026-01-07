@@ -31,6 +31,7 @@ fun App() {
             modifier = Modifier.padding(padding)
         ) {
             composable("home") { HomeScreen(navController) }
+            composable("search") { SearchScreen(navController) }
             composable("messages") { MessagesScreen(navController) }
             composable("privateUser") { PrivateUserScreen(navController) }
             composable ("chat"){/*TODO: navigate to specific chat*/ }
