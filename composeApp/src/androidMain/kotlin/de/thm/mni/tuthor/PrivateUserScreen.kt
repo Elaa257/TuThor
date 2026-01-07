@@ -1,8 +1,10 @@
 package de.thm.mni.tuthor
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
@@ -128,40 +131,84 @@ fun PrivateUserScreen(navController: NavController) {
                             modifier = Modifier.fillMaxWidth().padding(20.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            TuThorOutlinedCard {
-                                Row {
-                                    Icon(
-                                        imageVector = Icons.Filled.Star,
-                                        contentDescription = "Stars",
-                                        tint = lightText,
-                                        modifier = Modifier
-                                            .size(20.dp)
-                                    )
-                                    TuThorText(
-                                        text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
-                                        fontSize = 18.sp,
-                                        textAlign = TextAlign.Center,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                            TuThorOutlinedCard (
+                                contentPadding = PaddingValues(
+                                    start = 15.dp,
+                                    top = 9.dp,
+                                    end = 15.dp,
+                                    bottom = 9.dp
+                                )
+                            ) {
+                                Row (
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Star,
+                                            contentDescription = "Stars",
+                                            tint = lightText,
+                                            modifier = Modifier
+                                                .size(20.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(5.dp))
+                                        TuThorText(
+                                            text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
+                                            fontSize = 16.sp,
+                                            textAlign = TextAlign.Center,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
 
-                                    Icon(
-                                        painter = painterResource(R.drawable.money_bag),
-                                        contentDescription = "Pay per hour",
-                                        tint = lightText,
-                                        modifier = Modifier
-                                            .size(20.dp)
-                                    )
-                                    TuThorText(
-                                        text = user.payPerHour.toString() + " €/h",
-                                        fontSize = 18.sp,
-                                        textAlign = TextAlign.Center,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.money_bag),
+                                            contentDescription = "Pay per hour",
+                                            tint = lightText,
+                                            modifier = Modifier
+                                                .size(20.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(5.dp))
+                                        TuThorText(
+                                            text = user.payPerHour.toString() + " €/h",
+                                            fontSize = 16.sp,
+                                            textAlign = TextAlign.Center,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
                                 }
 
                             }
 
-                            Spacer(modifier = Modifier.height(30.dp))
+                            Spacer(modifier = Modifier.height(20.dp))
+
+                            Row (
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                TuThorOutlinedCard (
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    TuThorText(
+                                        text = "Allgemein",
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+
+                                TuThorOutlinedCard (
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    TuThorText(
+                                        text = "Fachspezifisch",
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
                         }
                     }
                 } else {

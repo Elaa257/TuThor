@@ -137,7 +137,6 @@ fun RegisterScreenMultiStep(
                         SmallButton(
                             text = "Weiter",
                             backgroundColor = turquoiseAccent,
-                            corners = 8.dp,
                             fontSize = 18.sp,
                             onClick = { step = 2 }
                         )
@@ -195,14 +194,12 @@ fun RegisterScreenMultiStep(
                             text = "Zurück",
                             backgroundColor = tuThorGrey,
                             textColor = darkText,
-                            corners = 8.dp,
                             fontSize = 18.sp,
                             onClick = { step = 1 }
                         )
                         SmallButton(
                             text = "Weiter",
                             backgroundColor = turquoiseAccent,
-                            corners = 8.dp,
                             fontSize = 18.sp,
                             onClick = { step = 3 }
                         )
@@ -267,14 +264,12 @@ fun RegisterScreenMultiStep(
                             text = "Zurück",
                             backgroundColor = tuThorGrey,
                             textColor = darkText,
-                            corners = 8.dp,
                             fontSize = 18.sp,
                             onClick = { step = 2 }
                         )
                         SmallButton(
                             text = "Registrieren",
                             backgroundColor = turquoiseAccent,
-                            corners = 8.dp,
                             fontSize = 18.sp,
                             onClick = {
                                 if (password != confirmPassword) {
