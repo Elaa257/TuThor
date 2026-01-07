@@ -18,14 +18,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.TuThorButton
@@ -87,8 +86,7 @@ fun PrivateUserScreen(navController: NavController) {
                     Row {
                         TuThorText(
                             text = user.name,
-                            fontSize = 28.sp,
-                            fontWeight = FontWeight.Bold
+                            style = MaterialTheme.typography.displayMedium
                         )
                     }
                     Spacer(modifier = Modifier.height(14.dp))
@@ -115,7 +113,7 @@ fun PrivateUserScreen(navController: NavController) {
                         ) {
                             TuThorText(
                                 text = "Deine Angaben",
-                                fontWeight = FontWeight.Bold
+                                style = MaterialTheme.typography.bodyMedium
                             )
                         }
 
@@ -157,9 +155,8 @@ fun PrivateUserScreen(navController: NavController) {
                                         Spacer(modifier = Modifier.width(5.dp))
                                         TuThorText(
                                             text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
-                                            fontSize = 16.sp,
-                                            textAlign = TextAlign.Center,
-                                            fontWeight = FontWeight.Bold
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            textAlign = TextAlign.Center
                                         )
                                     }
 
@@ -176,9 +173,8 @@ fun PrivateUserScreen(navController: NavController) {
                                         Spacer(modifier = Modifier.width(5.dp))
                                         TuThorText(
                                             text = user.payPerHour.toString() + " €/h",
-                                            fontSize = 16.sp,
-                                            textAlign = TextAlign.Center,
-                                            fontWeight = FontWeight.Bold
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            textAlign = TextAlign.Center
                                         )
                                     }
                                 }
@@ -196,7 +192,7 @@ fun PrivateUserScreen(navController: NavController) {
                                 ) {
                                     TuThorText(
                                         text = "Allgemein",
-                                        fontWeight = FontWeight.Bold
+                                        style = MaterialTheme.typography.bodyMedium
                                     )
                                 }
 
@@ -205,7 +201,7 @@ fun PrivateUserScreen(navController: NavController) {
                                 ) {
                                     TuThorText(
                                         text = "Fachspezifisch",
-                                        fontWeight = FontWeight.Bold
+                                        style = MaterialTheme.typography.bodyMedium
                                     )
                                 }
                             }
@@ -219,9 +215,8 @@ fun PrivateUserScreen(navController: NavController) {
                         TuThorOutlinedCard {
                             TuThorText(
                                 text = "Teile dein Wissen als TuThor oder TuThorin!",
-                                fontSize = 18.sp,
                                 textAlign = TextAlign.Center,
-                                fontWeight = FontWeight.Bold
+                                style = MaterialTheme.typography.labelLarge
                             )
                         }
 
@@ -232,7 +227,7 @@ fun PrivateUserScreen(navController: NavController) {
                             backgroundColor = turquoiseAccent,
                             maxWidth = 0.9f,
                             height = 45.dp,
-                            fontWeight = FontWeight.Medium,
+                            textStyle = MaterialTheme.typography.labelMedium,
                             onClick = {/*TODO*/}
                         )
 

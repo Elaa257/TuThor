@@ -22,11 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
@@ -61,19 +59,18 @@ fun LoginScreen(
 
             Spacer(Modifier.height(32.dp))
 
-            Text(
+            Text(/*TODO: tuthortext*/
                 text = "Willkommen zurück!",
                 color = lightText,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.titleLarge
             )
 
             Spacer(Modifier.height(8.dp))
 
-            Text(
+            Text(/*TODO: tuthortext*/
                 text = "Melde dich mit deinem Konto an",
                 color = secondLightText,
-                fontSize = 16.sp
+                style = MaterialTheme.typography.bodyLarge
             )
 
             Spacer(Modifier.height(32.dp))
@@ -130,12 +127,13 @@ fun LoginScreen(
 
             // REGISTER
             Row {
+                /*TODO: tuthortext*/
                 Text("Neu hier?", color = lightText.copy(alpha = 0.8f))
                 Spacer(Modifier.width(6.dp))
+                /*TODO: tuthortext*/
                 Text(
                     text = "Konto erstellen",
                     color = turquoiseAccent,
-                    fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable {
                         navController.navigate("register")
                     }

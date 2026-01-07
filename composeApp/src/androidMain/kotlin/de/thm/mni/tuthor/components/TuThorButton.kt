@@ -13,10 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import de.thm.mni.tuthor.theme.TuThorCards
 import de.thm.mni.tuthor.theme.lightText
 
@@ -26,7 +25,7 @@ fun TuThorButton(
     backgroundColor: Color = TuThorCards,
     shape: CornerBasedShape = MaterialTheme.shapes.extraSmall,
     textColor: Color = lightText,
-    fontWeight: FontWeight = FontWeight.Bold,
+    textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     maxWidth: Float = 0.8f,
     height: Dp = 52.dp,
     onClick: () -> Unit
@@ -47,8 +46,7 @@ fun TuThorButton(
         Text(
             text = text,
             color = textColor,
-            fontSize = 19.sp,
-            fontWeight = fontWeight,
+            style = textStyle,
         )
     }
 }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,11 +24,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorText
@@ -90,11 +89,11 @@ fun RegisterScreenMultiStep(
 
             Spacer(Modifier.height(32.dp))
 
+            /*TODO: tuthortext*/
             Text(
                 text = "Willkommen bei TuThor!",
                 color = lightText,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(bottom = 24.dp)
             )
         }
@@ -104,13 +103,15 @@ fun RegisterScreenMultiStep(
                 item {
                     TuThorText(
                         text = "Erstelle dein Konto",
-                        fontSize = 20.sp
+                        style = MaterialTheme.typography.titleMedium,
                     )
 
                     Spacer(Modifier.height(45.dp))
 
                     // Schritt 1: Persönliche Infos
-                    TuThorText("Persönliche Infos", textColor = secondLightText, fontSize = 18.sp)
+                    TuThorText("Persönliche Infos",
+                        textColor = secondLightText,
+                        style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText(text = "Vorname")
@@ -137,7 +138,7 @@ fun RegisterScreenMultiStep(
                         SmallButton(
                             text = "Weiter",
                             backgroundColor = turquoiseAccent,
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 2 }
                         )
                     }
@@ -148,10 +149,9 @@ fun RegisterScreenMultiStep(
                     Row {
                         Text("Schon dabei?", color = lightText.copy(alpha = 0.8f))
                         Spacer(Modifier.width(6.dp))
-                        Text(
+                        Text(/*TODO: tuthortext*/
                             text = "Anmelden",
                             color = turquoiseAccent,
-                            fontWeight = FontWeight.Medium,
                             modifier = Modifier.clickable {
                                 navController.navigate("login")
                             }
@@ -164,7 +164,9 @@ fun RegisterScreenMultiStep(
                     // Schritt 2: Studieninfos
                     Spacer(Modifier.height(20.dp))
 
-                    TuThorText("Studieninformationen", textColor = secondLightText, fontSize = 18.sp)
+                    TuThorText("Studieninformationen",
+                        textColor = secondLightText,
+                        style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText("Bildungseinrichtung")
@@ -194,13 +196,13 @@ fun RegisterScreenMultiStep(
                             text = "Zurück",
                             backgroundColor = tuThorGrey,
                             textColor = darkText,
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 1 }
                         )
                         SmallButton(
                             text = "Weiter",
                             backgroundColor = turquoiseAccent,
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 3 }
                         )
                     }
@@ -211,7 +213,9 @@ fun RegisterScreenMultiStep(
                     // Schritt 3: Account & Passwort + Profilbild
                     Spacer(Modifier.height(20.dp))
 
-                    TuThorText("Account erstellen", textColor = secondLightText, fontSize = 18.sp)
+                    TuThorText("Account erstellen",
+                        textColor = secondLightText,
+                        style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText("E-Mail")
@@ -264,13 +268,13 @@ fun RegisterScreenMultiStep(
                             text = "Zurück",
                             backgroundColor = tuThorGrey,
                             textColor = darkText,
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 2 }
                         )
                         SmallButton(
                             text = "Registrieren",
                             backgroundColor = turquoiseAccent,
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.labelMedium,
                             onClick = {
                                 if (password != confirmPassword) {
                                     // Toast?

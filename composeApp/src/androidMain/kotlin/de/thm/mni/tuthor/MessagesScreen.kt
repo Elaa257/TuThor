@@ -20,6 +20,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,10 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.theme.lightText
@@ -138,18 +137,18 @@ fun MessagesScreen(navController: NavController) {
                         modifier = Modifier
                             .padding(top = 12.dp, bottom = 14.dp)
                     ) {
+                        /*TODO: tuthortext*/
                         Text(
                             text = chat.user1,
                             color = lightText,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold
+                            style = MaterialTheme.typography.titleMedium,
                         )
 
+                        /*TODO: tuthortext*/
                         Text(
                             text = chat.lastMessage,
                             color = lightText,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
+                            style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(top = 10.dp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
