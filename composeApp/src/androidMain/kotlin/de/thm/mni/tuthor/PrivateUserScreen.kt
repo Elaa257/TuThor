@@ -9,11 +9,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -25,7 +30,9 @@ import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
+import de.thm.mni.tuthor.theme.darkDetails
 import de.thm.mni.tuthor.theme.darkText
+import de.thm.mni.tuthor.theme.lightText
 import de.thm.mni.tuthor.theme.turquoiseAccent
 
 
@@ -35,8 +42,13 @@ class User(
     val name: String = "Max Mustermann",
     val fieldOfStudy: String = "Master Informatik",
     val university: String = "Technische Hochschule Mittelhessen",
-    val isTuThor: Boolean = true /*TODO: check whether user has modules etc.*/
-) {}
+    val isTuThor: Boolean = true /*TODO: check whether user has modules etc.*/,
+    val stars: Float = 4.0f,
+    val numberOfReviews: Int = 15,
+    val payPerHour: Int = 20,
+    val commonSkills: List<String> = listOf("Mathematik", "LaTex"),
+    val modules: List<String> = listOf("Lineare Algebra", "Softwaretechnik")
+    )
 
 @Composable
 fun PrivateUserScreen(navController: NavController) {
@@ -92,35 +104,64 @@ fun PrivateUserScreen(navController: NavController) {
 
             TuThorCard {
                 if(user.isTuThor) {
-                    /*TODO: continue*/
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
+                    Column (
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Row {
+                        Row (
+                            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, top = 10.dp, bottom = 7.dp),
+                        ) {
                             TuThorText(
-                                text = "Deine Angaben"
+                                text = "Deine Angaben",
+                                fontWeight = FontWeight.Bold
                             )
                         }
 
                         HorizontalDivider(
-                            thickness = 2.dp,
-                            color = darkText,
+                            thickness = 1.dp,
+                            color = darkDetails,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(darkText)
                         )
 
-                        Spacer(modifier = Modifier.height(14.dp))
-                        Row {
-                            TuThorText(
-                                text = user.fieldOfStudy
-                            )
-                        }
-                        Row {
-                            TuThorText(
-                                text = user.university
-                            )
+                        Column (
+                            modifier = Modifier.fillMaxWidth().padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            TuThorOutlinedCard {
+                                Row {
+                                    Icon(
+                                        imageVector = Icons.Filled.Star,
+                                        contentDescription = "Stars",
+                                        tint = lightText,
+                                        modifier = Modifier
+                                            .size(20.dp)
+                                    )
+                                    TuThorText(
+                                        text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
+                                        fontSize = 18.sp,
+                                        textAlign = TextAlign.Center,
+                                        fontWeight = FontWeight.Bold
+                                    )
+
+                                    Icon(
+                                        painter = painterResource(R.drawable.money_bag),
+                                        contentDescription = "Pay per hour",
+                                        tint = lightText,
+                                        modifier = Modifier
+                                            .size(20.dp)
+                                    )
+                                    TuThorText(
+                                        text = user.payPerHour.toString() + " €/h",
+                                        fontSize = 18.sp,
+                                        textAlign = TextAlign.Center,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+
+                            }
+
+                            Spacer(modifier = Modifier.height(30.dp))
                         }
                     }
                 } else {

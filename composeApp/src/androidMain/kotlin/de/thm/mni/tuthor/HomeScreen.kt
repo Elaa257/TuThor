@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -178,7 +177,7 @@ fun HomeScreen(navController: NavController) {
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Default.Chat,
+                        painter = painterResource(R.drawable.chat),
                         "Chat",
                         tint = lightText,
                         modifier = Modifier.size(28.dp)
