@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,8 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.theme.darkText
-import de.thm.mni.tuthor.theme.lightText
 
 @Composable
 fun TuThorTopBar(
@@ -28,17 +25,15 @@ fun TuThorTopBar(
         Text(
             /*TODO: tuthortext*/
             text = text,
-            color = lightText,
             style = MaterialTheme.typography.titleLarge,
         )
     }
 
     HorizontalDivider(
         thickness = 2.dp,
-        color = darkText,
+        color = MaterialTheme.colorScheme.onTertiaryContainer,
         modifier = Modifier
             .fillMaxWidth()
-            .background(darkText)
             .shadow(8.dp),
     )
 }

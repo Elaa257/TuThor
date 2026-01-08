@@ -18,9 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.theme.TuThorBackground
-import de.thm.mni.tuthor.theme.lightText
-import de.thm.mni.tuthor.theme.tuThorGrey
 
 @Composable
 fun TuThorMenu(
@@ -34,7 +31,7 @@ fun TuThorMenu(
             Icon(
                 imageVector = Icons.Default.Menu,
                 contentDescription = "Menü",
-                tint = lightText,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .size(32.dp)
             )
@@ -43,11 +40,11 @@ fun TuThorMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             shape = MaterialTheme.shapes.small,
-            containerColor = TuThorBackground
+            containerColor = MaterialTheme.colorScheme.background
         ) {
             menuItems.forEachIndexed { index, label ->
                 if (index > 0) {
-                    HorizontalDivider(color = tuThorGrey)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.tertiaryContainer)
                 }
                 DropdownMenuItem(
                     text = {
