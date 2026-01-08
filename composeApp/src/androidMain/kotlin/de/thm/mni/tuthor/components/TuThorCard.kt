@@ -13,9 +13,12 @@ import de.thm.mni.tuthor.theme.TuThorCards
 @Composable
 fun TuThorCard(
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     Card(
+        onClick = { onClick?.invoke() },
+        enabled = onClick != null,
         colors = CardDefaults.cardColors(
             containerColor = TuThorCards,
         ),

@@ -109,7 +109,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(45.dp))
 
                     // Schritt 1: Persönliche Infos
-                    TuThorText("Persönliche Infos",
+                    TuThorText(text = "Persönliche Infos",
                         textColor = secondLightText,
                         style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
@@ -164,12 +164,12 @@ fun RegisterScreenMultiStep(
                     // Schritt 2: Studieninfos
                     Spacer(Modifier.height(20.dp))
 
-                    TuThorText("Studieninformationen",
+                    TuThorText(text = "Studieninformationen",
                         textColor = secondLightText,
                         style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
-                    TuThorText("Bildungseinrichtung")
+                    TuThorText(text = "Bildungseinrichtung")
                     Spacer(Modifier.height(6.dp))
 
                     TuThorTextField(
@@ -179,7 +179,7 @@ fun RegisterScreenMultiStep(
 
                     Spacer(Modifier.height(16.dp))
 
-                    TuThorText("Studiengang")
+                    TuThorText(text = "Studiengang")
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = fieldOfStudy,
@@ -213,12 +213,12 @@ fun RegisterScreenMultiStep(
                     // Schritt 3: Account & Passwort + Profilbild
                     Spacer(Modifier.height(20.dp))
 
-                    TuThorText("Account erstellen",
+                    TuThorText(text = "Account erstellen",
                         textColor = secondLightText,
                         style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
-                    TuThorText("E-Mail")
+                    TuThorText(text = "E-Mail")
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = email,
@@ -227,7 +227,7 @@ fun RegisterScreenMultiStep(
 
                     Spacer(Modifier.height(16.dp))
 
-                    TuThorText("Passwort")
+                    TuThorText(text = "Passwort")
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = password,
@@ -243,7 +243,7 @@ fun RegisterScreenMultiStep(
                     )
                     Spacer(Modifier.height(16.dp))
 
-                    TuThorText("Passwort wiederholen")
+                    TuThorText(text = "Passwort wiederholen")
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = confirmPassword,
