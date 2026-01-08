@@ -5,15 +5,21 @@ import de.thm.mni.tuthor.university.Universities
 import de.thm.mni.tuthor.university.UniversityController
 import de.thm.mni.tuthor.user.UserController
 import de.thm.mni.tuthor.user.Users
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
+import io.ktor.server.plugins.cors.routing.CORS
+import io.ktor.server.plugins.statuspages.StatusPages
+import io.ktor.server.plugins.swagger.swaggerUI
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
+import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
@@ -40,6 +46,28 @@ transaction {
 
 
 fun Application.module() {
+    install(StatusPages) {
+        exception<ExposedSQLException> { call, ex ->
+            // Unwrap the root cause
+            val root = generateSequence(ex as Throwable) { it.cause }.lastOrNull() ?: ex
+
+            when {
+                root.message?.contains("duplicate key") == true -> {
+                    call.respond(HttpStatusCode.Conflict, "Request violates Unique constraint.")
+                }
+                else -> {
+                    call.respond(HttpStatusCode.InternalServerError, "Database error: ${root.message}")
+                }
+            }
+        }
+
+        exception<Throwable> { call, ex ->
+            println(ex.stackTraceToString())
+            call.respond(HttpStatusCode.InternalServerError, "Unexpected error: ${ex.message}")
+        }
+    }
+
+
     install(IgnoreTrailingSlash)
     install(ContentNegotiation) {
         json(Json {
@@ -52,7 +80,12 @@ fun Application.module() {
 
         clearIgnoredTypes()
     }
+    install(CORS) {
+        anyHost()
+        allowHeader(HttpHeaders.ContentType)
+    }
     routing {
+        swaggerUI(path = "swagger", swaggerFile = "server/build/openapi/open-api.json")
         val universityController = UniversityController(this)
         universityController.routes()
         val userController = UserController(this)

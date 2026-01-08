@@ -9,10 +9,11 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 interface Repository<E : IntEntity> {
 
     val entityClass: IntEntityClass<E>
+    val entityName:String
 
 
-    fun getById(id: Int): E? = transaction {
-        entityClass.findById(id)
+    fun getById(id: Int): E = transaction {
+        entityClass.findById(id)?: throw IdNotFoundException(id, entityName )
     }
 
 

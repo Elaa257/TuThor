@@ -1,4 +1,5 @@
 package de.thm.mni.tuthor.User
+import de.thm.mni.tuthor.templates.IdNotFoundException
 import de.thm.mni.tuthor.templates.Repository
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserCreateDTO
@@ -11,8 +12,9 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class UserRepo : Repository<User>{
     override val entityClass = User
+    override val entityName: String = "User"
 
-    fun create(dto : UserCreateDTO): User? {
+    fun create(dto : UserCreateDTO): User {
         return transaction { User.new {
             name = dto.name
             university = dto.university
@@ -26,13 +28,13 @@ class UserRepo : Repository<User>{
             .toList() }
     }
 
-    fun update(dto: UserUpdateDTO): User? {
+    fun update(dto: UserUpdateDTO): User {
 
 
         return transaction{ User.findByIdAndUpdate(dto.id) {
             it.name = dto.name ?: it.name
             it.university= dto.university ?: it.university
-        }
+        } ?: throw IdNotFoundException(dto.id, entityClass::class.java.name)
         }
     }
 }
