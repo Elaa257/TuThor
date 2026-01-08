@@ -1,37 +1,33 @@
 package de.thm.mni.tuthor.templates
 
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.ApplicationCall
 import io.ktor.server.response.respond
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.route
 import kotlin.text.toIntOrNull
 
 
-inline fun <reified Res : Any> Route.getByID(entityName : String  = "Data Table Entry", path : String, crossinline fetch : suspend (Int) -> Res? ){
-    route(path = path){
-        get("/{id}"){
-            val id = call.parameters["id"]?.toIntOrNull()
-                ?: return@get call.respond(HttpStatusCode.BadRequest)
-            val objectDTO = fetch(id) ?: return@get call.respond(HttpStatusCode.NotFound, "$entityName $id not found")
-            call.response.status(HttpStatusCode.Found)
-            call.respond(objectDTO)
-        }
+suspend fun <T> ApplicationCall.getById(entityName : String,
+    find: suspend (Int) -> T
+) {
+    val id = parameters["id"]?.toIntOrNull()
+        ?: return respond(HttpStatusCode.BadRequest)
+
+    val entity = find(id)
+        ?: throw IdNotFoundException(id, entityName)
+
+   return respond(entity)
+}
+suspend fun ApplicationCall.deleteById(
+    entityName: String,
+    delete: suspend (Int) -> Boolean
+) {
+    val id = parameters["id"]?.toIntOrNull()
+        ?: return respond(HttpStatusCode.BadRequest)
+
+    val deleted = delete(id)
+    if (!deleted) {
+        throw IdNotFoundException(id,entityName)
+    } else {
+        respond(HttpStatusCode.OK, "$entityName $id deleted")
     }
 }
-inline fun  Route.deleteEntity(entityName : String  = "Data Table Entry", path : String, crossinline deleteFun : suspend (Int) -> Boolean ){
-    route(path = path){
-        delete("/{id}"){
-            val id = call.parameters["id"]?.toIntOrNull()
-                ?: return@delete call.respond(HttpStatusCode.BadRequest)
-            val deleted = deleteFun(id)
-            if (deleted) {
-                call.respond(message = "$entityName $id deleted")
-            }
-            else call.respond(HttpStatusCode.BadRequest, "Could not delete entity $entityName with id $id")
-        }
-    }
-}
-
-

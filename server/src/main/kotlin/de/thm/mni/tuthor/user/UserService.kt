@@ -7,11 +7,11 @@ class UserService(
     private val userRepo : UserRepo = UserRepo()
 ){
 
-    fun getById(id: Int): UserResponseDTO? {
-        return userRepo.getById(id)?.toResponseDTO()
+    fun getById(id: Int): UserResponseDTO {
+        return userRepo.getById(id).toResponseDTO()
     }
-    fun create(dto: UserCreateDTO): UserResponseDTO? {
-        return userRepo.create(dto)?.toResponseDTO()
+    fun create(dto: UserCreateDTO): UserResponseDTO {
+        return userRepo.create(dto).toResponseDTO()
     }
 
     fun findByName(name: String): List<UserResponseDTO> {
@@ -22,7 +22,7 @@ class UserService(
     }
     fun update(dto: UserUpdateDTO): UserResponseDTO? {
         if(dto.name ==null) return null
-        return userRepo.update(dto)?.toResponseDTO()
+        return userRepo.update(dto).toResponseDTO()
     }
     fun delete(id : Int) : Boolean{
         return userRepo.delete(id)
