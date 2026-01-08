@@ -34,7 +34,6 @@ import de.thm.mni.tuthor.components.SearchBar
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.testData.User
-import de.thm.mni.tuthor.theme.darkBlueAccent
 
 /*TODO: replace*/
 val allItems = listOf(
@@ -94,7 +93,7 @@ fun SearchScreen(navController: NavController) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 10.dp)
+                .padding(top = 10.dp, bottom = 10.dp)
                 .clickable { navController.navigate("filter") },
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically
@@ -162,7 +161,7 @@ fun SearchScreen(navController: NavController) {
                                     user.modules.forEach { module ->
                                         InfoChip(
                                             text = module,
-                                            color = darkBlueAccent
+                                            color = MaterialTheme.colorScheme.tertiary
                                         )
                                     }
                                 }

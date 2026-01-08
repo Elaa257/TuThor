@@ -10,6 +10,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
@@ -24,8 +25,6 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.navigation.NavController
-import de.thm.mni.tuthor.theme.TuThorBackground
-import de.thm.mni.tuthor.theme.darkDetails
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,7 +53,7 @@ fun SearchBar(
             modifier = Modifier.weight(1f)
                 .semantics { traversalIndex = 0f },
             colors = SearchBarDefaults.colors(
-                containerColor = if (expanded) TuThorBackground else darkDetails
+                containerColor = if (expanded) MaterialTheme.colorScheme.background else searchBarColors.containerColor
             ),
             inputField = {
                 SearchBarDefaults.InputField(
@@ -85,9 +84,8 @@ fun SearchBar(
                     },
                     trailingIcon = trailingIcon,
                     colors = SearchBarDefaults.inputFieldColors(
-                        focusedContainerColor = if (expanded) TuThorBackground else searchBarColors.containerColor,
-                        unfocusedContainerColor = if (expanded) TuThorBackground else searchBarColors.containerColor)
-
+                        focusedContainerColor = if (expanded) MaterialTheme.colorScheme.background else searchBarColors.containerColor,
+                        unfocusedContainerColor = if (expanded) MaterialTheme.colorScheme.background else searchBarColors.containerColor)
                 )
             },
             expanded = expanded,

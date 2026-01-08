@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,10 +28,6 @@ import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
-import de.thm.mni.tuthor.theme.TuThorBackground
-import de.thm.mni.tuthor.theme.lightText
-import de.thm.mni.tuthor.theme.secondLightText
-import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
 fun LoginScreen(
@@ -42,7 +37,6 @@ fun LoginScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(TuThorBackground)
             .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -61,7 +55,6 @@ fun LoginScreen(
 
             Text(/*TODO: tuthortext*/
                 text = "Willkommen zurück!",
-                color = lightText,
                 style = MaterialTheme.typography.titleLarge
             )
 
@@ -69,7 +62,7 @@ fun LoginScreen(
 
             Text(/*TODO: tuthortext*/
                 text = "Melde dich mit deinem Konto an",
-                color = secondLightText,
+                color = MaterialTheme.colorScheme.onSecondary,
                 style = MaterialTheme.typography.bodyLarge
             )
 
@@ -107,7 +100,6 @@ fun LoginScreen(
                     Icon(
                         painter = painterResource(R.drawable.eye),
                         "PasswordVisible",
-                        tint = lightText,
                         modifier = Modifier.clickable { passwordVisible = !passwordVisible }
                     )
                 },
@@ -118,7 +110,7 @@ fun LoginScreen(
             // LOGIN BUTTON
             TuThorButton(
                 text = "Einloggen",
-                backgroundColor = turquoiseAccent,
+                backgroundColor = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.small,
                 onClick = {onLoginClick(/*TODO: Implement login*/)}
             )
@@ -128,12 +120,12 @@ fun LoginScreen(
             // REGISTER
             Row {
                 /*TODO: tuthortext*/
-                Text("Neu hier?", color = lightText.copy(alpha = 0.8f))
+                Text("Neu hier?", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
                 Spacer(Modifier.width(6.dp))
                 /*TODO: tuthortext*/
                 Text(
                     text = "Konto erstellen",
-                    color = turquoiseAccent,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable {
                         navController.navigate("register")
                     }

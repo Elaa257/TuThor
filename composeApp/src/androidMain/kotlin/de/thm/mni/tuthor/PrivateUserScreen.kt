@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,11 +33,6 @@ import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.testData.User
-import de.thm.mni.tuthor.theme.darkBlueAccent
-import de.thm.mni.tuthor.theme.darkDetails
-import de.thm.mni.tuthor.theme.darkText
-import de.thm.mni.tuthor.theme.lightText
-import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
 fun PrivateUserScreen(navController: NavController) {
@@ -107,10 +101,9 @@ fun PrivateUserScreen(navController: NavController) {
 
                         HorizontalDivider(
                             thickness = 1.dp,
-                            color = darkDetails,
+                            color = MaterialTheme.colorScheme.onTertiary,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(darkText)
                         )
 
                         Column (
@@ -136,7 +129,6 @@ fun PrivateUserScreen(navController: NavController) {
                                         Icon(
                                             imageVector = Icons.Filled.Star,
                                             contentDescription = "Stars",
-                                            tint = lightText,
                                             modifier = Modifier
                                                 .size(20.dp)
                                         )
@@ -154,7 +146,6 @@ fun PrivateUserScreen(navController: NavController) {
                                         Icon(
                                             painter = painterResource(R.drawable.discount),
                                             contentDescription = "Pay per hour",
-                                            tint = lightText,
                                             modifier = Modifier
                                                 .size(20.dp)
                                         )
@@ -232,7 +223,7 @@ fun PrivateUserScreen(navController: NavController) {
                                             user.modules.forEach { module ->
                                                 InfoChip(
                                                     text = module,
-                                                    color = darkBlueAccent
+                                                    color = MaterialTheme.colorScheme.tertiary
                                                 )
                                             }
                                         }
@@ -258,7 +249,7 @@ fun PrivateUserScreen(navController: NavController) {
 
                         TuThorButton(
                             text = "Module auswählen",
-                            backgroundColor = turquoiseAccent,
+                            backgroundColor = MaterialTheme.colorScheme.primary,
                             maxWidth = 0.9f,
                             height = 45.dp,
                             textStyle = MaterialTheme.typography.labelMedium,

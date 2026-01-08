@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,9 +17,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.R
-import de.thm.mni.tuthor.theme.darkBlueAccent
-import de.thm.mni.tuthor.theme.purpleAccent
-import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
 fun ProfileImage() {
@@ -32,7 +30,7 @@ fun ProfileImage() {
             modifier = Modifier
                 .size(80.dp)
                 .offset(x = (-37).dp, y = (-15).dp)
-                .background(color = turquoiseAccent, shape = CircleShape)
+                .background(color = MaterialTheme.colorScheme.primary, shape = CircleShape)
                 .align(Alignment.Center)
         )
 
@@ -41,7 +39,7 @@ fun ProfileImage() {
             modifier = Modifier
                 .size(80.dp)
                 .offset(x = (-20).dp, y = 40.dp)
-                .background(color = purpleAccent, shape = CircleShape)
+                .background(color = MaterialTheme.colorScheme.secondary, shape = CircleShape)
                 .align(Alignment.Center)
         )
 
@@ -50,7 +48,7 @@ fun ProfileImage() {
             modifier = Modifier
                 .size(110.dp)
                 .offset(x = 5.dp, y = 18.dp)
-                .background(color = purpleAccent, shape = CircleShape)
+                .background(color = MaterialTheme.colorScheme.secondary, shape = CircleShape)
                 .align(Alignment.Center)
         )
 
@@ -59,7 +57,7 @@ fun ProfileImage() {
             modifier = Modifier
                 .size(90.dp)
                 .offset(x = (-43).dp, y = 10.dp)
-                .background(color = darkBlueAccent, shape = CircleShape)
+                .background(color = MaterialTheme.colorScheme.tertiary, shape = CircleShape)
                 .align(Alignment.Center)
         )
 
