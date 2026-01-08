@@ -1,6 +1,7 @@
 package de.thm.mni.tuthor
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -25,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.InfoChip
@@ -45,7 +47,7 @@ val allItems = listOf(
 
 val users = listOf(
     User(1),
-    User(2),
+    User(2, commonSkills = listOf("Schreiben")),
     User(3),
     User(4),
     User(5),
@@ -74,79 +76,104 @@ fun SearchScreen(navController: NavController) {
         )
     }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
+    Column(
+        modifier = Modifier.fillMaxSize()
             .padding(horizontal = 18.dp)
     ) {
-        item {
-            SearchBar(
-                query = query,
-                onQueryChange = { query = it },
-                onSearch = { /* optional: Logging, API-Call */ },
-                searchResults = searchResults,
-                onResultClick = { selected ->
-                    query = selected
-                }
+        SearchBar(
+            navController = navController,
+            query = query,
+            onQueryChange = { query = it },
+            onSearch = { /* TODO: get results which match the query*/ },
+            searchResults = searchResults,
+            onResultClick = { selected ->
+                query = selected
+            }
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp)
+                .clickable { navController.navigate("filter") },
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TuThorText(text = "Filter",
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    textDecoration = TextDecoration.Underline
+                )
             )
         }
-        items(users) { user ->
-            TuThorCard {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+        ) {
+            items(users) { user ->
+                TuThorCard (
+                    onClick = {navController.navigate(
+                        "user/${user.id}"
+                    )}
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(top = 15.dp, start = 20.dp, end = 20.dp, bottom = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
-                            contentDescription = "Profilbild",
-                            contentScale = ContentScale.Crop,
+                        Row(
                             modifier = Modifier
-                                .size(50.dp)
-                                .clip(CircleShape)
-                        )
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
+                                .fillMaxWidth()
                         ) {
-                            TuThorText(
-                                text = user.name,
-                                style = MaterialTheme.typography.bodyMedium
+                            Image(
+                                painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
+                                contentDescription = "Profilbild",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(70.dp)
+                                    .clip(CircleShape)
                             )
-
-                            Spacer(modifier = Modifier.height(7.dp))
-
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                verticalArrangement = Arrangement.spacedBy(5.dp)
-                            ){
-                                user.commonSkills.forEach { skill ->
-                                    InfoChip(
-                                        text = skill
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(7.dp))
-
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                verticalArrangement = Arrangement.spacedBy(5.dp)
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
                             ) {
-                                user.modules.forEach { module ->
-                                    InfoChip(
-                                        text = module,
-                                        color = darkBlueAccent
-                                    )
+                                TuThorText(
+                                    text = user.name,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+
+                                Spacer(modifier = Modifier.height(7.dp))
+
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                                ){
+                                    user.commonSkills.forEach { skill ->
+                                        InfoChip(
+                                            text = skill
+                                        )
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.height(7.dp))
+
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    user.modules.forEach { module ->
+                                        InfoChip(
+                                            text = module,
+                                            color = darkBlueAccent
+                                        )
+                                    }
                                 }
                             }
-                        }
 
+                        }
                     }
                 }
             }
         }
     }
+
+
 }

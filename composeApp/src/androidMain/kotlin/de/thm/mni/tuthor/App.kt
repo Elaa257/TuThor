@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import de.thm.mni.tuthor.components.BottomNavBar
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -32,6 +34,13 @@ fun App() {
         ) {
             composable("home") { HomeScreen(navController) }
             composable("search") { SearchScreen(navController) }
+            composable(
+                route = "user/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) { entry ->
+                val id = entry.arguments!!.getInt("id")
+            }
+            composable("filter") { /*TODO: filter screen*/ }
             composable("messages") { MessagesScreen(navController) }
             composable("privateUser") { PrivateUserScreen(navController) }
             composable ("chat"){/*TODO: navigate to specific chat*/ }

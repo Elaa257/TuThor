@@ -1,14 +1,11 @@
 package de.thm.mni.tuthor.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -21,43 +18,44 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import de.thm.mni.tuthor.theme.TuThorBackground
 import de.thm.mni.tuthor.theme.darkDetails
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchBar(
+    navController: NavController,
     query: String,
     onQueryChange: (String) -> Unit,
     onSearch: (String) -> Unit,
     searchResults: List<String>,
     onResultClick: (String) -> Unit,
     modifier: Modifier = Modifier,
-    // Customization options
-    placeholder: @Composable () -> Unit = { Text("Search") },
-    leadingIcon: @Composable (() -> Unit)? = { Icon(Icons.Default.Search, contentDescription = "Search") },
+    placeholder: @Composable () -> Unit = { Text("Finde deine Nachhilfe") },
     trailingIcon: @Composable (() -> Unit)? = null,
     supportingContent: (@Composable (String) -> Unit)? = null,
     leadingContent: (@Composable () -> Unit)? = null,
 ) {
+    val searchBarColors = SearchBarDefaults.colors()
     var expanded by rememberSaveable { mutableStateOf(false) }
 
-    Box(
+    Row(
         modifier
-            .fillMaxSize()
-            .semantics { isTraversalGroup = true }
+            .fillMaxWidth()
+            .semantics { isTraversalGroup = true },
     ) {
         SearchBar(
-            modifier = Modifier
-                .background(darkDetails)
-                .align(Alignment.TopCenter)
+            modifier = Modifier.weight(1f)
                 .semantics { traversalIndex = 0f },
+            colors = SearchBarDefaults.colors(
+                containerColor = if (expanded) TuThorBackground else darkDetails
+            ),
             inputField = {
                 SearchBarDefaults.InputField(
                     query = query,
@@ -69,14 +67,36 @@ fun SearchBar(
                     expanded = expanded,
                     onExpandedChange = { expanded = it },
                     placeholder = placeholder,
-                    leadingIcon = leadingIcon,
-                    trailingIcon = trailingIcon
+                    leadingIcon = {
+                        val onClickAction = if (expanded) {
+                            { expanded = false }
+                        } else {
+                            {
+                                expanded = false
+                                navController.navigate("home")
+                            }
+                        }
+
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Zurück",
+                            modifier = Modifier.clickable(onClick = onClickAction)
+                        )
+                    },
+                    trailingIcon = trailingIcon,
+                    colors = SearchBarDefaults.inputFieldColors(
+                        focusedContainerColor = if (expanded) TuThorBackground else searchBarColors.containerColor,
+                        unfocusedContainerColor = if (expanded) TuThorBackground else searchBarColors.containerColor)
+
                 )
             },
             expanded = expanded,
             onExpandedChange = { expanded = it },
         ) {
-            LazyColumn {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
                 items(count = searchResults.size) { index ->
                     val resultText = searchResults[index]
                     ListItem(
@@ -89,8 +109,6 @@ fun SearchBar(
                                 onResultClick(resultText)
                                 expanded = false
                             }
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp)
                     )
                 }
             }

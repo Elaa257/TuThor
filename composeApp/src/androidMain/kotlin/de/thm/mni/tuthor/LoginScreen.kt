@@ -78,7 +78,7 @@ fun LoginScreen(
             // E-Mail FIELD
             var email by remember { mutableStateOf("") }
 
-            TuThorText("E-Mail")
+            TuThorText(text = "E-Mail")
 
             Spacer(Modifier.height(6.dp))
 
@@ -93,7 +93,7 @@ fun LoginScreen(
             var password by remember { mutableStateOf("") }
             var passwordVisible by remember { mutableStateOf(false) }
 
-            TuThorText("Passwort")
+            TuThorText(text = "Passwort")
 
             Spacer(Modifier.height(6.dp))
 

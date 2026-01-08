@@ -10,5 +10,5 @@ class User(
     val numberOfReviews: Int = 15,
     val payPerHour: Int = 20,
     val commonSkills: List<String> = listOf("Mathematik", "LaTex"),
-    val modules: List<String> = listOf("Lineare Algebra", "Softwaretechnik", "Datenbanken")
+    val modules: List<String> = listOf("LA", "Datenbanken")
 )
