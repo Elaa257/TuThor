@@ -5,18 +5,36 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColors = darkColorScheme(
-    primary = turquoiseAccent,
-    secondary = purpleAccent,
-    background = TuThorBackground,
-    surface = darkBlueAccent,
+    primary = turquoiseAccent, // Buttons & Hauptakzentfarbe
     onPrimary = lightText,
-    onBackground = lightText
+
+    secondary = purpleAccent, // sekundäre Akzente
+    onSecondary = secondLightText, // Hinweise etc.
+
+    secondaryContainer = focusedContainer, // fokussierte Inputs
+
+    tertiary = darkBlueAccent, // tertiäre Akzente
+    onTertiary = darkDetails,
+
+    tertiaryContainer = tuThorGrey,
+    onTertiaryContainer = darkText,
+
+    background = TuThorBackground, // Hintergrund
+    onBackground = lightText,
+
+    surface = TuThorCards, // Cards
+
+    outline = borderCards
 )
 
 @Composable
-fun TuThorTheme(content: @Composable () -> Unit) {
+fun TuThorTheme(
+    content: @Composable () -> Unit
+) {
+    val colors = DarkColors
+
     MaterialTheme(
-        colorScheme = DarkColors,
+        colorScheme = colors,
         typography = AppTypography,
         shapes = TuThorShapes,
         content = content

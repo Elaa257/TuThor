@@ -25,7 +25,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorTopBar
-import de.thm.mni.tuthor.theme.lightText
 
 /*TODO: Replace*/
 class Chat(
@@ -66,7 +65,7 @@ fun MessagesScreen(navController: NavController) {
                 ) {
 
                     Image(
-                        painter = painterResource(id = R.drawable.drachenfrucht),
+                        painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
                         contentDescription = "Logo",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
@@ -83,14 +82,12 @@ fun MessagesScreen(navController: NavController) {
                         /*TODO: tuthortext*/
                         Text(
                             text = chat.user1,
-                            color = lightText,
                             style = MaterialTheme.typography.titleMedium,
                         )
 
                         /*TODO: tuthortext*/
                         Text(
                             text = chat.lastMessage,
-                            color = lightText,
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(top = 10.dp),
                             maxLines = 1,
@@ -101,8 +98,7 @@ fun MessagesScreen(navController: NavController) {
 
                 if (index < chats.lastIndex) {
                     HorizontalDivider(
-                        thickness = 1.dp,
-                        color = lightText
+                        thickness = 2.dp,
                     )
                 }
             }

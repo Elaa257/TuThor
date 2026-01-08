@@ -16,15 +16,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.theme.TuThorCards
-import de.thm.mni.tuthor.theme.lightText
 
 @Composable
 fun TuThorButton(
     text: String = "Jetzt TuThor finden",
-    backgroundColor: Color = TuThorCards,
+    backgroundColor: Color = MaterialTheme.colorScheme.surface,
     shape: CornerBasedShape = MaterialTheme.shapes.extraSmall,
-    textColor: Color = lightText,
+    textColor: Color = MaterialTheme.colorScheme.onPrimary,
     textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     maxWidth: Float = 0.8f,
     height: Dp = 52.dp,

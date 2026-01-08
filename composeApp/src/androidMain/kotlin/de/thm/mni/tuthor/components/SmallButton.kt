@@ -14,15 +14,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.theme.TuThorCards
-import de.thm.mni.tuthor.theme.lightText
 
 @Composable
 fun SmallButton(
     text: String = "",
-    backgroundColor: Color = TuThorCards,
+    backgroundColor: Color = MaterialTheme.colorScheme.surface,
     shape: CornerBasedShape = MaterialTheme.shapes.small,
-    textColor: Color = lightText,
+    textColor: Color = MaterialTheme.colorScheme.onPrimary,
     style: TextStyle = MaterialTheme.typography.labelSmall,
     onClick: () -> Unit
 ) {

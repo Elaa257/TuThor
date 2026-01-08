@@ -8,12 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.theme.purpleAccent
 
 @Composable
 fun InfoChip(
     text: String,
-    color: Color = purpleAccent
+    color: Color = MaterialTheme.colorScheme.secondary
 ) {
     Box(
         modifier = Modifier

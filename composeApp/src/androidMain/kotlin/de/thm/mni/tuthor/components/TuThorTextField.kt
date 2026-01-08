@@ -10,10 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.theme.TuThorCards
-import de.thm.mni.tuthor.theme.focusedContainer
-import de.thm.mni.tuthor.theme.lightText
-import de.thm.mni.tuthor.theme.turquoiseAccent
 
 @Composable
 fun TuThorTextField(
@@ -29,13 +25,9 @@ fun TuThorTextField(
         visualTransformation = visualTransformation,
         trailingIcon = trailingIcon,
         colors = TextFieldDefaults.colors(
-            unfocusedContainerColor = TuThorCards,
-            focusedContainerColor = focusedContainer,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
             unfocusedIndicatorColor = Color.Transparent,
-            focusedIndicatorColor = turquoiseAccent,
-            focusedTextColor = lightText,
-            unfocusedTextColor = lightText,
-            cursorColor = turquoiseAccent
         ),
         modifier = Modifier
             .fillMaxWidth()
