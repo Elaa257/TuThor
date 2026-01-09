@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.testData
+package de.thm.mni.tuthor.types
 
 class User(
     val id : Int,

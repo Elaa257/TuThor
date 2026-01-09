@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import de.thm.mni.tuthor.components.BottomNavBar
+import de.thm.mni.tuthor.types.FilterType
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -41,7 +42,17 @@ fun App() {
                 val id = entry.arguments!!.getInt("id")
                 PublicUserScreen(navController)
             }
-            composable("filter") { /*TODO: filter screen*/ }
+            composable("filter") { FilterScreen(navController) }
+            composable("filter_details/{type}") { backStackEntry ->
+                val type = FilterType.valueOf(
+                    backStackEntry.arguments?.getString("type")!!
+                )
+
+                FilterDetailsScreen(
+                    navController = navController,
+                    type = type
+                )
+            }
             composable("messages") { MessagesScreen(navController) }
             composable("privateUser") { PrivateUserScreen(navController) }
             composable ("chat"){/*TODO: navigate to specific chat*/ }
