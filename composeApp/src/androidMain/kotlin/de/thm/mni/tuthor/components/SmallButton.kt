@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CornerBasedShape
@@ -22,13 +23,14 @@ fun SmallButton(
     shape: CornerBasedShape = MaterialTheme.shapes.small,
     textColor: Color = MaterialTheme.colorScheme.onPrimary,
     style: TextStyle = MaterialTheme.typography.labelSmall,
+    padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 11.dp),
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
             .sizeIn(minWidth = 130.dp)
             .background(backgroundColor, shape)
-            .padding(horizontal = 16.dp, vertical = 11.dp)
+            .padding(padding)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
