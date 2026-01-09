@@ -31,7 +31,7 @@ import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
-import de.thm.mni.tuthor.testData.User
+import de.thm.mni.tuthor.types.User
 
 @Composable
 fun PublicUserScreen(navController: NavController) {
