@@ -39,6 +39,7 @@ fun App() {
                 arguments = listOf(navArgument("id") { type = NavType.IntType })
             ) { entry ->
                 val id = entry.arguments!!.getInt("id")
+                PublicUserScreen(navController)
             }
             composable("filter") { /*TODO: filter screen*/ }
             composable("messages") { MessagesScreen(navController) }

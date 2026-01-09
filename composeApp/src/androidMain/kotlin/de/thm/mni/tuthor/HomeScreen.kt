@@ -86,7 +86,7 @@ fun HomeScreen(navController: NavController) {
                     "Jetzt TuThor finden",
                     backgroundColor = MaterialTheme.colorScheme.primary,
                     onClick = {
-                        navController.navigate("login") //todo
+                        navController.navigate("search")
                     })
             }
 
