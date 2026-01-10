@@ -26,7 +26,7 @@ class UniversityRepo : Repository<University>{
 
 
         return transaction{ University.findByIdAndUpdate(dto.id) {
-            it.name = dto.name ?: it.name }?:throw IdNotFoundException(dto.id, University::class.java.name)
+            it.name = dto.name ?: it.name }?:throw IdNotFoundException(dto.id, entityName)
         }
     }
 }
