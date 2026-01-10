@@ -1,6 +1,8 @@
 package de.thm.mni.tuthor
 
 
+import de.thm.mni.tuthor.templates.HttpException
+import de.thm.mni.tuthor.templates.PathNotFoundException
 import de.thm.mni.tuthor.university.Universities
 import de.thm.mni.tuthor.university.UniversityController
 import de.thm.mni.tuthor.user.UserController
@@ -15,6 +17,7 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.plugins.swagger.swaggerUI
+import io.ktor.server.request.path
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
@@ -47,6 +50,7 @@ transaction {
 
 fun Application.module() {
     install(StatusPages) {
+
         exception<ExposedSQLException> { call, ex ->
             // Unwrap the root cause
             val root = generateSequence(ex as Throwable) { it.cause }.lastOrNull() ?: ex
@@ -61,8 +65,11 @@ fun Application.module() {
             }
         }
 
+        exception<HttpException> { call, ex ->
+            call.response.status(ex.statusCode)
+            call.respond( "Error: ${ex.message}")
+        }
         exception<Throwable> { call, ex ->
-            println(ex.stackTraceToString())
             call.respond(HttpStatusCode.InternalServerError, "Unexpected error: ${ex.message}")
         }
     }
@@ -98,6 +105,12 @@ fun Application.module() {
             get("/") {
                 call.respondText("Ktor: ${Greeting().greet()}")
             }
+
+       route("{...}"){
+           handle{
+               throw PathNotFoundException(call.request.path())
+           }
+       }
 
 
     }

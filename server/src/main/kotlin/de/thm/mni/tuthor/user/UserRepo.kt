@@ -34,7 +34,7 @@ class UserRepo : Repository<User>{
         return transaction{ User.findByIdAndUpdate(dto.id) {
             it.name = dto.name ?: it.name
             it.university= dto.university ?: it.university
-        } ?: throw IdNotFoundException(dto.id, entityClass::class.java.name)
+        } ?: throw IdNotFoundException(dto.id, entityName)
         }
     }
 }
