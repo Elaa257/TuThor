@@ -17,10 +17,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -28,17 +26,28 @@ import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.FilterType
-import de.thm.mni.tuthor.util.FilterKeys
-import de.thm.mni.tuthor.util.getPreviousSelectedOptions
+import de.thm.mni.tuthor.viewModels.FilterViewModel
 
 @Composable
 fun FilterDetailsScreen (
     navController: NavController,
-    type: FilterType
+    type: FilterType,
+    viewModel: FilterViewModel
 ) {
-    val previousSelection = getPreviousSelectedOptions(navController, type)
 
-    var selectedOptions by remember { mutableStateOf(previousSelection) }
+    LaunchedEffect(Unit) {
+        viewModel.startEditing()
+    }
+
+    val filter by viewModel.workingFilter
+
+    fun updateSelection(newSet: Set<String>?) = newSet?.let {
+        when (type) {
+            FilterType.UNIVERSITY -> viewModel.updateUniversities(newSet)
+            FilterType.MODULE -> viewModel.updateModules(newSet)
+            FilterType.FIELDOFSTUDY -> viewModel.updateFieldsOfStudy(newSet)
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -52,9 +61,6 @@ fun FilterDetailsScreen (
                     modifier = Modifier
                         .size(30.dp)
                         .clickable {
-                            navController.previousBackStackEntry
-                                ?.savedStateHandle
-                                ?.set(FilterKeys.resultKey(type), selectedOptions.value)
                             navController.popBackStack()
                         }
                 )
@@ -63,19 +69,22 @@ fun FilterDetailsScreen (
         )
         LazyColumn {
             itemsIndexed(type.options) { index, option ->
+                val current = when (type) {
+                    FilterType.UNIVERSITY -> filter?.universities ?: emptySet()
+                    FilterType.MODULE -> filter?.modules ?: emptySet()
+                    FilterType.FIELDOFSTUDY -> filter?.fieldsOfStudy ?: emptySet()
+                }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            val newSet =
-                                if (selectedOptions.value.contains(option)) {
-                                    selectedOptions.value - option
-                                } else {
-                                    selectedOptions.value + option
-                                }
-                            navController.previousBackStackEntry
-                                ?.savedStateHandle
-                                ?.set(FilterKeys.resultKey(type), newSet)
+                            val newSet = if (option in current) {
+                                current - option
+                            } else {
+                                current + option
+                            }
+                            updateSelection(newSet)
                         }
                         .padding(20.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -84,7 +93,7 @@ fun FilterDetailsScreen (
                         text = option,
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    if(option in selectedOptions.value) {
+                    if(option in current) {
                         Spacer(modifier = Modifier.weight(1f))
                         Icon(
                             imageVector = Icons.Default.Check,
