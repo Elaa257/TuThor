@@ -37,7 +37,7 @@ val AppTypography = Typography(
     titleLarge = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 26.sp
+        fontSize = 25.sp
     ),
     titleMedium = TextStyle(
         fontFamily = InterFontFamily,

@@ -3,6 +3,7 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -33,7 +34,7 @@ import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.SearchBar
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
-import de.thm.mni.tuthor.testData.User
+import de.thm.mni.tuthor.types.User
 
 /*TODO: replace*/
 val allItems = listOf(
@@ -93,16 +94,20 @@ fun SearchScreen(navController: NavController) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 10.dp, bottom = 10.dp)
-                .clickable { navController.navigate("filter") },
+                .padding(top = 10.dp, bottom = 10.dp),
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TuThorText(text = "Filter",
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    textDecoration = TextDecoration.Underline
+            Box (
+                modifier = Modifier
+                    .clickable { navController.navigate("filter") }
+            ){
+                TuThorText(text = "Filter",
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        textDecoration = TextDecoration.Underline
+                    )
                 )
-            )
+            }
         }
 
         LazyColumn(

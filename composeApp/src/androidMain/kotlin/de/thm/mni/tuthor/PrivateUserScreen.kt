@@ -32,7 +32,7 @@ import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
-import de.thm.mni.tuthor.testData.User
+import de.thm.mni.tuthor.types.User
 
 @Composable
 fun PrivateUserScreen(navController: NavController) {
