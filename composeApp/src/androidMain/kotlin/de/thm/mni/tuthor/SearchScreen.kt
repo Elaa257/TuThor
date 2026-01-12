@@ -14,14 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,11 +27,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
 import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.SearchBar
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
-import de.thm.mni.tuthor.types.User
+import de.thm.mni.tuthor.viewModels.SearchViewModel
 
 /*TODO: replace*/
 val allItems = listOf(
@@ -45,24 +44,15 @@ val allItems = listOf(
     "Datenbanken"
 )
 
-val users = listOf(
-    User(1),
-    User(2, commonSkills = listOf("Schreiben")),
-    User(3),
-    User(4),
-    User(5),
-    User(6),
-    User(7),
-    User(8),
-    User(9),
-    User(10),
-    User(11),
-    User(12),
-)
-
 @Composable
-fun SearchScreen(navController: NavController) {
-    var query by rememberSaveable { mutableStateOf("") }
+fun SearchScreen(
+    navController: NavController,
+    viewModel: SearchViewModel
+) {
+
+    val query = viewModel.query
+
+    val users = viewModel.users.collectAsLazyPagingItems()
 
     val searchResults = buildList {
         if (query.isNotBlank() && allItems.none { it.equals(query, true) }) {
@@ -83,11 +73,13 @@ fun SearchScreen(navController: NavController) {
         SearchBar(
             navController = navController,
             query = query,
-            onQueryChange = { query = it },
-            onSearch = { /* TODO: get results which match the query*/ },
+            onQueryChange = viewModel::onQueryChange,
+            onSearch = {
+                //viewModel::onQueryChange
+            /* TODO: get results which match the query*/ },
             searchResults = searchResults,
             onResultClick = { selected ->
-                query = selected
+                viewModel.onQueryChange(selected)
             }
         )
 
@@ -114,68 +106,115 @@ fun SearchScreen(navController: NavController) {
             modifier = Modifier
                 .weight(1f)
         ) {
-            items(users) { user ->
-                TuThorCard (
-                    onClick = {navController.navigate(
-                        "user/${user.id}"
-                    )}
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(top = 15.dp, start = 20.dp, end = 20.dp, bottom = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
+            items(users.itemCount) { index ->
+                users[index]?.let { user ->
+                    TuThorCard (
+                        onClick = {navController.navigate(
+                            "user/${user.id}"
+                        )}
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(top = 15.dp, start = 20.dp, end = 20.dp, bottom = 10.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
-                                contentDescription = "Profilbild",
-                                contentScale = ContentScale.Crop,
+                            Row(
                                 modifier = Modifier
-                                    .size(70.dp)
-                                    .clip(CircleShape)
-                            )
-                            Column(
-                                modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
+                                    .fillMaxWidth()
                             ) {
-                                TuThorText(
-                                    text = user.name,
-                                    style = MaterialTheme.typography.bodyMedium
+                                Image(
+                                    painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
+                                    contentDescription = "Profilbild",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(70.dp)
+                                        .clip(CircleShape)
                                 )
-
-                                Spacer(modifier = Modifier.height(7.dp))
-
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                    verticalArrangement = Arrangement.spacedBy(5.dp)
-                                ){
-                                    user.commonSkills.forEach { skill ->
-                                        InfoChip(
-                                            text = skill
-                                        )
-                                    }
-                                }
-
-                                Spacer(modifier = Modifier.height(7.dp))
-
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
                                 ) {
-                                    user.modules.forEach { module ->
-                                        InfoChip(
-                                            text = module,
-                                            color = MaterialTheme.colorScheme.tertiary
-                                        )
+                                    TuThorText(
+                                        text = user.name,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+
+                                    Spacer(modifier = Modifier.height(7.dp))
+
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                                    ){
+                                        user.commonSkills.forEach { skill ->
+                                            InfoChip(
+                                                text = skill
+                                            )
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.height(7.dp))
+
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        user.modules.forEach { module ->
+                                            InfoChip(
+                                                text = module,
+                                                color = MaterialTheme.colorScheme.tertiary
+                                            )
+                                        }
                                     }
                                 }
-                            }
 
+                            }
                         }
                     }
                 }
             }
+
+            users.apply {
+                when {
+                    loadState.append is LoadState.Loading -> {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
+                        }
+                    }
+
+                    loadState.refresh is LoadState.Error -> {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("Fehler beim Laden")
+                            }
+                        }
+                    }
+
+                    loadState.refresh is LoadState.NotLoading
+                            && itemCount == 0 -> {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("Keine Ergebnisse")
+                            }
+                        }
+                    }
+                }
+            }
+
         }
     }
 

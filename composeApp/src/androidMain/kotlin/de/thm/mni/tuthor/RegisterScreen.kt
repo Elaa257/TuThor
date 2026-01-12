@@ -33,8 +33,8 @@ import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
+import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.viewModels.AuthViewModel
-import de.thm.mni.tuthor.viewModels.PasswordRule
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import kotlin.getValue
 
