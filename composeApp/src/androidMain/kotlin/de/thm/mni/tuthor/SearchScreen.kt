@@ -75,8 +75,8 @@ fun SearchScreen(
             query = query,
             onQueryChange = viewModel::onQueryChange,
             onSearch = {
-                //viewModel::onQueryChange
-            /* TODO: get results which match the query*/ },
+                viewModel::onQueryChange
+            },
             searchResults = searchResults,
             onResultClick = { selected ->
                 viewModel.onQueryChange(selected)
