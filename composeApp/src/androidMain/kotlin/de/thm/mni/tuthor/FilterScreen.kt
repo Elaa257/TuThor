@@ -39,7 +39,13 @@ fun FilterScreen (
     navController: NavController,
     viewModel: FilterViewModel
 ) {
-    val filter = viewModel.workingFilter.value ?: viewModel.filterState.value
+    LaunchedEffect(Unit) {
+        if (viewModel.workingFilter.value == null) {
+            viewModel.startEditing()
+        }
+    }
+
+    val filter = viewModel.workingFilter.value ?: return
 
     var shouldDiscardWorkingFilter by remember { mutableStateOf(false) }
 
@@ -128,10 +134,9 @@ fun FilterScreen (
             */
             item {
                 HourlyRateSlider(
-                    initialRate = filter.hourlyRate.toFloat()
-                ) {
-                    viewModel.updateHourlyRate(it.toInt())
-                }
+                    value = filter.hourlyRate.toFloat(),
+                    onRateChanged = { viewModel.updateHourlyRate(it.toInt()) }
+                )
             }
         }
         HorizontalDivider(
