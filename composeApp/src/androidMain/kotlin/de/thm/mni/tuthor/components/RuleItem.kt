@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.viewModels.PasswordRule
+import de.thm.mni.tuthor.types.PasswordRule
 
 @Composable
 fun PasswordRuleItem(rule: PasswordRule, fulfilled: Boolean) {
@@ -26,12 +26,12 @@ fun PasswordRuleItem(rule: PasswordRule, fulfilled: Boolean) {
                 MaterialTheme.colorScheme.primary
             else
                 MaterialTheme.colorScheme.error,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(14.dp)
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = rule.error,
-            style = MaterialTheme.typography.bodySmall
+            style = MaterialTheme.typography.labelSmall
         )
     }
 }

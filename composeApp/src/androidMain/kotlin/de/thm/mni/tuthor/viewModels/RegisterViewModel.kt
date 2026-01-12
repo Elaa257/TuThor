@@ -5,18 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.types.RegisterRequest
 import kotlinx.coroutines.launch
-
-enum class PasswordRule(val error: String) {
-    MIN_LENGTH("Passwort muss mindestens 8 Zeichen lang sein"),
-    UPPERCASE("Passwort muss mindestens einen Großbuchstaben haben"),
-    LOWERCASE("Passwort muss mindestens einen Kleinbuchstaben haben"),
-    DIGIT("Passwort muss mindestens eine Zahl haben"),
-    SPECIAL("Passwort muss mindestens ein Sonderzeichen haben"),
-
-    MATCH("Passwort stimmt nicht überein")
-}
 
 class RegisterViewModel : ViewModel() {
 

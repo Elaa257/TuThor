@@ -1,8 +1,11 @@
 package de.thm.mni.tuthor
 
+import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -11,18 +14,42 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import de.thm.mni.tuthor.api.UserRepository
 import de.thm.mni.tuthor.components.BottomNavBar
+import de.thm.mni.tuthor.testData.FakeUserApi
 import de.thm.mni.tuthor.types.FilterType
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
+import de.thm.mni.tuthor.viewModels.SearchViewModel
+import de.thm.mni.tuthor.viewModels.SearchViewModelFactory
 import org.jetbrains.compose.ui.tooling.preview.Preview
+
+val preservedRoutesForQuery = setOf(
+    "search",
+    "filter",
+    "filter_details",
+    "user",
+    "login",
+    "register"
+)
 
 @Composable
 @Preview
 fun App() {
     val navController = rememberNavController()
+
+    // ---- API / Repository Wiring ----
+    val userApi = remember { FakeUserApi() } /*TODO: Replace*/
+    //val userApi = RealUserApi(retrofitService)
+    val userRepository = remember { UserRepository(userApi) }
+
+    // ---- ViewModels ----
     val filterViewModel: FilterViewModel = viewModel()
     val authViewModel: AuthViewModel = viewModel()
+
+    val searchViewModel: SearchViewModel = viewModel(
+        factory = SearchViewModelFactory(userRepository)
+    )
 
     Scaffold(
         bottomBar = {
@@ -33,6 +60,16 @@ fun App() {
             )
         }
     ) { padding ->
+        LaunchedEffect(navController) {
+            navController.currentBackStackEntryFlow.collect { backStackEntry ->
+                val route = backStackEntry.destination.route ?: ""
+
+                Log.d("NavigationDebug", "Current route: $route")
+
+                val preserveQuery = route.substringBefore("/") in preservedRoutesForQuery
+                searchViewModel.onRouteChanged(preserveQuery)
+            }
+        }
 
         NavHost(
             navController = navController,
@@ -57,7 +94,12 @@ fun App() {
                 HomeScreen(navController)
             }
 
-            composable("search") { SearchScreen(navController) }
+            composable("search") {
+                SearchScreen(
+                    navController = navController,
+                    viewModel = searchViewModel
+                )
+            }
 
             composable("filter") { backStackEntry ->
                 FilterScreen(
