@@ -45,7 +45,12 @@ fun App() {
                     authViewModel = authViewModel
                 )
             }
-            composable("register") { RegisterScreenMultiStep(navController = navController) }
+            composable("register") {
+                RegisterScreenMultiStep(
+                    navController = navController,
+                    authViewModel = authViewModel
+                )
+            }
 
             composable("home") {
                 filterViewModel.reset()
