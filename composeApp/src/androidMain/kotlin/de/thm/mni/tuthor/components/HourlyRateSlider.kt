@@ -13,10 +13,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
@@ -25,30 +21,26 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HourlyRateSlider(
-    initialRate: Float = 5f,
+    value: Float = 5f,
     valueRange: ClosedFloatingPointRange<Float> = 1f..50f,
     steps: Int = 48, //maxRate - minRate - 1
     onRateChanged: (Float) -> Unit
 ) {
-    var sliderPosition by remember { mutableFloatStateOf(initialRate) }
-
     Column(modifier = Modifier
         .fillMaxWidth()
         .padding(vertical = 25.dp)
     ) {
         TuThorText(
-            text = "Stundensatz: ${sliderPosition.toInt()} €",
+            text = "Stundensatz: ${value.toInt()} €",
             style = MaterialTheme.typography.bodyMedium
         )
 
         Spacer(modifier = Modifier.height(10.dp))
 
         Slider(
-            value = sliderPosition,
+            value = value,
             onValueChange = {
-                val rounded = it.roundToInt().toFloat()
-                sliderPosition = rounded
-                onRateChanged(rounded)
+                onRateChanged(it.roundToInt().toFloat())
             },
             valueRange = valueRange,
             steps = steps,

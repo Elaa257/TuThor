@@ -8,7 +8,6 @@ import de.thm.mni.tuthor.types.TuThorFilter
 class FilterViewModel : ViewModel() {
 
     private val _filterState = mutableStateOf(TuThorFilter())
-    val filterState: State<TuThorFilter> = _filterState
 
     private val _workingFilter = mutableStateOf<TuThorFilter?>(null)
     val workingFilter: State<TuThorFilter?> = _workingFilter
@@ -45,7 +44,7 @@ class FilterViewModel : ViewModel() {
     }
 
     fun reset() {
-        discardWorkingFilter()
+        _workingFilter.value = TuThorFilter()
         _filterState.value = TuThorFilter()
     }
 }

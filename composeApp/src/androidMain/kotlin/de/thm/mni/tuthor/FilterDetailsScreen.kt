@@ -17,7 +17,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,11 +33,6 @@ fun FilterDetailsScreen (
     type: FilterType,
     viewModel: FilterViewModel
 ) {
-
-    LaunchedEffect(Unit) {
-        viewModel.startEditing()
-    }
-
     val filter by viewModel.workingFilter
 
     fun updateSelection(newSet: Set<String>?) = newSet?.let {

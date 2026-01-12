@@ -26,6 +26,7 @@ fun TuThorButton(
     textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     maxWidth: Float = 0.8f,
     height: Dp = 52.dp,
+    enabled: Boolean = true, /*TODO: add enabled/disabled look*/
     onClick: () -> Unit
 ) {
     Box(
