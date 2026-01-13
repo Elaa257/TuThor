@@ -20,3 +20,5 @@ val TuThorCards = Color(0xFF414651)
 val darkDetails = Color(0xFF2E3440)
 
 val focusedContainer = Color(0xFF3A3F48)
+
+val secondLevelCard = Color(0xFF5A5F6D)

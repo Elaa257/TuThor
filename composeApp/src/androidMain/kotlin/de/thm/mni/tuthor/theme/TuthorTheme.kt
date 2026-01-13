@@ -24,7 +24,8 @@ private val DarkColors = darkColorScheme(
 
     surface = TuThorCards, // Cards
 
-    outline = borderCards
+    outline = borderCards,
+    primaryContainer = secondLevelCard
 )
 
 @Composable

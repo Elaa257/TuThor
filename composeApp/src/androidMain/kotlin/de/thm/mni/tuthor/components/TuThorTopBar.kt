@@ -29,8 +29,7 @@ fun TuThorTopBar(
     ) {
         icon?.invoke()
 
-        Text(
-            /*TODO: tuthortext*/
+        TuThorText(
             text = text,
             style = if(subScreen) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(start = if (icon != null) 20.dp else 0.dp).weight(1f)
