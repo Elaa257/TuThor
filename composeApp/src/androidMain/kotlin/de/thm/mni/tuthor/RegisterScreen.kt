@@ -1,8 +1,13 @@
 package de.thm.mni.tuthor
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,46 +30,56 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import coil3.compose.rememberAsyncImagePainter
+import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
+import de.thm.mni.tuthor.types.PasswordRule
+import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.RegisterViewModel
 
 @Composable
 fun RegisterScreenMultiStep(
-    //onRegisterClick: (String, String, String, String, String, Uri?) -> Unit = { _, _, _, _, _, _ -> },
-    onRegisterClick: () -> Unit = {},
-    navController: NavController
+    navController: NavController,
+    viewModel : RegisterViewModel = viewModel(),
+    authViewModel : AuthViewModel
 ) {
     var step by remember { mutableStateOf(1) }
 
-    // Persönliche Infos
-    var firstName by remember { mutableStateOf("") }
-    var lastName by remember { mutableStateOf("") }
+    // Personal information
+    val firstName by remember { viewModel::firstName }
+    val lastName by remember { viewModel::lastName }
 
-    // Studieninfos
-    var fieldOfStudy by remember { mutableStateOf("") }
-    var university by remember { mutableStateOf("") }
+    // Study information
+    val fieldOfStudy by remember { viewModel::fieldOfStudy }
+    val university by remember { viewModel::university }
 
     // Account
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
-    var confirmPassword by remember { mutableStateOf("") }
-    var confirmPasswordVisible by remember { mutableStateOf(false) }
+    val email by remember { viewModel::email }
+    val password by remember { viewModel::password }
+    val passwordVisible by remember { viewModel::passwordVisible }
+    val confirmPassword by remember { viewModel::confirmPassword }
+    val confirmPasswordVisible by remember { viewModel::confirmPasswordVisible }
+    val isLoading by remember { viewModel::isLoading }
+    val errorMessage by remember { viewModel::errorMessage }
 
-    // Profilbild
-    /*
-    var profileImageUri by remember { mutableStateOf<Uri?>(null) }
+    // Profile image
+
+    var profileImageUri by remember { mutableStateOf<Uri?>(null) } /*TODO: replace*/
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         profileImageUri = uri
-    }*/
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -103,6 +121,8 @@ fun RegisterScreenMultiStep(
                     TuThorText(text = "Persönliche Infos",
                         textColor = MaterialTheme.colorScheme.onSecondary,
                         style = MaterialTheme.typography.labelMedium,)
+
+
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText(text = "Vorname")
@@ -110,7 +130,7 @@ fun RegisterScreenMultiStep(
 
                     TuThorTextField(
                         value = firstName,
-                        onValueChange = { firstName = it }
+                        onValueChange = { viewModel.onFirstNameChange(it) }
                     )
                     Spacer(Modifier.height(16.dp))
 
@@ -118,7 +138,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = lastName,
-                        onValueChange = { lastName = it }
+                        onValueChange = { viewModel.onLastNameChange(it) }
                     )
 
                     Spacer(Modifier.height(30.dp))
@@ -165,7 +185,7 @@ fun RegisterScreenMultiStep(
 
                     TuThorTextField(
                         value = university,
-                        onValueChange = { university = it }
+                        onValueChange = { viewModel.onUniversityChange(it) }
                     )
 
                     Spacer(Modifier.height(16.dp))
@@ -174,7 +194,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = fieldOfStudy,
-                        onValueChange = { fieldOfStudy = it }
+                        onValueChange = { viewModel.onFieldOfStudyChange(it) }
                     )
 
                     Spacer(Modifier.height(30.dp))
@@ -213,7 +233,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = email,
-                        onValueChange = { email = it }
+                        onValueChange = { viewModel.onEmailChange(it) }
                     )
 
                     Spacer(Modifier.height(16.dp))
@@ -222,29 +242,43 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = password,
-                        onValueChange = { password = it },
-                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        onValueChange = { viewModel.onPasswordChange(it) },
+                        visualTransformation =
+                            if (passwordVisible) VisualTransformation.None
+                            else PasswordVisualTransformation(),
                         trailingIcon = {
                             Icon(
                                 painter = painterResource(R.drawable.eye),
                                 contentDescription = "TogglePasswordVisibility",
-                                modifier = Modifier.clickable { passwordVisible = !passwordVisible }
+                                modifier = Modifier.clickable { viewModel.togglePasswordVisibility() }
                             )
                         }
                     )
+                    Spacer(Modifier.height(6.dp))
+                    Column {
+                        PasswordRule.entries.forEach { rule ->
+                            PasswordRuleItem(
+                                rule = rule,
+                                fulfilled = viewModel.passwordRuleStates[rule] == true
+                            )
+                        }
+                    }
+
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText(text = "Passwort wiederholen")
                     Spacer(Modifier.height(6.dp))
                     TuThorTextField(
                         value = confirmPassword,
-                        onValueChange = { confirmPassword = it },
-                        visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        onValueChange = { viewModel.onConfirmPasswordChange(it) },
+                        visualTransformation =
+                            if (confirmPasswordVisible) VisualTransformation.None
+                            else PasswordVisualTransformation(),
                         trailingIcon = {
                             Icon(
                                 painter = painterResource(R.drawable.eye),
                                 contentDescription = "ToggleConfirmPasswordVisibility",
-                                modifier = Modifier.clickable { confirmPasswordVisible = !confirmPasswordVisible }
+                                modifier = Modifier.clickable { viewModel.toggleConfirmPasswordVisibility() }
                             )
                         }
                     )
@@ -260,19 +294,94 @@ fun RegisterScreenMultiStep(
                             backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
                             textColor = MaterialTheme.colorScheme.onTertiaryContainer,
                             style = MaterialTheme.typography.labelMedium,
-                            onClick = { step = 2 }
+                            onClick = { step = 2 },
+                            enabled = !isLoading
                         )
                         SmallButton(
-                            text = "Registrieren",
+                            text = "Weiter",
+                            backgroundColor = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.labelMedium,
+                            onClick = { step = 4 }
+                        )
+                    }
+                }
+            }
+            4 -> {
+                item {
+                    // Schritt 4: Profilbild
+                    Spacer(Modifier.height(20.dp))
+
+                    TuThorText(text = "Profilbild hinzufügen",
+                        textColor = MaterialTheme.colorScheme.onSecondary,
+                        style = MaterialTheme.typography.labelMedium,)
+                    Spacer(Modifier.height(30.dp))
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        // Image-Preview
+                        Box(
+                            modifier = Modifier
+                                .size(80.dp)
+                                .clip(CircleShape)
+                                .clickable {
+                                    imagePickerLauncher.launch("image/*")
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (profileImageUri != null) {
+                                Image(
+                                    painter = rememberAsyncImagePainter(profileImageUri),
+                                    contentDescription = "Profilbild Vorschau",
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.Crop
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Default.AddCircle ,
+                                    contentDescription = "Bild hinzufügen",
+                                    modifier = Modifier.size(80.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(30.dp))
+
+                    errorMessage?.let {
+                        Text(it, color = MaterialTheme.colorScheme.error)
+                    }
+
+                    Spacer(Modifier.height(10.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        SmallButton(
+                            text = "Zurück",
+                            backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            style = MaterialTheme.typography.labelMedium,
+                            onClick = { step = 3 },
+                            enabled = !isLoading
+                        )
+                        SmallButton(
+                            text = if (isLoading) "Bitte warten..." else "Registrieren",
                             backgroundColor = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.labelMedium,
                             onClick = {
-                                if (password != confirmPassword) {
-                                    // Toast?
-                                    return@SmallButton
+                                viewModel.register {
+                                    authViewModel.login()
+                                    val redirect = authViewModel.redirectRoute ?: "home"
+                                    authViewModel.redirectRoute = null
+                                    navController.navigate(redirect) {
+                                        popUpTo("register") { inclusive = true }
+                                    }
                                 }
-                                onRegisterClick(/*TODO: Implement register*/)
-                            }
+                            },
+                            enabled = !isLoading && viewModel.isPasswordValid()
                         )
                     }
                 }

@@ -24,7 +24,8 @@ fun SmallButton(
     textColor: Color = MaterialTheme.colorScheme.onPrimary,
     style: TextStyle = MaterialTheme.typography.labelSmall,
     padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 11.dp),
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true, /*TODO: add enabled/disabled look*/
 ) {
     Box(
         modifier = Modifier
