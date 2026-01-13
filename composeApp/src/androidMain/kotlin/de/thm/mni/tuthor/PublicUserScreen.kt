@@ -124,7 +124,7 @@ fun PublicUserScreen(
                             style = MaterialTheme.typography.bodySmall,
                             textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                            onClick = {/*TODO: navigate to booking page*/}
+                            onClick = {navController.navigate("booking/${user.id}")}
                         )
                         Spacer(modifier = Modifier.width(17.dp))
                         SmallButton (
