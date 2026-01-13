@@ -1,6 +1,15 @@
 package de.thm.mni.tuthor
 
 
+import de.thm.mni.tuthor.course.CourseController
+import de.thm.mni.tuthor.course.Courses
+import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
+import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
+import de.thm.mni.tuthor.junctionTables.UserSkills
+import de.thm.mni.tuthor.rating.RatingController
+import de.thm.mni.tuthor.rating.Ratings
+import de.thm.mni.tuthor.skill.SkillController
+import de.thm.mni.tuthor.skill.Skills
 import de.thm.mni.tuthor.templates.HttpException
 import de.thm.mni.tuthor.templates.PathNotFoundException
 import de.thm.mni.tuthor.university.Universities
@@ -39,6 +48,11 @@ fun main() {
 transaction {
     SchemaUtils.create(Universities)
     SchemaUtils.create(Users)
+    SchemaUtils.create(FieldsOfStudy)
+    SchemaUtils.create(Courses)
+    SchemaUtils.create(Skills)
+    SchemaUtils.create(Ratings)
+    SchemaUtils.create(UserSkills)
 }
 
         embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
@@ -97,6 +111,14 @@ fun Application.module() {
         universityController.routes()
         val userController = UserController(this)
         userController.routes()
+        val fieldOfStudyController = FieldOfStudyController(this)
+        fieldOfStudyController.routes()
+        val courseController = CourseController(this)
+        courseController.routes()
+        val skillController = SkillController(this)
+        skillController.routes()
+        val ratingController = RatingController(this)
+        ratingController.routes()
 
 
 

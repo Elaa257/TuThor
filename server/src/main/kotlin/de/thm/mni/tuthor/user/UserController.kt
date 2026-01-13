@@ -13,15 +13,15 @@ class UserController(val route: Route) {
     private val entityName = "User"
 
     fun routes() {
-        createUser()
-        getUsers()
+        create()
+        getAll()
         byId()
-        updateUser()
-        deleteUser()
+        update()
+        delete()
     }
 
 
-    fun createUser() {
+    fun create() {
         route.route(path) {
             /**
              * Create a new user
@@ -40,7 +40,7 @@ class UserController(val route: Route) {
     }
 
 
-    fun getUsers() {
+    fun getAll() {
         route.route(path) {
             /**
              * Get all users
@@ -81,7 +81,7 @@ class UserController(val route: Route) {
     }
 
 
-    fun updateUser() {
+    fun update() {
         route.route(path) {
             /**
              * Update an existing user
@@ -104,7 +104,7 @@ class UserController(val route: Route) {
     }
 
 
-    fun deleteUser() {
+    fun delete() {
         route.route(path) {
             /**
              * Delete a single user
