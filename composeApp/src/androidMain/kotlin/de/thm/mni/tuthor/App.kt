@@ -149,6 +149,18 @@ fun App() {
                     /*TODO: navigate to specific chat*/
                 }
             }
+            composable(
+                route = "booking/{id}",
+                arguments = listOf(navArgument("id"){type = NavType.IntType})
+            ){ entry ->
+                val id = entry.arguments!!.getInt("id")
+
+                PrivateScreen(authViewModel, navController, "booking/${id}"){
+                    BookingScreen(navController)
+                }
+
+            }
+
         }
     }
 }

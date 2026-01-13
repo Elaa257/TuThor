@@ -14,7 +14,8 @@ fun TuThorText(
     text: String = "",
     textColor: Color = MaterialTheme.colorScheme.onPrimary,
     style: TextStyle = MaterialTheme.typography.bodySmall,
-    textAlign: TextAlign = TextAlign.Start
+    textAlign: TextAlign = TextAlign.Start,
+    modifier: Modifier = Modifier
 ) {
     Text(
         text = text,
