@@ -1,8 +1,12 @@
 package de.thm.mni.tuthor
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,12 +30,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import coil3.compose.rememberAsyncImagePainter
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorText
@@ -36,7 +46,6 @@ import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
-import kotlin.getValue
 
 @Composable
 fun RegisterScreenMultiStep(
@@ -64,13 +73,13 @@ fun RegisterScreenMultiStep(
     val errorMessage by remember { viewModel::errorMessage }
 
     // Profile image
-    /*
-    var profileImageUri by remember { mutableStateOf<Uri?>(null) }
+
+    var profileImageUri by remember { mutableStateOf<Uri?>(null) } /*TODO: replace*/
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         profileImageUri = uri
-    }*/
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -112,6 +121,8 @@ fun RegisterScreenMultiStep(
                     TuThorText(text = "Persönliche Infos",
                         textColor = MaterialTheme.colorScheme.onSecondary,
                         style = MaterialTheme.typography.labelMedium,)
+
+
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText(text = "Vorname")
@@ -274,6 +285,70 @@ fun RegisterScreenMultiStep(
 
                     Spacer(Modifier.height(30.dp))
 
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        SmallButton(
+                            text = "Zurück",
+                            backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            style = MaterialTheme.typography.labelMedium,
+                            onClick = { step = 2 },
+                            enabled = !isLoading
+                        )
+                        SmallButton(
+                            text = "Weiter",
+                            backgroundColor = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.labelMedium,
+                            onClick = { step = 4 }
+                        )
+                    }
+                }
+            }
+            4 -> {
+                item {
+                    // Schritt 4: Profilbild
+                    Spacer(Modifier.height(20.dp))
+
+                    TuThorText(text = "Profilbild hinzufügen",
+                        textColor = MaterialTheme.colorScheme.onSecondary,
+                        style = MaterialTheme.typography.labelMedium,)
+                    Spacer(Modifier.height(30.dp))
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        // Image-Preview
+                        Box(
+                            modifier = Modifier
+                                .size(80.dp)
+                                .clip(CircleShape)
+                                .clickable {
+                                    imagePickerLauncher.launch("image/*")
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (profileImageUri != null) {
+                                Image(
+                                    painter = rememberAsyncImagePainter(profileImageUri),
+                                    contentDescription = "Profilbild Vorschau",
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.Crop
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Default.AddCircle ,
+                                    contentDescription = "Bild hinzufügen",
+                                    modifier = Modifier.size(80.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(30.dp))
+
                     errorMessage?.let {
                         Text(it, color = MaterialTheme.colorScheme.error)
                     }
@@ -289,7 +364,7 @@ fun RegisterScreenMultiStep(
                             backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
                             textColor = MaterialTheme.colorScheme.onTertiaryContainer,
                             style = MaterialTheme.typography.labelMedium,
-                            onClick = { step = 2 },
+                            onClick = { step = 3 },
                             enabled = !isLoading
                         )
                         SmallButton(
