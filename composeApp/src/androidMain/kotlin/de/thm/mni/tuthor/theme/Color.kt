@@ -17,6 +17,6 @@ val borderCards = Color(0xFFC0C0C0)
 
 val TuThorCards = Color(0xFF414651)
 
-val cardOnCard = Color(0xFF5A5F6D)
+val secondLevelCard = Color(0xFF5A5F6D)
 
 val lightDivider = Color(0xFF747474).copy(alpha = 0.24f)
