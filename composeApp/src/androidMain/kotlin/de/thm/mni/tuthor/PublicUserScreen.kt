@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -50,7 +49,7 @@ fun PublicUserScreen(navController: NavController) {
                 contentDescription = "Zurück",
                 modifier = Modifier
                     .size(30.dp)
-                    .clickable(onClick = { navController.navigate("search") })/*TODO: save filters*/
+                    .clickable(onClick = { navController.navigate("search") })
             )
 
             TuThorCard {
@@ -94,7 +93,7 @@ fun PublicUserScreen(navController: NavController) {
                             backgroundColor = MaterialTheme.colorScheme.primary,
                             shape = MaterialTheme.shapes.large,
                             style = MaterialTheme.typography.bodySmall,
-                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             onClick = {/*TODO: navigate to booking page*/}
                         )
@@ -104,7 +103,7 @@ fun PublicUserScreen(navController: NavController) {
                             backgroundColor = MaterialTheme.colorScheme.primary,
                             shape = MaterialTheme.shapes.large,
                             style = MaterialTheme.typography.bodySmall,
-                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             onClick = {/*TODO: navigate to specific chat*/}
                         )
@@ -120,23 +119,23 @@ fun PublicUserScreen(navController: NavController) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Star,
-                            contentDescription = "Stars",
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier
-                                .size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
-                        TuThorText(
-                            text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
-                            style = MaterialTheme.typography.bodyMedium,
-                            textAlign = TextAlign.Center
-                        )
-                    }
+                    /* TODO: uncomment for ratings
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Star,
+                        contentDescription = "Stars",
+                        modifier = Modifier
+                            .size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(5.dp))
+                    TuThorText(
+                        text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center
+                    )
+                }*/
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically
@@ -144,7 +143,6 @@ fun PublicUserScreen(navController: NavController) {
                         Icon(
                             painter = painterResource(R.drawable.discount),
                             contentDescription = "Pay per hour",
-                            tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier
                                 .size(20.dp)
                         )

@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -32,7 +31,7 @@ fun BottomNavBar(
             .fillMaxWidth()
             .navigationBarsPadding()
     ){
-        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.onTertiaryContainer)
+        HorizontalDivider(thickness = 1.dp)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -61,6 +60,6 @@ fun BottomNavBar(
                     .clickable { onUserClick() }
             )
         }
-        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.onTertiaryContainer)
+        HorizontalDivider(thickness = 1.dp)
     }
 }

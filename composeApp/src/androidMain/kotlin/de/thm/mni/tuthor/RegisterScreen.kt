@@ -56,21 +56,21 @@ fun RegisterScreenMultiStep(
     var step by remember { mutableStateOf(1) }
 
     // Personal information
-    val firstName by remember { viewModel::firstName }
-    val lastName by remember { viewModel::lastName }
+    val firstName = viewModel.firstName
+    val lastName = viewModel.lastName
 
     // Study information
-    val fieldOfStudy by remember { viewModel::fieldOfStudy }
-    val university by remember { viewModel::university }
+    val fieldOfStudy = viewModel.fieldOfStudy
+    val university = viewModel.university
 
     // Account
-    val email by remember { viewModel::email }
-    val password by remember { viewModel::password }
-    val passwordVisible by remember { viewModel::passwordVisible }
-    val confirmPassword by remember { viewModel::confirmPassword }
-    val confirmPasswordVisible by remember { viewModel::confirmPasswordVisible }
-    val isLoading by remember { viewModel::isLoading }
-    val errorMessage by remember { viewModel::errorMessage }
+    val email = viewModel.email
+    val password = viewModel.password
+    val passwordVisible = viewModel.passwordVisible
+    val confirmPassword = viewModel.confirmPassword
+    val confirmPasswordVisible = viewModel.confirmPasswordVisible
+    val isLoading = viewModel.isLoading
+    val errorMessage = viewModel.errorMessage
 
     // Profile image
 
@@ -99,8 +99,7 @@ fun RegisterScreenMultiStep(
 
             Spacer(Modifier.height(32.dp))
 
-            /*TODO: tuthortext*/
-            Text(
+            TuThorText(
                 text = "Willkommen bei TuThor!",
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(bottom = 24.dp)
@@ -119,7 +118,7 @@ fun RegisterScreenMultiStep(
 
                     // Schritt 1: Persönliche Infos
                     TuThorText(text = "Persönliche Infos",
-                        textColor = MaterialTheme.colorScheme.onSecondary,
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,)
 
 
@@ -158,11 +157,11 @@ fun RegisterScreenMultiStep(
 
                     // LOGIN
                     Row {
-                        Text("Schon dabei?", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                        Text("Schon dabei?", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.width(6.dp))
-                        Text(/*TODO: tuthortext*/
+                        TuThorText(
                             text = "Anmelden",
-                            color = MaterialTheme.colorScheme.primary,
+                            textColor = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.clickable {
                                 navController.navigate("login")
                             }
@@ -176,7 +175,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(20.dp))
 
                     TuThorText(text = "Studieninformationen",
-                        textColor = MaterialTheme.colorScheme.onSecondary,
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
@@ -205,8 +204,8 @@ fun RegisterScreenMultiStep(
                     ) {
                         SmallButton(
                             text = "Zurück",
-                            backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            backgroundColor = MaterialTheme.colorScheme.primaryContainer,
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 1 }
                         )
@@ -225,7 +224,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(20.dp))
 
                     TuThorText(text = "Account erstellen",
-                        textColor = MaterialTheme.colorScheme.onSecondary,
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(16.dp))
 
@@ -273,7 +272,7 @@ fun RegisterScreenMultiStep(
                         onValueChange = { viewModel.onConfirmPasswordChange(it) },
                         visualTransformation =
                             if (confirmPasswordVisible) VisualTransformation.None
-                            else PasswordVisualTransformation(),
+                            else PasswordVisualTransformation(), /*TODO: auslagern*/
                         trailingIcon = {
                             Icon(
                                 painter = painterResource(R.drawable.eye),
@@ -291,8 +290,8 @@ fun RegisterScreenMultiStep(
                     ) {
                         SmallButton(
                             text = "Zurück",
-                            backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            backgroundColor = MaterialTheme.colorScheme.primaryContainer,
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 2 },
                             enabled = !isLoading
@@ -312,7 +311,7 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(20.dp))
 
                     TuThorText(text = "Profilbild hinzufügen",
-                        textColor = MaterialTheme.colorScheme.onSecondary,
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,)
                     Spacer(Modifier.height(30.dp))
 
@@ -361,8 +360,8 @@ fun RegisterScreenMultiStep(
                     ) {
                         SmallButton(
                             text = "Zurück",
-                            backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            textColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            backgroundColor = MaterialTheme.colorScheme.primaryContainer,
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 3 },
                             enabled = !isLoading
