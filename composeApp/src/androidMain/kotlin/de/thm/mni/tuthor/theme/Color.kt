@@ -10,13 +10,13 @@ val darkBlueAccent = Color(0xFF203A5F)
 val tuThorGrey = Color(0xFFAAAAAA)
 
 val lightText = Color(0xFFEAEAEA)
-val secondLightText = Color(0xFFBFC3CC)
+val lightTextSecondary = lightText.copy(alpha = 0.74f)
 val darkText = Color(0xFF2B2B2B)
 
 val borderCards = Color(0xFFC0C0C0)
 
 val TuThorCards = Color(0xFF414651)
 
-val darkDetails = Color(0xFF2E3440)
+val cardOnCard = Color(0xFF5A5F6D)
 
-val focusedContainer = Color(0xFF3A3F48)
+val lightDivider = Color(0xFF747474).copy(alpha = 0.24f)

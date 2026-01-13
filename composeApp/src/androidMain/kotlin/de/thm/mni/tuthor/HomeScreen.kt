@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
+import de.thm.mni.tuthor.components.TuThorText
 
 
 @Composable
@@ -59,7 +59,7 @@ fun HomeScreen(navController: NavController) {
                         .padding(end = 10.dp)
                 )
 
-                Text(/*TODO: tuthortext*/
+                TuThorText(
                     text = "TuThor",
                     style = MaterialTheme.typography.displayLarge,
                     modifier = Modifier
@@ -70,8 +70,8 @@ fun HomeScreen(navController: NavController) {
 
             Spacer(Modifier.height(20.dp))
 
-            Text(/*TODO: tuthortext*/
-                "Finde dein perfektes\nNachhilfe-Match",
+            TuThorText(
+                text = "Finde dein perfektes\nNachhilfe-Match",
                 style = MaterialTheme.typography.displaySmall,
                 modifier = Modifier.padding(start = 12.dp)
             )
@@ -92,8 +92,8 @@ fun HomeScreen(navController: NavController) {
 
             Spacer(Modifier.height(50.dp))
 
-            Text( /*TODO: tuthortext*/
-                "Meist gesuchte Fächer",
+            TuThorText(
+                text = "Meist gesuchte Fächer",
                 style = MaterialTheme.typography.titleMedium,
             )
 
@@ -120,8 +120,8 @@ fun HomeScreen(navController: NavController) {
 
             Spacer(Modifier.height(32.dp))
 
-            Text(/*TODO: tuthortext*/
-                "So funktioniert's",
+            TuThorText(
+                text = "So funktioniert's",
                 style = MaterialTheme.typography.titleMedium,
             )
 
@@ -137,8 +137,7 @@ fun HomeScreen(navController: NavController) {
                         "Search",
                         modifier = Modifier.size(28.dp)
                     )
-                    /*TODO: tuthortext*/
-                    Text("Fach\nwählen", textAlign = TextAlign.Center)
+                    TuThorText(text = "Fach\nwählen", textAlign = TextAlign.Center)
                 }
 
                 Icon(
@@ -153,8 +152,7 @@ fun HomeScreen(navController: NavController) {
                         "User",
                         modifier = Modifier.size(28.dp)
                     )
-                    /*TODO: tuthortext*/
-                    Text("TuThor\nauswählen", textAlign = TextAlign.Center)
+                    TuThorText(text = "TuThor\nauswählen", textAlign = TextAlign.Center)
                 }
 
                 Icon(
@@ -169,8 +167,7 @@ fun HomeScreen(navController: NavController) {
                         "Chat",
                         modifier = Modifier.size(28.dp)
                     )
-                    /*TODO: tuthortext*/
-                    Text("Anfrage\nsenden", textAlign = TextAlign.Center)
+                    TuThorText(text = "Anfrage\nsenden", textAlign = TextAlign.Center)
                 }
             }
         }

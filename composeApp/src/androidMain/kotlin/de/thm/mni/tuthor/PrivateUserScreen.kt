@@ -101,7 +101,6 @@ fun PrivateUserScreen(navController: NavController) {
 
                         HorizontalDivider(
                             thickness = 1.dp,
-                            color = MaterialTheme.colorScheme.onTertiary,
                             modifier = Modifier
                                 .fillMaxWidth()
                         )

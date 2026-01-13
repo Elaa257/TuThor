@@ -100,6 +100,7 @@ fun FilterScreen (
             item {
                 HorizontalDivider(
                     thickness = 2.dp,
+                    color = MaterialTheme.colorScheme.tertiaryContainer
                 )
             }
             item {
@@ -113,6 +114,7 @@ fun FilterScreen (
             item {
                 HorizontalDivider(
                     thickness = 2.dp,
+                    color = MaterialTheme.colorScheme.tertiaryContainer
                 )
             }
             item {
@@ -127,11 +129,9 @@ fun FilterScreen (
             item {
                 HorizontalDivider(
                     thickness = 2.dp,
+                    color = MaterialTheme.colorScheme.tertiaryContainer
                 )
             }
-            /*
-            TODO: Ratings (not part of MVP)
-            */
             item {
                 HourlyRateSlider(
                     value = filter.hourlyRate.toFloat(),
@@ -141,7 +141,6 @@ fun FilterScreen (
         }
         HorizontalDivider(
             thickness = 2.dp,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
             modifier = Modifier
                 .fillMaxWidth()
         )
@@ -155,7 +154,6 @@ fun FilterScreen (
             TuThorButton (
                 text = "Ergebnisse anzeigen",
                 backgroundColor = MaterialTheme.colorScheme.primary,
-                textColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 textStyle = MaterialTheme.typography.bodyLarge,
                 height = 35.dp,
                 onClick = {/*TODO: implement filtered search*/

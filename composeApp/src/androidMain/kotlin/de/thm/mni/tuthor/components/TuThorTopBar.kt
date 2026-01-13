@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,8 +28,7 @@ fun TuThorTopBar(
     ) {
         icon?.invoke()
 
-        Text(
-            /*TODO: tuthortext*/
+        TuThorText(
             text = text,
             style = if(subScreen) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(start = if (icon != null) 20.dp else 0.dp).weight(1f)
@@ -41,7 +39,6 @@ fun TuThorTopBar(
 
     HorizontalDivider(
         thickness = 2.dp,
-        color = MaterialTheme.colorScheme.onTertiaryContainer,
         modifier = Modifier
             .fillMaxWidth()
             .shadow(8.dp),

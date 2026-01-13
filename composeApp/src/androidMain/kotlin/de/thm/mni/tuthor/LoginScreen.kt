@@ -14,7 +14,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -35,11 +34,11 @@ fun LoginScreen(
     viewModel: LoginViewModel = viewModel(),
     authViewModel: AuthViewModel
 ) {
-    val email by remember { viewModel::email }
-    val password by remember { viewModel::password }
-    val passwordVisible by remember { viewModel::passwordVisible }
-    val isLoading by remember { viewModel::isLoading }
-    val errorMessage by remember { viewModel::errorMessage }
+    val email = viewModel.email
+    val password = viewModel.password
+    val passwordVisible = viewModel.passwordVisible
+    val isLoading = viewModel.isLoading
+    val errorMessage = viewModel.errorMessage
 
     LazyColumn(
         modifier = Modifier
@@ -60,16 +59,16 @@ fun LoginScreen(
 
             Spacer(Modifier.height(32.dp))
 
-            Text(/*TODO: tuthortext*/
+            TuThorText(
                 text = "Willkommen zurück!",
                 style = MaterialTheme.typography.titleLarge
             )
 
             Spacer(Modifier.height(8.dp))
 
-            Text(/*TODO: tuthortext*/
+            TuThorText(
                 text = "Melde dich mit deinem Konto an",
-                color = MaterialTheme.colorScheme.onSecondary,
+                textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyLarge
             )
 
@@ -116,7 +115,7 @@ fun LoginScreen(
             // LOGIN BUTTON
             TuThorButton(
                 text = if (isLoading) "Bitte warten..." else "Einloggen",
-                backgroundColor = MaterialTheme.colorScheme.primary,
+                backgroundColor = MaterialTheme.colorScheme.primary, /*TODO:Check if necessary*/
                 shape = MaterialTheme.shapes.small,
                 onClick = {
                     viewModel.login {
@@ -135,13 +134,11 @@ fun LoginScreen(
 
             // REGISTER
             Row {
-                /*TODO: tuthortext*/
-                Text("Neu hier?", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                TuThorText(text = "Neu hier?", textColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(6.dp))
-                /*TODO: tuthortext*/
-                Text(
+                TuThorText(
                     text = "Konto erstellen",
-                    color = MaterialTheme.colorScheme.primary,
+                    textColor = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable {
                         navController.navigate("register")
                     }

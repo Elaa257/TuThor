@@ -99,6 +99,7 @@ fun FilterDetailsScreen (
                 }
                 HorizontalDivider(
                     thickness = 2.dp,
+                    color = MaterialTheme.colorScheme.tertiaryContainer
                 )
             }
         }

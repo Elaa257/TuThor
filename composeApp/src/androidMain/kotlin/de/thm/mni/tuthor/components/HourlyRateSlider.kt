@@ -53,7 +53,7 @@ fun HourlyRateSlider(
                         .size(
                             20.dp
                         )
-                        .background(color = MaterialTheme.colorScheme.onPrimary),
+                        .background(color = MaterialTheme.colorScheme.onSurface),
                 )
             },
             track = {
@@ -64,7 +64,7 @@ fun HourlyRateSlider(
                             5.dp
                         )
                         .fillMaxWidth()
-                        .background(color = MaterialTheme.colorScheme.onPrimary)
+                        .background(color = MaterialTheme.colorScheme.onSurface)
                 )
 
             }
