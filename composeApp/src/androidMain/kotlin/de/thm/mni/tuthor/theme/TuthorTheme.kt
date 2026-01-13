@@ -15,7 +15,7 @@ val TuThorDarkColorScheme = darkColorScheme(
     // Secondary
     secondary = purpleAccent,
     onSecondary = lightText,
-    secondaryContainer = cardOnCard,
+    secondaryContainer = secondLevelCard,
     onSecondaryContainer = lightText,
 
     // Tertiary
@@ -29,7 +29,7 @@ val TuThorDarkColorScheme = darkColorScheme(
 
     surface = TuThorCards,
     onSurface = lightText,
-    surfaceVariant = cardOnCard,
+    surfaceVariant = secondLevelCard,
     onSurfaceVariant = lightTextSecondary,
 
     surfaceContainer = TuThorCards,

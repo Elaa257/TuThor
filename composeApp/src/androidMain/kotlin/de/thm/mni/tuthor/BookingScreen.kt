@@ -52,11 +52,12 @@ fun BookingScreen(navController : NavController){
                 )
                 TuThorCard{
                     Row(){
+                        /*
                         Box(modifier = Modifier
                             .clickable{
-                                selectedDay =
 
-                        }){}
+
+                        }){}*/
                     }
 
 
