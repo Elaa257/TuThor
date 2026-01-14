@@ -20,9 +20,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +45,7 @@ import androidx.navigation.NavController
 import coil3.compose.rememberAsyncImagePainter
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
+import de.thm.mni.tuthor.components.TuThorDropdown
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.types.PasswordRule
@@ -48,6 +54,7 @@ import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreenMultiStep(
     navController: NavController,
@@ -56,6 +63,8 @@ fun RegisterScreenMultiStep(
 ) {
     var step by remember { mutableStateOf(1) }
 
+    val universities by viewModel.universities
+
     // Personal information
     val firstName = viewModel.firstName
     val lastName = viewModel.lastName
@@ -63,6 +72,8 @@ fun RegisterScreenMultiStep(
     // Study information
     val fieldOfStudy = viewModel.fieldOfStudy
     val university = viewModel.university
+
+    val selectedUniversity = university
 
     // Account
     val email = viewModel.email
@@ -183,9 +194,13 @@ fun RegisterScreenMultiStep(
                     TuThorText(text = "Bildungseinrichtung")
                     Spacer(Modifier.height(6.dp))
 
-                    TuThorTextField(
-                        value = university,
-                        onValueChange = { viewModel.onUniversityChange(it) }
+                    TuThorDropdown(
+                        value = selectedUniversity,
+                        options = universities,
+                        labelProvider = {it.name},
+                        onClick = {
+                            viewModel.onUniversityChange(it.name)
+                        }
                     )
 
                     Spacer(Modifier.height(16.dp))

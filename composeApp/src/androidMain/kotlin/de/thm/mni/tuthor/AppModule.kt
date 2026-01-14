@@ -30,5 +30,5 @@ val appModule = module {
     single { SearchViewModel(get()) }
 
     viewModel { LoginViewModel() }
-    viewModel { RegisterViewModel() }
+    viewModel { RegisterViewModel(get()) }
 }

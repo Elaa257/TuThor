@@ -1,15 +1,51 @@
 package de.thm.mni.tuthor.viewModels
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.api.UniversityRepository
 import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.types.RegisterRequest
+import de.thm.mni.tuthor.types.University
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.State
+import kotlinx.coroutines.flow.MutableStateFlow
 
-class RegisterViewModel : ViewModel() {
+class RegisterViewModel(
+    private val uniRepo: UniversityRepository
+) : ViewModel() {
+
+    protected fun <T> loadItems(
+        loader: suspend () -> List<T>,
+        target: MutableState<List<T>>
+    ) {
+        viewModelScope.launch {
+            target.value = loader()
+        }
+    }
+
+    /*
+    private val _universities = MutableStateFlow<List<University>>(emptyList())
+    val universities = _universities.asStateFlow()
+
+    private val _modules = MutableStateFlow<List<Module>>(emptyList())
+    val modules = _modules.asStateFlow()
+
+    private val _skills = MutableStateFlow<List<Skill>>(emptyList())
+    val skills = _skills.asStateFlow()*/
+
+    private val _universities = mutableStateOf<List<University>>(emptyList())
+    val universities: State<List<University>> = _universities
+
+    init {
+        //loadUniversities()
+        loadItems(uniRepo::getAllUniversities, _universities)
+        //loadItems(moduleRepo::getAllModules, _modules)
+        //loadItems(skillRepo::getAllSkills, _skills)
+    }
 
     var firstName by mutableStateOf("")
         private set
