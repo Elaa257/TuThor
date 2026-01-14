@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.types
 
 
-/*TODO: replace*/
+/*TODO: use api*/
 enum class FilterType(
     val title: String,
     val options: List<String>

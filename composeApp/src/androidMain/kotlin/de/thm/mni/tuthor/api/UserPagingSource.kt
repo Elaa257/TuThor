@@ -1,8 +1,7 @@
-package de.thm.mni.tuthor.util
+package de.thm.mni.tuthor.api
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.types.User
 
 class UserPagingSource(

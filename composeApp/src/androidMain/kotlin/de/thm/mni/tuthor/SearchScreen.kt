@@ -34,6 +34,7 @@ import de.thm.mni.tuthor.components.SearchBar
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.viewModels.SearchViewModel
+import org.koin.compose.koinInject
 
 /*TODO: replace*/
 val allItems = listOf(
@@ -47,7 +48,7 @@ val allItems = listOf(
 @Composable
 fun SearchScreen(
     navController: NavController,
-    viewModel: SearchViewModel
+    viewModel: SearchViewModel = koinInject()
 ) {
 
     val query = viewModel.query
