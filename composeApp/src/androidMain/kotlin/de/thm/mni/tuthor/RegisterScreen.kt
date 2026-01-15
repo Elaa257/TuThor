@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +36,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.rememberAsyncImagePainter
@@ -80,12 +81,12 @@ fun RegisterScreenMultiStep(
     val errorMessage = viewModel.errorMessage
 
     // Profile image
+    val profileImageUri = viewModel.profileImageUri
 
-    var profileImageUri by remember { mutableStateOf<Uri?>(null) } /*TODO: replace*/
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
-        profileImageUri = uri
+        viewModel.onProfileImageSelected(uri)
     }
 
     LazyColumn(
@@ -95,6 +96,7 @@ fun RegisterScreenMultiStep(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         item {
+
             Spacer(Modifier.height(40.dp))
 
             Image(
@@ -326,9 +328,16 @@ fun RegisterScreenMultiStep(
                     // Schritt 4: Profilbild
                     Spacer(Modifier.height(20.dp))
 
-                    TuThorText(text = "Profilbild hinzufügen",
+                    TuThorText(text = "Foto hinzufügen",
                         textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,)
+
+                    Spacer(Modifier.height(16.dp))
+
+                    TuThorText(text = "Ein Profilbild hilft dir, schneller ein Nachhilfe-Match zu finden. Du kannst es später ändern.",
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,  textAlign = TextAlign.Center
+                    )
+
                     Spacer(Modifier.height(30.dp))
 
                     Row(
@@ -338,11 +347,8 @@ fun RegisterScreenMultiStep(
                         // Image-Preview
                         Box(
                             modifier = Modifier
-                                .size(80.dp)
-                                .clip(CircleShape)
-                                .clickable {
-                                    imagePickerLauncher.launch("image/*")
-                                },
+                                .size(150.dp)
+                                .clip(CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             if (profileImageUri != null) {
@@ -354,13 +360,19 @@ fun RegisterScreenMultiStep(
                                 )
                             } else {
                                 Icon(
-                                    imageVector = Icons.Default.AddCircle ,
-                                    contentDescription = "Bild hinzufügen",
-                                    modifier = Modifier.size(80.dp)
+                                    imageVector = Icons.Default.AccountCircle ,
+                                    contentDescription = "Platzhalter",
+                                    modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
                     }
+
+                    Spacer(Modifier.height(20.dp))
+
+                    SmallButton("Profilbild hochladen", onClick = {
+                        imagePickerLauncher.launch("image/*")
+                    })
 
                     Spacer(Modifier.height(30.dp))
 

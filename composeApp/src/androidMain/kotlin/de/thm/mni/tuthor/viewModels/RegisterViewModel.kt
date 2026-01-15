@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.viewModels
 
+import android.net.Uri
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,6 +71,9 @@ class RegisterViewModel(
 
     var passwordRuleStates by mutableStateOf<Map<PasswordRule, Boolean>>(emptyMap())
         private set
+
+    private val _profileImageUri: MutableState<Uri?> = mutableStateOf(null)
+    val profileImageUri: Uri? get() = _profileImageUri.value
 
     var isLoading by mutableStateOf(false)
         private set
@@ -162,6 +166,10 @@ class RegisterViewModel(
 
     fun isPasswordValid(): Boolean =
         passwordRuleStates.values.all { it }
+
+    fun onProfileImageSelected(uri: Uri?) {
+        _profileImageUri.value = uri
+    }
 
     fun register(onSuccess: () -> Unit) {
         clearError()
