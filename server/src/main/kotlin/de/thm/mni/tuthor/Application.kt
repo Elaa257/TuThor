@@ -8,8 +8,8 @@ import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
-import de.thm.mni.tuthor.skill.SkillController
-import de.thm.mni.tuthor.skill.Skills
+import de.thm.mni.tuthor.skills.SkillController
+import de.thm.mni.tuthor.skills.Skills
 import de.thm.mni.tuthor.templates.HttpException
 import de.thm.mni.tuthor.templates.PathNotFoundException
 import de.thm.mni.tuthor.university.Universities

@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.skill
+package de.thm.mni.tuthor.skills
 import de.thm.mni.tuthor.templates.IdNotFoundException
 import de.thm.mni.tuthor.templates.Repository
 import org.jetbrains.exposed.v1.core.SortOrder
@@ -12,7 +12,9 @@ class SkillRepo : Repository<Skill>{
     override val entityName: String = "Skill"
 
     fun create(dto : SkillCreateDTO): Skill {
-             return transaction { Skill.new { name = dto.name } }
+             return transaction { Skill.new {
+                 name = dto.name
+                 description = dto.description} }
 
     }
 

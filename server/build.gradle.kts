@@ -46,7 +46,6 @@ dependencies {
     implementation("io.swagger.codegen.v3:swagger-codegen-generators:1.0.36")
     implementation("io.ktor:ktor-server-host-common:3.3.1")
     implementation("io.ktor:ktor-server-status-pages:3.3.1")
-    implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.0.0-rc-3")
 
 
     testImplementation(libs.ktor.serverTestHost)
@@ -54,8 +53,10 @@ dependencies {
     implementation(libs.exposed.core)
     implementation(libs.exposed.jdbc)
     implementation(libs.exposed.dao)
-    implementation(libs.postgresql)
     implementation(libs.exposed.kotlin.datetime)
+    implementation(libs.postgresql)
+
+
 
 
 

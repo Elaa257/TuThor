@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.skill
+package de.thm.mni.tuthor.skills
 
 
 

@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.junctionTables
 
-import de.thm.mni.tuthor.skill.Skill
-import de.thm.mni.tuthor.skill.Skills
+import de.thm.mni.tuthor.skills.Skill
+import de.thm.mni.tuthor.skills.Skills
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.Users
 

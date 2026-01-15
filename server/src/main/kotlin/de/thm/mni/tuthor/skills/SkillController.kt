@@ -1,10 +1,16 @@
-package de.thm.mni.tuthor.skill
+package de.thm.mni.tuthor.skills
 
-import de.thm.mni.tuthor.templates.*
+import de.thm.mni.tuthor.templates.deleteById
+import de.thm.mni.tuthor.templates.getById
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
-import io.ktor.server.routing.*
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.delete
+import io.ktor.server.routing.get
+import io.ktor.server.routing.patch
+import io.ktor.server.routing.post
+import io.ktor.server.routing.route
 
 class SkillController(val route: Route) {
 
