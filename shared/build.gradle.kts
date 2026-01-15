@@ -1,4 +1,4 @@
-    import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -16,17 +16,34 @@ kotlin {
     
     sourceSets {
         commonMain.dependencies {
-            // put your Multiplatform dependencies here
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+        androidMain.dependencies {
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+            val paging_version = "3.3.6"
+
+            implementation("androidx.paging:paging-runtime:$paging_version")
+
+            //testImplementation("androidx.paging:paging-common:$paging_version")
+
+            implementation("androidx.paging:paging-rxjava2:$paging_version")
+
+            implementation("androidx.paging:paging-rxjava3:$paging_version")
+
+            implementation("androidx.paging:paging-guava:$paging_version")
+
+            implementation("androidx.paging:paging-compose:3.4.0-beta01")
         }
     }
 }
 
 android {
     namespace = "de.thm.mni.tuthor.shared"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkVersion(libs.versions.android.compileSdk.get().toInt())
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

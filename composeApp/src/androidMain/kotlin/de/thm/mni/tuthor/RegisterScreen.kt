@@ -20,14 +20,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,16 +60,15 @@ fun RegisterScreenMultiStep(
     var step by remember { mutableStateOf(1) }
 
     val universities by viewModel.universities
+    val fieldsOfStudy by viewModel.fieldsOfStudy
 
     // Personal information
     val firstName = viewModel.firstName
     val lastName = viewModel.lastName
 
     // Study information
-    val fieldOfStudy = viewModel.fieldOfStudy
-    val university = viewModel.university
-
-    val selectedUniversity = university
+    val selectedUniversity = viewModel.university
+    val selectedFieldOfStudy = viewModel.fieldOfStudy
 
     // Account
     val email = viewModel.email
@@ -207,9 +202,14 @@ fun RegisterScreenMultiStep(
 
                     TuThorText(text = "Studiengang")
                     Spacer(Modifier.height(6.dp))
-                    TuThorTextField(
-                        value = fieldOfStudy,
-                        onValueChange = { viewModel.onFieldOfStudyChange(it) }
+
+                    TuThorDropdown(
+                        value = selectedFieldOfStudy,
+                        options = fieldsOfStudy,
+                        labelProvider = {it.name},
+                        onClick = {
+                            viewModel.onFieldOfStudyChange(it.name)
+                        }
                     )
 
                     Spacer(Modifier.height(30.dp))

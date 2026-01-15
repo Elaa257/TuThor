@@ -1,9 +1,18 @@
 package de.thm.mni.tuthor
 
+import de.thm.mni.tuthor.api.FieldOfStudyApi
+import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
+import de.thm.mni.tuthor.api.ModuleApi
+import de.thm.mni.tuthor.repositories.ModuleRepo
+import de.thm.mni.tuthor.api.SkillApi
+import de.thm.mni.tuthor.repositories.SkillRepo
 import de.thm.mni.tuthor.api.UniversityApi
-import de.thm.mni.tuthor.api.UniversityRepository
+import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.api.UserApi
-import de.thm.mni.tuthor.api.UserRepository
+import de.thm.mni.tuthor.repos.UserRepositoryImpl
+import de.thm.mni.tuthor.testData.FakeFieldOfStudyApi
+import de.thm.mni.tuthor.testData.FakeModuleApi
+import de.thm.mni.tuthor.testData.FakeSkillApi
 import de.thm.mni.tuthor.testData.FakeUniApi
 import de.thm.mni.tuthor.testData.FakeUserApi
 import de.thm.mni.tuthor.viewModels.AuthViewModel
@@ -16,13 +25,19 @@ import org.koin.dsl.module
 
 val appModule = module {
 
-    // APIs
+    // APIs /*TODO: use real api*/
     single<UserApi> { FakeUserApi() }
     single<UniversityApi> { FakeUniApi() }
+    single<FieldOfStudyApi> { FakeFieldOfStudyApi() }
+    single<ModuleApi> { FakeModuleApi() }
+    single<SkillApi> { FakeSkillApi() }
 
     // Repositories
-    single { UserRepository(get()) }
+    single { UserRepositoryImpl(get()) }
     single { UniversityRepository(get()) }
+    single { FieldOfStudyRepo(get()) }
+    single { ModuleRepo(get()) }
+    single { SkillRepo(get()) }
 
     // ViewModels
     single { AuthViewModel() }
@@ -30,5 +45,5 @@ val appModule = module {
     single { SearchViewModel(get()) }
 
     viewModel { LoginViewModel() }
-    viewModel { RegisterViewModel(get()) }
+    viewModel { RegisterViewModel(get(), get()) }
 }

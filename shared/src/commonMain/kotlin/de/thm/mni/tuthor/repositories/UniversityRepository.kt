@@ -1,5 +1,6 @@
-package de.thm.mni.tuthor.api
+package de.thm.mni.tuthor.repositories
 
+import de.thm.mni.tuthor.api.UniversityApi
 import de.thm.mni.tuthor.types.University
 
 class UniversityRepository(private val api: UniversityApi) {
