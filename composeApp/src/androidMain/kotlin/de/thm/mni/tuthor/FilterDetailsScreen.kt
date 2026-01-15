@@ -26,12 +26,13 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.FilterType
 import de.thm.mni.tuthor.viewModels.FilterViewModel
+import org.koin.compose.koinInject
 
 @Composable
 fun FilterDetailsScreen (
     navController: NavController,
     type: FilterType,
-    viewModel: FilterViewModel
+    viewModel: FilterViewModel = koinInject()
 ) {
     val filter by viewModel.workingFilter
 

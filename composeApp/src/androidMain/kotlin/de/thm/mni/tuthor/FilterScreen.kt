@@ -32,13 +32,15 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.FilterType
 import de.thm.mni.tuthor.viewModels.FilterViewModel
+import org.koin.compose.koinInject
 
 
 @Composable
 fun FilterScreen (
     navController: NavController,
-    viewModel: FilterViewModel
+    viewModel: FilterViewModel = koinInject()
 ) {
+
     LaunchedEffect(Unit) {
         if (viewModel.workingFilter.value == null) {
             viewModel.startEditing()

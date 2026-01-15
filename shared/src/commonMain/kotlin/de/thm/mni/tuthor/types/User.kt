@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.types
 
-class User(
+data class User(
     val id : Int,
     val name: String = "Max Mustermann",
     val fieldOfStudy: String = "Master Informatik",

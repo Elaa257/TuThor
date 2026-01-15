@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.util
+package de.thm.mni.tuthor.pager
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState

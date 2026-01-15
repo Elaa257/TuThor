@@ -19,7 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,33 +36,40 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil3.compose.rememberAsyncImagePainter
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
+import de.thm.mni.tuthor.components.TuThorDropdown
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreenMultiStep(
     navController: NavController,
-    viewModel : RegisterViewModel = viewModel(),
-    authViewModel : AuthViewModel
+    viewModel : RegisterViewModel = koinViewModel(),
+    authViewModel : AuthViewModel = koinInject()
 ) {
     var step by remember { mutableStateOf(1) }
+
+    val universities by viewModel.universities
+    val fieldsOfStudy by viewModel.fieldsOfStudy
 
     // Personal information
     val firstName = viewModel.firstName
     val lastName = viewModel.lastName
 
     // Study information
-    val fieldOfStudy = viewModel.fieldOfStudy
-    val university = viewModel.university
+    val selectedUniversity = viewModel.university
+    val selectedFieldOfStudy = viewModel.fieldOfStudy
 
     // Account
     val email = viewModel.email
@@ -73,12 +81,12 @@ fun RegisterScreenMultiStep(
     val errorMessage = viewModel.errorMessage
 
     // Profile image
+    val profileImageUri = viewModel.profileImageUri
 
-    var profileImageUri by remember { mutableStateOf<Uri?>(null) } /*TODO: replace*/
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
-        profileImageUri = uri
+        viewModel.onProfileImageSelected(uri)
     }
 
     LazyColumn(
@@ -88,6 +96,7 @@ fun RegisterScreenMultiStep(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         item {
+
             Spacer(Modifier.height(40.dp))
 
             Image(
@@ -182,18 +191,27 @@ fun RegisterScreenMultiStep(
                     TuThorText(text = "Bildungseinrichtung")
                     Spacer(Modifier.height(6.dp))
 
-                    TuThorTextField(
-                        value = university,
-                        onValueChange = { viewModel.onUniversityChange(it) }
+                    TuThorDropdown(
+                        value = selectedUniversity,
+                        options = universities,
+                        labelProvider = {it.name},
+                        onClick = {
+                            viewModel.onUniversityChange(it.name)
+                        }
                     )
 
                     Spacer(Modifier.height(16.dp))
 
                     TuThorText(text = "Studiengang")
                     Spacer(Modifier.height(6.dp))
-                    TuThorTextField(
-                        value = fieldOfStudy,
-                        onValueChange = { viewModel.onFieldOfStudyChange(it) }
+
+                    TuThorDropdown(
+                        value = selectedFieldOfStudy,
+                        options = fieldsOfStudy,
+                        labelProvider = {it.name},
+                        onClick = {
+                            viewModel.onFieldOfStudyChange(it.name)
+                        }
                     )
 
                     Spacer(Modifier.height(30.dp))
@@ -220,7 +238,7 @@ fun RegisterScreenMultiStep(
             }
             3 -> {
                 item {
-                    // Schritt 3: Account & Passwort + Profilbild
+                    // Schritt 3: Account & Passwort
                     Spacer(Modifier.height(20.dp))
 
                     TuThorText(text = "Account erstellen",
@@ -310,9 +328,16 @@ fun RegisterScreenMultiStep(
                     // Schritt 4: Profilbild
                     Spacer(Modifier.height(20.dp))
 
-                    TuThorText(text = "Profilbild hinzufügen",
+                    TuThorText(text = "Foto hinzufügen",
                         textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,)
+
+                    Spacer(Modifier.height(16.dp))
+
+                    TuThorText(text = "Ein Profilbild hilft dir, schneller ein Nachhilfe-Match zu finden. Du kannst es später ändern.",
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,  textAlign = TextAlign.Center
+                    )
+
                     Spacer(Modifier.height(30.dp))
 
                     Row(
@@ -322,11 +347,8 @@ fun RegisterScreenMultiStep(
                         // Image-Preview
                         Box(
                             modifier = Modifier
-                                .size(80.dp)
-                                .clip(CircleShape)
-                                .clickable {
-                                    imagePickerLauncher.launch("image/*")
-                                },
+                                .size(150.dp)
+                                .clip(CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             if (profileImageUri != null) {
@@ -338,13 +360,19 @@ fun RegisterScreenMultiStep(
                                 )
                             } else {
                                 Icon(
-                                    imageVector = Icons.Default.AddCircle ,
-                                    contentDescription = "Bild hinzufügen",
-                                    modifier = Modifier.size(80.dp)
+                                    imageVector = Icons.Default.AccountCircle ,
+                                    contentDescription = "Platzhalter",
+                                    modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
                     }
+
+                    Spacer(Modifier.height(20.dp))
+
+                    SmallButton("Profilbild hochladen", onClick = {
+                        imagePickerLauncher.launch("image/*")
+                    })
 
                     Spacer(Modifier.height(30.dp))
 

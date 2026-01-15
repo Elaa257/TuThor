@@ -125,6 +125,7 @@ fun PrivateUserScreen(navController: NavController) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
+                                        /*TODO: remove*/
                                         Icon(
                                             imageVector = Icons.Filled.Star,
                                             contentDescription = "Stars",

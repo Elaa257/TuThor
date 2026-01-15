@@ -7,12 +7,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
-import de.thm.mni.tuthor.api.UserRepository
+import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flatMapLatest
 
 class SearchViewModel(
-    private val repository: UserRepository
+    private val repository: UserRepositoryImpl
 ) : ViewModel() {
 
     var query by mutableStateOf("")

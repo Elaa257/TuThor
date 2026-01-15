@@ -1,13 +1,15 @@
-package de.thm.mni.tuthor.api
+package de.thm.mni.tuthor.repos
 
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
+import de.thm.mni.tuthor.api.UserApi
+import de.thm.mni.tuthor.pager.UserPagingSource
+import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.types.User
-import de.thm.mni.tuthor.util.UserPagingSource
 
-class UserRepository(private val api: UserApi) {
+class UserRepositoryImpl(private val api: UserApi) : UserRepository {
 
-    fun searchUsers(query: String?): Pager<Int, User> {
+    override suspend fun searchUsers(query: String?): Pager<Int, User> {
         return Pager(
             config = PagingConfig(
                 pageSize = 10,

@@ -72,21 +72,22 @@ dependencies {
 
     implementation("androidx.paging:paging-runtime:$paging_version")
 
-    // alternatively - without Android dependencies for tests
     testImplementation("androidx.paging:paging-common:$paging_version")
 
-    // optional - RxJava2 support
     implementation("androidx.paging:paging-rxjava2:$paging_version")
 
-    // optional - RxJava3 support
     implementation("androidx.paging:paging-rxjava3:$paging_version")
 
-    // optional - Guava ListenableFuture support
     implementation("androidx.paging:paging-guava:$paging_version")
 
-    // optional - Jetpack Compose integration
     implementation("androidx.paging:paging-compose:3.4.0-beta01")
 
     implementation("io.coil-kt.coil3:coil-compose:3.3.0")
+
+    implementation("io.insert-koin:koin-core:3.5.3")
+
+    implementation("io.insert-koin:koin-android:3.5.3")
+
+    implementation("io.insert-koin:koin-androidx-compose:3.5.3")
 }
 

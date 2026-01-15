@@ -13,14 +13,17 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TuThorTextField(
+    modifier: Modifier = Modifier,
     value: String,
     onValueChange: (String) -> Unit,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    readOnly: Boolean = false,
     trailingIcon: @Composable (() -> Unit)? = null
 ) {
     TextField(
         value = value,
         onValueChange = onValueChange,
+        readOnly = readOnly,
         singleLine = true,
         visualTransformation = visualTransformation,
         trailingIcon = trailingIcon,
@@ -29,7 +32,7 @@ fun TuThorTextField(
             focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
             unfocusedIndicatorColor = Color.Transparent,
         ),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(55.dp),
         shape = MaterialTheme.shapes.medium
