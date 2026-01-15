@@ -236,7 +236,7 @@ fun RegisterScreenMultiStep(
             }
             3 -> {
                 item {
-                    // Schritt 3: Account & Passwort + Profilbild
+                    // Schritt 3: Account & Passwort
                     Spacer(Modifier.height(20.dp))
 
                     TuThorText(text = "Account erstellen",

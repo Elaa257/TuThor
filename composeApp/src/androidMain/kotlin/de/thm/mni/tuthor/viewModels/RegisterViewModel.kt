@@ -13,6 +13,7 @@ import de.thm.mni.tuthor.types.University
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.State
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
+import de.thm.mni.tuthor.types.EmailRule
 import de.thm.mni.tuthor.types.FieldOfStudy
 
 class RegisterViewModel(
@@ -103,6 +104,7 @@ class RegisterViewModel(
     fun onEmailChange(newEmail: String) {
         email = newEmail
         clearError()
+        validateEmailRules()
     }
 
     fun onPasswordChange(newPassword: String) {
@@ -119,6 +121,14 @@ class RegisterViewModel(
             PasswordRule.DIGIT to password.any { it.isDigit() },
             PasswordRule.SPECIAL to password.any { !it.isLetterOrDigit() },
             PasswordRule.MATCH to (password.isNotBlank() && password == confirmPassword)
+        )
+    }
+
+    private fun validateEmailRules(): Map<EmailRule, Boolean> {
+        val emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$".toRegex()
+        return mapOf(
+            EmailRule.NO_WHITE_SPACES to (!email.contains(" ")),
+            EmailRule.VALID to (email.matches(emailRegex))
         )
     }
 
@@ -159,6 +169,14 @@ class RegisterViewModel(
         val emptyField = getFirstEmptyField()
         if (emptyField != null) {
             errorMessage = "$emptyField darf nicht leer sein"
+            return
+        }
+
+        val emailRuleStates = validateEmailRules()
+        val firstViolatedRule = emailRuleStates.entries.firstOrNull { !it.value }?.key
+
+        if(firstViolatedRule != null) {
+            errorMessage = firstViolatedRule.error
             return
         }
 
