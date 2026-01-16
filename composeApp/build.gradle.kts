@@ -67,5 +67,27 @@ android {
 
 dependencies {
     debugImplementation(compose.uiTooling)
+
+    val paging_version = "3.3.6"
+
+    implementation("androidx.paging:paging-runtime:$paging_version")
+
+    testImplementation("androidx.paging:paging-common:$paging_version")
+
+    implementation("androidx.paging:paging-rxjava2:$paging_version")
+
+    implementation("androidx.paging:paging-rxjava3:$paging_version")
+
+    implementation("androidx.paging:paging-guava:$paging_version")
+
+    implementation("androidx.paging:paging-compose:3.4.0-beta01")
+
+    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
+
+    implementation("io.insert-koin:koin-core:3.5.3")
+
+    implementation("io.insert-koin:koin-android:3.5.3")
+
+    implementation("io.insert-koin:koin-androidx-compose:3.5.3")
 }
 

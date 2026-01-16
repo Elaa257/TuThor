@@ -27,11 +27,11 @@ fun TuThorMenu(
     var expanded by remember { mutableStateOf(false) }
 
     Box {
+        /*TODO: IconButton auch an anderen Stellen?*/
         IconButton(onClick = { expanded = !expanded }) {
             Icon(
                 imageVector = Icons.Default.Menu,
                 contentDescription = "Menü",
-                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .size(32.dp)
             )
@@ -40,11 +40,10 @@ fun TuThorMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             shape = MaterialTheme.shapes.small,
-            containerColor = MaterialTheme.colorScheme.background
         ) {
             menuItems.forEachIndexed { index, label ->
                 if (index > 0) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.tertiaryContainer)
+                    HorizontalDivider()
                 }
                 DropdownMenuItem(
                     text = {

@@ -14,10 +14,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -28,12 +24,23 @@ import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
+import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.LoginViewModel
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @Composable
 fun LoginScreen(
-    onLoginClick: () -> Unit = {},
-    navController: NavController
+    navController: NavController,
+    viewModel: LoginViewModel = koinViewModel(),
+    authViewModel: AuthViewModel = koinInject()
 ) {
+    val email = viewModel.email
+    val password = viewModel.password
+    val passwordVisible = viewModel.passwordVisible
+    val isLoading = viewModel.isLoading
+    val errorMessage = viewModel.errorMessage
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -53,23 +60,20 @@ fun LoginScreen(
 
             Spacer(Modifier.height(32.dp))
 
-            Text(/*TODO: tuthortext*/
+            TuThorText(
                 text = "Willkommen zurück!",
                 style = MaterialTheme.typography.titleLarge
             )
 
             Spacer(Modifier.height(8.dp))
 
-            Text(/*TODO: tuthortext*/
+            TuThorText(
                 text = "Melde dich mit deinem Konto an",
-                color = MaterialTheme.colorScheme.onSecondary,
+                textColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyLarge
             )
 
             Spacer(Modifier.height(32.dp))
-
-            // E-Mail FIELD
-            var email by remember { mutableStateOf("") }
 
             TuThorText(text = "E-Mail")
 
@@ -77,14 +81,10 @@ fun LoginScreen(
 
             TuThorTextField(
                 value = email,
-                onValueChange = { email = it }
+                onValueChange = { viewModel.onEmailChange(it) }
             )
 
             Spacer(Modifier.height(20.dp))
-
-            // PASSWORD FIELD
-            var password by remember { mutableStateOf("") }
-            var passwordVisible by remember { mutableStateOf(false) }
 
             TuThorText(text = "Passwort")
 
@@ -92,40 +92,54 @@ fun LoginScreen(
 
             TuThorTextField(
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = { viewModel.onPasswordChange(it) },
                 visualTransformation =
                     if (passwordVisible) VisualTransformation.None
                     else PasswordVisualTransformation(),
                 trailingIcon = {
                     Icon(
                         painter = painterResource(R.drawable.eye),
-                        "PasswordVisible",
-                        modifier = Modifier.clickable { passwordVisible = !passwordVisible }
+                        "Show/Hide password",
+                        modifier = Modifier.clickable { viewModel.togglePasswordVisibility() }
                     )
                 },
             )
 
             Spacer(Modifier.height(30.dp))
 
+            errorMessage?.let {
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
+
+            Spacer(Modifier.height(10.dp))
+
             // LOGIN BUTTON
             TuThorButton(
-                text = "Einloggen",
-                backgroundColor = MaterialTheme.colorScheme.primary,
+                text = if (isLoading) "Bitte warten..." else "Einloggen",
+                backgroundColor = MaterialTheme.colorScheme.primary, /*TODO:Check if necessary*/
                 shape = MaterialTheme.shapes.small,
-                onClick = {onLoginClick(/*TODO: Implement login*/)}
+                onClick = {
+                    viewModel.login {
+                        authViewModel.login()
+                        val redirect = authViewModel.redirectRoute ?: "home"
+                        authViewModel.redirectRoute = null
+                        navController.navigate(redirect) {
+                            popUpTo("login") { inclusive = true }
+                        }
+                    }
+                },
+                enabled = !isLoading
             )
 
             Spacer(Modifier.height(20.dp))
 
             // REGISTER
             Row {
-                /*TODO: tuthortext*/
-                Text("Neu hier?", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                TuThorText(text = "Neu hier?", textColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(6.dp))
-                /*TODO: tuthortext*/
-                Text(
+                TuThorText(
                     text = "Konto erstellen",
-                    color = MaterialTheme.colorScheme.primary,
+                    textColor = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable {
                         navController.navigate("register")
                     }

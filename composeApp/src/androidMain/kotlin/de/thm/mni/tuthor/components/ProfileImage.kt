@@ -1,25 +1,32 @@
 package de.thm.mni.tuthor.components
 
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.R
+import coil3.compose.rememberAsyncImagePainter
 
 @Composable
-fun ProfileImage() {
+fun ProfileImage(
+    imageUri : Uri? = null
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -62,14 +69,42 @@ fun ProfileImage() {
         )
 
         // profile image
-        Image(
-            painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
-            contentDescription = "Profilbild",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(130.dp)
-                .clip(CircleShape)
-                .align(Alignment.Center)
-        )
+        if (imageUri != null) {
+            Image(
+                painter = rememberAsyncImagePainter(imageUri),
+                contentDescription = "Profilbild",
+                modifier = Modifier
+                    .size(130.dp)
+                    .clip(CircleShape)
+                    .align(Alignment.Center),
+                contentScale = ContentScale.Crop
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(120.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .align(Alignment.Center)
+            )
+
+            Box(
+                modifier = Modifier
+                .size(155.dp)
+                .clip(CircleShape).align(Alignment.Center),
+                contentAlignment = Alignment.Center
+            ){
+                Image(
+                    painter = rememberVectorPainter(Icons.Filled.AccountCircle),
+                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
+                    contentDescription = "Profilbild-Platzhalter",
+                    modifier = Modifier.fillMaxSize().clip(CircleShape).align(Alignment.Center),
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.Center
+                )
+            }
+
+
+        }
     }
 }

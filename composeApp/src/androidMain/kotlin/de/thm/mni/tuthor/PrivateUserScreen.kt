@@ -32,7 +32,7 @@ import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
-import de.thm.mni.tuthor.testData.User
+import de.thm.mni.tuthor.types.User
 
 @Composable
 fun PrivateUserScreen(navController: NavController) {
@@ -101,7 +101,6 @@ fun PrivateUserScreen(navController: NavController) {
 
                         HorizontalDivider(
                             thickness = 1.dp,
-                            color = MaterialTheme.colorScheme.onTertiary,
                             modifier = Modifier
                                 .fillMaxWidth()
                         )
@@ -126,6 +125,7 @@ fun PrivateUserScreen(navController: NavController) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
+                                        /*TODO: remove*/
                                         Icon(
                                             imageVector = Icons.Filled.Star,
                                             contentDescription = "Stars",

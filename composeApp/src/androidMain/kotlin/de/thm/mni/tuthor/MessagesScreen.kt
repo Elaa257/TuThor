@@ -24,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 
 /*TODO: Replace*/
@@ -79,8 +80,7 @@ fun MessagesScreen(navController: NavController) {
                         modifier = Modifier
                             .padding(top = 12.dp, bottom = 14.dp)
                     ) {
-                        /*TODO: tuthortext*/
-                        Text(
+                        TuThorText(
                             text = chat.user1,
                             style = MaterialTheme.typography.titleMedium,
                         )
@@ -97,6 +97,7 @@ fun MessagesScreen(navController: NavController) {
                 }
 
                 if (index < chats.lastIndex) {
+                    /*Todo: Ask Jarred if dark or light line*/
                     HorizontalDivider(
                         thickness = 2.dp,
                     )
