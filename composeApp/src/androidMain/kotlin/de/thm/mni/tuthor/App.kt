@@ -113,6 +113,12 @@ fun App() {
                 }
             }
 
+            composable("editProfile") {
+                PrivateScreen(authViewModel, navController, "editProfile") {
+                    EditProfileScreen(navController)
+                }
+            }
+
             composable(
                 route = "user/{id}",
                 arguments = listOf(navArgument("id") { type = NavType.IntType })

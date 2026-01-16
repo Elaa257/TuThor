@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.components
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -18,6 +19,7 @@ fun TuThorTextField(
     onValueChange: (String) -> Unit,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     readOnly: Boolean = false,
+    placeholder: String = "",
     trailingIcon: @Composable (() -> Unit)? = null
 ) {
     TextField(
@@ -26,6 +28,7 @@ fun TuThorTextField(
         readOnly = readOnly,
         singleLine = true,
         visualTransformation = visualTransformation,
+        placeholder = { Text(text = placeholder) },
         trailingIcon = trailingIcon,
         colors = TextFieldDefaults.colors(
             unfocusedContainerColor = MaterialTheme.colorScheme.surface,

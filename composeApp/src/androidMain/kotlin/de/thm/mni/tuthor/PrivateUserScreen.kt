@@ -65,7 +65,9 @@ fun PrivateUserScreen(
                         ){
                             TuThorMenu(
                                 menuItems = listOf(
-                                    MenuItem("Profil bearbeiten") {/*TODO: add function*/},
+                                    MenuItem("Profil bearbeiten") {
+                                        navController.navigate("editProfile")
+                                    },
                                     MenuItem("Abmelden") {
                                         authViewModel.logout()
                                     },

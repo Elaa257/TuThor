@@ -18,6 +18,7 @@ import de.thm.mni.tuthor.testData.FakeUserApi
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.LoginViewModel
+import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -44,6 +45,7 @@ val appModule = module {
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
 
+    viewModel { ProfileViewModel(get(), get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
 }

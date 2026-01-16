@@ -25,8 +25,15 @@ import coil3.compose.rememberAsyncImagePainter
 
 @Composable
 fun ProfileImage(
-    imageUri : Uri? = null
+    imageUri : Uri? = null,
+    imageUrl: String? = null,
 ) {
+    val painter = when {
+        imageUri != null -> rememberAsyncImagePainter(imageUri)
+        imageUrl != null -> rememberAsyncImagePainter(imageUrl)
+        else -> null
+    }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -69,9 +76,9 @@ fun ProfileImage(
         )
 
         // profile image
-        if (imageUri != null) {
+        if (painter != null) {
             Image(
-                painter = rememberAsyncImagePainter(imageUri),
+                painter = painter,
                 contentDescription = "Profilbild",
                 modifier = Modifier
                     .size(130.dp)
@@ -103,8 +110,6 @@ fun ProfileImage(
                     alignment = Alignment.Center
                 )
             }
-
-
         }
     }
 }
