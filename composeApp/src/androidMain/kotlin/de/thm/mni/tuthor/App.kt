@@ -126,7 +126,11 @@ fun App() {
                 val id = entry.arguments!!.getInt("id")
 
                 PrivateScreen(authViewModel, navController, "user/${id}") {
-                    PublicUserScreen(navController)
+                    PublicUserScreen(
+                        navController = navController,
+                        userId = id,
+                        profileViewModel = koinViewModel()
+                    )
                 }
             }
 

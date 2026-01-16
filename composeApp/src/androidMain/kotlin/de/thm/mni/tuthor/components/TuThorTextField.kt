@@ -2,6 +2,7 @@ package de.thm.mni.tuthor.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -20,6 +21,7 @@ fun TuThorTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     readOnly: Boolean = false,
     placeholder: String = "",
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     trailingIcon: @Composable (() -> Unit)? = null
 ) {
     TextField(
@@ -35,6 +37,7 @@ fun TuThorTextField(
             focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
             unfocusedIndicatorColor = Color.Transparent,
         ),
+        keyboardOptions = keyboardOptions,
         modifier = modifier
             .fillMaxWidth()
             .height(55.dp),

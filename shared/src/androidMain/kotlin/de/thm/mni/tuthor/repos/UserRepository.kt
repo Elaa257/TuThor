@@ -20,4 +20,16 @@ class UserRepositoryImpl(private val api: UserApi) : UserRepository {
             }
         )
     }
+
+    override suspend fun getCurrentUser(): User {
+        return api.getCurrentUser()
+    }
+
+    override suspend fun getUser(id: Int): User {
+        return api.getUser(id)
+    }
+
+    override suspend fun updateUser() {
+        return api.updateUser()
+    }
 }

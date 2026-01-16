@@ -10,6 +10,7 @@ import de.thm.mni.tuthor.api.UniversityApi
 import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
+import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.testData.FakeFieldOfStudyApi
 import de.thm.mni.tuthor.testData.FakeModuleApi
 import de.thm.mni.tuthor.testData.FakeSkillApi
@@ -19,6 +20,7 @@ import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.LoginViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
+import de.thm.mni.tuthor.viewModels.PublicProfileViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -34,7 +36,7 @@ val appModule = module {
     single<SkillApi> { FakeSkillApi() }
 
     // Repositories
-    single { UserRepositoryImpl(get()) }
+    single<UserRepository> { UserRepositoryImpl(get()) }
     single { UniversityRepository(get()) }
     single { FieldOfStudyRepo(get()) }
     single { ModuleRepo(get()) }
@@ -45,7 +47,8 @@ val appModule = module {
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
 
-    viewModel { ProfileViewModel(get(), get()) }
+    viewModel { PublicProfileViewModel(get()) }
+    viewModel { ProfileViewModel(get(), get(), get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
 }

@@ -15,10 +15,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -33,22 +36,29 @@ import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.types.MenuItem
-import de.thm.mni.tuthor.types.User
 import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.ProfileViewModel
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
 fun PrivateUserScreen(
     navController: NavController,
-    authViewModel: AuthViewModel = koinInject()
+    authViewModel: AuthViewModel = koinInject(),
+    profileViewModel: ProfileViewModel = koinViewModel()
 ) {
-    val user = User(1) /*TODO: get current user*/
+    val currentUser by profileViewModel.user.collectAsState()
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 18.dp)
     ) {
+        if (currentUser == null) {
+            item {
+                CircularProgressIndicator()
+            }
+        } else { currentUser?.let { user ->
         item {
             TuThorCard {
                 Column(
@@ -100,7 +110,7 @@ fun PrivateUserScreen(
             }
 
             TuThorCard {
-                if(user.isTuThor) {
+                if(user.isTuThor()) {
                     Column (
                         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)
                     ) {
@@ -262,12 +272,12 @@ fun PrivateUserScreen(
                         Spacer(modifier = Modifier.height(30.dp))
 
                         TuThorButton(
-                            text = "Module auswählen",
+                            text = "Profil erweitern",
                             backgroundColor = MaterialTheme.colorScheme.primary,
                             maxWidth = 0.9f,
                             height = 45.dp,
                             textStyle = MaterialTheme.typography.labelMedium,
-                            onClick = {/*TODO*/}
+                            onClick = {navController.navigate("editProfile")}
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -276,4 +286,4 @@ fun PrivateUserScreen(
             }
         }
     }
-}
+}}}

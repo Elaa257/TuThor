@@ -3,23 +3,37 @@ package de.thm.mni.tuthor.testData
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.delay
+import kotlin.Int
 
 class FakeUserApi : UserApi {
 
-    private val allUsers = listOf(
-        User(1),
-        User(2, commonSkills = listOf("Schreiben")),
-        User(3),
-        User(4),
-        User(5),
-        User(6),
-        User(7),
-        User(8),
-        User(9),
-        User(10),
-        User(11),
-        User(12),
+    private val testUser = User(
+        id = 1,
+        name = "Max Mustermann",
+        fieldOfStudy = "Master Informatik",
+        university = "Technische Hochschule Mittelhessen",
+        stars = 4.0f,/*TODO:remove*/
+        numberOfReviews = 15,
+        payPerHour = 20,
+        commonSkills = listOf("Mathematik", "LaTex"),
+        modules = listOf("LA", "Datenbanken")
     )
+
+    private val allUsers = (1..12).map { id ->
+        testUser.copy(id = id)
+    }
+
+    override suspend fun getCurrentUser(): User {
+        return testUser
+    }
+
+    override suspend fun getUser(id: Int): User {
+        return testUser
+    }
+
+    override suspend fun updateUser() {
+        TODO("Not yet implemented")
+    }
 
     override suspend fun searchUsers(
         query: String?,

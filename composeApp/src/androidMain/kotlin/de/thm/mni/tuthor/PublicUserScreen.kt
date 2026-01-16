@@ -16,9 +16,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -30,11 +34,32 @@ import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
-import de.thm.mni.tuthor.types.User
+import de.thm.mni.tuthor.viewModels.PublicProfileViewModel
 
 @Composable
-fun PublicUserScreen(navController: NavController) {
-    val user = User(1) /*TODO: get user from route*/
+fun PublicUserScreen(
+    navController: NavController,
+    userId: Int,
+    profileViewModel: PublicProfileViewModel
+) {
+
+    LaunchedEffect(userId) {
+        profileViewModel.loadUserById(userId)
+    }
+
+    val userById by profileViewModel.user.collectAsState()
+
+    if (userById == null) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    val user = userById!!
 
     LazyColumn(
         modifier = Modifier
