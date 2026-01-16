@@ -54,6 +54,8 @@ fun EditProfileScreen(
                         imageUrl = user.profileImageUrl
                     )
 
+
+                    /*TODO: if nothing is seleected nothing is shown*/
                     ImageUploader(
                         onSelected = {
                                 uri ->
