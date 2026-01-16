@@ -8,6 +8,8 @@ import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
+import de.thm.mni.tuthor.sessions.SessionController
+import de.thm.mni.tuthor.sessions.Sessions
 import de.thm.mni.tuthor.skills.SkillController
 import de.thm.mni.tuthor.skills.Skills
 import de.thm.mni.tuthor.templates.HttpException
@@ -53,6 +55,8 @@ transaction {
     SchemaUtils.create(Skills)
     SchemaUtils.create(Ratings)
     SchemaUtils.create(UserSkills)
+    SchemaUtils.create(Sessions)
+
 }
 
         embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
@@ -119,6 +123,8 @@ fun Application.module() {
         skillController.routes()
         val ratingController = RatingController(this)
         ratingController.routes()
+        val sessionController = SessionController(this)
+        sessionController.routes()
 
 
 

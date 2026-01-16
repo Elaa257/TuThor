@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.sessions
 
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.collections.map
 
 
@@ -8,7 +9,7 @@ class SessionService(
 ){
 
     fun getById(id: Int): SessionResponseDTO {
-        return sessionRepo.getById(id).toResponseDTO()
+        return transaction {sessionRepo.getById(id).toResponseDTO()}
     }
     fun create(dto: SessionCreateDTO): SessionResponseDTO {
         return sessionRepo.create(dto).toResponseDTO()
