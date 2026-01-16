@@ -13,15 +13,15 @@ class UniversityController(val route: Route) {
     private val entityName = "University"
 
     fun routes() {
-        createUniversity()
-        getUniversities()
+        create()
+        getAll()
         byId()
-        updateUniversity()
-        deleteUniversity()
+        update()
+        delete()
     }
 
 
-    fun createUniversity() {
+    fun create() {
         route.route(path) {
             /**
              * Create a new university
@@ -40,7 +40,7 @@ class UniversityController(val route: Route) {
     }
 
 
-    fun getUniversities() {
+    fun getAll() {
         route.route(path) {
             /**
              * Get all universities
@@ -51,7 +51,7 @@ class UniversityController(val route: Route) {
             get {
                 val name = call.request.queryParameters["name"]
                 val universities = if (name == null) {
-                    service.getAllUniversities()
+                    service.getAll()
                 } else {
                     service.findByName(name)
                 }
@@ -82,7 +82,7 @@ class UniversityController(val route: Route) {
     }
 
 
-    fun updateUniversity() {
+    fun update() {
         route.route(path) {
             /**
              * Update an existing university
@@ -101,7 +101,7 @@ class UniversityController(val route: Route) {
     }
 
 
-    fun deleteUniversity() {
+    fun delete() {
         route.route(path) {
             /**
              * Delete a single university

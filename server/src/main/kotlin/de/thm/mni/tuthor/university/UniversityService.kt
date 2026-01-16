@@ -18,7 +18,7 @@ class UniversityService(
     fun findByName(name: String): List<UniversityResponseDTO> {
         return universityRepo.findByName(name).map{it.toResponseDTO()}
     }
-    fun getAllUniversities(): List<UniversityResponseDTO> {
+    fun getAll(): List<UniversityResponseDTO> {
         return universityRepo.getAll().map{it.toResponseDTO()}
     }
     fun update(dto: UniversityUpdateDTO): UniversityResponseDTO {

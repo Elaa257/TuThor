@@ -25,8 +25,7 @@ CREATE TABLE "universities" (
 
 CREATE TABLE "courses" (
                            "id" SERIAL PRIMARY KEY,
-                           "name" varchar NOT NULL,
-                           "field_of_study" int NOT NULL
+                           "name" varchar NOT NULL
 );
 
 CREATE TABLE "fields_of_study" (
