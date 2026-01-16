@@ -32,10 +32,16 @@ import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
+import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.types.User
+import de.thm.mni.tuthor.viewModels.AuthViewModel
+import org.koin.compose.koinInject
 
 @Composable
-fun PrivateUserScreen(navController: NavController) {
+fun PrivateUserScreen(
+    navController: NavController,
+    authViewModel: AuthViewModel = koinInject()
+) {
     val user = User(1) /*TODO: get current user*/
 
     LazyColumn(
@@ -58,9 +64,15 @@ fun PrivateUserScreen(navController: NavController) {
                             modifier = Modifier.align(Alignment.TopEnd)
                         ){
                             TuThorMenu(
-                                menuItems = listOf("Profil bearbeiten", "Abmelden", "Account löschen"),
-                                onMenuItemClick =
-                                    { /*TODO: add function*/ }
+                                menuItems = listOf(
+                                    MenuItem("Profil bearbeiten") {/*TODO: add function*/},
+                                    MenuItem("Abmelden") {
+                                        authViewModel.logout()
+                                    },
+                                    MenuItem("Account löschen") {
+                                        authViewModel.deleteProfile(user.id)
+                                    }),
+
                             )
                         }
                     }
