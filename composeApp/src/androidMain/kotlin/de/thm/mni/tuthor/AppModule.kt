@@ -22,6 +22,7 @@ import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import de.thm.mni.tuthor.viewModels.PublicProfileViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
+import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -45,6 +46,7 @@ val appModule = module {
     single { AuthViewModel() }
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
+    single { SelectionViewModel(get(), get(), get(), get()) }
 
     viewModel { PublicProfileViewModel(get()) }
     viewModel { ProfileViewModel(get(), get(), get()) }

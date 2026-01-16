@@ -27,15 +27,15 @@ class FilterViewModel : ViewModel() {
         _workingFilter.value = null
     }
 
-    fun updateUniversities(selected: Set<String>) {
+    fun updateUniversities(selected: Set<Int>) {
         _workingFilter.value = _workingFilter.value?.copy(universities = selected)
     }
 
-    fun updateModules(selected: Set<String>) {
+    fun updateModules(selected: Set<Int>) {
         _workingFilter.value = _workingFilter.value?.copy(modules = selected)
     }
 
-    fun updateFieldsOfStudy(selected: Set<String>) {
+    fun updateFieldsOfStudy(selected: Set<Int>) {
         _workingFilter.value = _workingFilter.value?.copy(fieldsOfStudy = selected)
     }
 

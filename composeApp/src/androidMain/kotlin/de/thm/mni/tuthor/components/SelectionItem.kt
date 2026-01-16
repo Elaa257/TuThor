@@ -17,15 +17,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import de.thm.mni.tuthor.types.FilterType
+import de.thm.mni.tuthor.types.SelectionType
 
 @Composable
-fun FilterItem (
+fun SelectionItem (
     navController: NavController,
     name: String,
     buttonText: String = "aus Liste auswählen",
-    selectedOptions: Set<String>,
-    filterType: FilterType,
+    selectedIds: Set<Int>,
+    selectionType: SelectionType,
+    idToLabel: Map<Int, String>,
     chipColor: Color = MaterialTheme.colorScheme.secondary
 ) {
     Column(
@@ -42,7 +43,7 @@ fun FilterItem (
             Spacer(modifier = Modifier.weight(1f))
             Box (
                 modifier = Modifier
-                    .clickable { navController.navigate("filter_details/${filterType}") }
+                    .clickable { navController.navigate("selection_details/${selectionType}") }
             ){
                 TuThorText(text = buttonText,
                     style = MaterialTheme.typography.bodySmall.copy(
@@ -51,17 +52,19 @@ fun FilterItem (
                 )
             }
         }
-        if (selectedOptions.isNotEmpty()) {
+        if (selectedIds.isNotEmpty()) {
             FlowRow (
                 modifier = Modifier.fillMaxWidth().padding(top = 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ){
-                selectedOptions.forEach { option ->
-                    InfoChip(
-                        text = option,
-                        color = chipColor
-                    )
+                selectedIds.forEach { id ->
+                    idToLabel[id]?.let { label ->
+                        InfoChip(
+                            text = label,
+                            color = chipColor
+                        )
+                    }
                 }
             }
         }

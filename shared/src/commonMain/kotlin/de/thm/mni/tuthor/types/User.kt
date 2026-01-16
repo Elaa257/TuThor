@@ -9,11 +9,11 @@ data class User(
     val numberOfReviews: Int,
     val payPerHour: Int,
     val commonSkills: List<String>,
-    val modules: List<String>,
+    val modules: Set<Int>,
     val profileImageUrl: String? = null
 ) {
     fun isTuThor(): Boolean {
-        return false /*TODO remove*/
+        return true /*TODO remove*/
         //return commonSkills.isNotEmpty() || modules.isNotEmpty() || (payPerHour != null)
     }
 }

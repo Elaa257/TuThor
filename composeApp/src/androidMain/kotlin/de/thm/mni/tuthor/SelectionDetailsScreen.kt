@@ -24,23 +24,33 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
-import de.thm.mni.tuthor.types.FilterType
+import de.thm.mni.tuthor.types.SelectionType
+import de.thm.mni.tuthor.types.SelectableItem
 import de.thm.mni.tuthor.viewModels.FilterViewModel
+import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.koin.compose.koinInject
 
 @Composable
-fun FilterDetailsScreen (
+fun SelectionDetailsScreen (
     navController: NavController,
-    type: FilterType,
-    viewModel: FilterViewModel = koinInject()
+    type: SelectionType,
+    viewModel: FilterViewModel = koinInject(),
+    selectionViewModel: SelectionViewModel = koinInject()
 ) {
     val filter by viewModel.workingFilter
 
-    fun updateSelection(newSet: Set<String>?) = newSet?.let {
+    val options : List<SelectableItem> = when (type) {
+        SelectionType.UNIVERSITY -> selectionViewModel.universities.value
+        SelectionType.FIELDOFSTUDY -> selectionViewModel.fieldsOfStudy.value
+        SelectionType.MODULE -> selectionViewModel.modules.value
+        /*ToDo: add skill*/
+    }
+
+    fun updateSelection(newSet: Set<Int>?) = newSet?.let {
         when (type) {
-            FilterType.UNIVERSITY -> viewModel.updateUniversities(newSet)
-            FilterType.MODULE -> viewModel.updateModules(newSet)
-            FilterType.FIELDOFSTUDY -> viewModel.updateFieldsOfStudy(newSet)
+            SelectionType.UNIVERSITY -> viewModel.updateUniversities(newSet)
+            SelectionType.MODULE -> viewModel.updateModules(newSet)
+            SelectionType.FIELDOFSTUDY -> viewModel.updateFieldsOfStudy(newSet)
         }
     }
 
@@ -63,21 +73,21 @@ fun FilterDetailsScreen (
             subScreen = true
         )
         LazyColumn {
-            itemsIndexed(type.options) { index, option ->
+            itemsIndexed(options) { index, option ->
                 val current = when (type) {
-                    FilterType.UNIVERSITY -> filter?.universities ?: emptySet()
-                    FilterType.MODULE -> filter?.modules ?: emptySet()
-                    FilterType.FIELDOFSTUDY -> filter?.fieldsOfStudy ?: emptySet()
+                    SelectionType.UNIVERSITY -> filter?.universities ?: emptySet()
+                    SelectionType.MODULE -> filter?.modules ?: emptySet()
+                    SelectionType.FIELDOFSTUDY -> filter?.fieldsOfStudy ?: emptySet()
                 }
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            val newSet = if (option in current) {
-                                current - option
+                            val newSet: Set<Int> = if (option.id in current) {
+                                current - option.id
                             } else {
-                                current + option
+                                current + option.id
                             }
                             updateSelection(newSet)
                         }
@@ -85,10 +95,10 @@ fun FilterDetailsScreen (
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TuThorText(
-                        text = option,
+                        text = option.name,
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    if(option in current) {
+                    if(option.id in current) {
                         Spacer(modifier = Modifier.weight(1f))
                         Icon(
                             imageVector = Icons.Default.Check,

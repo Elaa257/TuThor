@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -60,7 +62,11 @@ fun PrivateUserScreen(
             }
         } else { currentUser?.let { user ->
         item {
-            TuThorCard {
+            TuThorCard(
+                onClick = {
+                    navController.navigate("editProfileInfo")
+                }
+            ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -69,21 +75,18 @@ fun PrivateUserScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                     ) {
-                        ProfileImage()
+                        ProfileImage(imageUrl = user.profileImageUrl)
                         Box (
                             modifier = Modifier.align(Alignment.TopEnd)
                         ){
                             TuThorMenu(
                                 menuItems = listOf(
                                     MenuItem("Profil bearbeiten") {
-                                        navController.navigate("editProfile")
+                                        navController.navigate("editProfileInfo")
                                     },
                                     MenuItem("Abmelden") {
                                         authViewModel.logout()
-                                    },
-                                    MenuItem("Account löschen") {
-                                        authViewModel.deleteProfile(user.id)
-                                    }),
+                                    })
 
                             )
                         }
@@ -115,11 +118,21 @@ fun PrivateUserScreen(
                         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)
                     ) {
                         Row (
-                            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, top = 10.dp, bottom = 7.dp),
+                            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 20.dp, top = 10.dp, bottom = 7.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             TuThorText(
                                 text = "Deine Angaben",
                                 style = MaterialTheme.typography.bodyMedium
+                            )
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = "TuThorangaben bearbeiten",
+                                modifier = Modifier
+                                    .size(20.dp).clickable{
+                                        navController.navigate("editTuthorInfo")
+                                    }
                             )
                         }
 
@@ -149,16 +162,8 @@ fun PrivateUserScreen(
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        /*TODO: remove*/
-                                        Icon(
-                                            imageVector = Icons.Filled.Star,
-                                            contentDescription = "Stars",
-                                            modifier = Modifier
-                                                .size(20.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(5.dp))
                                         TuThorText(
-                                            text = user.stars.toString() + " (" + user.numberOfReviews.toString() + ")",
+                                            text = "Stundenlohn",
                                             style = MaterialTheme.typography.bodyMedium,
                                             textAlign = TextAlign.Center
                                         )

@@ -101,17 +101,19 @@ class ProfileViewModel(
         }
     }
 
-    fun addModule(module: String) {
+    fun addModule(selected: Set<Int>) {
         _user.value?.let { current ->
-            val updatedModules = current.modules.toMutableList()
+            val updatedModules = current.modules.toSet()
             if (!updatedModules.contains(module)) {
-                updatedModules.add(module)
+                updatedModules.
                 _user.value = current.copy(modules = updatedModules)
             }
         }
+
+        _user.value = _user.value?.copy(modules = selected)
     }
 
-    fun removeModule(module: String) {
+    fun removeModule(module: Int) {
         _user.value?.let {
             val updatedModules = it.modules.toMutableList()
             updatedModules.remove(module)

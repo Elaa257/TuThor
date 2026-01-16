@@ -12,7 +12,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import de.thm.mni.tuthor.components.BottomNavBar
-import de.thm.mni.tuthor.types.FilterType
+import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
@@ -23,7 +23,7 @@ import org.koin.compose.koinInject
 val preservedRoutesForQuery = setOf(
     "search",
     "filter",
-    "filter_details",
+    "selection_details",
     "user",
     "login",
     "register"
@@ -89,11 +89,11 @@ fun App() {
                 )
             }
 
-            composable("filter_details/{type}") { backStackEntry ->
-                val type = FilterType.valueOf(
+            composable("selection_details/{type}") { backStackEntry ->
+                val type = SelectionType.valueOf(
                     backStackEntry.arguments?.getString("type")!!
                 )
-                FilterDetailsScreen(
+                SelectionDetailsScreen(
                     navController = navController,
                     type = type
                 )
@@ -113,9 +113,15 @@ fun App() {
                 }
             }
 
-            composable("editProfile") {
-                PrivateScreen(authViewModel, navController, "editProfile") {
-                    EditProfileScreen(navController)
+            composable("editTuthorInfo") {
+                PrivateScreen(authViewModel, navController, "editTuthorInfo") {
+                    EditTuThorInfoScreen(navController)
+                }
+            }
+
+            composable("editProfileInfo") {
+                PrivateScreen(authViewModel, navController, "editProfileInfo") {
+                    EditProfileInformationScreen(navController)
                 }
             }
 

@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -19,16 +20,19 @@ import de.thm.mni.tuthor.components.*
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.text.style.TextAlign
+import de.thm.mni.tuthor.types.SelectionType
+import de.thm.mni.tuthor.util.toIdLabelMap
+import de.thm.mni.tuthor.viewModels.SelectionViewModel
+import org.koin.compose.koinInject
 
 @Composable
-fun EditProfileScreen(
+fun EditTuThorInfoScreen(
     navController: NavController,
-    profileViewModel: ProfileViewModel = koinViewModel()
+    profileViewModel: ProfileViewModel = koinViewModel(),
+    selectionViewModel: SelectionViewModel = koinInject(),
 ) {
     val currentUser by profileViewModel.user.collectAsState()
-
-    val universities by profileViewModel.universities
-    val fieldsOfStudy by profileViewModel.fieldsOfStudy
 
     LazyColumn(
         modifier = Modifier
@@ -48,55 +52,38 @@ fun EditProfileScreen(
                         .clickable(onClick = { navController.navigate("privateUser") })
                 )
 
-                // profile image
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    ProfileImage(
-                        imageUrl = user.profileImageUrl
+                Spacer(Modifier.height(30.dp))
+
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    TuThorText(
+                        text = if(user.isTuThor()) "Angaben bearbeiten" else "Ready to teach?",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center
                     )
 
+                    Spacer(modifier = Modifier.height(4.dp))
 
-                    /*TODO: if nothing is seleected nothing is shown*/
-                    ImageUploader(
-                        onSelected = {
-                                uri ->
-                            profileViewModel.updateProfileImage(uri.toString())
-                        }
+                    TuThorText(
+                        text = if(user.isTuThor())
+                            "Ergänze oder passe deine TuThor-Infos an"
+                        else
+                            "Trag deine Skills ein und starte als TuThor",
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .fillMaxWidth(0.8f)
                     )
                 }
 
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    TuThorText(text = "Name")
-                    TuThorTextField(
-                        value = user.name,
-                        onValueChange = { profileViewModel.updateName(it) },
-                        placeholder = "Name"
-                    )
-
-                    TuThorText(text = "Bildungseinrichtung")
-                    TuThorDropdown(
-                        value = user.university,
-                        options = universities,
-                        labelProvider = {it.name},
-                        onClick = {
-                            profileViewModel.updateUniversity(it.name)
-                        }
-                    )
-
-                    TuThorText(text = "Studiengang")
-                    TuThorDropdown(
-                        value = user.fieldOfStudy,
-                        options = fieldsOfStudy,
-                        labelProvider = {it.name},
-                        onClick = {
-                            profileViewModel.updateFieldOfStudy(it.name)
-                        }
-                    )
-
-                    if(!user.isTuThor()) {
-                        TuThorText(text = "Werde TuThor oder TuThorin!")
-                    }
+                    Spacer(Modifier.height(30.dp))
 
                     TuThorText(text = "Stundenlohn (€/Stunde)")
                     TuThorTextField(
@@ -125,21 +112,14 @@ fun EditProfileScreen(
                     }
 
                     TuThorText(text = "Fachspezifische Module")
-                    FlowRow(
-                        //mainAxisSpacing = 8.dp,
-                        //crossAxisSpacing = 8.dp
-                    ) {
-                        user.modules.forEach { module ->
-                            InfoChip(
-                                text = module,
-                                color = MaterialTheme.colorScheme.tertiary,
-                                //onDelete = { profileViewModel.removeModule(module) }
-                            )
-                        }
-                        IconButton(onClick = { profileViewModel.addModule("Neues Modul") }) {
-                            Icon(Icons.Default.Add, contentDescription = "Modul hinzufügen")
-                        }
-                    }
+                    SelectionItem (
+                        navController = navController,
+                        name = "Allgemeine Skills / Module",
+                        selectedIds = user.modules,
+                        selectionType = SelectionType.MODULE,
+                        idToLabel = selectionViewModel.modules.value.toIdLabelMap(),
+                        chipColor = MaterialTheme.colorScheme.tertiary
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
