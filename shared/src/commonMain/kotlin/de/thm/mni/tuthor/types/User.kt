@@ -13,7 +13,7 @@ data class User(
     val profileImageUrl: String? = null
 ) {
     fun isTuThor(): Boolean {
-        return false
+        return false /*TODO remove*/
         //return commonSkills.isNotEmpty() || modules.isNotEmpty() || (payPerHour != null)
     }
 }

@@ -5,9 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
 import de.thm.mni.tuthor.repositories.UniversityRepository
-import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.University
 import de.thm.mni.tuthor.types.User
@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
     private val uniRepo: UniversityRepository,
     private val fieldOfStudyRepo: FieldOfStudyRepo,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepositoryImpl
 ) : BaseViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)

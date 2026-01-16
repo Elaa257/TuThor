@@ -1,13 +1,13 @@
 package de.thm.mni.tuthor.viewModels
 
-import de.thm.mni.tuthor.repositories.UserRepository
+import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class PublicProfileViewModel(
-    private val userRepository: UserRepository
+    private val userRepository: UserRepositoryImpl
 ) : BaseViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)

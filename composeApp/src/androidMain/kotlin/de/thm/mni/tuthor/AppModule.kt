@@ -10,7 +10,6 @@ import de.thm.mni.tuthor.api.UniversityApi
 import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
-import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.testData.FakeFieldOfStudyApi
 import de.thm.mni.tuthor.testData.FakeModuleApi
 import de.thm.mni.tuthor.testData.FakeSkillApi
@@ -36,7 +35,7 @@ val appModule = module {
     single<SkillApi> { FakeSkillApi() }
 
     // Repositories
-    single<UserRepository> { UserRepositoryImpl(get()) }
+    single { UserRepositoryImpl(get()) }
     single { UniversityRepository(get()) }
     single { FieldOfStudyRepo(get()) }
     single { ModuleRepo(get()) }
