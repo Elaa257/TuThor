@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,8 +59,8 @@ fun RegisterScreenMultiStep(
 ) {
     var step by remember { mutableStateOf(1) }
 
-    val universities by viewModel.universities
-    val fieldsOfStudy by viewModel.fieldsOfStudy
+    val universities by viewModel.universities.collectAsState()
+    val fieldsOfStudy by viewModel.fieldsOfStudy.collectAsState()
 
     // Personal information
     val firstName = viewModel.firstName

@@ -46,8 +46,8 @@ fun EditProfileInformationScreen(
 ) {
     val currentUser by profileViewModel.user.collectAsState()
 
-    val universities by profileViewModel.universities
-    val fieldsOfStudy by profileViewModel.fieldsOfStudy
+    val universities by profileViewModel.universities.collectAsState()
+    val fieldsOfStudy by profileViewModel.fieldsOfStudy.collectAsState()
 
     LazyColumn(
         modifier = Modifier
@@ -112,21 +112,21 @@ fun EditProfileInformationScreen(
 
                         TuThorText(text = "Bildungseinrichtung")
                         TuThorDropdown(
-                            value = user.university,
+                            value = user.university.name,
                             options = universities,
                             labelProvider = { it.name },
                             onClick = {
-                                profileViewModel.updateUniversity(it.name)
+                                profileViewModel.updateUniversity(it)
                             }
                         )
 
                         TuThorText(text = "Studiengang")
                         TuThorDropdown(
-                            value = user.fieldOfStudy,
+                            value = user.fieldOfStudy.name,
                             options = fieldsOfStudy,
                             labelProvider = { it.name },
                             onClick = {
-                                profileViewModel.updateFieldOfStudy(it.name)
+                                profileViewModel.updateFieldOfStudy(it)
                             }
                         )
 

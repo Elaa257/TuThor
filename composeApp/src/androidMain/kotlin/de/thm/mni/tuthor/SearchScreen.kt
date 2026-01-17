@@ -103,121 +103,88 @@ fun SearchScreen(
             }
         }
 
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f)
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
         ) {
-            items(users.itemCount) { index ->
-                users[index]?.let { user ->
-                    TuThorCard (
-                        onClick = {navController.navigate(
-                            "user/${user.id}"
-                        )}
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(top = 15.dp, start = 20.dp, end = 20.dp, bottom = 10.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
+            if (users.loadState.refresh is LoadState.Loading) {
+                CircularProgressIndicator()
+            } else if (users.loadState.refresh is LoadState.Error) {
+                Text("Fehler beim Laden")
+            } else if (users.loadState.refresh is LoadState.NotLoading && users.itemCount == 0) {
+                Text("Keine Ergebnisse")
+            } else {
+
+            LazyColumn(
+                modifier = Modifier.fillMaxSize()
+                    //.weight(1f)
+            ) {
+                items(users.itemCount) { index ->
+                    users[index]?.let { user ->
+                        TuThorCard (
+                            onClick = {navController.navigate(
+                                "user/${user.id}"
+                            )}
                         ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(top = 15.dp, start = 20.dp, end = 20.dp, bottom = 10.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
-                                    contentDescription = "Profilbild",
-                                    contentScale = ContentScale.Crop,
+                                Row(
                                     modifier = Modifier
-                                        .size(70.dp)
-                                        .clip(CircleShape)
-                                )
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
+                                        .fillMaxWidth()
                                 ) {
-                                    TuThorText(
-                                        text = user.name,
-                                        style = MaterialTheme.typography.bodyMedium
+                                    Image(
+                                        painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
+                                        contentDescription = "Profilbild",
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier
+                                            .size(70.dp)
+                                            .clip(CircleShape)
                                     )
-
-                                    Spacer(modifier = Modifier.height(7.dp))
-
-                                    FlowRow(
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                        verticalArrangement = Arrangement.spacedBy(5.dp)
-                                    ){
-                                        user.commonSkills.forEach { skill ->
-                                            InfoChip(
-                                                text = skill.name
-                                            )
-                                        }
-                                    }
-
-                                    Spacer(modifier = Modifier.height(7.dp))
-
-                                    FlowRow(
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
                                     ) {
-                                        user.modules.forEach { module ->
-                                            InfoChip(
-                                                text = module.name,
-                                                color = MaterialTheme.colorScheme.tertiary
-                                            )
+                                        TuThorText(
+                                            text = user.name,
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
+
+                                        Spacer(modifier = Modifier.height(7.dp))
+
+                                        FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                                        ){
+                                            user.commonSkills.forEach { skill ->
+                                                InfoChip(
+                                                    text = skill.name
+                                                )
+                                            }
+                                        }
+
+                                        Spacer(modifier = Modifier.height(7.dp))
+
+                                        FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                                        ) {
+                                            user.modules.forEach { module ->
+                                                InfoChip(
+                                                    text = module.name,
+                                                    color = MaterialTheme.colorScheme.tertiary
+                                                )
+                                            }
                                         }
                                     }
+
                                 }
-
                             }
                         }
                     }
                 }
+
             }
-
-            users.apply {
-                when {
-                    loadState.append is LoadState.Loading -> {
-                        item {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 16.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                CircularProgressIndicator()
-                            }
-                        }
-                    }
-
-                    loadState.refresh is LoadState.Error -> {
-                        item {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 16.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("Fehler beim Laden")
-                            }
-                        }
-                    }
-
-                    loadState.refresh is LoadState.NotLoading
-                            && itemCount == 0 -> {
-                        item {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 16.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("Keine Ergebnisse")
-                            }
-                        }
-                    }
-                }
-            }
-
         }
-    }
-
-
 }
+    }}

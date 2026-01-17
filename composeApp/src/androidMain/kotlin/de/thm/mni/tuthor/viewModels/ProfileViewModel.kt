@@ -24,7 +24,7 @@ class ProfileViewModel(
 ) : BaseViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)
-    val user: StateFlow<User?> = _user.asStateFlow()
+    val user: StateFlow<User?> = _user
 
     private val _universities = MutableStateFlow<List<University>>(emptyList())
     val universities: StateFlow<List<University>> = _universities

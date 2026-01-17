@@ -2,7 +2,6 @@ package de.thm.mni.tuthor.viewModels
 
 import android.net.Uri
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,6 +13,8 @@ import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.types.RegisterRequest
 import de.thm.mni.tuthor.types.University
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class RegisterViewModel(
@@ -21,11 +22,11 @@ class RegisterViewModel(
     private val fieldOfStudyRepo: FieldOfStudyRepo
 ) : BaseViewModel() {
 
-    private val _universities = mutableStateOf<List<University>>(emptyList())
-    val universities: State<List<University>> = _universities
+    private val _universities = MutableStateFlow<List<University>>(emptyList())
+    val universities: StateFlow<List<University>> = _universities
 
-    private val _fieldsOfStudy = mutableStateOf<List<FieldOfStudy>>(emptyList())
-    val fieldsOfStudy: State<List<FieldOfStudy>> = _fieldsOfStudy
+    private val _fieldsOfStudy = MutableStateFlow<List<FieldOfStudy>>(emptyList())
+    val fieldsOfStudy: StateFlow<List<FieldOfStudy>> = _fieldsOfStudy
 
     init {
         loadItems(uniRepo::getAllUniversities, _universities)

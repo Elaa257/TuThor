@@ -1,7 +1,5 @@
 package de.thm.mni.tuthor.viewModels
 
-import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
 import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.repositories.SkillRepo
@@ -21,17 +19,17 @@ class SelectionViewModel (
     private val moduleRepo: ModuleRepo
 ) : BaseViewModel() {
 
-    private val _universities = mutableStateOf<List<University>>(emptyList())
-    val universities: State<List<University>> = _universities
+    private val _universities = MutableStateFlow<List<University>>(emptyList())
+    val universities: StateFlow<List<University>> = _universities
 
-    private val _fieldsOfStudy = mutableStateOf<List<FieldOfStudy>>(emptyList())
-    val fieldsOfStudy: State<List<FieldOfStudy>> = _fieldsOfStudy
+    private val _fieldsOfStudy = MutableStateFlow<List<FieldOfStudy>>(emptyList())
+    val fieldsOfStudy: StateFlow<List<FieldOfStudy>> = _fieldsOfStudy
 
-    private val _skills = mutableStateOf<List<Skill>>(emptyList())
-    val skills: State<List<Skill>> = _skills
+    private val _skills = MutableStateFlow<List<Skill>>(emptyList())
+    val skills: StateFlow<List<Skill>> = _skills
 
-    private val _modules = mutableStateOf<List<Module>>(emptyList())
-    val modules: State<List<Module>> = _modules
+    private val _modules = MutableStateFlow<List<Module>>(emptyList())
+    val modules: StateFlow<List<Module>> = _modules
 
     init {
         loadItems(uniRepo::getAllUniversities, _universities)

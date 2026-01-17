@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,24 +33,23 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.FilterViewModel
-import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.koin.compose.koinInject
 
 
 @Composable
 fun FilterScreen (
     navController: NavController,
-    selectionViewModel: SelectionViewModel = koinInject(),
     viewModel: FilterViewModel = koinInject()
 ) {
+    var filter = viewModel.workingFilter.collectAsState().value
 
     LaunchedEffect(Unit) {
-        if (viewModel.workingFilter.value == null) {
+        if (filter == null) {
             viewModel.startEditing()
         }
     }
 
-    val filter = viewModel.workingFilter.value ?: return
+    //val filter = viewModel.workingFilter.collectAsState().value
 
     var shouldDiscardWorkingFilter by remember { mutableStateOf(false) }
 
@@ -90,6 +90,9 @@ fun FilterScreen (
             },
             subScreen = true
         )
+        if (filter == null) {
+            return
+        }
         LazyColumn(
             modifier = Modifier.weight(1f).padding(horizontal = 20.dp)
         ) {
