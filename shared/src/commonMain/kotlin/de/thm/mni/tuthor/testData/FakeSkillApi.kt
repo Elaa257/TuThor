@@ -12,4 +12,18 @@ class FakeSkillApi : SkillApi {
     override suspend fun getSkills(): List<Skill> {
         return allSkills
     }
+
+    override suspend fun getSkillById(id: Int): Skill {
+        return allSkills.find { it.id == id }
+            ?: error("Skill with id=$id not found")
+    }
+
+    override suspend fun getSkillsById(ids: List<Int>): List<Skill> {
+        val skills = allSkills.filter { it.id in ids }
+        if (skills.size != ids.size) {
+            val missingIds = ids - skills.map { it.id }
+            error("Skills with ids $missingIds not found")
+        }
+        return skills
+    }
 }

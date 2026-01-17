@@ -14,4 +14,18 @@ class FakeModuleApi : ModuleApi {
     override suspend fun getModules(): List<Module> {
         return allModules
     }
+
+    override suspend fun getModuleById(id: Int): Module {
+        return allModules.find { it.id == id }
+            ?: error("Module with id=$id not found")
+    }
+
+    override suspend fun getModulesById(ids: List<Int>): List<Module> {
+        val modules = allModules.filter { it.id in ids }
+        if (modules.size != ids.size) {
+            val missingIds = ids - modules.map { it.id }
+            error("Modules with ids $missingIds not found")
+        }
+        return modules
+    }
 }

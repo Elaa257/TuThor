@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -101,12 +100,12 @@ fun PrivateUserScreen(
                     Spacer(modifier = Modifier.height(14.dp))
                     Row {
                         TuThorText(
-                            text = user.fieldOfStudy
+                            text = user.fieldOfStudy.name
                         )
                     }
                     Row {
                         TuThorText(
-                            text = user.university
+                            text = user.university.name
                         )
                     }
                 }
@@ -220,7 +219,7 @@ fun PrivateUserScreen(
                                         ) {
                                             user.commonSkills.forEach { skill ->
                                                 InfoChip(
-                                                    text = skill
+                                                    text = skill.name
                                                 )
                                             }
                                         }
@@ -251,7 +250,7 @@ fun PrivateUserScreen(
                                         ) {
                                             user.modules.forEach { module ->
                                                 InfoChip(
-                                                    text = module,
+                                                    text = module.name,
                                                     color = MaterialTheme.colorScheme.tertiary
                                                 )
                                             }

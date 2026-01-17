@@ -3,7 +3,9 @@ package de.thm.mni.tuthor.viewModels
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import de.thm.mni.tuthor.types.Module
 import de.thm.mni.tuthor.types.TuThorFilter
+import de.thm.mni.tuthor.types.University
 
 class FilterViewModel : ViewModel() {
 
@@ -27,15 +29,15 @@ class FilterViewModel : ViewModel() {
         _workingFilter.value = null
     }
 
-    fun updateUniversities(selected: Set<Int>) {
+    fun updateUniversities(selected: List<University>) {
         _workingFilter.value = _workingFilter.value?.copy(universities = selected)
     }
 
-    fun updateModules(selected: Set<Int>) {
+    fun updateModules(selected: List<Module>) {
         _workingFilter.value = _workingFilter.value?.copy(modules = selected)
     }
 
-    fun updateFieldsOfStudy(selected: Set<Int>) {
+    fun updateFieldsOfStudy(selected: Set<String>) {
         _workingFilter.value = _workingFilter.value?.copy(fieldsOfStudy = selected)
     }
 

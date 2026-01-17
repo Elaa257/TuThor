@@ -146,7 +146,7 @@ fun SearchScreen(
                                     ){
                                         user.commonSkills.forEach { skill ->
                                             InfoChip(
-                                                text = skill
+                                                text = skill.name
                                             )
                                         }
                                     }
@@ -159,7 +159,7 @@ fun SearchScreen(
                                     ) {
                                         user.modules.forEach { module ->
                                             InfoChip(
-                                                text = module,
+                                                text = module.name,
                                                 color = MaterialTheme.colorScheme.tertiary
                                             )
                                         }

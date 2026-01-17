@@ -31,7 +31,7 @@ import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.koin.compose.koinInject
 
 @Composable
-fun SelectionDetailsScreen (
+fun FilterDetailsScreen (
     navController: NavController,
     type: SelectionType,
     viewModel: FilterViewModel = koinInject(),
@@ -46,7 +46,7 @@ fun SelectionDetailsScreen (
         /*ToDo: add skill*/
     }
 
-    fun updateSelection(newSet: Set<Int>?) = newSet?.let {
+    fun updateSelection(newSet: Set<SelectableItem>?) = newSet?.let {
         when (type) {
             SelectionType.UNIVERSITY -> viewModel.updateUniversities(newSet)
             SelectionType.MODULE -> viewModel.updateModules(newSet)

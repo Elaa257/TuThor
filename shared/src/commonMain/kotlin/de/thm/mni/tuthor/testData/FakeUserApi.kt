@@ -1,55 +1,53 @@
 package de.thm.mni.tuthor.testData
 
 import de.thm.mni.tuthor.api.UserApi
-import de.thm.mni.tuthor.types.User
+import de.thm.mni.tuthor.dto.UserDTO
 import kotlinx.coroutines.delay
-import kotlin.Int
 
 class FakeUserApi : UserApi {
 
-    private val testUser = User(
+    private var testUser = UserDTO(
         id = 1,
         name = "Max Mustermann",
-        fieldOfStudy = "Master Informatik",
-        university = "Technische Hochschule Mittelhessen",
-        stars = 4.0f,/*TODO:remove*/
-        numberOfReviews = 15,
+        email = "max@example.com",
+        password = "secret",
+        universityId = 1,
+        fieldOfStudyId = 1,
+        moduleIds = listOf(1, 2),
+        skillIds = listOf(1, 2),
         payPerHour = 20,
-        commonSkills = listOf("Mathematik", "LaTex"),
-        modules = listOf("LA", "Datenbanken")
+        profileImageUrl = null
     )
 
     private val allUsers = (1..12).map { id ->
         testUser.copy(id = id)
     }
 
-    override suspend fun getCurrentUser(): User {
+    override suspend fun getCurrentUser(): UserDTO {
         return testUser
     }
 
-    override suspend fun getUser(id: Int): User {
+    override suspend fun getUser(id: Int): UserDTO {
         return testUser
     }
 
-    override suspend fun updateUser() {
-        TODO("Not yet implemented")
+    override suspend fun updateUser(userDTO: UserDTO): UserDTO {
+        testUser = userDTO
+        delay(500)
+        return testUser
     }
 
     override suspend fun searchUsers(
         query: String?,
         page: Int,
         size: Int
-    ): List<User> {
+    ): List<UserDTO> {
         delay(500)
 
         val filtered = query
             ?.takeIf { it.isNotBlank() }
             ?.let { q ->
-                allUsers.filter { user ->
-                    user.commonSkills.any { skill ->
-                        skill.contains(q, ignoreCase = true)
-                    }
-                }
+                allUsers.shuffled().take(4)
             }
             ?: allUsers
 

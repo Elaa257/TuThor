@@ -25,13 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import de.thm.mni.tuthor.components.SelectionItem
+import de.thm.mni.tuthor.components.FilterItem
 import de.thm.mni.tuthor.components.HourlyRateSlider
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.SelectionType
-import de.thm.mni.tuthor.util.toIdLabelMap
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.koin.compose.koinInject
@@ -95,12 +94,11 @@ fun FilterScreen (
             modifier = Modifier.weight(1f).padding(horizontal = 20.dp)
         ) {
             item {
-                SelectionItem (
+                FilterItem (
                     navController = navController,
                     name = "Hochschule",
-                    selectedIds = filter.universities,
-                    idToLabel = selectionViewModel.universities.value.toIdLabelMap(),
-                    selectionType = SelectionType.UNIVERSITY
+                    selectedOptions = filter.universities,
+                    filterType = SelectionType.UNIVERSITY
                 )
             }
             item {
@@ -110,12 +108,11 @@ fun FilterScreen (
                 )
             }
             item {
-                SelectionItem (
+                FilterItem (
                     navController = navController,
                     name = "Studiengang",
-                    selectedIds = filter.fieldsOfStudy,
-                    idToLabel = selectionViewModel.fieldsOfStudy.value.toIdLabelMap(),
-                    selectionType = SelectionType.FIELDOFSTUDY
+                    selectedOptions = filter.fieldsOfStudy,
+                    filterType = SelectionType.FIELDOFSTUDY
                 )
             }
             item {
@@ -126,12 +123,11 @@ fun FilterScreen (
             }
             item {
                 /*TODO: only gets modules*/
-                SelectionItem (
+                FilterItem (
                     navController = navController,
                     name = "Allgemeine Skills / Module",
-                    selectedIds = filter.modules,
-                    selectionType = SelectionType.MODULE,
-                    idToLabel = selectionViewModel.modules.value.toIdLabelMap(),
+                    selectedOptions = filter.modules,
+                    filterType = SelectionType.MODULE,
                     chipColor = MaterialTheme.colorScheme.tertiary
                 )
             }

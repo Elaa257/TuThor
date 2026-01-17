@@ -6,8 +6,12 @@ import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.pager.UserPagingSource
 import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.types.User
+import de.thm.mni.tuthor.util.UserMapper
 
-class UserRepositoryImpl(private val api: UserApi) : UserRepository {
+class UserRepositoryImpl(
+    private val api: UserApi,
+    private val userMapper: UserMapper
+) : UserRepository {
 
     override suspend fun searchUsers(query: String?): Pager<Int, User> {
         return Pager(
@@ -16,20 +20,30 @@ class UserRepositoryImpl(private val api: UserApi) : UserRepository {
                 enablePlaceholders = false
             ),
             pagingSourceFactory = {
-                UserPagingSource(api, query)
+                UserPagingSource(
+                    api = api,
+                    userMapper = userMapper,
+                    query = query)
             }
         )
     }
 
     override suspend fun getCurrentUser(): User {
-        return api.getCurrentUser()
+        val dto = api.getCurrentUser()
+
+        return userMapper.map(dto)
     }
 
     override suspend fun getUser(id: Int): User {
-        return api.getUser(id)
+        val dto = api.getUser(id)
+
+        return userMapper.map(dto)
     }
 
-    override suspend fun updateUser() {
-        return api.updateUser()
+    override suspend fun updateUser(user: User): User {
+        val dto = user.toDTO()
+        val updatedDTO = api.updateUser(dto)
+        return userMapper.map(updatedDTO)
     }
+
 }

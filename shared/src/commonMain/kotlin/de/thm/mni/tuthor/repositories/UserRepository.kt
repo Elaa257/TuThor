@@ -9,5 +9,5 @@ interface UserRepository {
 
     suspend fun getUser(id: Int): User
 
-    suspend fun updateUser()
+    suspend fun updateUser(user: User): User
 }

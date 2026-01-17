@@ -8,22 +8,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.*
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import org.koin.androidx.compose.koinViewModel
-import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.text.style.TextAlign
-import de.thm.mni.tuthor.types.SelectionType
-import de.thm.mni.tuthor.util.toIdLabelMap
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
@@ -112,14 +107,15 @@ fun EditTuThorInfoScreen(
                     }
 
                     TuThorText(text = "Fachspezifische Module")
-                    SelectionItem (
+                    /*
+                    FilterItem (
                         navController = navController,
                         name = "Allgemeine Skills / Module",
                         selectedIds = user.modules,
                         selectionType = SelectionType.MODULE,
                         idToLabel = selectionViewModel.modules.value.toIdLabelMap(),
                         chipColor = MaterialTheme.colorScheme.tertiary
-                    )
+                    )*/
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))

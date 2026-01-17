@@ -100,12 +100,12 @@ fun PublicUserScreen(
                     Spacer(modifier = Modifier.height(14.dp))
                     Row {
                         TuThorText(
-                            text = user.fieldOfStudy
+                            text = user.fieldOfStudy.name
                         )
                     }
                     Row {
                         TuThorText(
-                            text = user.university
+                            text = user.university.name
                         )
                     }
                     Spacer(modifier = Modifier.height(35.dp))
@@ -202,7 +202,7 @@ fun PublicUserScreen(
                         ) {
                             user.commonSkills.forEach { skill ->
                                 InfoChip(
-                                    text = skill
+                                    text = skill.name
                                 )
                             }
                         }
@@ -226,7 +226,7 @@ fun PublicUserScreen(
                         ) {
                             user.modules.forEach { module ->
                                 InfoChip(
-                                    text = module,
+                                    text = module.name,
                                     color = MaterialTheme.colorScheme.tertiary
                                 )
                             }

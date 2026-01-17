@@ -17,16 +17,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import de.thm.mni.tuthor.types.SelectionType
 
 @Composable
-fun SelectionItem (
+fun FilterItem (
     navController: NavController,
     name: String,
     buttonText: String = "aus Liste auswählen",
-    selectedIds: Set<Int>,
-    selectionType: SelectionType,
-    idToLabel: Map<Int, String>,
+    selectedOptions: Set<String>,
+    filterType: FilterType,
     chipColor: Color = MaterialTheme.colorScheme.secondary
 ) {
     Column(
@@ -43,7 +41,7 @@ fun SelectionItem (
             Spacer(modifier = Modifier.weight(1f))
             Box (
                 modifier = Modifier
-                    .clickable { navController.navigate("selection_details/${selectionType}") }
+                    .clickable { navController.navigate("filter_details/${filterType}") }
             ){
                 TuThorText(text = buttonText,
                     style = MaterialTheme.typography.bodySmall.copy(
@@ -52,20 +50,17 @@ fun SelectionItem (
                 )
             }
         }
-        if (selectedIds.isNotEmpty()) {
+        if (selectedOptions.isNotEmpty()) {
             FlowRow (
                 modifier = Modifier.fillMaxWidth().padding(top = 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ){
-                selectedIds.forEach { id ->
-                    idToLabel[id]?.let { label ->
-                        InfoChip(
-                            text = label,
-                            color = chipColor
-                        )
-                    }
-                }
+                selectedOptions.forEach { option ->
+                    InfoChip(
+                        text = option,
+                        color = chipColor
+                    )
             }
         }
     }

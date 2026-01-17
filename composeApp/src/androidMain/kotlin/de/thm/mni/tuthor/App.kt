@@ -23,7 +23,7 @@ import org.koin.compose.koinInject
 val preservedRoutesForQuery = setOf(
     "search",
     "filter",
-    "selection_details",
+    "filter_details",
     "user",
     "login",
     "register"
@@ -89,11 +89,11 @@ fun App() {
                 )
             }
 
-            composable("selection_details/{type}") { backStackEntry ->
+            composable("filter_details/{type}") { backStackEntry ->
                 val type = SelectionType.valueOf(
                     backStackEntry.arguments?.getString("type")!!
                 )
-                SelectionDetailsScreen(
+                FilterDetailsScreen(
                     navController = navController,
                     type = type
                 )
