@@ -15,14 +15,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ImageUploader
@@ -46,8 +52,16 @@ fun EditProfileInformationScreen(
 ) {
     val currentUser by profileViewModel.user.collectAsState()
 
+    LaunchedEffect(Unit) {
+        profileViewModel.startEditing()
+    }
+
     val universities by profileViewModel.universities.collectAsState()
     val fieldsOfStudy by profileViewModel.fieldsOfStudy.collectAsState()
+
+    val errorMessage by profileViewModel.errorMessage.collectAsState()
+
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier
@@ -70,17 +84,19 @@ fun EditProfileInformationScreen(
                             contentDescription = "Zurück",
                             modifier = Modifier
                                 .size(30.dp)
-                                .clickable(onClick = { navController.navigate("privateUser") })
+                                .clickable {
+                                    profileViewModel.discardChanges()
+                                    navController.navigate("privateUser")
+                                }
                         )
 
                         Box (
                             modifier = Modifier.align(Alignment.TopEnd)
                         ){
                             TuThorMenu(
-                                /*TODO: add check do really want to delete?*/
                                 menuItems = listOf(
                                     MenuItem("Account löschen") {
-                                        authViewModel.deleteProfile(user.id)
+                                        showDeleteDialog = true
                                     })
                             )
                         }
@@ -92,12 +108,28 @@ fun EditProfileInformationScreen(
                             imageUrl = user.profileImageUrl
                         )
 
-                        /*TODO: if nothing is seleected nothing is shown*/
-                        ImageUploader(
-                            onSelected = { uri ->
-                                profileViewModel.updateProfileImage(uri.toString())
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 30.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            if (!user.profileImageUrl.isNullOrEmpty()) {
+                                SmallButton(
+                                    text = "Profilbild entfernen",
+                                    backgroundColor = MaterialTheme.colorScheme.errorContainer,
+                                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                                    onClick = { profileViewModel.updateProfileImage(null) }
+                                )
+                                Spacer(modifier = Modifier.width(16.dp))
                             }
-                        )
+
+                            ImageUploader(
+                                onSelected = { uri ->
+                                    if (uri != null) {
+                                        profileViewModel.updateProfileImage(uri.toString())
+                                    }
+                                }
+                            )
+                        }
                     }
 
                     Column(
@@ -132,6 +164,12 @@ fun EditProfileInformationScreen(
 
                         Spacer(modifier = Modifier.height(20.dp))
 
+                        errorMessage?.let {
+                            TuThorText(modifier = Modifier.fillMaxWidth(), text = it, textColor = MaterialTheme.colorScheme.error,
+                            textAlign = TextAlign.Center )
+                            Spacer(Modifier.height(10.dp))
+                        }
+
                         // Buttons
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -140,18 +178,20 @@ fun EditProfileInformationScreen(
                             SmallButton(
                                 text = "Abbrechen",
                                 backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
-                                onClick = {}//onCancel,
-                                //modifier = Modifier.weight(1f)
+                                onClick = {
+                                    profileViewModel.discardChanges()
+                                    navController.navigate("privateUser")
+                                }
                             )
                             Spacer(modifier = Modifier.width(16.dp))
                             SmallButton(
                                 text = "Speichern",
                                 backgroundColor = MaterialTheme.colorScheme.primary,
                                 onClick = {
-                                    profileViewModel.saveProfile()
-                                    //onSave()
-                                },
-                                //modifier = Modifier.weight(1f)
+                                    profileViewModel.saveProfile{
+                                        navController.navigate("privateUser")
+                                    }
+                                }
                             )
                         }
                     }
@@ -159,4 +199,32 @@ fun EditProfileInformationScreen(
             }
         }
     }
+
+    if (showDeleteDialog) {
+        AlertDialog(
+            containerColor = MaterialTheme.colorScheme.surface,
+            onDismissRequest = { showDeleteDialog = false },
+            title = { TuThorText(text = "Account löschen", style = MaterialTheme.typography.labelLarge) },
+            text = { TuThorText(text = "Bist du sicher, dass du deinen Account löschen willst? Diese Aktion kann nicht rückgängig gemacht werden.") },
+            confirmButton = {
+                SmallButton(
+                    text = "Löschen",
+                    backgroundColor = MaterialTheme.colorScheme.errorContainer,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                    onClick = {
+                        authViewModel.deleteProfile(currentUser!!.id)
+                        showDeleteDialog = false
+                    }
+                )
+            },
+            dismissButton = {
+                SmallButton(
+                    text = "Abbrechen",
+                    backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
+                    onClick = { showDeleteDialog = false }
+                )
+            }
+        )
+    }
+
 }

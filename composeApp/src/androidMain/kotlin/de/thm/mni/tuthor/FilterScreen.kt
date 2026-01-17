@@ -41,15 +41,13 @@ fun FilterScreen (
     navController: NavController,
     viewModel: FilterViewModel = koinInject()
 ) {
-    var filter = viewModel.workingFilter.collectAsState().value
+    val filter = viewModel.workingFilter.collectAsState().value
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(filter) {
         if (filter == null) {
             viewModel.startEditing()
         }
     }
-
-    //val filter = viewModel.workingFilter.collectAsState().value
 
     var shouldDiscardWorkingFilter by remember { mutableStateOf(false) }
 

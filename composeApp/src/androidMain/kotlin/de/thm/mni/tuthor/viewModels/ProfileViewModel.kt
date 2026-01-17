@@ -56,6 +56,10 @@ class ProfileViewModel(
 
     private var originalUser: User? = null
 
+    private fun clearError() {
+        _errorMessage.value = null
+    }
+
     fun startEditing() {
         _user.value?.let { user ->
             originalUser = user.copy(
@@ -67,11 +71,13 @@ class ProfileViewModel(
 
     fun discardChanges() {
         _user.value = originalUser
+        clearError()
         originalUser = null
         payPerHourInput = null
     }
 
     fun onPayPerHourChange(input: String) {
+        clearError()
         if (input.all { it.isDigit() }) {
             payPerHourInput = input
         }
@@ -80,22 +86,25 @@ class ProfileViewModel(
     fun updateName(newName: String) {
         _user.value?.let {
             _user.value = it.copy(name = newName)
+            clearError()
         }
     }
 
     fun updateFieldOfStudy(newField: FieldOfStudy) {
         _user.value?.let {
             _user.value = it.copy(fieldOfStudy = newField)
+            clearError()
         }
     }
 
     fun updateUniversity(newUniversity: University) {
         _user.value?.let {
             _user.value = it.copy(university = newUniversity)
+            clearError()
         }
     }
 
-    fun updateProfileImage(newImageUrl: String) {
+    fun updateProfileImage(newImageUrl: String?) {
         _user.value?.let {
             _user.value = it.copy(profileImageUrl = newImageUrl)
         }
@@ -123,7 +132,27 @@ class ProfileViewModel(
         }
     }
 
+    fun getFirstEmptyField(): String? {
+        val current = _user.value ?: return null
+
+        val fields = listOf(
+            "Name" to current.name,
+            "Studiengang" to current.fieldOfStudy.name,
+            "Bildungseinrichtung" to current.university.name
+        )
+
+        return fields.firstOrNull { it.second.isBlank() }?.first
+    }
+
     fun saveProfile(onSuccess: (() -> Unit)? = null) {
+        clearError()
+
+        val emptyField = getFirstEmptyField()
+        if (emptyField != null) {
+            _errorMessage.value = "$emptyField darf nicht leer sein"
+            return
+        }
+
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
