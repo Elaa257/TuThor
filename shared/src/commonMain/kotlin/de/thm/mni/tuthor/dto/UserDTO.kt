@@ -13,8 +13,8 @@ data class UserDTO(
     val password: String,
     val universityId: Int,
     val fieldOfStudyId: Int,
-    val moduleIds: List<Int>,
-    val skillIds: List<Int>,
+    val moduleIds: List<Int> = emptyList(),
+    val skillIds: List<Int> = emptyList(),
     val payPerHour: Int?,
     val profileImageUrl: String?
 )

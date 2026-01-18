@@ -2,6 +2,7 @@ package de.thm.mni.tuthor
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -16,12 +17,18 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -30,20 +37,31 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.SmallButton
+import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
+import de.thm.mni.tuthor.components.TuthorAlertDialog
+import de.thm.mni.tuthor.types.MenuItem
+import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import de.thm.mni.tuthor.viewModels.SelectionViewModel
-import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
 fun EditTuThorInfoScreen(
     navController: NavController,
-    profileViewModel: ProfileViewModel = koinViewModel(),
-    selectionViewModel: SelectionViewModel = koinInject(),
+    profileViewModel: ProfileViewModel = koinInject()
 ) {
-    val currentUser by profileViewModel.user.collectAsState()
+    val editingUser = profileViewModel.workingUser.collectAsState().value
+
+    LaunchedEffect(Unit) {
+        if (editingUser == null) {
+            profileViewModel.startEditing()
+        }
+    }
+
+    val errorMessage by profileViewModel.errorMessage.collectAsState()
+
+    var showConfirm by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier
@@ -52,116 +70,180 @@ fun EditTuThorInfoScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            if (currentUser == null) {
+            if (editingUser == null) {
                 CircularProgressIndicator()
-            } else { currentUser?.let { user ->
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Zurück",
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clickable(onClick = { navController.navigate("privateUser") })
-                )
+            } else {
+                editingUser.let { user ->
 
-                Spacer(Modifier.height(30.dp))
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    TuThorText(
-                        text = if(user.isTuThor()) "Angaben bearbeiten" else "Ready to teach?",
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center
-                    )
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    TuThorText(
-                        text = if(user.isTuThor())
-                            "Ergänze oder passe deine TuThor-Infos an"
-                        else
-                            "Trag deine Skills ein und starte als TuThor",
-                        style = MaterialTheme.typography.labelMedium,
-                        textAlign = TextAlign.Center,
-                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Box(
                         modifier = Modifier
-                            .fillMaxWidth(0.8f)
-                    )
-                }
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Spacer(Modifier.height(30.dp))
-
-                    TuThorText(text = "Stundenlohn (€/Stunde)")
-                    TuThorTextField(
-                        value = profileViewModel.payPerHourInput ?: user.payPerHour.toString(),
-                        onValueChange = { profileViewModel.onPayPerHourChange(it) },
-                        placeholder = "Stundenlohn",
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Number
-                        )
-                    )
-
-                    TuThorText(text = "Allgemeine Skills")
-                    FlowRow(
-                        //mainAxisSpacing = 8.dp,
-                        //crossAxisSpacing = 8.dp
+                            .fillMaxWidth()
                     ) {
-                        user.commonSkills.forEach { skill ->
-                            InfoChip(
-                                text = skill.name,
-                                //onDelete = { profileViewModel.removeCommonSkill(skill) }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Zurück",
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clickable(onClick = {
+                                    profileViewModel.discardChanges()
+                                    navController.navigate("privateUser")
+                                })
+                        )
+
+                        Box (
+                            modifier = Modifier.align(Alignment.TopEnd)
+                        ){
+                            TuThorMenu(
+                                menuItems = listOf(
+                                    MenuItem("TuThor-Einträge löschen") {
+                                        showConfirm = true
+                                    })
                             )
                         }
-                        /*
-                        IconButton(onClick = { profileViewModel.addSkill("Neuer Skill") }) {
-                            Icon(Icons.Default.Add, contentDescription = "Skill hinzufügen")
-                        }*/
                     }
 
-                    TuThorText(text = "Fachspezifische Module")
-                    /*
-                    FilterItem (
-                        navController = navController,
-                        name = "Allgemeine Skills / Module",
-                        selectedIds = user.modules,
-                        selectionType = SelectionType.MODULE,
-                        idToLabel = selectionViewModel.modules.value.toIdLabelMap(),
-                        chipColor = MaterialTheme.colorScheme.tertiary
-                    )*/
-                }
+                    Spacer(Modifier.height(20.dp))
 
-                Spacer(modifier = Modifier.height(20.dp))
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        TuThorText(
+                            text = if(user.isTuThor()) "Angaben bearbeiten" else "Ready to teach?",
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center
+                        )
 
-                // Buttons
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    SmallButton(
-                        text = "Abbrechen",
-                        backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
-                        onClick = {}//onCancel,
-                        //modifier = Modifier.weight(1f)
-                    )
-                    Spacer(modifier = Modifier.width(16.dp))
-                    SmallButton(
-                        text = "Speichern",
-                        backgroundColor = MaterialTheme.colorScheme.primary,
-                        onClick = {
-                            profileViewModel.saveProfile()
-                            //onSave()
-                        },
-                        //modifier = Modifier.weight(1f)
-                    )
+                        //Spacer(modifier = Modifier.height(3.dp))
+
+                        TuThorText(
+                            text = if(user.isTuThor())
+                                "Ergänze oder passe deine TuThor-Infos an"
+                            else
+                                "Trag deine Skills ein und starte als TuThor",
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = TextAlign.Center,
+                            textColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .fillMaxWidth(0.9f)
+                        )
+                    }
+
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Spacer(Modifier.height(30.dp))
+
+                        TuThorText(text = "Stundenlohn")
+                        Row {
+                            TuThorTextField(
+                                value = profileViewModel.payPerHourInput ?: if(user.payPerHour != null) user.payPerHour.toString() else "",
+                                onValueChange = { profileViewModel.onPayPerHourChange(it) },
+                                placeholder = "Stundenlohn",
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Number
+                                ),
+                                trailingIcon = {
+                                    TuThorText(text = "€")
+                                }
+                            )
+                        }
+
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TuThorText(text = "Allgemeine Skills")
+                            IconButton(onClick = { navController.navigate("info_details/${SelectionType.SKILL}") }) {
+                                Icon(Icons.Default.Add, contentDescription = "Skills hinzufügen")
+                            }
+                        }
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 15.dp, start = 10.dp, end = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            user.commonSkills.forEach { skill ->
+                                InfoChip(
+                                    text = skill.name,
+                                    onClick = {profileViewModel.toggleSkill(skill)}
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TuThorText(text = "Fachspezifische Module")
+                            IconButton(onClick = { navController.navigate("info_details/${SelectionType.MODULE}") }) {
+                                Icon(Icons.Default.Add, contentDescription = "Module hinzufügen")
+                            }
+                        }
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 30.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            user.modules.forEach { module ->
+                                InfoChip(
+                                    text = module.name,
+                                    color = MaterialTheme.colorScheme.tertiary,
+                                    onClick = {profileViewModel.toggleModule(module)}
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    errorMessage?.let {
+                        TuThorText(modifier = Modifier.fillMaxWidth(), text = it, textColor = MaterialTheme.colorScheme.error,
+                            textAlign = TextAlign.Center )
+                        Spacer(Modifier.height(10.dp))
+                    }
+
+                    // Buttons
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        SmallButton(
+                            text = "Abbrechen",
+                            backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
+                            onClick = {
+                                profileViewModel.discardChanges()
+                                navController.navigate("privateUser")
+                            }
+                        )
+                        Spacer(modifier = Modifier.width(16.dp))
+                        SmallButton(
+                            text = "Speichern",
+                            backgroundColor = MaterialTheme.colorScheme.primary,
+                            onClick = {
+                                profileViewModel.saveProfile()
+                                navController.navigate("privateUser")
+                            }
+                        )
+                    }
                 }
-            }
 
         }
 
     }}
+
+
+    if (editingUser?.isTuThor() == true && showConfirm) {
+        TuthorAlertDialog(
+            onConfirm = {
+                profileViewModel.removeTuThor()
+                showConfirm = false
+            },
+            onDismiss = { showConfirm = false },
+            title = "TuThor-Einträge löschen",
+            text = "Bist du sicher, dass du alle Einträge löschen möchtest? Danach wirst du nicht mehr in der Suche angezeigt und erhältst keine Match-Anfragen mehr."
+        )
+    }
 }

@@ -58,9 +58,9 @@ val appModule = module {
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }
+    single { ProfileViewModel(get(), get(), get()) }
 
     viewModel { PublicProfileViewModel(get()) }
-    viewModel { ProfileViewModel(get(), get(), get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
 }

@@ -1,6 +1,7 @@
 package de.thm.mni.tuthor.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -12,10 +13,15 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun InfoChip(
     text: String,
-    color: Color = MaterialTheme.colorScheme.secondary
+    color: Color = MaterialTheme.colorScheme.secondary,
+    onClick: (() -> Unit)? = null,
 ) {
     Box(
         modifier = Modifier
+            .clickable(
+                enabled = onClick != null,
+                onClick = { onClick?.invoke() }
+            )
             .background(
                 color = color,
                 shape = MaterialTheme.shapes.extraLarge

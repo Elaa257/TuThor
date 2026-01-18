@@ -10,13 +10,12 @@ data class User(
     val fieldOfStudy: FieldOfStudy,
     val university: University,
     val payPerHour: Int?,
-    val commonSkills: List<Skill>,
-    val modules: List<Module>,
+    val commonSkills: List<Skill> = emptyList(),
+    val modules: List<Module> = emptyList(),
     val profileImageUrl: String? = null
 ) {
     fun isTuThor(): Boolean {
-        return true /*TODO remove*/
-        //return commonSkills.isNotEmpty() || modules.isNotEmpty() || (payPerHour != null)
+        return commonSkills.isNotEmpty() || modules.isNotEmpty()|| (payPerHour != null)
     }
 
     fun toDTO(): UserDTO {

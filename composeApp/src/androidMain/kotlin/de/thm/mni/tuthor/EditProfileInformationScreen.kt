@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +37,7 @@ import de.thm.mni.tuthor.components.TuThorDropdown
 import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
+import de.thm.mni.tuthor.components.TuthorAlertDialog
 import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
@@ -50,10 +50,12 @@ fun EditProfileInformationScreen(
     authViewModel: AuthViewModel = koinInject(),
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
-    val currentUser by profileViewModel.user.collectAsState()
+    val editingUser = profileViewModel.workingUser.collectAsState().value
 
-    LaunchedEffect(Unit) {
-        profileViewModel.startEditing()
+    LaunchedEffect(editingUser) {
+        if (editingUser == null) {
+            profileViewModel.startEditing()
+        }
     }
 
     val universities by profileViewModel.universities.collectAsState()
@@ -70,10 +72,10 @@ fun EditProfileInformationScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            if (currentUser == null) {
+            if (editingUser == null) {
                 CircularProgressIndicator()
             } else {
-                currentUser?.let { user ->
+                editingUser.let { user ->
 
                     Box(
                         modifier = Modifier
@@ -166,7 +168,7 @@ fun EditProfileInformationScreen(
 
                         errorMessage?.let {
                             TuThorText(modifier = Modifier.fillMaxWidth(), text = it, textColor = MaterialTheme.colorScheme.error,
-                            textAlign = TextAlign.Center )
+                                textAlign = TextAlign.Center )
                             Spacer(Modifier.height(10.dp))
                         }
 
@@ -201,29 +203,14 @@ fun EditProfileInformationScreen(
     }
 
     if (showDeleteDialog) {
-        AlertDialog(
-            containerColor = MaterialTheme.colorScheme.surface,
-            onDismissRequest = { showDeleteDialog = false },
-            title = { TuThorText(text = "Account löschen", style = MaterialTheme.typography.labelLarge) },
-            text = { TuThorText(text = "Bist du sicher, dass du deinen Account löschen willst? Diese Aktion kann nicht rückgängig gemacht werden.") },
-            confirmButton = {
-                SmallButton(
-                    text = "Löschen",
-                    backgroundColor = MaterialTheme.colorScheme.errorContainer,
-                    textColor = MaterialTheme.colorScheme.onErrorContainer,
-                    onClick = {
-                        authViewModel.deleteProfile(currentUser!!.id)
-                        showDeleteDialog = false
-                    }
-                )
+        TuthorAlertDialog(
+            onConfirm = {
+                authViewModel.deleteProfile(editingUser!!.id)
+                showDeleteDialog = false
             },
-            dismissButton = {
-                SmallButton(
-                    text = "Abbrechen",
-                    backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
-                    onClick = { showDeleteDialog = false }
-                )
-            }
+            onDismiss = { showDeleteDialog = false },
+            title = "Account löschen",
+            text = "Bist du sicher, dass du deinen Account löschen willst? Diese Aktion kann nicht rückgängig gemacht werden."
         )
     }
 

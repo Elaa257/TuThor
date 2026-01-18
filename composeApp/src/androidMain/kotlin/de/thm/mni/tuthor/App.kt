@@ -119,6 +119,16 @@ fun App() {
                 }
             }
 
+            composable("info_details/{type}") { backStackEntry ->
+                val type = SelectionType.valueOf(
+                    backStackEntry.arguments?.getString("type")!!
+                )
+                InfoDetailsScreen(
+                    navController = navController,
+                    type = type
+                )
+            }
+
             composable("editProfileInfo") {
                 PrivateScreen(authViewModel, navController, "editProfileInfo") {
                     EditProfileInformationScreen(navController)

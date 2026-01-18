@@ -11,5 +11,9 @@ enum class SelectionType(
     ),
     MODULE(
         title = "Module"
+    ),
+
+    SKILL(
+        title = "Allgemeine Skills"
     )
 }

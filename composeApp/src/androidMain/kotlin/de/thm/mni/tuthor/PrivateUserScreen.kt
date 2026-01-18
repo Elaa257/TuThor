@@ -29,8 +29,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.ProfileImage
+import de.thm.mni.tuthor.components.SkillCardColumn
+import de.thm.mni.tuthor.components.SkillCardFlowRow
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
@@ -50,6 +51,18 @@ fun PrivateUserScreen(
 ) {
     val currentUser by profileViewModel.user.collectAsState()
 
+    val hasCommon = currentUser?.commonSkills?.isNotEmpty()
+    val hasModules = currentUser?.modules?.isNotEmpty()
+
+    if (currentUser == null) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+    }
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -57,7 +70,12 @@ fun PrivateUserScreen(
     ) {
         if (currentUser == null) {
             item {
-                CircularProgressIndicator()
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
             }
         } else { currentUser?.let { user ->
         item {
@@ -145,116 +163,108 @@ fun PrivateUserScreen(
                             modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp, start = 10.dp, end = 10.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            TuThorOutlinedCard (
-                                contentPadding = PaddingValues(
-                                    start = 15.dp,
-                                    top = 9.dp,
-                                    end = 15.dp,
-                                    bottom = 9.dp
-                                )
-                            ) {
-                                Row (
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
+                            if(user.payPerHour != null) {
+                                TuThorOutlinedCard (
+                                    contentPadding = PaddingValues(
+                                        start = 15.dp,
+                                        top = 9.dp,
+                                        end = 15.dp,
+                                        bottom = 9.dp
+                                    )
                                 ) {
-                                    Row(
+                                    Row (
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        TuThorText(
-                                            text = "Stundenlohn",
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            textAlign = TextAlign.Center
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            TuThorText(
+                                                text = "Stundenlohn",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                textAlign = TextAlign.Center
+                                            )
+                                        }
+
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.discount),
+                                                contentDescription = "Pay per hour",
+                                                modifier = Modifier
+                                                    .size(20.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(5.dp))
+                                            TuThorText(
+                                                text = user.payPerHour.toString() + " €/h",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                textAlign = TextAlign.Center
+                                            )
+                                        }
                                     }
 
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(R.drawable.discount),
-                                            contentDescription = "Pay per hour",
-                                            modifier = Modifier
-                                                .size(20.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(5.dp))
-                                        TuThorText(
-                                            text = user.payPerHour.toString() + " €/h",
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            textAlign = TextAlign.Center
-                                        )
-                                    }
                                 }
 
+                                Spacer(modifier = Modifier.height(15.dp))
                             }
 
-                            Spacer(modifier = Modifier.height(15.dp))
-
-                            Row (
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                TuThorOutlinedCard (
-                                    modifier = Modifier.weight(1f),
-                                    contentPadding = PaddingValues(
-                                        start = 8.dp,
-                                        top = 10.dp,
-                                        end = 5.dp,
-                                        bottom = 20.dp
-                                    )
-                                ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = 4.dp)
+                            if (hasCommon == true || hasModules == true) {
+                                if (hasCommon == true && hasModules == true) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
-                                        TuThorText(
-                                            text = "Allgemein",
-                                            style = MaterialTheme.typography.bodyMedium
-                                        )
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Column(
-                                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                                            modifier = Modifier.fillMaxWidth()
-                                        ) {
-                                            user.commonSkills.forEach { skill ->
-                                                InfoChip(
-                                                    text = skill.name
-                                                )
+                                        SkillCardColumn(
+                                            modifier = Modifier.weight(1f),
+                                            title = "Allgemein",
+                                            items = user.commonSkills,
+                                            card = { modifier, content ->
+                                                TuThorOutlinedCard(modifier = modifier) {
+                                                    content()
+                                                }
                                             }
-                                        }
+                                        )
+
+                                        SkillCardColumn(
+                                            modifier = Modifier.weight(1f),
+                                            title = "Fachspezifisch",
+                                            items = user.modules,
+                                            color = MaterialTheme.colorScheme.tertiary,
+                                            card = { modifier, content ->
+                                                TuThorOutlinedCard(modifier = modifier) {
+                                                    content()
+                                                }
+                                            }
+                                        )
                                     }
-                                }
-
-                                TuThorOutlinedCard (
-                                    modifier = Modifier.weight(1f),
-                                    contentPadding = PaddingValues(
-                                        start = 8.dp,
-                                        top = 10.dp,
-                                        end = 5.dp,
-                                        bottom = 20.dp
-                                    )
-                                ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                    ) {
-                                        TuThorText(
-                                            text = "Fachspezifisch",
-                                            style = MaterialTheme.typography.bodyMedium
-                                        )
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Column(
-                                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                                            modifier = Modifier.fillMaxWidth()
-                                        ) {
-                                            user.modules.forEach { module ->
-                                                InfoChip(
-                                                    text = module.name,
-                                                    color = MaterialTheme.colorScheme.tertiary
-                                                )
+                                } else {
+                                    if (hasCommon == true) {
+                                        SkillCardFlowRow(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            title = "Allgemein",
+                                            items = user.commonSkills,
+                                            card = { modifier, content ->
+                                                TuThorOutlinedCard(modifier = modifier) {
+                                                    content()
+                                                }
                                             }
-                                        }
+                                        )
+                                    }
+                                    if (hasModules == true) {
+                                        SkillCardFlowRow(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            title = "Fachspezifisch",
+                                            items = user.modules,
+                                            color = MaterialTheme.colorScheme.tertiary,
+                                            card = { modifier, content ->
+                                                TuThorOutlinedCard(modifier = modifier) {
+                                                    content()
+                                                }
+                                            }
+
+                                        )
                                     }
                                 }
                             }
@@ -262,10 +272,12 @@ fun PrivateUserScreen(
                     }
                 } else {
                     Column (
-                        modifier = Modifier.fillMaxWidth().padding(top = 15.dp, bottom = 10.dp, start = 10.dp, end = 10.dp),
+                        modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 25.dp, start = 10.dp, end = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ){
-                        TuThorOutlinedCard {
+                        TuThorOutlinedCard (
+                            contentPadding = PaddingValues(12.dp)
+                        ) {
                             TuThorText(
                                 text = "Teile dein Wissen als TuThor oder TuThorin!",
                                 textAlign = TextAlign.Center,
@@ -273,7 +285,7 @@ fun PrivateUserScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(30.dp))
+                        Spacer(modifier = Modifier.height(25.dp))
 
                         TuThorButton(
                             text = "Profil erweitern",
@@ -281,10 +293,8 @@ fun PrivateUserScreen(
                             maxWidth = 0.9f,
                             height = 45.dp,
                             textStyle = MaterialTheme.typography.labelMedium,
-                            onClick = {navController.navigate("editProfile")}
+                            onClick = {navController.navigate("editTuthorInfo")}
                         )
-
-                        Spacer(modifier = Modifier.height(16.dp))
                     }
                 }
             }
