@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun TuThorOutlinedCard(
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(12.dp),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable BoxScope.() -> Unit
 ) {
     OutlinedCard(

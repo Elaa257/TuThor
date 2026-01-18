@@ -18,11 +18,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import de.thm.mni.tuthor.types.MenuItem
 
 @Composable
 fun TuThorMenu(
-    menuItems: List<String> = listOf(""),
-    onMenuItemClick: (String) -> Unit
+    menuItems: List<MenuItem> = listOf()
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -41,19 +41,19 @@ fun TuThorMenu(
             onDismissRequest = { expanded = false },
             shape = MaterialTheme.shapes.small,
         ) {
-            menuItems.forEachIndexed { index, label ->
+            menuItems.forEachIndexed { index, item ->
                 if (index > 0) {
                     HorizontalDivider()
                 }
                 DropdownMenuItem(
                     text = {
                         Text(
-                            label,
+                            item.label,
                             style = MaterialTheme.typography.bodyLarge
                     ) },
                     onClick = {
                         expanded = false
-                        onMenuItemClick(label)
+                        item.onClick()
                     }
                 )
             }

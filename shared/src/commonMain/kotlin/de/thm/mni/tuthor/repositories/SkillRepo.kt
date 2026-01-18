@@ -8,4 +8,12 @@ class SkillRepo (private val api: SkillApi) {
     suspend fun getAllSkills(): List<Skill> {
         return api.getSkills()
     }
+
+    suspend fun getSkillById(id: Int): Skill {
+        return api.getSkillById(id)
+    }
+
+    suspend fun getSkillsById(ids: List<Int>): List<Skill> {
+        return api.getSkillsById(ids)
+    }
 }

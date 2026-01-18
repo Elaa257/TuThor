@@ -4,9 +4,11 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.types.User
+import de.thm.mni.tuthor.util.UserMapper
 
 class UserPagingSource(
     private val api: UserApi,
+    private val userMapper: UserMapper,
     private val query: String?
 ) : PagingSource<Int, User>() {
 
@@ -14,11 +16,13 @@ class UserPagingSource(
         return try {
             val page = params.key ?: 0
 
-            val users = api.searchUsers(
+            val userDTOS = api.searchUsers(
                 query = query.takeIf { !it.isNullOrBlank() },
                 page = page,
                 size = params.loadSize
             )
+
+            val users = userMapper.mapList(userDTOS)
 
             LoadResult.Page(
                 data = users,

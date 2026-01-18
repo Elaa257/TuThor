@@ -11,7 +11,21 @@ class FakeFieldOfStudyApi : FieldOfStudyApi {
         FieldOfStudy(id = 4, name = "Bachelor Digital Media Systems")
     )
 
-    override suspend fun getFieldsOfStudy(): List<FieldOfStudy> {
+    override suspend fun getAllFieldsOfStudy(): List<FieldOfStudy> {
         return allFieldsofStudy
+    }
+
+    override suspend fun getFieldOfStudyById(id: Int): FieldOfStudy {
+        return allFieldsofStudy.find { it.id == id }
+            ?: error("Field of study with id=$id not found")
+    }
+
+    override suspend fun getFieldsOfStudyById(ids: List<Int>): List<FieldOfStudy> {
+        val fieldsOfStudy = allFieldsofStudy.filter { it.id in ids }
+        if (fieldsOfStudy.size != ids.size) {
+            val missingIds = ids - fieldsOfStudy.map { it.id }
+            error("Fields of study with ids $missingIds not found")
+        }
+        return fieldsOfStudy
     }
 }

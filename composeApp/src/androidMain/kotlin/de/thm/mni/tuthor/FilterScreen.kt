@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,7 +31,7 @@ import de.thm.mni.tuthor.components.HourlyRateSlider
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
-import de.thm.mni.tuthor.types.FilterType
+import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import org.koin.compose.koinInject
 
@@ -40,14 +41,13 @@ fun FilterScreen (
     navController: NavController,
     viewModel: FilterViewModel = koinInject()
 ) {
+    val filter = viewModel.workingFilter.collectAsState().value
 
-    LaunchedEffect(Unit) {
-        if (viewModel.workingFilter.value == null) {
+    LaunchedEffect(filter) {
+        if (filter == null) {
             viewModel.startEditing()
         }
     }
-
-    val filter = viewModel.workingFilter.value ?: return
 
     var shouldDiscardWorkingFilter by remember { mutableStateOf(false) }
 
@@ -88,6 +88,9 @@ fun FilterScreen (
             },
             subScreen = true
         )
+        if (filter == null) {
+            return
+        }
         LazyColumn(
             modifier = Modifier.weight(1f).padding(horizontal = 20.dp)
         ) {
@@ -96,7 +99,7 @@ fun FilterScreen (
                     navController = navController,
                     name = "Hochschule",
                     selectedOptions = filter.universities,
-                    filterType = FilterType.UNIVERSITY
+                    filterType = SelectionType.UNIVERSITY
                 )
             }
             item {
@@ -110,7 +113,7 @@ fun FilterScreen (
                     navController = navController,
                     name = "Studiengang",
                     selectedOptions = filter.fieldsOfStudy,
-                    filterType = FilterType.FIELDOFSTUDY
+                    filterType = SelectionType.FIELDOFSTUDY
                 )
             }
             item {
@@ -120,11 +123,12 @@ fun FilterScreen (
                 )
             }
             item {
+                /*TODO: only gets modules*/
                 FilterItem (
                     navController = navController,
                     name = "Allgemeine Skills / Module",
                     selectedOptions = filter.modules,
-                    filterType = FilterType.MODULE,
+                    filterType = SelectionType.MODULE,
                     chipColor = MaterialTheme.colorScheme.tertiary
                 )
             }

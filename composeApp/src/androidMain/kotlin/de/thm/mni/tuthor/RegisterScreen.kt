@@ -1,8 +1,5 @@
 package de.thm.mni.tuthor
 
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.rememberAsyncImagePainter
+import de.thm.mni.tuthor.components.ImageUploader
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorDropdown
@@ -60,8 +59,8 @@ fun RegisterScreenMultiStep(
 ) {
     var step by remember { mutableStateOf(1) }
 
-    val universities by viewModel.universities
-    val fieldsOfStudy by viewModel.fieldsOfStudy
+    val universities by viewModel.universities.collectAsState()
+    val fieldsOfStudy by viewModel.fieldsOfStudy.collectAsState()
 
     // Personal information
     val firstName = viewModel.firstName
@@ -82,12 +81,6 @@ fun RegisterScreenMultiStep(
 
     // Profile image
     val profileImageUri = viewModel.profileImageUri
-
-    val imagePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri: Uri? ->
-        viewModel.onProfileImageSelected(uri)
-    }
 
     LazyColumn(
         modifier = Modifier
@@ -368,13 +361,12 @@ fun RegisterScreenMultiStep(
                         }
                     }
 
-                    Spacer(Modifier.height(20.dp))
-
-                    SmallButton("Profilbild hochladen", onClick = {
-                        imagePickerLauncher.launch("image/*")
-                    })
-
-                    Spacer(Modifier.height(30.dp))
+                    ImageUploader(
+                        onSelected = {
+                                uri ->
+                            viewModel.onProfileImageSelected(uri)
+                        }
+                    )
 
                     errorMessage?.let {
                         Text(it, color = MaterialTheme.colorScheme.error)

@@ -8,4 +8,12 @@ class UniversityRepository(private val api: UniversityApi) {
     suspend fun getAllUniversities(): List<University> {
         return api.getUniversities()
     }
+
+    suspend fun getUniversityById(id: Int): University {
+        return api.getUniversityById(id)
+    }
+
+    suspend fun getUniversitiesById(ids: List<Int>): List<University> {
+        return api.getUniversitiesById(ids)
+    }
 }

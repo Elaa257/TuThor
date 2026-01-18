@@ -1,14 +1,36 @@
 package de.thm.mni.tuthor.types
 
+import de.thm.mni.tuthor.dto.UserDTO
+
 data class User(
     val id : Int,
-    val name: String = "Max Mustermann",
-    val fieldOfStudy: String = "Master Informatik",
-    val university: String = "Technische Hochschule Mittelhessen",
-    val isTuThor: Boolean = true /*TODO: check whether user has modules etc.*/,
-    val stars: Float = 4.0f,
-    val numberOfReviews: Int = 15,
-    val payPerHour: Int = 20,
-    val commonSkills: List<String> = listOf("Mathematik", "LaTex"),
-    val modules: List<String> = listOf("LA", "Datenbanken")
-)
+    val name: String,
+    val email: String,
+    val password: String,
+    val fieldOfStudy: FieldOfStudy,
+    val university: University,
+    val payPerHour: Int?,
+    val commonSkills: List<Skill> = emptyList(),
+    val modules: List<Module> = emptyList(),
+    val profileImageUrl: String? = null
+) {
+    fun isTuThor(): Boolean {
+        return commonSkills.isNotEmpty() || modules.isNotEmpty()|| (payPerHour != null)
+    }
+
+    fun toDTO(): UserDTO {
+        return UserDTO(
+            id = id,
+            name = name,
+            email = email,
+            password = password,
+            universityId = university.id,
+            fieldOfStudyId = fieldOfStudy.id,
+            moduleIds = modules.map { it.id },
+            skillIds = commonSkills.map { it.id },
+            payPerHour = payPerHour ?: 0,
+            profileImageUrl = profileImageUrl
+        )
+    }
+
+}

@@ -12,7 +12,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import de.thm.mni.tuthor.components.BottomNavBar
-import de.thm.mni.tuthor.types.FilterType
+import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
@@ -90,7 +90,7 @@ fun App() {
             }
 
             composable("filter_details/{type}") { backStackEntry ->
-                val type = FilterType.valueOf(
+                val type = SelectionType.valueOf(
                     backStackEntry.arguments?.getString("type")!!
                 )
                 FilterDetailsScreen(
@@ -113,6 +113,28 @@ fun App() {
                 }
             }
 
+            composable("editTuthorInfo") {
+                PrivateScreen(authViewModel, navController, "editTuthorInfo") {
+                    EditTuThorInfoScreen(navController)
+                }
+            }
+
+            composable("info_details/{type}") { backStackEntry ->
+                val type = SelectionType.valueOf(
+                    backStackEntry.arguments?.getString("type")!!
+                )
+                InfoDetailsScreen(
+                    navController = navController,
+                    type = type
+                )
+            }
+
+            composable("editProfileInfo") {
+                PrivateScreen(authViewModel, navController, "editProfileInfo") {
+                    EditProfileInformationScreen(navController)
+                }
+            }
+
             composable(
                 route = "user/{id}",
                 arguments = listOf(navArgument("id") { type = NavType.IntType })
@@ -120,7 +142,11 @@ fun App() {
                 val id = entry.arguments!!.getInt("id")
 
                 PrivateScreen(authViewModel, navController, "user/${id}") {
-                    PublicUserScreen(navController)
+                    PublicUserScreen(
+                        navController = navController,
+                        userId = id,
+                        profileViewModel = koinViewModel()
+                    )
                 }
             }
 
