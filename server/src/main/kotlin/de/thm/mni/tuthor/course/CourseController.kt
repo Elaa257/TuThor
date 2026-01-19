@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.course
 
-import de.thm.mni.tuthor.templates.*
+import de.thm.mni.tuthor.helpers.*
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond

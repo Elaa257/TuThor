@@ -1,7 +1,11 @@
 package de.thm.mni.tuthor.rating
 
-import de.thm.mni.tuthor.templates.*
+import de.thm.mni.tuthor.auth.Role
+import de.thm.mni.tuthor.auth.getAuthenticatedUser
+import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
+import de.thm.mni.tuthor.helpers.*
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.auth.authenticate
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.*
@@ -30,11 +34,14 @@ class RatingController(val route: Route) {
              * @response 400 The request was invalid
              * @tag Rating
              */
-            post {
-                val requestDTO = call.receive<RatingCreateDTO>()
-                val createdDTO = service.create(requestDTO)
+            authenticate {
+                post {
+                    val requestDTO = call.receive<RatingCreateDTO>()
+                    requireSameIdOrAdmin(listOf(requestDTO.raterId))
+                    val createdDTO = service.create(requestDTO)
 
-                call.respond(HttpStatusCode.Created, createdDTO)
+                    call.respond(HttpStatusCode.Created, createdDTO)
+                }
             }
         }
     }
@@ -47,13 +54,18 @@ class RatingController(val route: Route) {
              * @response 200 [RatingResponseDTO] A list of all ratings
              * @tag Rating
              */
-            get {
-                val name = call.request.queryParameters["name"]
-                val universities =
-                    service.getAll()
+            authenticate {
+                get {
+                    val user = getAuthenticatedUser()
+                    val ratings = if (user.role == Role.ADMIN) {
+                        service.getAll()
+                    } else{
+                        service.getAll().filter{it.raterId == user.id}
+                    }
 
 
-                call.respond(HttpStatusCode.OK, universities)
+                    call.respond(HttpStatusCode.OK, ratings)
+                }
             }
         }
     }
@@ -88,13 +100,16 @@ class RatingController(val route: Route) {
              * @response 400 The update request was empty or invalid
              * @tag Rating
              */
+            authenticate {
             patch {
                 val request = call.receive<RatingUpdateDTO>()
-                val updatedDTO = service.update(request)
+                val user = getAuthenticatedUser()
+                val updatedDTO = service.update(request,user)
 
                 call.respond(HttpStatusCode.OK, updatedDTO)
             }
         }
+    }
     }
 
 

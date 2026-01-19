@@ -1,13 +1,10 @@
 package de.thm.mni.tuthor.rating
 
-import de.thm.mni.tuthor.templates.IdNotFoundException
-import de.thm.mni.tuthor.templates.Repository
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.Users
-import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
-import org.jetbrains.exposed.v1.core.like
-import org.jetbrains.exposed.v1.core.lowerCase
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
@@ -23,7 +20,9 @@ class RatingRepo : Repository<Rating>{
              rating = dto.rating} }
 
     }
-
+    fun getAllByRaterId(raterId : Int) : List<Rating> {
+        return Rating.all().filter{it.rater.id.value == raterId}
+    }
 
      fun update(dto: RatingUpdateDTO): Rating {
 

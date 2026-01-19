@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.fieldOfStudy
-import de.thm.mni.tuthor.templates.IdNotFoundException
-import de.thm.mni.tuthor.templates.Repository
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.helpers.Repository
 import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.like
 import org.jetbrains.exposed.v1.core.lowerCase

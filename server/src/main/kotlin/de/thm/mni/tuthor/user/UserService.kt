@@ -12,7 +12,7 @@ class UserService(
         return userRepo.getById(id).toResponseDTO()
     }
     fun create(dto: UserCreateDTO): UserResponseDTO {
-        return userRepo.create(dto).toResponseDTO()
+        return userRepo.create(dto.hashPassword()).toResponseDTO()
     }
 
     fun findByName(name: String): List<UserResponseDTO> {

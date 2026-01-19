@@ -1,14 +1,21 @@
 package de.thm.mni.tuthor.sessions
 
+import de.thm.mni.tuthor.auth.AuthenticatedUser
+import de.thm.mni.tuthor.auth.Role
+import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class SessionService(
     private val sessionRepo: SessionRepo = SessionRepo()
 ) {
 
-    fun getById(id: Int): SessionResponseDTO {
-        return transaction {
-            sessionRepo.getById(id).toResponseDTO()
+    fun getById(id: Int, user: AuthenticatedUser): SessionResponseDTO {
+         return transaction {
+            val session = sessionRepo.getById(id).toResponseDTO()
+             if(session.providerId != user.id && session.userId != user.id && user.role != Role.ADMIN){
+                 throw NotAuthorizedException()
+             }
+             return@transaction session
         }
     }
 
@@ -30,8 +37,9 @@ class SessionService(
         }
     }
 
-    fun delete(id: Int): Boolean {
+    fun delete(id: Int, user : AuthenticatedUser): Boolean {
         return transaction {
+
             sessionRepo.delete(id)
         }
     }

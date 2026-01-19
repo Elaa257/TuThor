@@ -46,6 +46,9 @@ dependencies {
     implementation("io.swagger.codegen.v3:swagger-codegen-generators:1.0.36")
     implementation("io.ktor:ktor-server-host-common:3.3.1")
     implementation("io.ktor:ktor-server-status-pages:3.3.1")
+    implementation("org.mindrot:jbcrypt:0.4")
+
+
 
 
     testImplementation(libs.ktor.serverTestHost)
@@ -55,7 +58,8 @@ dependencies {
     implementation(libs.exposed.dao)
     implementation(libs.exposed.kotlin.datetime)
     implementation(libs.postgresql)
-
+    implementation(libs.ktor.server.auth)
+    implementation(libs.ktor.server.auth.jwt)
 
 
 
