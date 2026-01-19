@@ -1,7 +1,10 @@
 package de.thm.mni.tuthor.university
 
-import de.thm.mni.tuthor.templates.*
+import de.thm.mni.tuthor.auth.Role
+import de.thm.mni.tuthor.auth.requireRole
+import de.thm.mni.tuthor.helpers.*
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.auth.authenticate
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.*
@@ -30,11 +33,14 @@ class UniversityController(val route: Route) {
              * @response 400 The request was invalid
              * @tag University
              */
-            post {
-                val requestDTO = call.receive<UniversityCreateDTO>()
-                val createdDTO = service.create(requestDTO)
+            authenticate {
+                post {
+                    requireRole(Role.ADMIN)
+                    val requestDTO = call.receive<UniversityCreateDTO>()
+                    val createdDTO = service.create(requestDTO)
 
-                call.respond(HttpStatusCode.Created, createdDTO)
+                    call.respond(HttpStatusCode.Created, createdDTO)
+                }
             }
         }
     }
@@ -91,11 +97,14 @@ class UniversityController(val route: Route) {
              * @response 400 The update request was empty or invalid
              * @tag University
              */
-            patch {
-                val request = call.receive<UniversityUpdateDTO>()
-                val updatedDTO = service.update(request)
+            authenticate {
+                patch {
+                    requireRole(Role.ADMIN)
+                    val request = call.receive<UniversityUpdateDTO>()
+                    val updatedDTO = service.update(request)
 
-                call.respond(HttpStatusCode.OK, updatedDTO)
+                    call.respond(HttpStatusCode.OK, updatedDTO)
+                }
             }
         }
     }
@@ -110,11 +119,14 @@ class UniversityController(val route: Route) {
              * @response 200 The university was deleted
              * @tag University
              */
-            delete("/{id}") {
-                call.deleteById(
-                    entityName = entityName,
-                    delete = service::delete
-                )
+            authenticate {
+                delete("/{id}") {
+                    requireRole(Role.ADMIN)
+                    call.deleteById(
+                        entityName = entityName,
+                        delete = service::delete
+                    )
+                }
             }
         }
     }

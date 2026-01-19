@@ -1,6 +1,9 @@
 package de.thm.mni.tuthor
 
 
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
+import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
@@ -12,8 +15,10 @@ import de.thm.mni.tuthor.sessions.SessionController
 import de.thm.mni.tuthor.sessions.Sessions
 import de.thm.mni.tuthor.skills.SkillController
 import de.thm.mni.tuthor.skills.Skills
-import de.thm.mni.tuthor.templates.HttpException
-import de.thm.mni.tuthor.templates.PathNotFoundException
+import de.thm.mni.tuthor.helpers.HttpException
+import de.thm.mni.tuthor.helpers.KeyLoader.Companion.loadPrivateKey
+import de.thm.mni.tuthor.helpers.KeyLoader.Companion.loadPublicKey
+import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.university.Universities
 import de.thm.mni.tuthor.university.UniversityController
 import de.thm.mni.tuthor.user.UserController
@@ -37,6 +42,10 @@ import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+
+import io.ktor.server.auth.*
+import io.ktor.server.auth.jwt.*
+
 
 
 fun main() {
@@ -67,8 +76,17 @@ transaction {
 
 
 fun Application.module() {
+    val publicKey = loadPublicKey("server/src/main/resources/public.pem")
+    val privateKey = loadPrivateKey("server/src/main/resources/private.pem")
+
+    val jwtIssuer = "de.thm.mni.tuthor"
+    val jwtAudience = "tuthor-users"
+
     install(StatusPages) {
 
+        status(HttpStatusCode.OK) { _, _ ->
+            // ignore normal 200 responses
+        }
         exception<ExposedSQLException> { call, ex ->
             // Unwrap the root cause
             val root = generateSequence(ex as Throwable) { it.cause }.lastOrNull() ?: ex
@@ -105,10 +123,31 @@ fun Application.module() {
 
         clearIgnoredTypes()
     }
+
+
     install(CORS) {
         anyHost()
         allowHeader(HttpHeaders.ContentType)
     }
+    install(Authentication) {
+        jwt {
+            realm = "tuthor-app"
+            verifier(
+                JWT.require(Algorithm.RSA256(publicKey, null))
+                    .withIssuer(jwtIssuer)
+                    .withAudience(jwtAudience)
+                    .build()
+            )
+            validate { credential ->
+                if (credential.payload.audience.contains(jwtAudience)) {
+                    JWTPrincipal(credential.payload)
+                } else null
+            }
+        }
+    }
+
+
+
     routing {
         swaggerUI(path = "swagger", swaggerFile = "server/build/openapi/open-api.json")
         val universityController = UniversityController(this)
@@ -125,7 +164,8 @@ fun Application.module() {
         ratingController.routes()
         val sessionController = SessionController(this)
         sessionController.routes()
-
+        val loginController = LoginController(this,privateKey)
+        loginController.login()
 
 
 

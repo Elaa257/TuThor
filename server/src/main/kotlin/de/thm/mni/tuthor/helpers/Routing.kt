@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.templates
+package de.thm.mni.tuthor.helpers
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall

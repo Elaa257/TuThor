@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.User
-import de.thm.mni.tuthor.templates.IdNotFoundException
-import de.thm.mni.tuthor.templates.Repository
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserCreateDTO
 import de.thm.mni.tuthor.user.UserUpdateDTO
@@ -18,6 +18,8 @@ class UserRepo : Repository<User>{
         return transaction { User.new {
             name = dto.name
             university = dto.university
+            email = dto.email
+            passwordHash = dto.password
         } }
 
     }

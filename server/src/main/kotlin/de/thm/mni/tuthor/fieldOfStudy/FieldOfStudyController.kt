@@ -1,7 +1,10 @@
 package de.thm.mni.tuthor.fieldOfStudy
 
-import de.thm.mni.tuthor.templates.*
+import de.thm.mni.tuthor.auth.Role
+import de.thm.mni.tuthor.helpers.*
+import de.thm.mni.tuthor.auth.requireRole
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.auth.authenticate
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.*
@@ -23,18 +26,23 @@ class FieldOfStudyController(val route: Route) {
 
     fun create() {
         route.route(path) {
-            /**
-             * Create a new field of study
-             * @body application/json [FieldOfStudyCreateDTO] The field of study data
-             * @response 201 [FieldOfStudyResponseDTO] FieldOfStudy created
-             * @response 400 The request was invalid
-             * @tag FieldOfStudy
-             */
-            post {
-                val requestDTO = call.receive<FieldOfStudyCreateDTO>()
-                val createdDTO = service.create(requestDTO)
+            authenticate {
 
-                call.respond(HttpStatusCode.Created, createdDTO)
+                /**
+                 * Create a new field of study
+                 * @body application/json [FieldOfStudyCreateDTO] The field of study data
+                 * @response 201 [FieldOfStudyResponseDTO] FieldOfStudy created
+                 * @response 400 The request was invalid
+                 * @tag FieldOfStudy
+                 */
+                post {
+                    requireRole(Role.ADMIN)
+
+                    val requestDTO = call.receive<FieldOfStudyCreateDTO>()
+                    val createdDTO = service.create(requestDTO)
+
+                    call.respond(HttpStatusCode.Created, createdDTO)
+                }
             }
         }
     }
@@ -84,18 +92,23 @@ class FieldOfStudyController(val route: Route) {
 
     fun update() {
         route.route(path) {
-            /**
-             * Update an existing field of study
-             * @body application/json [FieldOfStudyUpdateDTO] The update data
-             * @response 200 [FieldOfStudyResponseDTO] FieldOfStudy updated
-             * @response 400 The update request was empty or invalid
-             * @tag FieldOfStudy
-             */
-            patch {
-                val request = call.receive<FieldOfStudyUpdateDTO>()
-                val updatedDTO = service.update(request)
+            authenticate {
+                /**
+                 * Update an existing field of study
+                 * @body application/json [FieldOfStudyUpdateDTO] The update data
+                 * @response 200 [FieldOfStudyResponseDTO] FieldOfStudy updated
+                 * @response 400 The update request was empty or invalid
+                 * @tag FieldOfStudy
+                 */
 
-                call.respond(HttpStatusCode.OK, updatedDTO)
+                patch {
+                    requireRole(Role.ADMIN)
+
+                    val request = call.receive<FieldOfStudyUpdateDTO>()
+                    val updatedDTO = service.update(request)
+
+                    call.respond(HttpStatusCode.OK, updatedDTO)
+                }
             }
         }
     }
@@ -111,6 +124,7 @@ class FieldOfStudyController(val route: Route) {
              * @tag FieldOfStudy
              */
             delete("/{id}") {
+                requireRole(Role.ADMIN)
                 call.deleteById(
                     entityName = entityName,
                     delete = service::delete

@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.sessions
 
-import de.thm.mni.tuthor.templates.IdNotFoundException
-import de.thm.mni.tuthor.templates.Repository
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.user.User
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime

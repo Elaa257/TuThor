@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.templates
+package de.thm.mni.tuthor.helpers
 
 
 import org.jetbrains.exposed.v1.core.SortOrder

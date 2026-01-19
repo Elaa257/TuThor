@@ -1,7 +1,11 @@
 package de.thm.mni.tuthor.user
 
-import de.thm.mni.tuthor.templates.*
+import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
+import de.thm.mni.tuthor.helpers.*
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.auth.authenticate
+import io.ktor.server.auth.principal
+import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.*
@@ -90,15 +94,19 @@ class UserController(val route: Route) {
              * @response 400 The update request was empty or invalid
              * @tag User
              */
-            patch {
-                val request = call.receive<UserUpdateDTO>()
-                val updatedDTO = service.update(request)
-                    ?: return@patch call.respond(
-                        HttpStatusCode.BadRequest,
-                        "Update request was empty"
-                    )
+            authenticate {
+                patch {
 
-                call.respond(HttpStatusCode.OK, updatedDTO)
+                    val request = call.receive<UserUpdateDTO>()
+                    requireSameIdOrAdmin(listOf(request.id))
+                    val updatedDTO = service.update(request)
+                        ?: return@patch call.respond(
+                            HttpStatusCode.BadRequest,
+                            "Update request was empty"
+                        )
+
+                    call.respond(HttpStatusCode.OK, updatedDTO)
+                }
             }
         }
     }
@@ -113,11 +121,18 @@ class UserController(val route: Route) {
              * @response 200 The user was deleted
              * @tag User
              */
-            delete("/{id}") {
-                call.deleteById(
-                    entityName = entityName,
-                    delete = service::delete
-                )
+            authenticate {
+                delete("/{id}") {
+                    val id = call.parameters["id"]?.toInt()
+                        ?: throw BadRequestException("Bad Request: Id missing")
+
+                    requireSameIdOrAdmin(listOf(id))
+                    if (service.delete(id)) {
+                        call.respond(HttpStatusCode.OK, "User $id deleted successfully")
+                    }
+
+
+                }
             }
         }
     }
