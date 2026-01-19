@@ -32,5 +32,5 @@ data class User(
             profileImageUrl = profileImageUrl
         )
     }
-
+/*TODO: modules aus user raus?*/
 }

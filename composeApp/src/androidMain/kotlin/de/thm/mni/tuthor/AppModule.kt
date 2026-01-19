@@ -3,6 +3,7 @@ package de.thm.mni.tuthor
 import de.thm.mni.tuthor.api.FieldOfStudyApi
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
 import de.thm.mni.tuthor.api.ModuleApi
+import de.thm.mni.tuthor.api.SessionApi
 import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.api.SkillApi
 import de.thm.mni.tuthor.repositories.SkillRepo
@@ -10,13 +11,16 @@ import de.thm.mni.tuthor.api.UniversityApi
 import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
+import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.testData.FakeFieldOfStudyApi
 import de.thm.mni.tuthor.testData.FakeModuleApi
+import de.thm.mni.tuthor.testData.FakeSessionApi
 import de.thm.mni.tuthor.testData.FakeSkillApi
 import de.thm.mni.tuthor.testData.FakeUniApi
 import de.thm.mni.tuthor.testData.FakeUserApi
 import de.thm.mni.tuthor.util.UserMapper
 import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.LoginViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
@@ -35,6 +39,7 @@ val appModule = module {
     single<FieldOfStudyApi> { FakeFieldOfStudyApi() }
     single<ModuleApi> { FakeModuleApi() }
     single<SkillApi> { FakeSkillApi() }
+    single<SessionApi> { FakeSessionApi() }
 
     // Repositories
     single { UserRepositoryImpl(get(), get()) }
@@ -42,6 +47,7 @@ val appModule = module {
     single { FieldOfStudyRepo(get()) }
     single { ModuleRepo(get()) }
     single { SkillRepo(get()) }
+    single { SessionRepository(get()) }
 
     // Mapper
     single {
@@ -59,6 +65,10 @@ val appModule = module {
     single { SearchViewModel(get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }
     single { ProfileViewModel(get(), get(), get()) }
+    single { CalendarViewModel(
+        get(),
+        sessionRepository = get()
+    ) }
 
     viewModel { PublicProfileViewModel(get()) }
     viewModel { LoginViewModel() }

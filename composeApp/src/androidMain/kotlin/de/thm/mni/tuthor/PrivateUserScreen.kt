@@ -32,6 +32,7 @@ import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow
+import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
@@ -297,6 +298,21 @@ fun PrivateUserScreen(
                         )
                     }
                 }
+            }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                SmallButton (
+                    text = "Deine verfügbaren Termine",
+                    backgroundColor = MaterialTheme.colorScheme.primary,
+                    shape = MaterialTheme.shapes.large,
+                    style = MaterialTheme.typography.bodySmall,
+                    textColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                    onClick = {navController.navigate("sessions")}
+                )
             }
         }
     }
