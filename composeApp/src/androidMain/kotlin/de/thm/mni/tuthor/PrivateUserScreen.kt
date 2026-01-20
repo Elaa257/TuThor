@@ -137,13 +137,19 @@ fun PrivateUserScreen(
                             verticalArrangement = Arrangement.Center
                         ) {
                             SmallButton (
-                                text = "Deine verfügbaren Termine",
+                                text = "Deine Termine",
                                 backgroundColor = MaterialTheme.colorScheme.primary,
                                 textColor = MaterialTheme.colorScheme.onPrimary,
                                 shape = MaterialTheme.shapes.large,
                                 style = MaterialTheme.typography.bodySmall,
                                 padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                onClick = {navController.navigate("sessions")}
+                                onClick = {navController.navigate("sessions")},
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.calendar_month),
+                                        contentDescription = "Deine Termine"
+                                    )
+                                }
                             )
                         }
                     }
@@ -219,7 +225,7 @@ fun PrivateUserScreen(
                                             )
                                             Spacer(modifier = Modifier.width(5.dp))
                                             TuThorText(
-                                                text = user.payPerHour.toString() + " €/h",
+                                                text = user.payPerHour.toString() + " €",
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 textAlign = TextAlign.Center
                                             )

@@ -9,4 +9,8 @@ interface SessionApi {
 
     suspend fun createSession(session: CreateSessionDTO): Session
 
+    suspend fun deleteSession(sessionId: Int)
+
+    suspend fun deleteSessionsForDate(date: String)
+
 }

@@ -4,8 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,6 +28,7 @@ fun SmallButton(
     style: TextStyle = MaterialTheme.typography.labelSmall,
     padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 11.dp),
     onClick: () -> Unit,
+    icon: @Composable (() -> Unit)? = null,
     enabled: Boolean = true, /*TODO: add enabled/disabled look*/
 ) {
     Box(
@@ -33,12 +37,20 @@ fun SmallButton(
             .background(backgroundColor, shape)
             .padding(padding)
             .clickable { onClick() },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = text,
-            color = textColor,
-            style = style
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = text,
+                color = textColor,
+                style = style,
+            )
+            if (icon != null) {
+                Spacer(modifier = Modifier.width(6.dp))
+                icon()
+            }
+        }
     }
 }

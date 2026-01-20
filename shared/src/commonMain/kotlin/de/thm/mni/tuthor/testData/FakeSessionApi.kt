@@ -68,4 +68,27 @@ class FakeSessionApi: SessionApi {
 
         return createdSession
     }
+
+    override suspend fun deleteSession(sessionId: Int) {
+        delay(300)
+
+        val emptyKeys = mutableListOf<String>()
+
+        sessionsForTestUser.forEach { (date, sessions) ->
+            sessions.removeAll { it.id == sessionId }
+            if (sessions.isEmpty()) {
+                emptyKeys.add(date)
+            }
+        }
+
+        emptyKeys.forEach { date ->
+            sessionsForTestUser.remove(date)
+        }
+    }
+
+    override suspend fun deleteSessionsForDate(date: String) {
+        delay(300)
+        sessionsForTestUser.remove(date)?.clear()
+    }
+
 }

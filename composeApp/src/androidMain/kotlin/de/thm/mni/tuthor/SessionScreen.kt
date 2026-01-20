@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -43,6 +44,7 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
+/*TODO: only delete if not booked*/
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionScreen(
@@ -63,7 +65,7 @@ fun SessionScreen(
     Column(modifier = Modifier.fillMaxSize()) {
 
         TuThorTopBar(
-            text = "Deine verfügbaren Termine",
+            text = "Deine Termine",
             icon = {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -81,6 +83,22 @@ fun SessionScreen(
                 .weight(1f)
                 .padding(16.dp)
         ) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 5.dp, bottom = 5.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    SmallButton(
+                        text = "Neuen Termin hinzufügen",
+                        backgroundColor = MaterialTheme.colorScheme.primary,
+                        onClick = {
+                            calendarViewModel.startAddingSession()
+                            showDatePicker = true
+                        }
+                    )
+                }
+            }
+
             sessionsByDate.toSortedMap().forEach { (date, sessions) ->
                 val localDate = LocalDate.parse(date)
 
@@ -94,7 +112,6 @@ fun SessionScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                /*TODO: get weekday*/
                                 TuThorText(
                                     text = "${localDate.dayOfWeek.getDisplayName(
                                         TextStyle.FULL, Locale.GERMAN)}, ${formatDateForDisplay(date)}",
@@ -104,7 +121,7 @@ fun SessionScreen(
 
                                 IconButton(
                                     onClick = {
-                                        // TODO: deleteSession(session) (all sessions grouped by date)
+                                        calendarViewModel.deleteAllSessionsForDate(date)
                                     }
                                 ) {
                                     Icon(
@@ -118,7 +135,7 @@ fun SessionScreen(
 
                             sessions.forEach { session ->
                                 Row(
-                                    modifier = Modifier.fillMaxWidth().padding(10.dp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -133,11 +150,11 @@ fun SessionScreen(
 
                                     IconButton(
                                         onClick = {
-                                            // TODO: deleteSession(session)
+                                            calendarViewModel.deleteTimeSlot(session.id)
                                         }
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Delete,
+                                            imageVector = Icons.Default.Close,
                                             contentDescription = "Zeitslot löschen"
                                         )
                                     }
@@ -211,20 +228,6 @@ fun SessionScreen(
                     showEndTimePicker = false
                 },
                 title = "Ende"
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            SmallButton(
-                text = "Neuen Termin hinzufügen",
-                backgroundColor = MaterialTheme.colorScheme.primary,
-                onClick = {
-                    calendarViewModel.startAddingSession()
-                    showDatePicker = true
-                }
             )
         }
     }
