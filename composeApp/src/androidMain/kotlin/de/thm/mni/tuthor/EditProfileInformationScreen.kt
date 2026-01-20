@@ -210,8 +210,10 @@ fun EditProfileInformationScreen(
             },
             onDismiss = { showDeleteDialog = false },
             title = "Account löschen",
-            text = "Bist du sicher, dass du deinen Account löschen willst? Diese Aktion kann nicht rückgängig gemacht werden."
-        )
+            text = {
+                TuThorText(text = "Bist du sicher, dass du deinen Account löschen willst? Diese Aktion kann nicht rückgängig gemacht werden."
+                )
+            })
     }
 
 }

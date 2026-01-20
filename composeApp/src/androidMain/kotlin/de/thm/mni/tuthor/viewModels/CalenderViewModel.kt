@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor.viewModels
 
+import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.dto.CreateSessionDTO
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.types.SessionsByDate
@@ -7,6 +9,7 @@ import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class CalendarViewModel(
     private val userRepository: UserRepositoryImpl,
@@ -18,6 +21,16 @@ class CalendarViewModel(
 
     private val _sessionsByDate = MutableStateFlow<SessionsByDate>(emptyMap())
     val sessionsByDate: StateFlow<SessionsByDate> = _sessionsByDate
+
+    private val _selectedDateForNewSession = MutableStateFlow<String?>(null)
+
+    private val _newSessionStartHour = MutableStateFlow<Int?>(null)
+
+    private val _newSessionStartMinute = MutableStateFlow<Int?>(null)
+
+    private val _newSessionEndHour = MutableStateFlow<Int?>(null)
+
+    private val _newSessionEndMinute = MutableStateFlow<Int?>(null)
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
@@ -34,19 +47,75 @@ class CalendarViewModel(
         loadItems(
             loader = sessionRepository::loadSessions, _sessionsByDate
         )
+
+         }
+
+    fun startAddingSession(date: String? = null) {
+        _selectedDateForNewSession.value = date
     }
 
-    /*fun toggleSession(session: Session) {
-        val current = _workingUser.value?.sessions ?: emptyList()
+    fun saveDateForNewSession(date: String) {
+        _selectedDateForNewSession.value = date
+    }
 
-        var updated: List<Session>
+    fun saveStartTime(hour: Int, minute: Int) {
+        _newSessionStartHour.value = hour
+        _newSessionStartMinute.value = minute
+    }
 
-        if (current.any { it.id == session.id }) {
-            updated = current.filterNot { it.id == session.id }
-        } else {
-            updated = current + session
+    fun saveEndTime(hour: Int, minute: Int) {
+        _newSessionEndHour.value = hour
+        _newSessionEndMinute.value = minute
+    }
+
+    fun cancelAddingSession() {
+        _selectedDateForNewSession.value = null
+        _newSessionStartHour.value = null
+        _newSessionStartMinute.value = null
+        _newSessionEndHour.value = null
+        _newSessionEndMinute.value = null
+    }
+
+    fun addTimeSlotToExistingDate(date: String) {
+        startAddingSession(date)
+    }
+
+    fun saveNewSession(onSuccess: (() -> Unit)? = null) {
+        val date = _selectedDateForNewSession.value ?: return
+        val startHour = _newSessionStartHour.value ?: return
+        val startMinute = _newSessionStartMinute.value ?: return
+        val endHour = _newSessionEndHour.value ?: return
+        val endMinute = _newSessionEndMinute.value ?: return
+
+        val start = "%02d:%02d".format(startHour, startMinute)
+        val end = "%02d:%02d".format(endHour, endMinute)
+
+        viewModelScope.launch {
+            try {
+                _user.value?.let { user ->
+                    val newSession = CreateSessionDTO(
+                        providerId = user.id,
+                        date = date,
+                        start = start,
+                        end = end,
+                        free = true,
+                        series = false /*TODO: add series*/
+                    )
+
+                    sessionRepository.createSession(newSession)
+
+                    loadItems(
+                        loader = sessionRepository::loadSessions, _sessionsByDate
+                    )
+
+                    cancelAddingSession()
+                    onSuccess?.invoke()
+                }
+            } catch (e: Exception) {
+                _errorMessage.value = "Fehler beim Speichern: ${e.message}"
+            }
         }
 
-        _workingUser.value = _workingUser.value?.copy(sessions = updated)
-    }*/
+
+    }
 }

@@ -1,60 +1,71 @@
 package de.thm.mni.tuthor.testData
 
 import de.thm.mni.tuthor.api.SessionApi
+import de.thm.mni.tuthor.dto.CreateSessionDTO
 import de.thm.mni.tuthor.types.Session
+import de.thm.mni.tuthor.types.SessionsByDate
 import kotlinx.coroutines.delay
-import kotlin.Int
 
 class FakeSessionApi: SessionApi {
 
-    private var sessionsForTestUser = listOf(
-        Session(
-            id = 1,
-            providerId = 1,
-            date = "20.3.2026",
-            start = "10:00:00",
-            end = "12:00:00",
-            free = true,
-            series = false
+    private var sessionsForTestUser = mutableMapOf(
+        "2026-01-19" to mutableListOf(
+            Session(
+                id = 1,
+                userId = 1,
+                providerId = 1,
+                date = "2026-01-19",
+                start = "14:00",
+                end = "16:00",
+                free = true,
+                series = false
+            )
+        ),
+        "2026-01-20" to mutableListOf(
+            Session(
+                id = 2,
+                userId = 1,
+                providerId = 1,
+                date = "2026-01-20",
+                start = "10:00",
+                end = "12:00",
+                free = false,
+                series = false
+            )
         )
     )
 
-    override suspend fun getSessionsById(ids: List<Int>): List<Session> {
-        val sessions = sessionsForTestUser.filter { it.id in ids }
-        if (sessions.size != ids.size) {
-            val missingIds = ids - sessions.map { it.id }
-            error("Modules with ids $missingIds not found")
+    override suspend fun getSessionsForUser(): SessionsByDate {
+        delay(300)
+
+        return sessionsForTestUser.mapValues { entry ->
+            entry.value.toList()
         }
-        return sessions
     }
 
-    override suspend fun getSessionsForUser(): Map<String, List<Session>> {
+    override suspend fun createSession(session: CreateSessionDTO): Session {
         delay(300)
-        return mapOf(
-            "2026-01-19" to listOf(
-                Session(
-                    id = 1,
-                    userId = 1,
-                    providerId = 1,
-                    date = "2026-01-19",
-                    start = "14:00",
-                    end = "16:00",
-                    free = true,
-                    series = false
-                )
-            ),
-            "2026-01-20" to listOf(
-                Session(
-                    id = 2,
-                    userId = 1,
-                    providerId = 1,
-                    date = "2026-01-20",
-                    start = "10:00",
-                    end = "12:00",
-                    free = false,
-                    series = false
-                )
+
+        val allSessions = sessionsForTestUser.values.flatten()
+
+        val newId = (allSessions.maxOfOrNull { it.id } ?: 0) + 1
+
+        val createdSession = Session(
+            id = newId,
+            userId = session.userId,
+            providerId = session.providerId,
+            date = session.date,
+            start = session.start,
+            end = session.end,
+            free = session.free,
+            series = session.series
             )
-        )
+
+        val sessionsForDate =
+            sessionsForTestUser.getOrPut(session.date) { mutableListOf() }
+
+        sessionsForDate.add(createdSession)
+
+        return createdSession
     }
 }

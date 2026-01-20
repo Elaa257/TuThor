@@ -140,6 +140,7 @@ class ProfileViewModel(
     }
 
     fun removeTuThor() {
+        /*TODO: remove all sessions*/
         _workingUser.value = _workingUser.value?.copy(
             commonSkills = emptyList(),
             modules = emptyList(),

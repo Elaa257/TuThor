@@ -46,6 +46,7 @@ import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import org.koin.compose.koinInject
 
+/*TODO: add button for termine*/
 @Composable
 fun EditTuThorInfoScreen(
     navController: NavController,
@@ -243,7 +244,10 @@ fun EditTuThorInfoScreen(
             },
             onDismiss = { showConfirm = false },
             title = "TuThor-Einträge löschen",
-            text = "Bist du sicher, dass du alle Einträge löschen möchtest? Danach wirst du nicht mehr in der Suche angezeigt und erhältst keine Match-Anfragen mehr."
+            text = {
+                TuThorText(text = "Bist du sicher, dass du alle Einträge löschen möchtest? Danach wirst du nicht mehr in der Suche angezeigt und erhältst keine Match-Anfragen mehr."
+                )
+            }
         )
     }
 }

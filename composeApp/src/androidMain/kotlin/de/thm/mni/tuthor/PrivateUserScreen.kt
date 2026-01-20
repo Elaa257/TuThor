@@ -127,6 +127,26 @@ fun PrivateUserScreen(
                             text = user.university.name
                         )
                     }
+
+                    if(user.isTuThor()) {
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            SmallButton (
+                                text = "Deine verfügbaren Termine",
+                                backgroundColor = MaterialTheme.colorScheme.primary,
+                                textColor = MaterialTheme.colorScheme.onPrimary,
+                                shape = MaterialTheme.shapes.large,
+                                style = MaterialTheme.typography.bodySmall,
+                                padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                                onClick = {navController.navigate("sessions")}
+                            )
+                        }
+                    }
                 }
             }
 
@@ -298,21 +318,6 @@ fun PrivateUserScreen(
                         )
                     }
                 }
-            }
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                SmallButton (
-                    text = "Deine verfügbaren Termine",
-                    backgroundColor = MaterialTheme.colorScheme.primary,
-                    shape = MaterialTheme.shapes.large,
-                    style = MaterialTheme.typography.bodySmall,
-                    textColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    onClick = {navController.navigate("sessions")}
-                )
             }
         }
     }
