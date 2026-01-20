@@ -42,7 +42,7 @@ fun HomeScreen(navController: NavController) {
             .padding(horizontal = 24.dp)
     ) {
         item {
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(20.dp))
 
             // Logo
             Box(

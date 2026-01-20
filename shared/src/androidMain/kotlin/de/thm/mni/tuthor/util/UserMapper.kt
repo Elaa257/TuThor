@@ -40,15 +40,28 @@ class UserMapper(
     }
 
     suspend fun mapList(dtos: List<UserDTO>): List<User>  {
-        /*TODO: Cachen?
-          private val universities by lazy {
-  runBlocking { universityRepo.getAll().associateBy { it.id } }
-} */
+        if (dtos.isEmpty()) return emptyList()
 
-        val universities = universityRepo.getAllUniversities().associateBy { it.id }
-        val fields = fieldRepo.getAllFieldsOfStudy().associateBy { it.id }
-        val modules = moduleRepo.getAllModules().associateBy { it.id }
-        val skills = skillRepo.getAllSkills().associateBy { it.id }
+        val universityIds = dtos.map { it.universityId }.distinct()
+        val fieldIds = dtos.map { it.fieldOfStudyId }.distinct()
+        val moduleIds = dtos.flatMap { it.moduleIds }.distinct()
+        val skillIds = dtos.flatMap { it.skillIds }.distinct()
+
+        val universities = universityRepo
+            .getUniversitiesById(universityIds)
+            .associateBy { it.id }
+
+        val fields = fieldRepo
+            .getFieldsOfStudyById(fieldIds)
+            .associateBy { it.id }
+
+        val modules = moduleRepo
+            .getModulesById(moduleIds)
+            .associateBy { it.id }
+
+        val skills = skillRepo
+            .getSkillsById(skillIds)
+            .associateBy { it.id }
 
         return dtos.map { dto ->
             dto.toUser(

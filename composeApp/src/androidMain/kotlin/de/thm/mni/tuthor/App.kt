@@ -119,6 +119,12 @@ fun App() {
                 }
             }
 
+            composable("sessions") {
+                PrivateScreen(authViewModel, navController, "sessions") {
+                    SessionScreen(navController)
+                }
+            }
+
             composable("info_details/{type}") { backStackEntry ->
                 val type = SelectionType.valueOf(
                     backStackEntry.arguments?.getString("type")!!

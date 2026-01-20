@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
+import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.Module
@@ -21,7 +22,8 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
     private val uniRepo: UniversityRepository,
     private val fieldOfStudyRepo: FieldOfStudyRepo,
-    private val userRepository: UserRepositoryImpl
+    private val userRepository: UserRepositoryImpl,
+    private val sessionRepository: SessionRepository
 ) : BaseViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)
@@ -38,6 +40,8 @@ class ProfileViewModel(
 
     var payPerHourInput by mutableStateOf<String?>(null)
         private set
+
+    private val _isDeletingTuThor = MutableStateFlow(false)
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
@@ -75,6 +79,7 @@ class ProfileViewModel(
         clearError()
         _workingUser.value = null
         payPerHourInput = null
+        _isDeletingTuThor.value = false
     }
 
     fun onPayPerHourChange(input: String) {
@@ -139,12 +144,28 @@ class ProfileViewModel(
         return fields.firstOrNull { it.second.isBlank() }?.first
     }
 
+    fun deleteAllSessionsForCurrentUser(onSuccess: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            try {
+                _user.value?.let { user ->
+
+                    sessionRepository.deleteSessionsForCurrentUser()
+
+                    onSuccess?.invoke()
+                }
+            } catch (e: Exception) {
+                _errorMessage.value = "Fehler beim Löschen der Sessions: ${e.message}"
+            }
+        }
+    }
+
     fun removeTuThor() {
         _workingUser.value = _workingUser.value?.copy(
             commonSkills = emptyList(),
             modules = emptyList(),
             payPerHour = null
         )
+        _isDeletingTuThor.value = true
     }
 
     fun saveProfile(onSuccess: (() -> Unit)? = null) {
@@ -169,6 +190,10 @@ class ProfileViewModel(
                     )
                     userRepository.updateUser(updatedUser)
                     _user.value = updatedUser
+                }
+
+                if(_isDeletingTuThor.value) {
+                    deleteAllSessionsForCurrentUser()
                 }
 
                 _workingUser.value = null

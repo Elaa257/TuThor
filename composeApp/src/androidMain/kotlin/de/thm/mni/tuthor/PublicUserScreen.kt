@@ -170,7 +170,7 @@ fun PublicUserScreen(
                             )
                             Spacer(modifier = Modifier.width(5.dp))
                             TuThorText(
-                                text = user.payPerHour.toString() + " €/h",
+                                text = user.payPerHour.toString() + " €",
                                 style = MaterialTheme.typography.bodyMedium,
                                 textAlign = TextAlign.Center
                             )

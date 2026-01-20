@@ -9,21 +9,26 @@ fun TuthorAlertDialog(
     confirmText: String = "Löschen",
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
-    title : String,
-    text: String
+    confirmButton: (@Composable () -> Unit)? = null,
+    title: String,
+    text: @Composable () -> Unit
 ) {
     AlertDialog(
         containerColor = MaterialTheme.colorScheme.surface,
         onDismissRequest = onDismiss,
-        title = { TuThorText(text = title, style = MaterialTheme.typography.labelLarge) },
-        text = { TuThorText(text = text) },
+        title = {TuThorText(text = title, style = MaterialTheme.typography.labelLarge)},
+        text = text,
         confirmButton = {
-            SmallButton(
-                text = confirmText,
-                backgroundColor = MaterialTheme.colorScheme.errorContainer,
-                textColor = MaterialTheme.colorScheme.onErrorContainer,
-                onClick = onConfirm
-            )
+            if (confirmButton != null) {
+                confirmButton()
+            } else {
+                SmallButton(
+                    text = confirmText,
+                    backgroundColor = MaterialTheme.colorScheme.errorContainer,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                    onClick = onConfirm
+                )
+            }
         },
         dismissButton = {
             SmallButton(

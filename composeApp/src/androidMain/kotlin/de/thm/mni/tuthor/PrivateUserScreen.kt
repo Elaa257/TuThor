@@ -32,6 +32,7 @@ import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow
+import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorMenu
@@ -126,6 +127,32 @@ fun PrivateUserScreen(
                             text = user.university.name
                         )
                     }
+
+                    if(user.isTuThor()) {
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            SmallButton (
+                                text = "Deine Termine",
+                                backgroundColor = MaterialTheme.colorScheme.primary,
+                                textColor = MaterialTheme.colorScheme.onPrimary,
+                                shape = MaterialTheme.shapes.large,
+                                style = MaterialTheme.typography.bodySmall,
+                                padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                                onClick = {navController.navigate("sessions")},
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.calendar_month),
+                                        contentDescription = "Deine Termine"
+                                    )
+                                }
+                            )
+                        }
+                    }
                 }
             }
 
@@ -198,7 +225,7 @@ fun PrivateUserScreen(
                                             )
                                             Spacer(modifier = Modifier.width(5.dp))
                                             TuThorText(
-                                                text = user.payPerHour.toString() + " €/h",
+                                                text = user.payPerHour.toString() + " €",
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 textAlign = TextAlign.Center
                                             )

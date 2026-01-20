@@ -1,10 +1,10 @@
 package de.thm.mni.tuthor.dto
 
 import de.thm.mni.tuthor.types.FieldOfStudy
+import de.thm.mni.tuthor.types.Module
 import de.thm.mni.tuthor.types.Skill
 import de.thm.mni.tuthor.types.University
 import de.thm.mni.tuthor.types.User
-import de.thm.mni.tuthor.types.Module
 
 data class UserDTO(
     val id: Int,

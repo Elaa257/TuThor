@@ -32,5 +32,4 @@ data class User(
             profileImageUrl = profileImageUrl
         )
     }
-
 }
