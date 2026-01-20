@@ -14,8 +14,7 @@ fun formatDateForDisplay(dateString: String): String {
 }
 
 fun formatToISODate(millis: Long?): String {
-    if(millis == null) return ""
-    return Instant.ofEpochMilli(millis)
+    return Instant.ofEpochMilli(millis!!)
         .atZone(ZoneId.systemDefault())
         .toLocalDate()
         .toString()
