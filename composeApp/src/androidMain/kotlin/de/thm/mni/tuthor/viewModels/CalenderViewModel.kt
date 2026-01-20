@@ -80,26 +80,6 @@ class CalendarViewModel(
         startAddingSession(date)
     }
 
-    fun deleteAllSessionsForDate(date: String, onSuccess: (() -> Unit)? = null) {
-        viewModelScope.launch {
-            try {
-                _user.value?.let { user ->
-
-                    sessionRepository.deleteSessionsForDate(date)
-
-                    loadItems(
-                        loader = sessionRepository::loadSessions, _sessionsByDate
-                    )
-
-                    cancelAddingSession()
-                    onSuccess?.invoke()
-                }
-            } catch (e: Exception) {
-                _errorMessage.value = "Fehler beim Löschen: ${e.message}"
-            }
-        }
-    }
-
     fun deleteTimeSlot(sessionId: Int, onSuccess: (() -> Unit)? = null) {
         viewModelScope.launch {
             try {

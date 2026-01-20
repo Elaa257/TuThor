@@ -91,4 +91,8 @@ class FakeSessionApi: SessionApi {
         sessionsForTestUser.remove(date)?.clear()
     }
 
+    override suspend fun deleteSessionsForCurrentUser() {
+        sessionsForTestUser = mutableMapOf()
+    }
+
 }

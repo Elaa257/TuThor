@@ -13,9 +13,9 @@ class SessionRepository (private val api: SessionApi) {
     suspend fun createSession(session: CreateSessionDTO): Session =
         api.createSession(session)
 
-    suspend fun deleteSessionsForDate(date: String) =
-        api.deleteSessionsForDate(date)
-
     suspend fun deleteSession(id: Int) =
         api.deleteSession(id)
+
+    suspend fun deleteSessionsForCurrentUser() =
+        api.deleteSessionsForCurrentUser()
 }

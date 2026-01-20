@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -46,7 +48,6 @@ import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import org.koin.compose.koinInject
 
-/*TODO: add button for termine*/
 @Composable
 fun EditTuThorInfoScreen(
     navController: NavController,
@@ -116,8 +117,6 @@ fun EditTuThorInfoScreen(
                             textAlign = TextAlign.Center
                         )
 
-                        //Spacer(modifier = Modifier.height(3.dp))
-
                         TuThorText(
                             text = if(user.isTuThor())
                                 "Ergänze oder passe deine TuThor-Infos an"
@@ -136,21 +135,43 @@ fun EditTuThorInfoScreen(
                     ) {
                         Spacer(Modifier.height(30.dp))
 
-                        TuThorText(text = "Stundenlohn")
-                        Row {
-                            TuThorTextField(
-                                value = profileViewModel.payPerHourInput ?: if(user.payPerHour != null) user.payPerHour.toString() else "",
-                                onValueChange = { profileViewModel.onPayPerHourChange(it) },
-                                placeholder = "Stundenlohn",
-                                keyboardOptions = KeyboardOptions(
-                                    keyboardType = KeyboardType.Number
-                                ),
-                                trailingIcon = {
-                                    TuThorText(text = "€")
-                                }
-                            )
-                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(0.6f)) {
+                                TuThorText(text = "Stundenlohn", modifier = Modifier.padding(bottom = 7.dp))
+                                TuThorTextField(
+                                    value = profileViewModel.payPerHourInput ?: if(user.payPerHour != null) user.payPerHour.toString() else "",
+                                    onValueChange = { profileViewModel.onPayPerHourChange(it) },
+                                    placeholder = "Stundenlohn",
+                                    keyboardOptions = KeyboardOptions(
+                                        keyboardType = KeyboardType.Number
+                                    ),
+                                    trailingIcon = {
+                                        TuThorText(text = "€")
+                                    }
+                                )
+                            }
 
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.weight(0.4f)
+                            ) {
+                                TuThorText(text = "Deine Termine", modifier = Modifier.padding(bottom = 7.dp))
+                                FloatingActionButton(
+                                    onClick = {navController.navigate("sessions")},
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.calendar_month),
+                                        contentDescription = "Termine"
+                                    )
+                                }
+                            }
+                        }
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -162,7 +183,7 @@ fun EditTuThorInfoScreen(
                             }
                         }
                         FlowRow(
-                            modifier = Modifier.fillMaxWidth().padding(bottom = 15.dp, start = 10.dp, end = 10.dp),
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 15.dp, start = 5.dp, end = 5.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
@@ -184,7 +205,7 @@ fun EditTuThorInfoScreen(
                             }
                         }
                         FlowRow(
-                            modifier = Modifier.fillMaxWidth().padding(bottom = 30.dp),
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 30.dp, start = 5.dp, end = 5.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {

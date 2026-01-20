@@ -64,7 +64,7 @@ val appModule = module {
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }
-    single { ProfileViewModel(get(), get(), get()) }
+    single { ProfileViewModel(get(), get(), get(), get()) }
     single { CalendarViewModel(
         get(),
         sessionRepository = get()

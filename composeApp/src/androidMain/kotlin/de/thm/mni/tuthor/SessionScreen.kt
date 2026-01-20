@@ -89,7 +89,7 @@ fun SessionScreen(
                         contentDescription = "Zurück",
                         modifier = Modifier
                             .size(30.dp)
-                            .clickable { navController.navigate("privateUser") }
+                            .clickable { navController.popBackStack() }
                     )
                 },
                 subScreen = true

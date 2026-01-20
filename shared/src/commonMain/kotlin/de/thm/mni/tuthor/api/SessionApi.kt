@@ -13,4 +13,6 @@ interface SessionApi {
 
     suspend fun deleteSessionsForDate(date: String)
 
+    suspend fun deleteSessionsForCurrentUser()
+
 }
