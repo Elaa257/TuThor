@@ -156,9 +156,14 @@ fun App() {
                 }
             }
 
-            composable ("chat"){
-                PrivateScreen(authViewModel, navController, "chat") {
-                    /*TODO: navigate to specific chat*/
+            composable (
+                route = "chat/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ){ entry ->
+                val id = entry.arguments!!.getInt("id")
+
+                PrivateScreen(authViewModel, navController, "chat/${id}") {
+                    ChatScreen(navController = navController, chatId = id)
                 }
             }
         }
