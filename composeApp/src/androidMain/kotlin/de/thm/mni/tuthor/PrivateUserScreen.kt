@@ -139,7 +139,6 @@ fun PrivateUserScreen(
                             SmallButton (
                                 text = "Deine Termine",
                                 backgroundColor = MaterialTheme.colorScheme.primary,
-                                textColor = MaterialTheme.colorScheme.onPrimary,
                                 shape = MaterialTheme.shapes.large,
                                 style = MaterialTheme.typography.bodySmall,
                                 padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
@@ -149,7 +148,8 @@ fun PrivateUserScreen(
                                         painter = painterResource(R.drawable.calendar_month),
                                         contentDescription = "Deine Termine"
                                     )
-                                }
+                                },
+                                textColor = MaterialTheme.colorScheme.onPrimary
                             )
                         }
                     }

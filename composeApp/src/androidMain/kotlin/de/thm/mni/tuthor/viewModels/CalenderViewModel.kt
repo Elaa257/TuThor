@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.viewModels
 
 import androidx.lifecycle.viewModelScope
-import de.thm.mni.tuthor.dto.CreateSessionDTO
+import de.thm.mni.tuthor.dto.SessionDTO
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.types.SessionsByDate
@@ -48,7 +48,7 @@ class CalendarViewModel(
             loader = sessionRepository::loadSessions, _sessionsByDate
         )
 
-         }
+    }
 
     fun startAddingSession(date: String? = null) {
         _selectedDateForNewSession.value = date
@@ -113,7 +113,7 @@ class CalendarViewModel(
         viewModelScope.launch {
             try {
                 _user.value?.let { user ->
-                    val newSession = CreateSessionDTO(
+                    val newSession = SessionDTO(
                         providerId = user.id,
                         date = date,
                         start = start,

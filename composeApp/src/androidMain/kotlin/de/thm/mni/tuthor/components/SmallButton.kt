@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonElevation
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,20 +24,23 @@ fun SmallButton(
     text: String = "",
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
     shape: CornerBasedShape = MaterialTheme.shapes.small,
-    textColor: Color = MaterialTheme.colorScheme.onPrimary,
+    enabled: Boolean = true,
     style: TextStyle = MaterialTheme.typography.labelSmall,
     padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 11.dp),
     onClick: () -> Unit,
     icon: @Composable (() -> Unit)? = null,
-    enabled: Boolean = true, /*TODO: add enabled/disabled look*/
-    elevation: ButtonElevation = ButtonDefaults.elevatedButtonElevation(defaultElevation = 4.dp, pressedElevation = 8.dp)
+    textColor: Color =
+        if (enabled) MaterialTheme.colorScheme.onPrimary
+        else MaterialTheme.colorScheme.onSurfaceVariant
 ) {
     Box(
         modifier = Modifier
             .sizeIn(minWidth = 130.dp)
-            .background(backgroundColor, shape)
+            .background(
+                color = if(enabled) backgroundColor else MaterialTheme.colorScheme.primaryContainer,
+                shape)
             .padding(padding)
-            .clickable { onClick() },
+            .clickable { if (enabled) onClick() },
         contentAlignment = Alignment.Center,
     ) {
         Row(

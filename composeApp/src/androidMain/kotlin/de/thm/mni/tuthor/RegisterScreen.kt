@@ -216,9 +216,9 @@ fun RegisterScreenMultiStep(
                         SmallButton(
                             text = "Zurück",
                             backgroundColor = MaterialTheme.colorScheme.primaryContainer,
-                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             style = MaterialTheme.typography.labelMedium,
-                            onClick = { step = 1 }
+                            onClick = { step = 1 },
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         SmallButton(
                             text = "Weiter",
@@ -302,10 +302,10 @@ fun RegisterScreenMultiStep(
                         SmallButton(
                             text = "Zurück",
                             backgroundColor = MaterialTheme.colorScheme.primaryContainer,
-                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            enabled = !isLoading,
                             style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 2 },
-                            enabled = !isLoading
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         SmallButton(
                             text = "Weiter",
@@ -381,14 +381,15 @@ fun RegisterScreenMultiStep(
                         SmallButton(
                             text = "Zurück",
                             backgroundColor = MaterialTheme.colorScheme.primaryContainer,
-                            textColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            enabled = !isLoading,
                             style = MaterialTheme.typography.labelMedium,
                             onClick = { step = 3 },
-                            enabled = !isLoading
+                            textColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         SmallButton(
                             text = if (isLoading) "Bitte warten..." else "Registrieren",
                             backgroundColor = MaterialTheme.colorScheme.primary,
+                            enabled = !isLoading && viewModel.isPasswordValid(),
                             style = MaterialTheme.typography.labelMedium,
                             onClick = {
                                 viewModel.register {
@@ -399,8 +400,7 @@ fun RegisterScreenMultiStep(
                                         popUpTo("register") { inclusive = true }
                                     }
                                 }
-                            },
-                            enabled = !isLoading && viewModel.isPasswordValid()
+                            }
                         )
                     }
                 }

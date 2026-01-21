@@ -20,6 +20,7 @@ import de.thm.mni.tuthor.testData.FakeUniApi
 import de.thm.mni.tuthor.testData.FakeUserApi
 import de.thm.mni.tuthor.util.UserMapper
 import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.BookingViewModel
 import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ChatViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
@@ -72,6 +73,7 @@ val appModule = module {
     ) }
 
     viewModel { ChatViewModel() }
+    viewModel { BookingViewModel(get(), get()) }
     viewModel { PublicProfileViewModel(get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
