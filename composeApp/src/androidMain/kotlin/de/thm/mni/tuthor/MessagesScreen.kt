@@ -60,8 +60,8 @@ fun MessagesScreen(navController: NavController) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            navController.navigate("chat")
-                            /*TODO: navigate to specific chat*/ }
+                            navController.navigate("chat/${chat.id}")
+                        }
                         .padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 16.dp)
                 ) {
 

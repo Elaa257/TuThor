@@ -21,6 +21,7 @@ import de.thm.mni.tuthor.testData.FakeUserApi
 import de.thm.mni.tuthor.util.UserMapper
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.CalendarViewModel
+import de.thm.mni.tuthor.viewModels.ChatViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.LoginViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
@@ -70,6 +71,7 @@ val appModule = module {
         sessionRepository = get()
     ) }
 
+    viewModel { ChatViewModel() }
     viewModel { PublicProfileViewModel(get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
