@@ -166,6 +166,8 @@ fun App() {
                     ChatScreen(navController = navController, chatId = id)
                 }
             }
+
+            /*
             composable(
                 route = "booking/{id}",
                 arguments = listOf(navArgument("id"){type = NavType.IntType})
@@ -176,7 +178,7 @@ fun App() {
                     BookingScreen(navController)
                 }
 
-            }
+            }*/
 
         }
     }

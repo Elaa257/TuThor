@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonElevation
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,8 +29,7 @@ fun SmallButton(
     padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 11.dp),
     onClick: () -> Unit,
     icon: @Composable (() -> Unit)? = null,
-    enabled: Boolean = true, /*TODO: add enabled/disabled look*/
-    elevation: ButtonElevation = ButtonDefaults.elevatedButtonElevation(defaultElevation = 4.dp, pressedElevation = 8.dp)
+    enabled: Boolean = true /*TODO: add enabled/disabled look*/
 ) {
     Box(
         modifier = Modifier
