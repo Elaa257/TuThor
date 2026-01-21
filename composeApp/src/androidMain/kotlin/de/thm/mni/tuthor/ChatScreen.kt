@@ -13,35 +13,26 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ChatInput
 import de.thm.mni.tuthor.components.MessageBubble
 import de.thm.mni.tuthor.components.TuThorTopBar
+import de.thm.mni.tuthor.viewModels.ChatViewModel
+import org.koin.androidx.compose.koinViewModel
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
-data class Message(val text: String, val isSent: Boolean, val time: String)
 
 @Composable
 fun ChatScreen(
     navController: NavController,
-    chatId: Int
+    chatId: Int,
+    chatViewModel: ChatViewModel = koinViewModel(),
 ) {
-    var messages by remember {
-        mutableStateOf(
-            listOf(
-                Message("We're no strangers to love", false, "12:00"),
-                Message("You know the rules and so do I", true, "12:00"),
-                Message("A full commitment's what I'm thinkin' of\nYou wouldn't get this from any other guy", false, "12:00"),
-                Message("I just wanna tell you how I'm feeling\nGotta make you understand", true, "12:00"),
-                Message("Never gonna give you up, never gonna let you down\nNever gonna run around and desert you", false, "12:00"),
-            )
-        )
-    }
+    val chat = chatViewModel.chat.collectAsState().value
 
     Column(
         modifier = Modifier
@@ -66,14 +57,16 @@ fun ChatScreen(
             modifier = Modifier.weight(0.8f).padding(horizontal = 12.dp, vertical = 10.dp),
             reverseLayout = false
         ) {
-            items(messages) { message ->
+            items(chat.messages) { message ->
                 MessageBubble(message)
                 Spacer(modifier = Modifier.height(4.dp))
             }
         }
 
         ChatInput { text ->
-            messages = messages + Message(text, true, "12:00")
+            val currentTime = LocalTime.now()
+                .format(DateTimeFormatter.ofPattern("HH:mm"))
+            chatViewModel.sendMessage(text, currentTime)
         }
     }
 }
