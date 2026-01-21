@@ -1,17 +1,18 @@
 package de.thm.mni.tuthor
 
+import androidx.lifecycle.SavedStateHandle
 import de.thm.mni.tuthor.api.FieldOfStudyApi
-import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
 import de.thm.mni.tuthor.api.ModuleApi
 import de.thm.mni.tuthor.api.SessionApi
-import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.api.SkillApi
-import de.thm.mni.tuthor.repositories.SkillRepo
 import de.thm.mni.tuthor.api.UniversityApi
-import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
+import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
+import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
+import de.thm.mni.tuthor.repositories.SkillRepo
+import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.testData.FakeFieldOfStudyApi
 import de.thm.mni.tuthor.testData.FakeModuleApi
 import de.thm.mni.tuthor.testData.FakeSessionApi
@@ -72,9 +73,16 @@ val appModule = module {
         sessionRepository = get()
     ) }
 
-    viewModel { ChatViewModel() }
+    viewModel { (handle: SavedStateHandle) ->
+        ChatViewModel(
+            savedStateHandle = handle
+        ) }
     viewModel { BookingViewModel(get(), get()) }
-    viewModel { PublicProfileViewModel(get()) }
+    viewModel { (handle: SavedStateHandle) ->
+        PublicProfileViewModel(
+            userRepository = get(),
+            savedStateHandle = handle
+        ) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
 }

@@ -37,10 +37,10 @@ fun FilterScreen (
     navController: NavController,
     viewModel: FilterViewModel = koinInject()
 ) {
-    val filter = viewModel.workingFilter.collectAsState().value
+    val loadedFilter = viewModel.workingFilter.collectAsState().value
 
-    LaunchedEffect(filter) {
-        if (filter == null) {
+    LaunchedEffect(loadedFilter) {
+        if (loadedFilter == null) {
             viewModel.startEditing()
         }
     }
@@ -76,85 +76,84 @@ fun FilterScreen (
             },
             subScreen = true
         )
-        if (filter == null) {
-            return
-        }
-        LazyColumn(
-            modifier = Modifier.weight(1f).padding(horizontal = 20.dp)
-        ) {
-            item {
-                FilterItem (
-                    navController = navController,
-                    name = "Hochschule",
-                    selectedOptions = filter.universities,
-                    filterType = SelectionType.UNIVERSITY
-                )
-            }
-            item {
-                HorizontalDivider(
-                    thickness = 2.dp,
-                    color = MaterialTheme.colorScheme.tertiaryContainer
-                )
-            }
-            item {
-                FilterItem (
-                    navController = navController,
-                    name = "Studiengang",
-                    selectedOptions = filter.fieldsOfStudy,
-                    filterType = SelectionType.FIELDOFSTUDY
-                )
-            }
-            item {
-                HorizontalDivider(
-                    thickness = 2.dp,
-                    color = MaterialTheme.colorScheme.tertiaryContainer
-                )
-            }
-            item {
-                /*TODO: only gets modules*/
-                FilterItem (
-                    navController = navController,
-                    name = "Allgemeine Skills / Module",
-                    selectedOptions = filter.modules,
-                    filterType = SelectionType.MODULE,
-                    chipColor = MaterialTheme.colorScheme.tertiary
-                )
-            }
-            item {
-                HorizontalDivider(
-                    thickness = 2.dp,
-                    color = MaterialTheme.colorScheme.tertiaryContainer
-                )
-            }
-            item {
-                HourlyRateSlider(
-                    value = filter.hourlyRate.toFloat(),
-                    onRateChanged = { viewModel.updateHourlyRate(it.toInt()) }
-                )
-            }
-        }
-        HorizontalDivider(
-            thickness = 2.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 18.dp, start = 12.dp, end = 12.dp, bottom = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            TuThorButton (
-                text = "Ergebnisse anzeigen",
-                backgroundColor = MaterialTheme.colorScheme.primary,
-                textStyle = MaterialTheme.typography.bodyLarge,
-                height = 35.dp,
-                onClick = {/*TODO: implement filtered search*/
-                    viewModel.applyWorkingFilter()
-                    navController.navigate("search")
+        loadedFilter?.let { filter ->
+            LazyColumn(
+                modifier = Modifier.weight(1f).padding(horizontal = 20.dp)
+            ) {
+                item {
+                    FilterItem (
+                        navController = navController,
+                        name = "Hochschule",
+                        selectedOptions = filter.universities,
+                        filterType = SelectionType.UNIVERSITY
+                    )
                 }
+                item {
+                    HorizontalDivider(
+                        thickness = 2.dp,
+                        color = MaterialTheme.colorScheme.tertiaryContainer
+                    )
+                }
+                item {
+                    FilterItem (
+                        navController = navController,
+                        name = "Studiengang",
+                        selectedOptions = filter.fieldsOfStudy,
+                        filterType = SelectionType.FIELDOFSTUDY
+                    )
+                }
+                item {
+                    HorizontalDivider(
+                        thickness = 2.dp,
+                        color = MaterialTheme.colorScheme.tertiaryContainer
+                    )
+                }
+                item {
+                    /*TODO: only gets modules*/
+                    FilterItem (
+                        navController = navController,
+                        name = "Allgemeine Skills / Module",
+                        selectedOptions = filter.modules,
+                        filterType = SelectionType.MODULE,
+                        chipColor = MaterialTheme.colorScheme.tertiary
+                    )
+                }
+                item {
+                    HorizontalDivider(
+                        thickness = 2.dp,
+                        color = MaterialTheme.colorScheme.tertiaryContainer
+                    )
+                }
+                item {
+                    HourlyRateSlider(
+                        value = filter.hourlyRate.toFloat(),
+                        onRateChanged = { viewModel.updateHourlyRate(it.toInt()) }
+                    )
+                }
+            }
+            HorizontalDivider(
+                thickness = 2.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
             )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp, start = 12.dp, end = 12.dp, bottom = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                TuThorButton (
+                    text = "Ergebnisse anzeigen",
+                    backgroundColor = MaterialTheme.colorScheme.primary,
+                    textStyle = MaterialTheme.typography.bodyLarge,
+                    height = 35.dp,
+                    onClick = {/*TODO: implement filtered search*/
+                        viewModel.applyWorkingFilter()
+                        navController.navigate("search")
+                    }
+                )
+            }
         }
     }
 }

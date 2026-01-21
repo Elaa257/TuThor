@@ -63,6 +63,8 @@ fun RegisterScreenMultiStep(
     val universities by viewModel.universities.collectAsState()
     val fieldsOfStudy by viewModel.fieldsOfStudy.collectAsState()
 
+    val isLoading by viewModel.isLoading.collectAsState()
+
     // Personal information
     val firstName = viewModel.firstName
     val lastName = viewModel.lastName
@@ -77,7 +79,7 @@ fun RegisterScreenMultiStep(
     val passwordVisible = viewModel.passwordVisible
     val confirmPassword = viewModel.confirmPassword
     val confirmPasswordVisible = viewModel.confirmPasswordVisible
-    val isLoading = viewModel.isLoading
+
     val errorMessage = viewModel.errorMessage
 
     // Profile image

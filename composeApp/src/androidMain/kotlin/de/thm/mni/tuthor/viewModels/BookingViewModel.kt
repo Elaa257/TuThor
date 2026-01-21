@@ -8,7 +8,6 @@ import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class BookingViewModel(
@@ -31,7 +30,7 @@ class BookingViewModel(
     val selectedSessions: StateFlow<List<Session>> = _selectedSessions
 
     private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+    val errorMessage: StateFlow<String?> = _errorMessage
 
     init {
         loadItem(
@@ -48,8 +47,15 @@ class BookingViewModel(
         )
 
         viewModelScope.launch {
-            _sessionsByDate.collect { map ->
-                _selectedSessions.value = map.values.firstOrNull().orEmpty()
+            try {
+                showLoading()
+                _sessionsByDate.collect { map ->
+                    _selectedSessions.value = map.values.firstOrNull().orEmpty()
+                }
+            } catch (e: Exception) {
+                _errorMessage.value = "Login fehlgeschlagen: ${e.message}"
+            } finally {
+                hideLoading()
             }
         }
     }

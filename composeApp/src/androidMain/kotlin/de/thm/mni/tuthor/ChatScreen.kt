@@ -25,7 +25,6 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun ChatScreen(
     navController: NavController,
-    chatId: Int,
     chatViewModel: ChatViewModel = koinViewModel(),
 ) {
     val chat = chatViewModel.chat.collectAsState().value

@@ -56,7 +56,7 @@ fun BookingDialog(
         TuThorCard {
             Column {
                 TuThorTopBar(text = "Terminauswahl", subScreen = true,
-                    onIconClick = {onDismissRequest}
+                    onIconClick = onDismissRequest
                 )
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),

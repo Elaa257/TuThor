@@ -1,13 +1,19 @@
 package de.thm.mni.tuthor.viewModels
 
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.SavedStateHandle
 import de.thm.mni.tuthor.types.Chat
 import de.thm.mni.tuthor.types.Message
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /*TODO: replace*/
-class ChatViewModel : ViewModel() {
+class ChatViewModel(
+    savedStateHandle: SavedStateHandle
+) : BaseViewModel() {
+
+    private val chatId: Int = checkNotNull(
+        savedStateHandle["chatId"]
+    )
     private val _messages = MutableStateFlow (
             listOf(
                 Message(1, 1, 2,"We're no strangers to love", "12:00"),

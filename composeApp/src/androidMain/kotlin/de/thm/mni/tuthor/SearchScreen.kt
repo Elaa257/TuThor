@@ -15,10 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +54,10 @@ fun SearchScreen(
     val query = viewModel.query
 
     val users = viewModel.users.collectAsLazyPagingItems()
+
+    LaunchedEffect(users) {
+        viewModel.observeLoadState(users)
+    }
 
     val searchResults = buildList {
         if (query.isNotBlank() && allItems.none { it.equals(query, true) }) {
@@ -107,9 +111,7 @@ fun SearchScreen(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            if (users.loadState.refresh is LoadState.Loading) {
-                CircularProgressIndicator()
-            } else if (users.loadState.refresh is LoadState.Error) {
+            if (users.loadState.refresh is LoadState.Error) {
                 Text("Fehler beim Laden")
             } else if (users.loadState.refresh is LoadState.NotLoading && users.itemCount == 0) {
                 Text("Keine Ergebnisse")

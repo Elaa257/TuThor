@@ -15,6 +15,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -39,8 +41,9 @@ fun LoginScreen(
     val email = viewModel.email
     val password = viewModel.password
     val passwordVisible = viewModel.passwordVisible
-    val isLoading = viewModel.isLoading
     val errorMessage = viewModel.errorMessage
+
+    val isLoading by viewModel.isLoading.collectAsState()
 
     LazyColumn(
         modifier = Modifier
@@ -119,7 +122,7 @@ fun LoginScreen(
             // LOGIN BUTTON
             TuThorButton(
                 text = if (isLoading) "Bitte warten..." else "Einloggen",
-                backgroundColor = MaterialTheme.colorScheme.primary, /*TODO:Check if necessary*/
+                backgroundColor = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.small,
                 onClick = {
                     viewModel.login {
