@@ -97,7 +97,6 @@ fun MessagesScreen(navController: NavController) {
                 }
 
                 if (index < chats.lastIndex) {
-                    /*Todo: Ask Jarred if dark or light line*/
                     HorizontalDivider(
                         thickness = 2.dp,
                     )

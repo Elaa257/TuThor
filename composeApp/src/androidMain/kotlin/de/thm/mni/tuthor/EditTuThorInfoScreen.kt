@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -81,16 +80,19 @@ fun EditTuThorInfoScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                     ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Zurück",
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clickable(onClick = {
-                                    profileViewModel.discardChanges()
-                                    navController.navigate("privateUser")
-                                })
-                        )
+                        IconButton(
+                            onClick = {
+                                profileViewModel.discardChanges()
+                                navController.navigate("privateUser")
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Zurück",
+                                modifier = Modifier
+                                    .size(30.dp)
+                            )
+                        }
 
                         Box (
                             modifier = Modifier.align(Alignment.TopEnd)

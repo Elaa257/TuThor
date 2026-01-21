@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +18,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -54,15 +54,6 @@ fun PrivateUserScreen(
 
     val hasCommon = currentUser?.commonSkills?.isNotEmpty()
     val hasModules = currentUser?.modules?.isNotEmpty()
-
-    if (currentUser == null) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            CircularProgressIndicator()
-        }
-    }
 
     LazyColumn(
         modifier = Modifier
@@ -162,7 +153,7 @@ fun PrivateUserScreen(
                         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)
                     ) {
                         Row (
-                            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 20.dp, top = 10.dp, bottom = 7.dp),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -170,14 +161,16 @@ fun PrivateUserScreen(
                                 text = "Deine Angaben",
                                 style = MaterialTheme.typography.bodyMedium
                             )
-                            Icon(
-                                imageVector = Icons.Default.Edit,
-                                contentDescription = "TuThorangaben bearbeiten",
-                                modifier = Modifier
-                                    .size(20.dp).clickable{
-                                        navController.navigate("editTuthorInfo")
-                                    }
-                            )
+                            IconButton(
+                                onClick = {navController.navigate("editTuthorInfo")}
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Edit,
+                                    contentDescription = "TuThorangaben bearbeiten",
+                                    modifier = Modifier
+                                        .size(20.dp)
+                                )
+                            }
                         }
 
                         HorizontalDivider(

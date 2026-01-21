@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -57,15 +56,7 @@ fun BookingDialog(
         TuThorCard {
             Column {
                 TuThorTopBar(text = "Terminauswahl", subScreen = true,
-                    icon = {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Zurück",
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clickable { onDismissRequest }
-                    )
-                }
+                    onIconClick = {onDismissRequest}
                 )
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -200,7 +191,7 @@ fun BookingDialog(
                                     if(selectedSlot != null && index == selectedSlot) {
                                         Icon(
                                             imageVector = Icons.Filled.CheckCircle,
-                                            contentDescription = "Zeitslot auswählen",
+                                            contentDescription = "Zeitslot ausgewählt",
                                             tint = MaterialTheme.colorScheme.onSurface
                                         )
                                     }

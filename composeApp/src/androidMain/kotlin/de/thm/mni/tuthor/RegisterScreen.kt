@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -257,11 +258,14 @@ fun RegisterScreenMultiStep(
                             if (passwordVisible) VisualTransformation.None
                             else PasswordVisualTransformation(),
                         trailingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.eye),
-                                contentDescription = "TogglePasswordVisibility",
-                                modifier = Modifier.clickable { viewModel.togglePasswordVisibility() }
-                            )
+                            IconButton(
+                                onClick = { viewModel.togglePasswordVisibility() }
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.eye),
+                                    contentDescription = "Passwort sichtbar/unsichtbar"
+                                )
+                            }
                         }
                     )
                     Spacer(Modifier.height(6.dp))
@@ -283,13 +287,16 @@ fun RegisterScreenMultiStep(
                         onValueChange = { viewModel.onConfirmPasswordChange(it) },
                         visualTransformation =
                             if (confirmPasswordVisible) VisualTransformation.None
-                            else PasswordVisualTransformation(), /*TODO: auslagern*/
+                            else PasswordVisualTransformation(),
                         trailingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.eye),
-                                contentDescription = "ToggleConfirmPasswordVisibility",
-                                modifier = Modifier.clickable { viewModel.toggleConfirmPasswordVisibility() }
-                            )
+                            IconButton(
+                                onClick = { viewModel.toggleConfirmPasswordVisibility() }
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.eye),
+                                    contentDescription = "Passwortwiederholung sichtbar/unsichtbar"
+                                )
+                            }
                         }
                     )
 

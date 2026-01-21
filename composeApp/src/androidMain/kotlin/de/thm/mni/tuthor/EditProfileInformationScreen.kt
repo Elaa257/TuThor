@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -81,17 +81,19 @@ fun EditProfileInformationScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                     ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Zurück",
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clickable {
-                                    profileViewModel.discardChanges()
-                                    navController.navigate("privateUser")
-                                }
-                        )
-
+                        IconButton(
+                            onClick = {
+                                profileViewModel.discardChanges()
+                                navController.navigate("privateUser")
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Zurück",
+                                modifier = Modifier
+                                    .size(30.dp)
+                            )
+                        }
                         Box (
                             modifier = Modifier.align(Alignment.TopEnd)
                         ){

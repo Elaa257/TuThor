@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +51,6 @@ fun LoginScreen(
         item {
             Spacer(Modifier.height(80.dp))
 
-            // Logo
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo",
@@ -97,11 +97,14 @@ fun LoginScreen(
                     if (passwordVisible) VisualTransformation.None
                     else PasswordVisualTransformation(),
                 trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.eye),
-                        "Show/Hide password",
-                        modifier = Modifier.clickable { viewModel.togglePasswordVisibility() }
-                    )
+                    IconButton(
+                        onClick = { viewModel.togglePasswordVisibility() }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.eye),
+                            "Show/Hide password"
+                        )
+                    }
                 },
             )
 

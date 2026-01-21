@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +18,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -77,18 +77,25 @@ fun PublicUserScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 18.dp)
+                .padding(horizontal = 18.dp, vertical = 20.dp)
         ) {
             item {
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Zurück",
+                Row(
                     modifier = Modifier
-                        .size(30.dp)
-                        .clickable(onClick = { navController.navigate("search") })
-                )
+                        .fillMaxWidth().height(30.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Start
+                ) {
+                    IconButton(
+                        onClick = { navController.navigate("search") }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Zurück",
+                            modifier = Modifier
+                                .size(30.dp)
+                        )}
+                }
 
                 TuThorCard {
                     Column(
@@ -133,7 +140,7 @@ fun PublicUserScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                                 onClick = { showBooking = true },
-                                textColor = MaterialTheme.colorScheme.onPrimaryContainer //{navController.navigate("booking/${user.id}")}
+                                textColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                             Spacer(modifier = Modifier.width(17.dp))
                             SmallButton (
@@ -228,8 +235,6 @@ fun PublicUserScreen(
             }
         }
     }
-
-
 
     if (showBooking) {
         BookingDialog(
