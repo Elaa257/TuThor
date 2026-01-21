@@ -7,6 +7,8 @@ interface SessionApi {
 
     suspend fun getSessionsForUser(): Map<String, List<Session>>
 
+    suspend fun getFreeSessions(providerId: Int): Map<String, List<Session>>
+
     suspend fun createSession(session: CreateSessionDTO): Session
 
     suspend fun deleteSession(sessionId: Int)

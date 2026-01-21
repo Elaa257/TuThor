@@ -10,6 +10,9 @@ class SessionRepository (private val api: SessionApi) {
     suspend fun loadSessions(): SessionsByDate =
         api.getSessionsForUser()
 
+    suspend fun getFreeSessions(providerId: Int): Map<String, List<Session>> =
+        api.getFreeSessions(providerId)
+
     suspend fun createSession(session: CreateSessionDTO): Session =
         api.createSession(session)
 

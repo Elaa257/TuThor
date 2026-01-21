@@ -43,6 +43,14 @@ class FakeSessionApi: SessionApi {
         }
     }
 
+    override suspend fun getFreeSessions(providerId: Int): Map<String, List<Session>> {
+        delay(300)
+
+        return sessionsForTestUser.mapValues { entry ->
+            entry.value.toList().filter { session -> session.free }
+        }
+    }
+
     override suspend fun createSession(session: CreateSessionDTO): Session {
         delay(300)
 

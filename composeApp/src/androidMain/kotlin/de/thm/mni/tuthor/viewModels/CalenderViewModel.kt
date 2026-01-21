@@ -48,7 +48,7 @@ class CalendarViewModel(
             loader = sessionRepository::loadSessions, _sessionsByDate
         )
 
-         }
+    }
 
     fun startAddingSession(date: String? = null) {
         _selectedDateForNewSession.value = date
