@@ -24,19 +24,23 @@ fun SmallButton(
     text: String = "",
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
     shape: CornerBasedShape = MaterialTheme.shapes.small,
-    textColor: Color = MaterialTheme.colorScheme.onPrimary,
+    enabled: Boolean = true,
     style: TextStyle = MaterialTheme.typography.labelSmall,
     padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 11.dp),
     onClick: () -> Unit,
     icon: @Composable (() -> Unit)? = null,
-    enabled: Boolean = true /*TODO: add enabled/disabled look*/
+    textColor: Color =
+        if (enabled) MaterialTheme.colorScheme.onPrimary
+        else MaterialTheme.colorScheme.onSurfaceVariant
 ) {
     Box(
         modifier = Modifier
             .sizeIn(minWidth = 130.dp)
-            .background(backgroundColor, shape)
+            .background(
+                color = if(enabled) backgroundColor else MaterialTheme.colorScheme.primaryContainer,
+                shape)
             .padding(padding)
-            .clickable { onClick() },
+            .clickable { if (enabled) onClick() },
         contentAlignment = Alignment.Center,
     ) {
         Row(

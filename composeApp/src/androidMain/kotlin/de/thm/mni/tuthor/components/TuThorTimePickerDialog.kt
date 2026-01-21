@@ -20,8 +20,8 @@ fun TuThorTimePickerDialog(
             SmallButton(
                 text = "OK",
                 backgroundColor = MaterialTheme.colorScheme.primary,
-                textColor = MaterialTheme.colorScheme.onPrimary,
-                onClick = onConfirm
+                onClick = onConfirm,
+                textColor = MaterialTheme.colorScheme.onPrimary
             )
         },
         title = title,

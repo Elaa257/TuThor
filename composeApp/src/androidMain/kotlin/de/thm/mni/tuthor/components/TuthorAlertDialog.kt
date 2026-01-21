@@ -25,8 +25,8 @@ fun TuthorAlertDialog(
                 SmallButton(
                     text = confirmText,
                     backgroundColor = MaterialTheme.colorScheme.errorContainer,
-                    textColor = MaterialTheme.colorScheme.onErrorContainer,
-                    onClick = onConfirm
+                    onClick = onConfirm,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer
                 )
             }
         },

@@ -1,12 +1,15 @@
 package de.thm.mni.tuthor.viewModels
 
+import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.SessionRepository
+import de.thm.mni.tuthor.types.Session
 import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class BookingViewModel(
     private val userRepository: UserRepositoryImpl,
@@ -20,6 +23,12 @@ class BookingViewModel(
 
     private val _selectedSlot = MutableStateFlow<Int?>(null)
     val selectedSlot: StateFlow<Int?> = _selectedSlot
+
+    private val _selectedDateIndex = MutableStateFlow(0)
+    val selectedDateIndex: StateFlow<Int> = _selectedDateIndex
+
+    private val _selectedSessions = MutableStateFlow<List<Session>>(emptyList())
+    val selectedSessions: StateFlow<List<Session>> = _selectedSessions
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
@@ -37,9 +46,20 @@ class BookingViewModel(
         loadItems(
             loader = {sessionRepository.getFreeSessions(1)}, _sessionsByDate
         )
+
+        viewModelScope.launch {
+            _sessionsByDate.collect { map ->
+                _selectedSessions.value = map.values.firstOrNull().orEmpty()
+            }
+        }
     }
 
     fun toggleSelectedSlot(index: Int?) {
         _selectedSlot.value = index
+    }
+
+    fun changeSelectedDate(index: Int, sessions: List<Session>) {
+        _selectedDateIndex.value = index
+        _selectedSessions.value = sessions
     }
 }

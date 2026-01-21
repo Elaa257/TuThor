@@ -20,7 +20,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -72,9 +71,6 @@ fun PublicUserScreen(
     val hasCommon = user.commonSkills.isNotEmpty()
     val hasModules = user.modules.isNotEmpty()
 
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true
-    )
     var showBooking by remember { mutableStateOf(false) }
 
     Box {
@@ -135,9 +131,9 @@ fun PublicUserScreen(
                                 backgroundColor = MaterialTheme.colorScheme.primary,
                                 shape = MaterialTheme.shapes.large,
                                 style = MaterialTheme.typography.bodySmall,
-                                textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                 padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                onClick = { showBooking = true } //{navController.navigate("booking/${user.id}")}
+                                onClick = { showBooking = true },
+                                textColor = MaterialTheme.colorScheme.onPrimaryContainer //{navController.navigate("booking/${user.id}")}
                             )
                             Spacer(modifier = Modifier.width(17.dp))
                             SmallButton (
@@ -145,9 +141,9 @@ fun PublicUserScreen(
                                 backgroundColor = MaterialTheme.colorScheme.primary,
                                 shape = MaterialTheme.shapes.large,
                                 style = MaterialTheme.typography.bodySmall,
-                                textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                 padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                onClick = {/*TODO: navigate to specific chat*/}
+                                onClick = {/*TODO: navigate to specific chat*/},
+                                textColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
                     }
@@ -238,15 +234,7 @@ fun PublicUserScreen(
     if (showBooking) {
         BookingDialog(
             onDismissRequest = { showBooking = false },
-            onConfirmation = {}
+            onConfirmation = {/*TODO: navigate to chat and send automatic message*/}
         )
-        /*
-        ModalBottomSheet(
-            onDismissRequest = { showBooking = false },
-            sheetState = sheetState,
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            BookingScreen(navController = navController)
-        }*/
     }
 }

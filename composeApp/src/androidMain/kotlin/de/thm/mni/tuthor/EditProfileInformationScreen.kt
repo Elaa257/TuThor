@@ -118,8 +118,8 @@ fun EditProfileInformationScreen(
                                 SmallButton(
                                     text = "Profilbild entfernen",
                                     backgroundColor = MaterialTheme.colorScheme.errorContainer,
-                                    textColor = MaterialTheme.colorScheme.onErrorContainer,
-                                    onClick = { profileViewModel.updateProfileImage(null) }
+                                    onClick = { profileViewModel.updateProfileImage(null) },
+                                    textColor = MaterialTheme.colorScheme.onErrorContainer
                                 )
                                 Spacer(modifier = Modifier.width(16.dp))
                             }

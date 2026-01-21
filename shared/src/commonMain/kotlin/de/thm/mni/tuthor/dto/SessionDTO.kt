@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.dto
 
-data class CreateSessionDTO (
+data class SessionDTO (
     val userId: Int? = null,
     val providerId: Int,
     val date: String,
