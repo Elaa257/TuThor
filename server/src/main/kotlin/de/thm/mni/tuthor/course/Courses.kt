@@ -25,7 +25,7 @@ class Course(id: EntityID<Int>) : IntEntity(id) {
 
 }
 @Serializable
-data class CourseResponseDTO(val id : Int, val name : String)
+data class  CourseResponseDTO(val id : Int, val name : String)
 @Serializable
 data class CourseCreateDTO(val name : String)
 @Serializable

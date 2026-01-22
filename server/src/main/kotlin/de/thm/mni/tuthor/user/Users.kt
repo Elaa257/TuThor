@@ -17,7 +17,7 @@ import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
-import java.math.BigDecimal
+
 
 object Users : IntIdTable("users") {
     val name = varchar("name", 128)
@@ -27,7 +27,7 @@ object Users : IntIdTable("users") {
     )
     val email = varchar("email", 255)
     val passwordHash = varchar("password_hash", 64)
-    val hourlyRate = decimal("hourly_rate", precision = 10, scale = 2).default(BigDecimal(0))
+    val hourlyRate = integer("hourly_rate",).nullable()
     val fieldOfStudy = reference("field_of_studies", FieldsOfStudy.id, ReferenceOption.CASCADE)
     val role = varchar("role", 255)
         .default("user")
