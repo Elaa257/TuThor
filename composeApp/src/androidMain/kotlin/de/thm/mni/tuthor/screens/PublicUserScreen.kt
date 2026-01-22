@@ -41,7 +41,8 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun PublicUserScreen(
     onBack: () -> Unit,
-    onBookingClick: () -> Unit,
+    onBookingClick: (Int) -> Unit,
+    onChatClick: (Int) -> Unit,
     profileViewModel: PublicProfileViewModel = koinViewModel()
 ) {
     val userById by profileViewModel.user.collectAsState()
@@ -116,7 +117,7 @@ fun PublicUserScreen(
                                     shape = MaterialTheme.shapes.large,
                                     style = MaterialTheme.typography.bodySmall,
                                     padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                    onClick = onBookingClick,
+                                    onClick = {onBookingClick(user.id)},
                                     textColor = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                                 Spacer(modifier = Modifier.width(17.dp))
@@ -126,7 +127,7 @@ fun PublicUserScreen(
                                     shape = MaterialTheme.shapes.large,
                                     style = MaterialTheme.typography.bodySmall,
                                     padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                    onClick = {/*TODO: navigate to specific chat*/ },
+                                    onClick = {onChatClick(1)}, /*TODO: create new chat / navigate to existing*/
                                     textColor = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                             }

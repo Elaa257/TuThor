@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.viewModels
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.SessionRepository
@@ -12,8 +13,15 @@ import kotlinx.coroutines.launch
 
 class BookingViewModel(
     private val userRepository: UserRepositoryImpl,
-    private val sessionRepository: SessionRepository
+    private val sessionRepository: SessionRepository,
+    savedStateHandle: SavedStateHandle
 ): BaseViewModel() {
+
+
+    private val userId: Int = checkNotNull(
+        savedStateHandle["userId"]
+    )
+
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
 
@@ -34,8 +42,7 @@ class BookingViewModel(
 
     init {
         loadItem(
-            /*TODO: get user from route*/
-            loader = { userRepository.getUser(1) },
+            loader = { userRepository.getUser(userId) },
             target = _user,
             onError = { throwable ->
                 _errorMessage.value = "User konnte nicht geladen werden"

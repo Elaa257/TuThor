@@ -123,7 +123,7 @@ class CalendarViewModel(
                         start = start,
                         end = end,
                         free = true,
-                        series = false /*TODO: add series*/
+                        series = false
                     )
 
                     sessionRepository.createSession(newSession)

@@ -87,9 +87,9 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 TuThorButton(
-                    "Jetzt TuThor finden",
                     backgroundColor = MaterialTheme.colorScheme.primary,
-                    onClick = onSearchClick)
+                    onClick = onSearchClick
+                )
             }
 
             Spacer(Modifier.height(50.dp))

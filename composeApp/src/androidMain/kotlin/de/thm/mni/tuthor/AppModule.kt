@@ -78,7 +78,12 @@ val appModule = module {
             savedStateHandle = handle,
             userRepository = get()
         ) }
-    viewModel { BookingViewModel(get(), get()) }
+    viewModel { (handle: SavedStateHandle) ->
+        BookingViewModel(
+            userRepository = get(),
+            sessionRepository = get(),
+            savedStateHandle = handle
+        ) }
     viewModel { (handle: SavedStateHandle) ->
         PublicProfileViewModel(
             userRepository = get(),

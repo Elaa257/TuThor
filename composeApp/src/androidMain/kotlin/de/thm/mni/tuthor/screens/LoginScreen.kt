@@ -127,16 +127,15 @@ fun LoginScreen(
                 text = if (isLoading) "Bitte warten..." else "Einloggen",
                 backgroundColor = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.small,
-                onClick = {
-                    viewModel.login {
-                        authViewModel.login()
-                        val redirect = authViewModel.redirectRoute ?: Home
-                        authViewModel.redirectRoute = null
-                        onLoginSuccess(redirect)
-                    }
-                },
                 enabled = !isLoading
-            )
+            ) {
+                viewModel.login {
+                    authViewModel.login()
+                    val redirect = authViewModel.redirectRoute ?: Home
+                    authViewModel.redirectRoute = null
+                    onLoginSuccess(redirect)
+                }
+            }
 
             Spacer(Modifier.height(20.dp))
 

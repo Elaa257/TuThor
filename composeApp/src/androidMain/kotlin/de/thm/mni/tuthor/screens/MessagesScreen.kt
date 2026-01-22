@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,22 +7,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.components.SmallProfileImage
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.ChatUiModel
@@ -75,14 +69,7 @@ fun MessagesScreen(
                             .padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 16.dp)
                     ) {
 
-                        Image(
-                            painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
-                            contentDescription = "Logo",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(80.dp)
-                                .clip(CircleShape)
-                        )
+                        SmallProfileImage()
 
                         Spacer(modifier = Modifier.width(10.dp))
 
@@ -91,11 +78,10 @@ fun MessagesScreen(
                                 .padding(top = 12.dp, bottom = 14.dp)
                         ) {
                             TuThorText(
-                                text = "Test",//receiver.name,
+                                text = "Test",
                                 style = MaterialTheme.typography.titleMedium,
                             )
 
-                            /*TODO: tuthortext*/
                             Text(
                                 text = chat.messages.first().text,
                                 style = MaterialTheme.typography.bodySmall,

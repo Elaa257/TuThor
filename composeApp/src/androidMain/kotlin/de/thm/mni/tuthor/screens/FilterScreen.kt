@@ -109,13 +109,27 @@ fun FilterScreen (
                     )
                 }
                 item {
-                    /*TODO: only gets modules*/
+                    FilterItem (
+                        onClick = {onItemClick(SelectionType.SKILL)},
+                        name = "Allgemeine Skills",
+                        selectedOptions = filter.skills,
+                        filterType = SelectionType.SKILL,
+                        chipColor = MaterialTheme.colorScheme.tertiary
+                    )
+                }
+                item {
                     FilterItem (
                         onClick = {onItemClick(SelectionType.MODULE)},
-                        name = "Allgemeine Skills / Module",
+                        name = "Fachbezogene Module",
                         selectedOptions = filter.modules,
                         filterType = SelectionType.MODULE,
                         chipColor = MaterialTheme.colorScheme.tertiary
+                    )
+                }
+                item {
+                    HorizontalDivider(
+                        thickness = 2.dp,
+                        color = MaterialTheme.colorScheme.tertiaryContainer
                     )
                 }
                 item {
@@ -148,8 +162,8 @@ fun FilterScreen (
                     backgroundColor = MaterialTheme.colorScheme.primary,
                     textStyle = MaterialTheme.typography.bodyLarge,
                     height = 35.dp,
-                    onClick = {/*TODO: implement filtered search*/
-                        viewModel.applyWorkingFilter()
+                    onClick = {
+                        viewModel.getFilteredUsers()
                         onBack()
                     }
                 )

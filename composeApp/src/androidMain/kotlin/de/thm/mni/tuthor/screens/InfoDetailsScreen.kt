@@ -20,14 +20,12 @@ fun InfoDetailsScreen (
 ) {
     val currentUser = viewModel.workingUser.collectAsState().value
 
-    val universities by selectionViewModel.universities.collectAsState()
-    val fieldsOfStudy by selectionViewModel.fieldsOfStudy.collectAsState()
     val modules by selectionViewModel.modules.collectAsState()
     val skills by selectionViewModel.skills.collectAsState()
 
     val options: List<SelectableItem> = when (type) {
-        SelectionType.UNIVERSITY -> universities
-        SelectionType.FIELDOFSTUDY -> fieldsOfStudy
+        SelectionType.UNIVERSITY -> error("UNIVERSITY selection not supported in InfoDetailsScreen")
+        SelectionType.FIELDOFSTUDY -> error("FIELDOFSTUDY selection not supported in InfoDetailsScreen")
         SelectionType.MODULE -> modules
         SelectionType.SKILL -> skills
     }
@@ -35,17 +33,17 @@ fun InfoDetailsScreen (
     val selected = when (type) {
         SelectionType.MODULE -> currentUser?.modules ?: emptyList()
         SelectionType.SKILL -> currentUser?.commonSkills ?: emptyList()
-        SelectionType.UNIVERSITY -> TODO()
-        SelectionType.FIELDOFSTUDY -> TODO()
+        SelectionType.UNIVERSITY -> error("UNIVERSITY selection not supported in InfoDetailsScreen")
+        SelectionType.FIELDOFSTUDY -> error("FIELDOFSTUDY selection not supported in InfoDetailsScreen")
     }
 
     fun toggle(item: SelectableItem) {
         when (type) {
             SelectionType.UNIVERSITY ->
-                TODO()
+                error("UNIVERSITY selection not supported in InfoDetailsScreen")
             SelectionType.MODULE ->
                 viewModel.toggleModule(item as Module)
-            SelectionType.FIELDOFSTUDY -> TODO()
+            SelectionType.FIELDOFSTUDY -> error("FIELDOFSTUDY selection not supported in InfoDetailsScreen")
             SelectionType.SKILL ->
                 viewModel.toggleSkill(item as Skill)
         }

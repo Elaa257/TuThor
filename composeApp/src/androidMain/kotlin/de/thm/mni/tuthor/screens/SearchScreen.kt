@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,9 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,16 +20,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
-import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.SearchBar
+import de.thm.mni.tuthor.components.SmallProfileImage
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.viewModels.SearchViewModel
@@ -137,14 +131,10 @@ fun SearchScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                 ) {
-                                    Image(
-                                        painter = painterResource(id = R.drawable.drachenfrucht), /*TODO: replace*/
-                                        contentDescription = "Profilbild",
-                                        contentScale = ContentScale.Crop,
-                                        modifier = Modifier
-                                            .size(70.dp)
-                                            .clip(CircleShape)
-                                    )
+                                    SmallProfileImage(
+                                        size = 70.dp,
+                                        imageUrl = user.profileImageUrl)
+
                                     Column(
                                         modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
                                     ) {

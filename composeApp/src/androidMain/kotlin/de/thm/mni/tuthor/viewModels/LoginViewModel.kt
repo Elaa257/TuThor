@@ -49,7 +49,7 @@ class LoginViewModel : BaseViewModel() {
                 kotlinx.coroutines.delay(1000)
                 onSuccess()
             } catch (e: Exception) {
-                errorMessage = "Login fehlgeschlagen: ${e.message}" /*TODO: make user friendly*/
+                errorMessage = "Login fehlgeschlagen: ${e.message}"
             } finally {
                 hideLoading()
             }

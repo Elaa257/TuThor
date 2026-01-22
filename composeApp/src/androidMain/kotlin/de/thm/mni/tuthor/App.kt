@@ -52,7 +52,8 @@ sealed interface Route
 @Serializable object Sessions : Route
 @Serializable object EditProfileInfo : Route
 
-@Serializable object Booking : Route
+@Serializable
+data class Booking(val userId: Int) : Route
 
 @Serializable
 data class FilterDetails(val type: SelectionType) : Route
@@ -214,16 +215,24 @@ fun App() {
                     PrivateScreen(authViewModel, navController, route) {
                         PublicUserScreen(
                             onBack = { navController.navigate(Search) },
-                            onBookingClick = {navController.navigate(Booking)}
+                            onBookingClick = {userId ->
+                                navController.navigate(Booking(userId))},
+                            onChatClick = {chatId ->
+                                navController.navigate(Chat(chatId))
+                            }
                         )
                     }
                 }
 
-                dialog<Booking> {
-                    PrivateScreen(authViewModel, navController, Booking) {
+                dialog<Booking> {entry ->
+                    val route = entry.toRoute<Booking>()
+
+                    PrivateScreen(authViewModel, navController, route) {
                         BookingDialog(
                             onDismissRequest = { navController.popBackStack() },
-                            onConfirmation = {/*TODO: navigate to chat and send automatic message*/ }
+                            onConfirmation = {chatId ->
+                                navController.navigate(Chat(chatId))
+                            }
                         )
                     }
                 }

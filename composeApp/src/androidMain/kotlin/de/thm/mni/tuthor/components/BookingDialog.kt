@@ -43,7 +43,7 @@ import java.util.Locale
 fun BookingDialog(
     bookingViewModel: BookingViewModel = koinViewModel(),
     onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit,
+    onConfirmation: (Int) -> Unit,
 ) {
     val sessionsByDate by bookingViewModel.sessionsByDate.collectAsState()
 
@@ -249,7 +249,7 @@ fun BookingDialog(
                             backgroundColor = MaterialTheme.colorScheme.primary,
                             enabled = selectedSlot != null,
                             style = MaterialTheme.typography.bodySmall,
-                            onClick = onConfirmation
+                            onClick = {onConfirmation(1)} /*TODO: create new chat / navigate to existing*/
                         )
                         Spacer(modifier = Modifier.height(18.dp))
                         SmallButton(
