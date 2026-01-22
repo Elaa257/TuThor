@@ -4,10 +4,9 @@ package de.thm.mni.tuthor.auth
 
 import de.thm.mni.tuthor.helpers.NotAuthenticatedException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
-
-import io.ktor.server.auth.jwt.JWTPrincipal
-import io.ktor.server.auth.principal
-import io.ktor.server.routing.RoutingContext
+import io.ktor.server.auth.*
+import io.ktor.server.auth.jwt.*
+import io.ktor.server.routing.*
 
 
 data class AuthenticatedUser(val id: Int, val role: Role)

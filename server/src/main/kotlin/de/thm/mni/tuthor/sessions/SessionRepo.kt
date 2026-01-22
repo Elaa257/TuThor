@@ -19,7 +19,6 @@ class SessionRepo : Repository<Session>{
                     date = LocalDate.parse(dto.date)
                     start = LocalTime.parse(dto.start)
                     end = LocalTime.parse(dto.end)
-                    free = dto.free
                     series = dto.series
                 }
         }
@@ -29,16 +28,14 @@ class SessionRepo : Repository<Session>{
     }
 
 
+
      fun update(dto: SessionUpdateDTO): Session {
-
-
         return  Session.findByIdAndUpdate(dto.id) {
-            it.user = User[dto.userId ?: it.user.id.value]
+            it.user = if(dto.userId != null) User[dto.userId ] else it.user
             it.provider = User[dto.providerId ?: it.provider.id.value]
             it.date =  if (dto.date != null) LocalDate.parse(dto.date) else it.date
             it.start = if (dto.start != null) LocalTime.parse(dto.start) else it.start
             it.end = if (dto.end != null) LocalTime.parse(dto.end) else it.end
-            it.free = dto.free ?: it.free
             it.series = dto.series ?: it.series
         }?:throw IdNotFoundException(dto.id, entityName)
 

@@ -12,9 +12,8 @@ interface Repository<E : IntEntity> {
     val entityName:String
 
 
-    fun getById(id: Int): E = transaction {
-        entityClass.findById(id)?: throw IdNotFoundException(id, entityName )
-    }
+    fun getById(id: Int): E = entityClass.findById(id)?: throw IdNotFoundException(id, entityName )
+
 
 
     fun getAll(): List<E> = transaction {

@@ -1,5 +1,4 @@
-import io.ktor.plugin.OpenApiPreview
-import org.gradle.kotlin.dsl.implementation
+import io.ktor.plugin.*
 
 plugins {
     alias(libs.plugins.kotlinJvm)

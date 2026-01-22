@@ -1,12 +1,13 @@
 package de.thm.mni.tuthor.fieldOfStudy
 
 import de.thm.mni.tuthor.auth.Role
-import de.thm.mni.tuthor.helpers.*
 import de.thm.mni.tuthor.auth.requireRole
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
+import de.thm.mni.tuthor.helpers.deleteById
+import de.thm.mni.tuthor.helpers.getById
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
 class FieldOfStudyController(val route: Route) {

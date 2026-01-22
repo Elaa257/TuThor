@@ -4,19 +4,11 @@ import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireRole
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
-
-import io.ktor.http.HttpStatusCode
-
-import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.patch
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
-import kotlin.text.toIntOrNull
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
 
 class SessionController(val route: Route) {
 

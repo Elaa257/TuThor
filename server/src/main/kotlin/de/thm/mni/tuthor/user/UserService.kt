@@ -1,7 +1,8 @@
 package de.thm.mni.tuthor.user
 
 
-import de.thm.mni.tuthor.User.UserRepo
+import de.thm.mni.tuthor.skills.SkillResponseDTO
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
 class UserService(
@@ -12,8 +13,8 @@ class UserService(
         return userRepo.getById(id).toResponseDTO()
     }
     fun create(dto: UserCreateDTO): UserResponseDTO {
-        return userRepo.create(dto.hashPassword()).toResponseDTO()
-    }
+        return transaction{userRepo.create(dto.hashPassword()).toResponseDTO()
+    }}
 
     fun findByName(name: String): List<UserResponseDTO> {
         return userRepo.findByName(name).map{it.toResponseDTO()}
@@ -28,5 +29,7 @@ class UserService(
     fun delete(id : Int) : Boolean{
         return userRepo.delete(id)
     }
+    private fun getAllSkills(userId : Int): List<SkillResponseDTO> = transaction {userRepo.getById(userId).skills.map{it.toResponseDTO()} }
+    private fun getAllCourses(userId : Int) = transaction {userRepo.getById(userId).courses.map{it.toResponseDTO()}}
 
 }

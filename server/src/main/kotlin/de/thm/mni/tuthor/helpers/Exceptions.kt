@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.helpers
 
-import io.ktor.http.HttpStatusCode
+import io.ktor.http.*
 
 open class HttpException(
     override val message: String = "Internal Server Error",

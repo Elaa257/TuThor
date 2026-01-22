@@ -11,7 +11,7 @@ import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 object Skills : IntIdTable("skills") { 
     val name = varchar("name", 128).uniqueIndex()
-    val description = varchar("description", 128).uniqueIndex()
+    val description = varchar("description", 128)
 }
 
 class Skill(id: EntityID<Int>) : IntEntity(id) {
