@@ -13,6 +13,7 @@ services:
       - "5432:5432"
     volumes:
       - ./docker/postgres:/docker-entrypoint-initdb.d
+      - ./user_uploads:/app/uploads/profiles
 
 volumes:
   pgdata:

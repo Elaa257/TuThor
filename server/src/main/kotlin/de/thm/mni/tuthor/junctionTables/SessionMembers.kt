@@ -3,14 +3,15 @@ package de.thm.mni.tuthor.junctionTables
 import de.thm.mni.tuthor.sessions.Sessions
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.Users
+import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 object SessionMembers : IntIdTable("session_members") {
-    val user = integer("user_id").references(Users.id)
-    val session = integer("session_id").references(Sessions.id)
+    val user = integer("user_id").references(Users.id, onDelete = ReferenceOption.CASCADE)
+    val session = integer("session_id").references(Sessions.id , onDelete = ReferenceOption.CASCADE)
 }
 
 class SessionMember(id: EntityID<Int>) : IntEntity(id) {

@@ -3,11 +3,13 @@ package de.thm.mni.tuthor.rating
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
-import de.thm.mni.tuthor.helpers.*
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
+import de.thm.mni.tuthor.helpers.deleteById
+import de.thm.mni.tuthor.helpers.getById
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.plugins.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
 class RatingController(val route: Route) {
@@ -27,14 +29,15 @@ class RatingController(val route: Route) {
 
     fun create() {
         route.route(path) {
-            /**
-             * Create a new rating
-             * @body application/json [RatingCreateDTO] The rating data
-             * @response 201 [RatingResponseDTO] Rating created
-             * @response 400 The request was invalid
-             * @tag Rating
-             */
+
             authenticate {
+                /**
+                 * Create a new rating
+                 * @body application/json [RatingCreateDTO] The rating data
+                 * @response 201 [RatingResponseDTO] Rating created
+                 * @response 400 The request was invalid
+                 * @tag Rating
+                 */
                 post {
                     val requestDTO = call.receive<RatingCreateDTO>()
                     requireSameIdOrAdmin(listOf(requestDTO.raterId))
@@ -49,12 +52,13 @@ class RatingController(val route: Route) {
 
     fun getAll() {
         route.route(path) {
-            /**
-             * Get all ratings, optionally filtered by name
-             * @response 200 [RatingResponseDTO] A list of all ratings
-             * @tag Rating
-             */
+
             authenticate {
+                /**
+                 * Get all ratings, optionally filtered by name
+                 * @response 200 [RatingResponseDTO] A list of all ratings
+                 * @tag Rating
+                 */
                 get {
                     val user = getAuthenticatedUser()
                     val ratings = if (user.role == Role.ADMIN) {
@@ -93,14 +97,15 @@ class RatingController(val route: Route) {
 
     fun update() {
         route.route(path) {
-            /**
-             * Update an existing rating
-             * @body application/json [RatingUpdateDTO] The update data
-             * @response 200 [RatingResponseDTO] Rating updated
-             * @response 400 The update request was empty or invalid
-             * @tag Rating
-             */
+
             authenticate {
+                /**
+                 * Update an existing rating
+                 * @body application/json [RatingUpdateDTO] The update data
+                 * @response 200 [RatingResponseDTO] Rating updated
+                 * @response 400 The update request was empty or invalid
+                 * @tag Rating
+                 */
             patch {
                 val request = call.receive<RatingUpdateDTO>()
                 val user = getAuthenticatedUser()
@@ -115,18 +120,23 @@ class RatingController(val route: Route) {
 
     fun delete() {
         route.route(path) {
-            /**
-             * Delete a single rating
-             * @path id The ID of the rating
-             * @response 404 The rating was not found
-             * @response 200 The rating was deleted
-             * @tag Rating
-             */
-            delete("/{id}") {
-                call.deleteById(
-                    entityName = entityName,
-                    delete = service::delete
-                )
+            authenticate {
+                /**
+                 * Delete a single rating
+                 * @path id The ID of the rating
+                 * @response 404 The rating was not found
+                 * @response 200 The rating was deleted
+                 * @tag Rating
+                 */
+                delete("/{id}") {
+                    val id = call.parameters["id"]?.toInt() ?: throw BadRequestException("Missing id parameter")
+                    val rating = service.getById(id)
+                    requireSameIdOrAdmin(listOf(rating.raterId))
+                    call.deleteById(
+                        entityName = entityName,
+                        delete = service::delete
+                    )
+                }
             }
         }
     }

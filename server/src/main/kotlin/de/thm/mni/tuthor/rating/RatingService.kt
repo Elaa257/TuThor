@@ -3,7 +3,6 @@ package de.thm.mni.tuthor.rating
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
-import kotlin.collections.map
 
 
 class RatingService(

@@ -1,7 +1,5 @@
 package de.thm.mni.tuthor.course
 
-import kotlin.collections.map
-
 
 class CourseService(
     private val repo : CourseRepo = CourseRepo()

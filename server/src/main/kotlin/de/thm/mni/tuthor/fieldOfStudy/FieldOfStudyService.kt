@@ -1,7 +1,5 @@
 package de.thm.mni.tuthor.fieldOfStudy
 
-import kotlin.collections.map
-
 
 class FieldOfStudyService(
     private val fieldOfStudyRepo : FieldOfStudyRepo = FieldOfStudyRepo()

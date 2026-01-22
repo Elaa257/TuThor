@@ -1,7 +1,5 @@
 package de.thm.mni.tuthor.skills
 
-import kotlin.collections.map
-
 
 class SkillService(
     private val skillRepo : SkillRepo = SkillRepo()

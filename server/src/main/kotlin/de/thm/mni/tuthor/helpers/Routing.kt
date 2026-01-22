@@ -1,9 +1,8 @@
 package de.thm.mni.tuthor.helpers
 
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.application.ApplicationCall
-import io.ktor.server.response.respond
-import kotlin.text.toIntOrNull
+import io.ktor.http.*
+import io.ktor.server.application.*
+import io.ktor.server.response.*
 
 
 suspend fun <T> ApplicationCall.getById(entityName : String,

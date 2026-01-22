@@ -13,26 +13,24 @@ import org.jetbrains.exposed.v1.datetime.time
 
 object Sessions : IntIdTable("sessions") {
 
-    val userId = reference("user_id", Users)
+    val userId = optReference("user_id", Users)
     val providerId = reference ("provider_id", Users)
     val date = date("date")
     val startTime = time("start_time")
     val endTime = time("end_time")
 
-    val free = bool("free").default(true)
     val series = bool("series").default(false)
 
 }
 
 class Session(id: EntityID<Int>) : IntEntity(id) {
 
-    var user by User referencedOn Sessions.userId
+    var user by User optionalReferencedOn Sessions.userId
     var provider by User referencedOn Sessions.providerId
     var date by Sessions.date
 
     var start by Sessions.startTime
     var end by Sessions.endTime
-    var free by Sessions.free
     var series by Sessions.series
 
 
@@ -41,21 +39,20 @@ class Session(id: EntityID<Int>) : IntEntity(id) {
     fun toResponseDTO(): SessionResponseDTO =
         SessionResponseDTO(
             id = id.value,
-            userId = user.id.value,
+            userId = user?.id?.value,
             providerId = provider.id.value,
             date = date.toString(),
             start = start.toString(),
             end = end.toString(),
-            free = free,
             series = series
         )
 }
 
 @Serializable
 data class SessionResponseDTO(
-    val id: Int, val userId: Int, val providerId: Int, val date: String,
+    val id: Int, val userId: Int?, val providerId: Int, val date: String,
     val start: String, val end: String,
-    val free: Boolean, val series: Boolean
+    val series: Boolean
 )
 
 @Serializable

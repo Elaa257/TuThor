@@ -1,9 +1,10 @@
 package de.thm.mni.tuthor.course
 
-import de.thm.mni.tuthor.helpers.*
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
+import de.thm.mni.tuthor.helpers.deleteById
+import de.thm.mni.tuthor.helpers.getById
+import io.ktor.http.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
 class CourseController(val route: Route) {
