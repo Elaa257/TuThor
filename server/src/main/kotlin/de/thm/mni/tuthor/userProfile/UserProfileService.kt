@@ -8,17 +8,9 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 class UserProfileService(val repository : UserRepo){
     fun getUserProfile(userId : Int): UserProfileResponseDTO {
         return transaction {
-            val user = repository.getById(userId).load(User::skills,User::courses)
-            println("got the user")
-            val coursesDTO = user.courses.map { course -> course.toResponseDTO()}
-            println("got the courses")
-            val skillsDTO = user.skills.map { skill -> skill.toResponseDTO()}
-            println("printed")
-            val responseDTO = UserProfileResponseDTO(user = user.toResponseDTO(),
-                skills = skillsDTO,
-                courses = coursesDTO )
-            println("$responseDTO was created")
-            return@transaction responseDTO
+            val user = repository.getById(userId).load(User::skills,User::courses).toProfileResponseDTO()
+
+            return@transaction user
         }
     }
     fun getAllCourses(id : Int) =transaction{ repository.getById(id).courses.map{it.toResponseDTO()}}
@@ -38,5 +30,26 @@ class UserProfileService(val repository : UserRepo){
             repository.syncUserCourses(userId, courses)
         }
         return getUserProfile(userId)
+    }
+
+    fun getByFilters(filters: UserProfileFilterDTO) = transaction {
+        repository.getAll().map{it.load(User::skills, User::courses, User::university)}.filter{
+           if(filters.skills != null) {
+               for (skill in it.skills) if(filters.skills.contains(skill.id.value)) return@filter true
+           }
+            if(filters.modules != null){
+                for(course in it.courses) if(filters.modules.contains(course.id.value)) return@filter true
+
+            }
+            if(filters.universities != null){
+                if(filters.universities.contains(it.university.id.value)) return@filter true
+            }
+            if(filters.fieldsOfStudy != null){
+                if(filters.fieldsOfStudy.contains(it.fieldOfStudy.id.value)) return@filter true
+            }
+            if(filters.hourlyRate != null && filters.hourlyRate > (it.hourlyRate ?: Integer.MAX_VALUE)) return@filter true
+            return@filter false
+        }.map{it.toProfileResponseDTO()}
+
     }
 }

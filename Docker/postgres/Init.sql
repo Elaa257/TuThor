@@ -25,7 +25,7 @@ create table users (
                        university integer not null constraint fk_users_university__id references universities on delete restrict,
                        email varchar(255) not null,
                        password_hash varchar(64) not null,
-                       hourly_rate numeric(10, 2) default 0 not null,
+                       hourly_rate numeric(10, 2),
                        field_of_studies integer not null constraint fk_users_field_of_studies__id references fields_of_studies on delete cascade,
                        role varchar(255) default 'user' not null constraint chk_role_valid check (role IN ('admin', 'user'))
 );

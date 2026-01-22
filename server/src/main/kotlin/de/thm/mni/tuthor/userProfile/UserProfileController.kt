@@ -17,13 +17,31 @@ class UserProfileController(private val route : Route) {
     fun routes() {
         getFullUserInfo()
         patchUserInfo()
+        getFilteredUsers()
     }
 
+    fun getFilteredUsers() {
+        /**
+         * Get all user profiles, optionally filtered by  for a user's profile
+         * @body application/json [UserProfileFilterDTO] optional filters
+         * @response 200 [] was sent
+         * @response 400 Bad request
+         * @tag UserProfile
+         * */
+        route.route("$path/"){
+            get{
+                val filters = call.receive<UserProfileFilterDTO>()
+                val response = service.getByFilters(filters)
+                call.respond(HttpStatusCode.OK, response)
+
+            }
+        }
+    }
     fun getFullUserInfo() {
         route.route(path) {
             /**
              * Get all relevant information for a user's profile
-             * @path id The ID of the relevant user
+             * @path userId The ID of the relevant user
              * @response 200 [UserProfileResponseDTO] was sent
              * @response 400 Bad request
              * @tag UserProfile
@@ -33,10 +51,30 @@ class UserProfileController(private val route : Route) {
                 val user = service.getUserProfile(id)
                 call.respond(HttpStatusCode.OK, user)
             }
+            /**
+             * Get all relevant courses for a user
+             * @path userId The ID of the relevant user
+             * @response 200 [List<CourseResponseDTO>] List of courses was sent
+             * @response 400 Bad request
+             * @tag UserProfile
+             * */
             get("/{userId}/courses") {
                 val id = call.parameters["userId"]?.toInt() ?: throw BadRequestException("Bad Request: Id missing")
                 val courses = service.getAllCourses(id)
                 call.respond(HttpStatusCode.OK, courses)
+
+            }
+            /**
+             * Get all relevant skills for a user
+             * @path userId The ID of the relevant user
+             * @response 200 [List<SkillResponseDTO>] List of courses was sent
+             * @response 400 Bad request
+             * @tag UserProfile
+             * */
+            get("/{userId}/skills") {
+                val id = call.parameters["userId"]?.toInt() ?: throw BadRequestException("Bad Request: Id missing")
+                val skills = service.getAllSkills(id)
+                call.respond(HttpStatusCode.OK, skills)
 
             }
         }
