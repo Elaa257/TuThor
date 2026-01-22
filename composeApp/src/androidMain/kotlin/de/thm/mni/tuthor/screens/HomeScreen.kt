@@ -46,7 +46,7 @@ fun HomeScreen(
             .padding(horizontal = 24.dp)
     ) {
         item {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(17.dp))
 
             // Logo
             Box(
@@ -72,7 +72,7 @@ fun HomeScreen(
                 )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(18.dp))
 
             TuThorText(
                 text = "Finde dein perfektes\nNachhilfe-Match",
@@ -80,7 +80,7 @@ fun HomeScreen(
                 modifier = Modifier.padding(start = 12.dp)
             )
 
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(28.dp))
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -92,7 +92,7 @@ fun HomeScreen(
                 )
             }
 
-            Spacer(Modifier.height(50.dp))
+            Spacer(Modifier.height(46.dp))
 
             TuThorText(
                 text = "Meist gesuchte Fächer",
@@ -120,14 +120,14 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(30.dp))
 
             TuThorText(
                 text = "So funktioniert's",
                 style = MaterialTheme.typography.titleMedium,
             )
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(20.dp))
 
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
