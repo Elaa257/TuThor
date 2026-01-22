@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -43,7 +43,7 @@ import java.util.Locale
 fun BookingDialog(
     bookingViewModel: BookingViewModel = koinViewModel(),
     onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit,
+    onConfirmation: (Int) -> Unit,
 ) {
     val sessionsByDate by bookingViewModel.sessionsByDate.collectAsState()
 
@@ -57,179 +57,207 @@ fun BookingDialog(
         TuThorCard {
             Column {
                 TuThorTopBar(text = "Terminauswahl", subScreen = true,
-                    icon = {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Zurück",
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clickable { onDismissRequest }
-                    )
-                }
+                    onIconClick = onDismissRequest
                 )
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    TuThorCard(
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.padding(bottom = 20.dp)
-                    ){
-                        Box {
-                            LazyRow(
-                                modifier = Modifier
-                                    .padding(8.dp)
-                                    .fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                contentPadding = PaddingValues(horizontal = 8.dp)
-                            ) {
-                                itemsIndexed(sessionsByDate.toSortedMap().toList()) { index, (date, sessions) ->
-                                    val localDate = LocalDate.parse(date)
+                if (selectedSessions.isEmpty() && bookingViewModel.isLoading.collectAsState().value) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().height(200.dp)
+                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.5f)),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                } else {
 
-                                    Box(
-                                        modifier = Modifier
-                                            .size(50.dp)
-                                            .background(
-                                                color = if (selectedDateIndex == index) MaterialTheme.colorScheme.primary
-                                                else MaterialTheme.colorScheme.surfaceVariant,
-                                                shape = MaterialTheme.shapes.extraSmall
-                                            )
-                                            .clickable {
-                                                bookingViewModel.changeSelectedDate(index, sessions)
-                                            }
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.fillMaxSize(),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.Center
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        TuThorCard(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            modifier = Modifier.padding(bottom = 20.dp)
+                        ) {
+                            Box {
+                                LazyRow(
+                                    modifier = Modifier
+                                        .padding(8.dp)
+                                        .fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    contentPadding = PaddingValues(horizontal = 8.dp)
+                                ) {
+                                    itemsIndexed(
+                                        sessionsByDate.toSortedMap().toList()
+                                    ) { index, (date, sessions) ->
+                                        val localDate = LocalDate.parse(date)
+
+                                        Box(
+                                            modifier = Modifier
+                                                .size(50.dp)
+                                                .background(
+                                                    color = if (selectedDateIndex == index) MaterialTheme.colorScheme.primary
+                                                    else MaterialTheme.colorScheme.surfaceVariant,
+                                                    shape = MaterialTheme.shapes.extraSmall
+                                                )
+                                                .clickable {
+                                                    bookingViewModel.changeSelectedDate(
+                                                        index,
+                                                        sessions
+                                                    )
+                                                }
                                         ) {
-                                            TuThorText(
-                                                text = "${localDate.dayOfWeek.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.GERMAN)}",
+                                            Column(
+                                                modifier = Modifier.fillMaxSize(),
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                                verticalArrangement = Arrangement.Center
+                                            ) {
+                                                TuThorText(
+                                                    text = "${
+                                                        localDate.dayOfWeek.getDisplayName(
+                                                            TextStyle.SHORT_STANDALONE,
+                                                            Locale.GERMAN
+                                                        )
+                                                    }",
+                                                )
+                                                TuThorText(
+                                                    text = formatDateForDisplay(date).substringBefore(
+                                                        "."
+                                                    )
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                                val surfaceColor = MaterialTheme.colorScheme.surfaceVariant
+                                Box(
+                                    modifier = Modifier
+                                        .matchParentSize()
+                                        .drawWithContent {
+                                            drawContent()
+                                            val gradientWidth = 30.dp.toPx()
+                                            drawRect(
+                                                brush = Brush.horizontalGradient(
+                                                    colors = listOf(
+                                                        surfaceColor,
+                                                        Color.Transparent
+                                                    ),
+                                                    startX = 0f,
+                                                    endX = gradientWidth
+                                                ),
+                                                size = size.copy(width = gradientWidth)
                                             )
-                                            TuThorText(
-                                                text = formatDateForDisplay(date).substringBefore(".")
+                                            drawRect(
+                                                brush = Brush.horizontalGradient(
+                                                    colors = listOf(
+                                                        Color.Transparent,
+                                                        surfaceColor
+                                                    ),
+                                                    startX = size.width - gradientWidth,
+                                                    endX = size.width
+                                                ),
+                                                size = size.copy(width = gradientWidth),
+                                                topLeft = Offset(size.width - gradientWidth, 0f)
+                                            )
+                                        }
+                                )
+                            }
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 15.dp)
+                    ) {
+                        if (selectedSessions.isEmpty()) {
+                            TuThorText(text = "Keine Termine für den ausgewählten Tag verfügbar")
+                        } else {
+                            val date = LocalDate.parse(selectedSessions.first().date)
+                            val dayOfWeek = date.dayOfWeek.getDisplayName(
+                                TextStyle.SHORT_STANDALONE,
+                                Locale.GERMAN
+                            )
+                            val day = date.dayOfMonth
+                            val month = date.month.getDisplayName(TextStyle.FULL, Locale.GERMAN)
+                            TuThorText(
+                                modifier = Modifier.padding(bottom = 10.dp),
+                                style = MaterialTheme.typography.labelLarge,
+                                text = "${dayOfWeek}, ${day}. $month - Freie Termine"
+                            )
+
+                            selectedSessions.forEachIndexed { index, session ->
+                                TuThorCard(
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth(),
+                                    onClick = {
+                                        if (selectedSlot != null && index == selectedSlot) {
+                                            bookingViewModel.toggleSelectedSlot(null)
+                                        } else {
+                                            bookingViewModel.toggleSelectedSlot(index)
+                                        }
+                                    }
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 16.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        TuThorText(
+                                            text = "${session.start} – ${session.end}",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .padding(vertical = 20.dp)
+                                        )
+
+                                        if (selectedSlot != null && index == selectedSlot) {
+                                            Icon(
+                                                imageVector = Icons.Filled.CheckCircle,
+                                                contentDescription = "Zeitslot ausgewählt",
+                                                tint = MaterialTheme.colorScheme.onSurface
                                             )
                                         }
                                     }
                                 }
                             }
-                            val surfaceColor = MaterialTheme.colorScheme.surfaceVariant
-                            Box(
-                                modifier = Modifier
-                                    .matchParentSize()
-                                    .drawWithContent {
-                                        drawContent()
-                                        val gradientWidth = 30.dp.toPx()
-                                        drawRect(
-                                            brush = Brush.horizontalGradient(
-                                                colors = listOf(surfaceColor, Color.Transparent),
-                                                startX = 0f,
-                                                endX = gradientWidth
-                                            ),
-                                            size = size.copy(width = gradientWidth)
-                                        )
-                                        drawRect(
-                                            brush = Brush.horizontalGradient(
-                                                colors = listOf(Color.Transparent, surfaceColor),
-                                                startX = size.width - gradientWidth,
-                                                endX = size.width
-                                            ),
-                                            size = size.copy(width = gradientWidth),
-                                            topLeft = Offset(size.width - gradientWidth, 0f)
-                                        )
-                                    }
-                            )
                         }
                     }
-                }
 
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 15.dp)
-                ) {
-                    if(selectedSessions.isEmpty()) {
-                        TuThorText(text = "Keine Termine für den ausgewählten Tag verfügbar")
-                    } else {
-                        val date = LocalDate.parse(selectedSessions.first().date)
-                        val dayOfWeek = date.dayOfWeek.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.GERMAN)
-                        val day = date.dayOfMonth
-                        val month = date.month.getDisplayName(TextStyle.FULL, Locale.GERMAN)
-                        TuThorText(
-                            modifier = Modifier.padding(bottom = 10.dp),
-                            style = MaterialTheme.typography.labelLarge,
-                            text = "${dayOfWeek}, ${day}. $month - Freie Termine")
-                        selectedSessions.forEachIndexed { index, session ->
-                            TuThorCard(
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth(),
-                                onClick = {
-                                    if(selectedSlot != null && index == selectedSlot) {
-                                        bookingViewModel.toggleSelectedSlot(null)
-                                    } else {
-                                        bookingViewModel.toggleSelectedSlot(index)
-                                    }
-                                }
-                            ){
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    TuThorText(
-                                        text = "${session.start} – ${session.end}",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .padding(vertical = 20.dp)
-                                    )
-
-                                    if(selectedSlot != null && index == selectedSlot) {
-                                        Icon(
-                                            imageVector = Icons.Filled.CheckCircle,
-                                            contentDescription = "Zeitslot auswählen",
-                                            tint = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 40.dp, bottom = 30.dp),
+                        verticalArrangement = Arrangement.Bottom,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        SmallButton(
+                            text = if (selectedSlot != null) "Termin anfragen" else "Wähle einen Termin",
+                            backgroundColor = MaterialTheme.colorScheme.primary,
+                            enabled = selectedSlot != null,
+                            style = MaterialTheme.typography.bodySmall,
+                            onClick = {onConfirmation(1)} /*TODO: create new chat / navigate to existing*/
+                        )
+                        Spacer(modifier = Modifier.height(18.dp))
+                        SmallButton(
+                            text = "Abbrechen",
+                            backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
+                            onClick = onDismissRequest
+                        )
                     }
-                }
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 40.dp, bottom = 30.dp),
-                    verticalArrangement = Arrangement.Bottom,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    SmallButton(
-                        text = if(selectedSlot != null) "Termin anfragen" else "Wähle einen Termin",
-                        backgroundColor = MaterialTheme.colorScheme.primary,
-                        enabled = selectedSlot != null,
-                        style = MaterialTheme.typography.bodySmall,
-                        onClick = onConfirmation
-                    )
-                    Spacer(modifier = Modifier.height(18.dp))
-                    SmallButton(
-                        text = "Abbrechen",
-                        backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
-                        onClick = onDismissRequest
-                    )
                 }
             }
         }

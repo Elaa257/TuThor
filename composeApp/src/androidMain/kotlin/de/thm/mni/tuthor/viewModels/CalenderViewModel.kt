@@ -82,6 +82,7 @@ class CalendarViewModel(
 
     fun deleteTimeSlot(sessionId: Int, onSuccess: (() -> Unit)? = null) {
         viewModelScope.launch {
+            showLoading()
             try {
                 _user.value?.let { user ->
 
@@ -96,6 +97,8 @@ class CalendarViewModel(
                 }
             } catch (e: Exception) {
                 _errorMessage.value = "Fehler beim Löschen: ${e.message}"
+            } finally {
+                hideLoading()
             }
         }
     }
@@ -111,6 +114,7 @@ class CalendarViewModel(
         val end = "%02d:%02d".format(endHour, endMinute)
 
         viewModelScope.launch {
+            showLoading()
             try {
                 _user.value?.let { user ->
                     val newSession = SessionDTO(
@@ -119,7 +123,7 @@ class CalendarViewModel(
                         start = start,
                         end = end,
                         free = true,
-                        series = false /*TODO: add series*/
+                        series = false
                     )
 
                     sessionRepository.createSession(newSession)
@@ -133,6 +137,8 @@ class CalendarViewModel(
                 }
             } catch (e: Exception) {
                 _errorMessage.value = "Fehler beim Speichern: ${e.message}"
+            } finally {
+                hideLoading()
             }
         }
 

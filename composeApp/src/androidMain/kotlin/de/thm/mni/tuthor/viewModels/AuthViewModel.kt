@@ -5,13 +5,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.Route
 import kotlinx.coroutines.launch
 
 class AuthViewModel : ViewModel() {
     var isLoggedIn by mutableStateOf(false)
         private set
 
-    var redirectRoute: String? = null
+    var redirectRoute: Route? = null
 
     fun login() {
         isLoggedIn = true

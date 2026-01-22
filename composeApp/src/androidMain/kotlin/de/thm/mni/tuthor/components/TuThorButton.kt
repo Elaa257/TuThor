@@ -22,11 +22,13 @@ fun TuThorButton(
     text: String = "Jetzt TuThor finden",
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
     shape: CornerBasedShape = MaterialTheme.shapes.extraSmall,
-    textColor: Color = MaterialTheme.colorScheme.onPrimary,
-    textStyle: TextStyle = MaterialTheme.typography.labelLarge,
+    enabled: Boolean = true,
     maxWidth: Float = 0.8f,
     height: Dp = 52.dp,
-    enabled: Boolean = true, /*TODO: add enabled/disabled look*/
+    textColor: Color =
+        if (enabled) MaterialTheme.colorScheme.onPrimary
+        else MaterialTheme.colorScheme.onSurfaceVariant,
+    textStyle : TextStyle = MaterialTheme . typography . labelLarge,
     onClick: () -> Unit
 ) {
     Box(
@@ -38,7 +40,9 @@ fun TuThorButton(
                 shape = shape,
                 clip = false
             )
-            .background(backgroundColor, shape)
+            .background(
+                color = if(enabled) backgroundColor else MaterialTheme.colorScheme.primaryContainer,
+                shape)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {

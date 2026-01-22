@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,8 +37,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import coil3.compose.rememberAsyncImagePainter
+import de.thm.mni.tuthor.Home
+import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.ImageUploader
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
@@ -53,7 +56,8 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreenMultiStep(
-    navController: NavController,
+    onLoginClick: () -> Unit,
+    onRegisterSuccess: (Route) -> Unit,
     viewModel : RegisterViewModel = koinViewModel(),
     authViewModel : AuthViewModel = koinInject()
 ) {
@@ -61,6 +65,8 @@ fun RegisterScreenMultiStep(
 
     val universities by viewModel.universities.collectAsState()
     val fieldsOfStudy by viewModel.fieldsOfStudy.collectAsState()
+
+    val isLoading by viewModel.isLoading.collectAsState()
 
     // Personal information
     val firstName = viewModel.firstName
@@ -76,7 +82,7 @@ fun RegisterScreenMultiStep(
     val passwordVisible = viewModel.passwordVisible
     val confirmPassword = viewModel.confirmPassword
     val confirmPasswordVisible = viewModel.confirmPasswordVisible
-    val isLoading = viewModel.isLoading
+
     val errorMessage = viewModel.errorMessage
 
     // Profile image
@@ -164,9 +170,7 @@ fun RegisterScreenMultiStep(
                         TuThorText(
                             text = "Anmelden",
                             textColor = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable {
-                                navController.navigate("login")
-                            }
+                            modifier = Modifier.clickable {onLoginClick()}
                         )
                     }
                 }
@@ -257,11 +261,14 @@ fun RegisterScreenMultiStep(
                             if (passwordVisible) VisualTransformation.None
                             else PasswordVisualTransformation(),
                         trailingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.eye),
-                                contentDescription = "TogglePasswordVisibility",
-                                modifier = Modifier.clickable { viewModel.togglePasswordVisibility() }
-                            )
+                            IconButton(
+                                onClick = { viewModel.togglePasswordVisibility() }
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.eye),
+                                    contentDescription = "Passwort sichtbar/unsichtbar"
+                                )
+                            }
                         }
                     )
                     Spacer(Modifier.height(6.dp))
@@ -283,13 +290,16 @@ fun RegisterScreenMultiStep(
                         onValueChange = { viewModel.onConfirmPasswordChange(it) },
                         visualTransformation =
                             if (confirmPasswordVisible) VisualTransformation.None
-                            else PasswordVisualTransformation(), /*TODO: auslagern*/
+                            else PasswordVisualTransformation(),
                         trailingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.eye),
-                                contentDescription = "ToggleConfirmPasswordVisibility",
-                                modifier = Modifier.clickable { viewModel.toggleConfirmPasswordVisibility() }
-                            )
+                            IconButton(
+                                onClick = { viewModel.toggleConfirmPasswordVisibility() }
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.eye),
+                                    contentDescription = "Passwortwiederholung sichtbar/unsichtbar"
+                                )
+                            }
                         }
                     )
 
@@ -394,11 +404,9 @@ fun RegisterScreenMultiStep(
                             onClick = {
                                 viewModel.register {
                                     authViewModel.login()
-                                    val redirect = authViewModel.redirectRoute ?: "home"
+                                    val redirect = authViewModel.redirectRoute ?: Home
                                     authViewModel.redirectRoute = null
-                                    navController.navigate(redirect) {
-                                        popUpTo("register") { inclusive = true }
-                                    }
+                                    onRegisterSuccess(redirect)
                                 }
                             }
                         )

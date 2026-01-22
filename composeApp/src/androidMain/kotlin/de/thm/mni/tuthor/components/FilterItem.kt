@@ -16,13 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.types.SelectableItem
 import de.thm.mni.tuthor.types.SelectionType
 
 @Composable
 fun FilterItem (
-    navController: NavController,
+    onClick: (SelectionType) -> Unit,
     name: String,
     buttonText: String = "aus Liste auswählen",
     selectedOptions: List<SelectableItem>,
@@ -43,7 +42,7 @@ fun FilterItem (
             Spacer(modifier = Modifier.weight(1f))
             Box(
                 modifier = Modifier
-                    .clickable { navController.navigate("filter_details/${filterType}") }
+                    .clickable { onClick(filterType) }
             ) {
                 TuThorText(
                     text = buttonText,

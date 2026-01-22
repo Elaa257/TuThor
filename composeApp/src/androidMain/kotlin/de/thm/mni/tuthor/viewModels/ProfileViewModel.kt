@@ -43,9 +43,6 @@ class ProfileViewModel(
 
     private val _isDeletingTuThor = MutableStateFlow(false)
 
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
-
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
@@ -146,6 +143,7 @@ class ProfileViewModel(
 
     fun deleteAllSessionsForCurrentUser(onSuccess: (() -> Unit)? = null) {
         viewModelScope.launch {
+            showLoading()
             try {
                 _user.value?.let { user ->
 
@@ -155,6 +153,8 @@ class ProfileViewModel(
                 }
             } catch (e: Exception) {
                 _errorMessage.value = "Fehler beim Löschen der Sessions: ${e.message}"
+            }finally {
+                hideLoading()
             }
         }
     }
@@ -178,7 +178,7 @@ class ProfileViewModel(
         }
 
         viewModelScope.launch {
-            _isLoading.value = true
+            showLoading()
             _errorMessage.value = null
             try {
                 _workingUser.value?.let {
@@ -201,7 +201,7 @@ class ProfileViewModel(
             } catch (e: Exception) {
                 _errorMessage.value = "Fehler beim Speichern: ${e.message}"
             } finally {
-                _isLoading.value = false
+                hideLoading()
             }
         }
     }

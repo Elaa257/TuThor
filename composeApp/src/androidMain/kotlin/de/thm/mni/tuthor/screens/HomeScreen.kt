@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -27,14 +27,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+    onSearchClick: () -> Unit
+) {
+    ClearSearchOnEnter()
 
     LazyColumn(
         modifier = Modifier
@@ -42,7 +46,7 @@ fun HomeScreen(navController: NavController) {
             .padding(horizontal = 24.dp)
     ) {
         item {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(17.dp))
 
             // Logo
             Box(
@@ -68,7 +72,7 @@ fun HomeScreen(navController: NavController) {
                 )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(18.dp))
 
             TuThorText(
                 text = "Finde dein perfektes\nNachhilfe-Match",
@@ -76,21 +80,19 @@ fun HomeScreen(navController: NavController) {
                 modifier = Modifier.padding(start = 12.dp)
             )
 
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(28.dp))
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 TuThorButton(
-                    "Jetzt TuThor finden",
                     backgroundColor = MaterialTheme.colorScheme.primary,
-                    onClick = {
-                        navController.navigate("search")
-                    })
+                    onClick = onSearchClick
+                )
             }
 
-            Spacer(Modifier.height(50.dp))
+            Spacer(Modifier.height(46.dp))
 
             TuThorText(
                 text = "Meist gesuchte Fächer",
@@ -118,14 +120,14 @@ fun HomeScreen(navController: NavController) {
                 }
             }
 
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(30.dp))
 
             TuThorText(
                 text = "So funktioniert's",
                 style = MaterialTheme.typography.titleMedium,
             )
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(20.dp))
 
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),

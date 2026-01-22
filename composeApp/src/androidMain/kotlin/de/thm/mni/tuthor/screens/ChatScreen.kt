@@ -1,37 +1,33 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ChatInput
+import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.MessageBubble
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.viewModels.ChatViewModel
-import org.koin.androidx.compose.koinViewModel
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 
+/*TODO: use real data*/
 @Composable
 fun ChatScreen(
-    navController: NavController,
-    chatId: Int,
-    chatViewModel: ChatViewModel = koinViewModel(),
+    chatViewModel: ChatViewModel,
+    onBack: () -> Unit
 ) {
+    ClearSearchOnEnter()
+
     val chat = chatViewModel.chat.collectAsState().value
 
     Column(
@@ -40,17 +36,7 @@ fun ChatScreen(
     ) {
         TuThorTopBar(
             text = "Rick",
-            icon = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Zurück",
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clickable {
-                            navController.navigate("messages")
-                        }
-                )
-            }
+            onIconClick = onBack
         )
 
         LazyColumn(

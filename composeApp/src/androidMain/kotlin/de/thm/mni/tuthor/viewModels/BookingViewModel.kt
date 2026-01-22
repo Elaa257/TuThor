@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.viewModels
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.SessionRepository
@@ -8,13 +9,19 @@ import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class BookingViewModel(
     private val userRepository: UserRepositoryImpl,
-    private val sessionRepository: SessionRepository
+    private val sessionRepository: SessionRepository,
+    savedStateHandle: SavedStateHandle
 ): BaseViewModel() {
+
+
+    private val userId: Int = checkNotNull(
+        savedStateHandle["userId"]
+    )
+
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
 
@@ -31,12 +38,11 @@ class BookingViewModel(
     val selectedSessions: StateFlow<List<Session>> = _selectedSessions
 
     private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+    val errorMessage: StateFlow<String?> = _errorMessage
 
     init {
         loadItem(
-            /*TODO: get user from route*/
-            loader = { userRepository.getUser(1) },
+            loader = { userRepository.getUser(userId) },
             target = _user,
             onError = { throwable ->
                 _errorMessage.value = "User konnte nicht geladen werden"
@@ -48,8 +54,15 @@ class BookingViewModel(
         )
 
         viewModelScope.launch {
-            _sessionsByDate.collect { map ->
-                _selectedSessions.value = map.values.firstOrNull().orEmpty()
+            showLoading()
+            try {
+                _sessionsByDate.collect { map ->
+                    _selectedSessions.value = map.values.firstOrNull().orEmpty()
+                }
+            } catch (e: Exception) {
+                _errorMessage.value = "Sessions konnten nicht geladen werden: ${e.message}"
+            } finally {
+                hideLoading()
             }
         }
     }

@@ -1,13 +1,13 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.Module
 import de.thm.mni.tuthor.types.SelectableItem
 import de.thm.mni.tuthor.types.SelectionType
+import de.thm.mni.tuthor.types.Skill
 import de.thm.mni.tuthor.types.University
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
@@ -15,7 +15,7 @@ import org.koin.compose.koinInject
 
 @Composable
 fun FilterDetailsScreen (
-    navController: NavController,
+    onBack: () -> Unit,
     type: SelectionType,
     viewModel: FilterViewModel = koinInject(),
     selectionViewModel: SelectionViewModel = koinInject()
@@ -25,19 +25,20 @@ fun FilterDetailsScreen (
     val universities by selectionViewModel.universities.collectAsState()
     val fieldsOfStudy by selectionViewModel.fieldsOfStudy.collectAsState()
     val modules by selectionViewModel.modules.collectAsState()
+    val skills by selectionViewModel.skills.collectAsState()
 
     val options: List<SelectableItem> = when (type) {
         SelectionType.UNIVERSITY -> universities
         SelectionType.FIELDOFSTUDY -> fieldsOfStudy
         SelectionType.MODULE -> modules
-        SelectionType.SKILL -> TODO()
+        SelectionType.SKILL -> skills
     }
 
     val selected = when (type) {
         SelectionType.UNIVERSITY -> filter?.universities ?: emptyList()
         SelectionType.FIELDOFSTUDY -> filter?.fieldsOfStudy ?: emptyList()
         SelectionType.MODULE -> filter?.modules ?: emptyList()
-        SelectionType.SKILL -> TODO()
+        SelectionType.SKILL -> filter?.skills ?: emptyList()
     }
 
     fun toggle(item: SelectableItem) {
@@ -49,7 +50,7 @@ fun FilterDetailsScreen (
             SelectionType.FIELDOFSTUDY ->
                 viewModel.toggleFieldOfStudy(item as FieldOfStudy)
 
-            SelectionType.SKILL -> TODO()
+            SelectionType.SKILL -> viewModel.toggleSkill(item as Skill)
         }
     }
 
@@ -58,6 +59,6 @@ fun FilterDetailsScreen (
         items = options,
         selectedItems = selected,
         onItemToggle = ::toggle,
-        onBack = { navController.popBackStack() }
+        onBack = onBack
     )
 }

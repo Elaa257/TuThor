@@ -1,8 +1,7 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,11 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorDatePickerDialog
 import de.thm.mni.tuthor.components.TuThorText
@@ -55,7 +51,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionScreen(
-    navController: NavController,
+    onBack: () -> Unit,
     calendarViewModel: CalendarViewModel = koinViewModel()
 ) {
     val sessionsByDate by calendarViewModel.sessionsByDate.collectAsState()
@@ -83,15 +79,7 @@ fun SessionScreen(
 
             TuThorTopBar(
                 text = "Deine Termine",
-                icon = {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Zurück",
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clickable { navController.popBackStack() }
-                    )
-                },
+                onIconClick = onBack,
                 subScreen = true
             )
 
@@ -174,7 +162,7 @@ fun SessionScreen(
                                             containerColor = MaterialTheme.colorScheme.primary,
                                             contentColor = MaterialTheme.colorScheme.onPrimary
                                         ) {
-                                            Icon(Icons.Filled.Add, "Floating action button.")
+                                            Icon(Icons.Filled.Add, "Zeitslot hinzufügen")
                                         }
                                     }
                                 }
@@ -280,7 +268,7 @@ fun SessionScreen(
                 .padding(16.dp),
             shape = CircleShape
         ) {
-            Icon(Icons.Filled.Add, "Floating action button.")
+            Icon(Icons.Filled.Add, "Termin hinzufügen")
         }
     }
 

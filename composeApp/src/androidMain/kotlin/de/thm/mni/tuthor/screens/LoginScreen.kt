@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -11,16 +11,21 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import de.thm.mni.tuthor.Home
+import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
@@ -31,15 +36,17 @@ import org.koin.compose.koinInject
 
 @Composable
 fun LoginScreen(
-    navController: NavController,
+    onRegisterClick: () -> Unit,
+    onLoginSuccess: (Route) -> Unit,
     viewModel: LoginViewModel = koinViewModel(),
     authViewModel: AuthViewModel = koinInject()
 ) {
     val email = viewModel.email
     val password = viewModel.password
     val passwordVisible = viewModel.passwordVisible
-    val isLoading = viewModel.isLoading
     val errorMessage = viewModel.errorMessage
+
+    val isLoading by viewModel.isLoading.collectAsState()
 
     LazyColumn(
         modifier = Modifier
@@ -50,7 +57,6 @@ fun LoginScreen(
         item {
             Spacer(Modifier.height(80.dp))
 
-            // Logo
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo",
@@ -97,11 +103,14 @@ fun LoginScreen(
                     if (passwordVisible) VisualTransformation.None
                     else PasswordVisualTransformation(),
                 trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.eye),
-                        "Show/Hide password",
-                        modifier = Modifier.clickable { viewModel.togglePasswordVisibility() }
-                    )
+                    IconButton(
+                        onClick = { viewModel.togglePasswordVisibility() }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.eye),
+                            "Show/Hide password"
+                        )
+                    }
                 },
             )
 
@@ -116,20 +125,17 @@ fun LoginScreen(
             // LOGIN BUTTON
             TuThorButton(
                 text = if (isLoading) "Bitte warten..." else "Einloggen",
-                backgroundColor = MaterialTheme.colorScheme.primary, /*TODO:Check if necessary*/
+                backgroundColor = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.small,
-                onClick = {
-                    viewModel.login {
-                        authViewModel.login()
-                        val redirect = authViewModel.redirectRoute ?: "home"
-                        authViewModel.redirectRoute = null
-                        navController.navigate(redirect) {
-                            popUpTo("login") { inclusive = true }
-                        }
-                    }
-                },
                 enabled = !isLoading
-            )
+            ) {
+                viewModel.login {
+                    authViewModel.login()
+                    val redirect = authViewModel.redirectRoute ?: Home
+                    authViewModel.redirectRoute = null
+                    onLoginSuccess(redirect)
+                }
+            }
 
             Spacer(Modifier.height(20.dp))
 
@@ -140,9 +146,7 @@ fun LoginScreen(
                 TuThorText(
                     text = "Konto erstellen",
                     textColor = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable {
-                        navController.navigate("register")
-                    }
+                    modifier = Modifier.clickable {onRegisterClick()}
                 )
             }
         }

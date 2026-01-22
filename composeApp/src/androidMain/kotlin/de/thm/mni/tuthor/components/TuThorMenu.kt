@@ -27,7 +27,6 @@ fun TuThorMenu(
     var expanded by remember { mutableStateOf(false) }
 
     Box {
-        /*TODO: IconButton auch an anderen Stellen?*/
         IconButton(onClick = { expanded = !expanded }) {
             Icon(
                 imageVector = Icons.Default.Menu,

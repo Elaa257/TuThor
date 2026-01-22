@@ -66,9 +66,6 @@ class RegisterViewModel(
     private val _profileImageUri: MutableState<Uri?> = mutableStateOf(null)
     val profileImageUri: Uri? get() = _profileImageUri.value
 
-    var isLoading by mutableStateOf(false)
-        private set
-
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
@@ -188,8 +185,8 @@ class RegisterViewModel(
         )
 
         viewModelScope.launch {
-            isLoading = true
             errorMessage = null
+            showLoading()
             try {
                 // TODO: Backend-Connection
                 // val response = backend.register(request)
@@ -201,7 +198,7 @@ class RegisterViewModel(
             } catch (e: Exception) {
                 errorMessage = "Registrierung fehlgeschlagen: ${e.message}" /*TODO: make user friendly*/
             } finally {
-                isLoading = false
+                hideLoading()
             }
         }
     }

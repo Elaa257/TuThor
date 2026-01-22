@@ -1,20 +1,26 @@
 package de.thm.mni.tuthor.viewModels
 
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.Module
+import de.thm.mni.tuthor.types.Skill
 import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.University
 import de.thm.mni.tuthor.util.toggleItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
-class FilterViewModel : ViewModel() {
+class FilterViewModel : BaseViewModel() {
 
     private val _filterState = MutableStateFlow(TuThorFilter())
 
     private val _workingFilter = MutableStateFlow<TuThorFilter?>(null)
     val workingFilter: StateFlow<TuThorFilter?> = _workingFilter
+
+    private val _errorMessage = MutableStateFlow<String?>(null)
+    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
     fun startEditing() {
         _workingFilter.value  = _filterState.value.copy()
@@ -38,6 +44,15 @@ class FilterViewModel : ViewModel() {
 
         _workingFilter.value =
             _workingFilter.value?.copy(universities = updated)
+    }
+
+    fun toggleSkill(skill: Skill) {
+        val current = _workingFilter.value?.skills ?: emptyList()
+
+        val updated = toggleItem(current, skill)
+
+        _workingFilter.value =
+            _workingFilter.value?.copy(skills = updated)
     }
 
     fun toggleModule(module: Module) {
@@ -65,5 +80,21 @@ class FilterViewModel : ViewModel() {
     fun reset() {
         _workingFilter.value = TuThorFilter()
         _filterState.value = TuThorFilter()
+    }
+
+    /*TODO: implement filtered search*/
+    fun getFilteredUsers(onSuccess: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            showLoading()
+            try {
+                applyWorkingFilter()
+
+                onSuccess?.invoke()
+            } catch (e: Exception) {
+                _errorMessage.value = "Filter konnten nicht angewendet werden"
+            } finally {
+                hideLoading()
+            }
+        }
     }
 }

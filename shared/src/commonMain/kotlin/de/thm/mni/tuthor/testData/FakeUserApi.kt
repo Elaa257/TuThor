@@ -19,7 +19,7 @@ class FakeUserApi : UserApi {
         profileImageUrl = null
     )
 
-    private val allUsers = (1..12).map { id ->
+    private var allUsers = (1..12).map { id ->
         testUser.copy(id = id)
     }
 
@@ -33,6 +33,8 @@ class FakeUserApi : UserApi {
 
     override suspend fun updateUser(userDTO: UserDTO): UserDTO {
         testUser = userDTO
+        allUsers = (1..12).map { id ->
+            testUser.copy(id = id)}
         delay(500)
         return testUser
     }

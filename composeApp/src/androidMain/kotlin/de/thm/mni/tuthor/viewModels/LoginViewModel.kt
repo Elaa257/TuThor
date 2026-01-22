@@ -3,11 +3,10 @@ package de.thm.mni.tuthor.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel : BaseViewModel() {
     var email by mutableStateOf("")
         private set
 
@@ -15,9 +14,6 @@ class LoginViewModel : ViewModel() {
         private set
 
     var passwordVisible by mutableStateOf(false)
-        private set
-
-    var isLoading by mutableStateOf(false)
         private set
 
     var errorMessage by mutableStateOf<String?>(null)
@@ -42,7 +38,7 @@ class LoginViewModel : ViewModel() {
         }
 
         viewModelScope.launch {
-            isLoading = true
+            showLoading()
             errorMessage = null
             try {
                 // TODO: Backend-Connection
@@ -53,9 +49,9 @@ class LoginViewModel : ViewModel() {
                 kotlinx.coroutines.delay(1000)
                 onSuccess()
             } catch (e: Exception) {
-                errorMessage = "Login fehlgeschlagen: ${e.message}" /*TODO: make user friendly*/
+                errorMessage = "Login fehlgeschlagen: ${e.message}"
             } finally {
-                isLoading = false
+                hideLoading()
             }
         }
     }
