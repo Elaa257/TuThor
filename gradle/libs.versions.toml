@@ -23,6 +23,7 @@ foundationLayout = "1.10.0"
 material3 = "1.4.0"
 pagingCommon = "3.3.6"
 pagingCommonJvm = "3.3.6"
+navigationSafeArgsGenerator = "2.9.6"
 
 
 [libraries]
@@ -54,6 +55,7 @@ androidx-foundation-layout = { group = "androidx.compose.foundation", name = "fo
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-paging-common = { group = "androidx.paging", name = "paging-common", version.ref = "pagingCommon" }
 androidx-paging-common-jvm = { group = "androidx.paging", name = "paging-common-jvm", version.ref = "pagingCommonJvm" }
+androidx-navigation-safe-args-generator = { group = "androidx.navigation", name = "navigation-safe-args-generator", version.ref = "navigationSafeArgsGenerator" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

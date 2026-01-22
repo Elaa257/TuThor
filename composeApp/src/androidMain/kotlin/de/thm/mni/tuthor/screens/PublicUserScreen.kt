@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,16 +22,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
-import de.thm.mni.tuthor.components.BookingDialog
+import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow
@@ -44,12 +40,11 @@ import org.koin.androidx.compose.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PublicUserScreen(
-    navController: NavController,
+    onBack: () -> Unit,
+    onBookingClick: () -> Unit,
     profileViewModel: PublicProfileViewModel = koinViewModel()
 ) {
     val userById by profileViewModel.user.collectAsState()
-
-    var showBooking by remember { mutableStateOf(false) }
 
     userById?.let {user ->
         val hasCommon = user.commonSkills.isNotEmpty()
@@ -68,7 +63,7 @@ fun PublicUserScreen(
                         horizontalArrangement = Arrangement.Start
                     ) {
                         IconButton(
-                            onClick = { navController.navigate("search") }
+                            onClick = onBack
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -121,7 +116,7 @@ fun PublicUserScreen(
                                     shape = MaterialTheme.shapes.large,
                                     style = MaterialTheme.typography.bodySmall,
                                     padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                    onClick = { showBooking = true },
+                                    onClick = onBookingClick,
                                     textColor = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                                 Spacer(modifier = Modifier.width(17.dp))
@@ -221,13 +216,6 @@ fun PublicUserScreen(
                     }
                 }
             }
-        }
-
-        if (showBooking) {
-            BookingDialog(
-                onDismissRequest = { showBooking = false },
-                onConfirmation = {/*TODO: navigate to chat and send automatic message*/ }
-            )
         }
     }
 }

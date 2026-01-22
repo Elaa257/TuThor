@@ -16,12 +16,11 @@ fun LoadingOverlay(
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         content()
-
         if (isLoading) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.5f)),
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator()

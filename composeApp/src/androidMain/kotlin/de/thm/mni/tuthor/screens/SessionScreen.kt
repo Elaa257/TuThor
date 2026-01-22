@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorDatePickerDialog
 import de.thm.mni.tuthor.components.TuThorText
@@ -52,7 +51,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionScreen(
-    navController: NavController,
+    onBack: () -> Unit,
     calendarViewModel: CalendarViewModel = koinViewModel()
 ) {
     val sessionsByDate by calendarViewModel.sessionsByDate.collectAsState()
@@ -80,7 +79,7 @@ fun SessionScreen(
 
             TuThorTopBar(
                 text = "Deine Termine",
-                onIconClick = {navController.popBackStack()},
+                onIconClick = onBack,
                 subScreen = true
             )
 

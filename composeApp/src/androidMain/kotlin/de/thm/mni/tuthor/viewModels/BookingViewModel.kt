@@ -47,13 +47,13 @@ class BookingViewModel(
         )
 
         viewModelScope.launch {
+            showLoading()
             try {
-                showLoading()
                 _sessionsByDate.collect { map ->
                     _selectedSessions.value = map.values.firstOrNull().orEmpty()
                 }
             } catch (e: Exception) {
-                _errorMessage.value = "Login fehlgeschlagen: ${e.message}"
+                _errorMessage.value = "Sessions konnten nicht geladen werden: ${e.message}"
             } finally {
                 hideLoading()
             }

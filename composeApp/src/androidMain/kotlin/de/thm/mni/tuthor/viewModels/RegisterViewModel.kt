@@ -186,8 +186,8 @@ class RegisterViewModel(
 
         viewModelScope.launch {
             errorMessage = null
+            showLoading()
             try {
-                showLoading()
                 // TODO: Backend-Connection
                 // val response = backend.register(request)
                 // if (response.success) onSuccess()

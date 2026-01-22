@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -19,6 +19,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,9 +28,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
+import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.SearchBar
 import de.thm.mni.tuthor.components.TuThorCard
@@ -47,11 +49,13 @@ val allItems = listOf(
 
 @Composable
 fun SearchScreen(
-    navController: NavController,
+    onBack: () -> Unit,
+    onFilterClick: () -> Unit,
+    onUserClick: (Int) -> Unit,
     viewModel: SearchViewModel = koinInject()
 ) {
 
-    val query = viewModel.query
+    val query by viewModel.query.collectAsState()
 
     val users = viewModel.users.collectAsLazyPagingItems()
 
@@ -76,7 +80,7 @@ fun SearchScreen(
             .padding(horizontal = 18.dp)
     ) {
         SearchBar(
-            navController = navController,
+            onBack = onBack,
             query = query,
             onQueryChange = viewModel::onQueryChange,
             onSearch = {
@@ -97,7 +101,7 @@ fun SearchScreen(
         ) {
             Box (
                 modifier = Modifier
-                    .clickable { navController.navigate("filter") }
+                    .clickable { onFilterClick() }
             ){
                 TuThorText(text = "Filter",
                     style = MaterialTheme.typography.bodyLarge.copy(
@@ -119,14 +123,11 @@ fun SearchScreen(
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize()
-                    //.weight(1f)
             ) {
                 items(users.itemCount) { index ->
                     users[index]?.let { user ->
                         TuThorCard (
-                            onClick = {navController.navigate(
-                                "user/${user.id}"
-                            )}
+                            onClick = {onUserClick(user.id)}
                         ) {
                             Column(
                                 modifier = Modifier.fillMaxWidth().padding(top = 15.dp, start = 20.dp, end = 20.dp, bottom = 10.dp),

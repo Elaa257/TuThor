@@ -3,44 +3,79 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import androidx.navigation.toRoute
+import de.thm.mni.tuthor.components.BookingDialog
 import de.thm.mni.tuthor.components.BottomNavBar
 import de.thm.mni.tuthor.components.LoadingOverlay
+import de.thm.mni.tuthor.screens.ChatScreen
+import de.thm.mni.tuthor.screens.EditProfileInformationScreen
+import de.thm.mni.tuthor.screens.EditTuThorInfoScreen
+import de.thm.mni.tuthor.screens.FilterDetailsScreen
+import de.thm.mni.tuthor.screens.FilterScreen
+import de.thm.mni.tuthor.screens.HomeScreen
+import de.thm.mni.tuthor.screens.InfoDetailsScreen
+import de.thm.mni.tuthor.screens.LoginScreen
+import de.thm.mni.tuthor.screens.MessagesScreen
+import de.thm.mni.tuthor.screens.PrivateUserScreen
+import de.thm.mni.tuthor.screens.PublicUserScreen
+import de.thm.mni.tuthor.screens.RegisterScreenMultiStep
+import de.thm.mni.tuthor.screens.SearchScreen
+import de.thm.mni.tuthor.screens.SessionScreen
 import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.util.LoadingManager
 import de.thm.mni.tuthor.viewModels.AuthViewModel
-import de.thm.mni.tuthor.viewModels.FilterViewModel
-import de.thm.mni.tuthor.viewModels.SearchViewModel
+import de.thm.mni.tuthor.viewModels.ChatViewModel
+import kotlinx.serialization.Serializable
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import org.koin.core.parameter.parametersOf
 
-val preservedRoutesForQuery = setOf(
-    "search",
-    "filter",
-    "filter_details",
-    "user",
-    "login",
-    "register"
-)
+@Serializable
+sealed interface Route
+@Serializable object Home : Route
+@Serializable object Login : Route
+@Serializable object Register : Route
+@Serializable object Search : Route
+@Serializable object Filter : Route
+@Serializable object Messages : Route
+@Serializable object PrivateUser : Route
+@Serializable object EditTuthorInfo : Route
+@Serializable object Sessions : Route
+@Serializable object EditProfileInfo : Route
+
+@Serializable object Booking : Route
+
+@Serializable
+data class FilterDetails(val type: SelectionType) : Route
+
+
+@Serializable
+data class InfoDetails(val type: SelectionType) : Route
+
+
+@Serializable
+data class PublicUser(val userId: Int) : Route
+
+
+@Serializable
+data class Chat(val chatId: Int) : Route
+
 
 @Composable
 @Preview
 fun App() {
     val navController = rememberNavController()
 
-    val filterViewModel: FilterViewModel = koinViewModel()
     val authViewModel: AuthViewModel = koinInject()
-    val searchViewModel: SearchViewModel = koinViewModel()
 
     val isLoading by LoadingManager.isLoading.collectAsState()
 
@@ -49,127 +84,162 @@ fun App() {
         Scaffold(
             bottomBar = {
                 BottomNavBar(
-                    onSearchClick = { navController.navigate("home") },
-                    onChatClick = { navController.navigate("messages") },
-                    onUserClick = { navController.navigate("privateUser") }
+                    onSearchClick = { navController.navigate(Home) },
+                    onChatClick = { navController.navigate(Messages) },
+                    onUserClick = { navController.navigate(PrivateUser) }
                 )
             }
         ) { padding ->
-            LaunchedEffect(navController) {
-                navController.currentBackStackEntryFlow.collect { backStackEntry ->
-                    val route = backStackEntry.destination.route ?: ""
-
-                    val preserveQuery = route.substringBefore("/") in preservedRoutesForQuery
-                    searchViewModel.onRouteChanged(preserveQuery)
-                }
-            }
 
             NavHost(
                 navController = navController,
-                startDestination = "home",
+                startDestination = Home,
                 modifier = Modifier.padding(padding)
             ) {
-                composable("login") {
+                composable<Login> {
                     LoginScreen(
-                        navController = navController
+                        onLoginSuccess = { redirect ->
+                            navController.navigate(redirect) {
+                                popUpTo(Login) { inclusive = true }
+                            }
+                        },
+                        onRegisterClick = {navController.navigate(Register)}
                     )
                 }
-                composable("register") {
+                composable<Register> {
                     RegisterScreenMultiStep(
-                        navController = navController
+                        onRegisterSuccess = { redirect ->
+                            navController.navigate(redirect) {
+                                popUpTo(Register) { inclusive = true }
+                            }
+                        },
+                        onLoginClick = {navController.navigate(Login)}
                     )
                 }
 
-                composable("home") {
-                    filterViewModel.reset()
-                    HomeScreen(navController)
+                composable<Home> {
+                    HomeScreen(
+                        onSearchClick = {navController.navigate(Search)},
+                    )
                 }
 
-                composable("search") {
+                composable<Search> {
                     SearchScreen(
-                        navController = navController
+                        onBack = {navController.navigate(Home)},
+                        onFilterClick = { navController.navigate(Filter) },
+                        onUserClick = { userId ->
+                            navController.navigate(PublicUser(userId))}
                     )
                 }
 
-                composable("filter") { backStackEntry ->
+                composable<Filter> { backStackEntry ->
                     FilterScreen(
-                        navController = navController
+                        onBack = {navController.navigate(Search)},
+                        onItemClick = { filterType ->
+                            navController.navigate(FilterDetails(filterType))}
                     )
                 }
 
-                composable("filter_details/{type}") { backStackEntry ->
-                    val type = SelectionType.valueOf(
-                        backStackEntry.arguments?.getString("type")!!
-                    )
+                composable<FilterDetails> {entry ->
+                    val route = entry.toRoute<FilterDetails>()
+
                     FilterDetailsScreen(
-                        navController = navController,
-                        type = type
+                        onBack = { navController.popBackStack() },
+                        type = route.type
                     )
                 }
 
                 /*Routes for logged in users*/
 
-                composable("messages") {
-                    PrivateScreen(authViewModel, navController, "messages") {
-                        MessagesScreen(navController)
-                    }
-                }
-
-                composable("privateUser") {
-                    PrivateScreen(authViewModel, navController, "privateUser") {
-                        PrivateUserScreen(navController)
-                    }
-                }
-
-                composable("editTuthorInfo") {
-                    PrivateScreen(authViewModel, navController, "editTuthorInfo") {
-                        EditTuThorInfoScreen(navController)
-                    }
-                }
-
-                composable("sessions") {
-                    PrivateScreen(authViewModel, navController, "sessions") {
-                        SessionScreen(navController)
-                    }
-                }
-
-                composable("info_details/{type}") { backStackEntry ->
-                    val type = SelectionType.valueOf(
-                        backStackEntry.arguments?.getString("type")!!
-                    )
-                    InfoDetailsScreen(
-                        navController = navController,
-                        type = type
-                    )
-                }
-
-                composable("editProfileInfo") {
-                    PrivateScreen(authViewModel, navController, "editProfileInfo") {
-                        EditProfileInformationScreen(navController)
-                    }
-                }
-
-                composable(
-                    route = "user/{userId}",
-                    arguments = listOf(navArgument("userId") { type = NavType.IntType })
-                ) { entry ->
-                    val id = entry.arguments!!.getInt("userId")
-
-                    PrivateScreen(authViewModel, navController, "user/${id}") {
-                        PublicUserScreen(
-                            navController = navController
+                composable<Messages> {
+                    PrivateScreen(authViewModel, navController, Messages) {
+                        MessagesScreen(
+                            onChatClick = {chatId ->
+                                navController.navigate(Chat(chatId))
+                            }
                         )
                     }
                 }
 
-                composable (
-                    route = "chat/{chatId}",
-                    arguments = listOf(navArgument("chatId") { type = NavType.IntType })
-                ){ entry ->
-                    val id = entry.arguments!!.getInt("chatId")
+                composable<PrivateUser> {
+                    PrivateScreen(authViewModel, navController, PrivateUser) {
+                        PrivateUserScreen(
+                            onEditProfile = {navController.navigate(EditProfileInfo)},
+                            onSessionsClick = {navController.navigate(Sessions)},
+                            onEditTuThorInfo = {navController.navigate(EditTuthorInfo)}
+                        )
+                    }
+                }
 
-                    PrivateScreen(authViewModel, navController, "chat/${id}") {
-                        ChatScreen(navController = navController)
+                composable<EditTuthorInfo> {
+                    PrivateScreen(authViewModel, navController, EditTuthorInfo) {
+                        EditTuThorInfoScreen(
+                            onBack = {navController.navigate(PrivateUser)},
+                            onSessionsClick = {navController.navigate(Sessions)},
+                            onInfoDetailsClick = { selectionType ->
+                                navController.navigate(InfoDetails(selectionType))
+                            }
+                        )
+                    }
+                }
+
+                composable<Sessions> {
+                    PrivateScreen(authViewModel, navController, Sessions) {
+                        SessionScreen(
+                            onBack = {navController.popBackStack()}
+                        )
+                    }
+                }
+
+                composable<InfoDetails> { entry ->
+                    val route = entry.toRoute<InfoDetails>()
+
+                    InfoDetailsScreen(
+                        onBack = { navController.popBackStack() },
+                        type = route.type
+                    )
+                }
+
+                composable<EditProfileInfo> {
+                    PrivateScreen(authViewModel, navController, EditProfileInfo) {
+                        EditProfileInformationScreen(
+                            onBack = {navController.navigate(PrivateUser)}
+                        )
+                    }
+                }
+
+                composable<PublicUser> { entry ->
+                    val route = entry.toRoute<PublicUser>()
+
+                    PrivateScreen(authViewModel, navController, route) {
+                        PublicUserScreen(
+                            onBack = { navController.navigate(Search) },
+                            onBookingClick = {navController.navigate(Booking)}
+                        )
+                    }
+                }
+
+                dialog<Booking> {
+                    PrivateScreen(authViewModel, navController, Booking) {
+                        BookingDialog(
+                            onDismissRequest = { navController.popBackStack() },
+                            onConfirmation = {/*TODO: navigate to chat and send automatic message*/ }
+                        )
+                    }
+                }
+
+                composable<Chat> { entry ->
+                    val route = entry.toRoute<Chat>()
+
+                    val chatViewModel: ChatViewModel = koinViewModel(
+                        parameters = { parametersOf(entry.savedStateHandle) }
+                    )
+
+                    PrivateScreen(authViewModel, navController, route) {
+                        ChatScreen(
+                            chatViewModel = chatViewModel,
+                            onBack = { navController.popBackStack() }
+                        )
                     }
                 }
             }
@@ -178,13 +248,13 @@ fun App() {
 }
 
 @Composable
-fun PrivateScreen(authViewModel: AuthViewModel, navController: NavController, targetRoute: String, content: @Composable () -> Unit) {
+fun PrivateScreen(authViewModel: AuthViewModel, navController: NavController, targetRoute: Route, content: @Composable () -> Unit) {
     if (authViewModel.isLoggedIn) {
         content()
     } else {
         authViewModel.redirectRoute = targetRoute
-        navController.navigate("login") {
-            popUpTo("home") { inclusive = false }
+        navController.navigate(Login) {
+            popUpTo(Home) { inclusive = false }
         }
     }
 }

@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ImageUploader
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SmallButton
@@ -45,7 +44,7 @@ import org.koin.compose.koinInject
 
 @Composable
 fun EditProfileInformationScreen(
-    navController: NavController,
+    onBack: () -> Unit,
     authViewModel: AuthViewModel = koinInject(),
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
@@ -79,7 +78,7 @@ fun EditProfileInformationScreen(
                     IconButton(
                         onClick = {
                             profileViewModel.discardChanges()
-                            navController.navigate("privateUser")
+                            onBack()
                         }
                     ) {
                         Icon(
@@ -179,7 +178,7 @@ fun EditProfileInformationScreen(
                             backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
                             onClick = {
                                 profileViewModel.discardChanges()
-                                navController.navigate("privateUser")
+                                onBack()
                             }
                         )
                         Spacer(modifier = Modifier.width(16.dp))
@@ -188,7 +187,7 @@ fun EditProfileInformationScreen(
                             backgroundColor = MaterialTheme.colorScheme.primary,
                             onClick = {
                                 profileViewModel.saveProfile{
-                                    navController.navigate("privateUser")
+                                    onBack()
                                 }
                             }
                         )

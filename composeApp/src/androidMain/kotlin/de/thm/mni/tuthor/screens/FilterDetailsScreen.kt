@@ -1,9 +1,8 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.Module
 import de.thm.mni.tuthor.types.SelectableItem
@@ -15,7 +14,7 @@ import org.koin.compose.koinInject
 
 @Composable
 fun FilterDetailsScreen (
-    navController: NavController,
+    onBack: () -> Unit,
     type: SelectionType,
     viewModel: FilterViewModel = koinInject(),
     selectionViewModel: SelectionViewModel = koinInject()
@@ -58,6 +57,6 @@ fun FilterDetailsScreen (
         items = options,
         selectedItems = selected,
         onItemToggle = ::toggle,
-        onBack = { navController.popBackStack() }
+        onBack = onBack
     )
 }

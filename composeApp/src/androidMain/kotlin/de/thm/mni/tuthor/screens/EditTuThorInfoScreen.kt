@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,7 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.components.InfoChip
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorMenu
@@ -48,7 +48,9 @@ import org.koin.compose.koinInject
 
 @Composable
 fun EditTuThorInfoScreen(
-    navController: NavController,
+    onBack: () -> Unit,
+    onSessionsClick: () -> Unit,
+    onInfoDetailsClick: (SelectionType) -> Unit,
     profileViewModel: ProfileViewModel = koinInject()
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
@@ -78,7 +80,7 @@ fun EditTuThorInfoScreen(
                     IconButton(
                         onClick = {
                             profileViewModel.discardChanges()
-                            navController.navigate("privateUser")
+                            onBack()
                         }
                     ) {
                         Icon(
@@ -158,7 +160,7 @@ fun EditTuThorInfoScreen(
                         ) {
                             TuThorText(text = "Deine Termine", modifier = Modifier.padding(bottom = 7.dp))
                             FloatingActionButton(
-                                onClick = {navController.navigate("sessions")},
+                                onClick = onSessionsClick,
                                 containerColor = MaterialTheme.colorScheme.primary,
                                 contentColor = MaterialTheme.colorScheme.onPrimary,
                             ) {
@@ -175,7 +177,7 @@ fun EditTuThorInfoScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TuThorText(text = "Allgemeine Skills")
-                        IconButton(onClick = { navController.navigate("info_details/${SelectionType.SKILL}") }) {
+                        IconButton(onClick = {onInfoDetailsClick(SelectionType.SKILL)}) {
                             Icon(Icons.Default.Add, contentDescription = "Skills hinzufügen")
                         }
                     }
@@ -197,7 +199,7 @@ fun EditTuThorInfoScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TuThorText(text = "Fachspezifische Module")
-                        IconButton(onClick = { navController.navigate("info_details/${SelectionType.MODULE}") }) {
+                        IconButton(onClick = { onInfoDetailsClick(SelectionType.MODULE) }) {
                             Icon(Icons.Default.Add, contentDescription = "Module hinzufügen")
                         }
                     }
@@ -234,7 +236,7 @@ fun EditTuThorInfoScreen(
                         backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
                         onClick = {
                             profileViewModel.discardChanges()
-                            navController.navigate("privateUser")
+                            onBack()
                         }
                     )
                     Spacer(modifier = Modifier.width(16.dp))
@@ -243,7 +245,7 @@ fun EditTuThorInfoScreen(
                         backgroundColor = MaterialTheme.colorScheme.primary,
                         onClick = {
                             profileViewModel.saveProfile()
-                            navController.navigate("privateUser")
+                            onBack()
                         }
                     )
                 }

@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -11,12 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.ChatInput
+import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.MessageBubble
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.viewModels.ChatViewModel
-import org.koin.androidx.compose.koinViewModel
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -24,9 +23,11 @@ import java.time.format.DateTimeFormatter
 /*TODO: use real data*/
 @Composable
 fun ChatScreen(
-    navController: NavController,
-    chatViewModel: ChatViewModel = koinViewModel(),
+    chatViewModel: ChatViewModel,
+    onBack: () -> Unit
 ) {
+    ClearSearchOnEnter()
+
     val chat = chatViewModel.chat.collectAsState().value
 
     Column(
@@ -35,7 +36,7 @@ fun ChatScreen(
     ) {
         TuThorTopBar(
             text = "Rick",
-            onIconClick = { navController.navigate("messages") }
+            onIconClick = onBack
         )
 
         LazyColumn(

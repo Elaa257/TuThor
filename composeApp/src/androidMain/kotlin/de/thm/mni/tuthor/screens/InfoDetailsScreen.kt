@@ -1,9 +1,8 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.types.Module
 import de.thm.mni.tuthor.types.SelectableItem
 import de.thm.mni.tuthor.types.SelectionType
@@ -14,7 +13,7 @@ import org.koin.compose.koinInject
 
 @Composable
 fun InfoDetailsScreen (
-    navController: NavController,
+    onBack: () -> Unit,
     type: SelectionType,
     viewModel: ProfileViewModel = koinInject(),
     selectionViewModel: SelectionViewModel = koinInject()
@@ -57,6 +56,6 @@ fun InfoDetailsScreen (
         items = options,
         selectedItems = selected,
         onItemToggle = ::toggle,
-        onBack = { navController.popBackStack() }
+        onBack = onBack
     )
 }

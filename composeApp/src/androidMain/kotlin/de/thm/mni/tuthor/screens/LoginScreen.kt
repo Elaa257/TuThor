@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -23,7 +23,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import de.thm.mni.tuthor.Home
+import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
@@ -34,7 +36,8 @@ import org.koin.compose.koinInject
 
 @Composable
 fun LoginScreen(
-    navController: NavController,
+    onRegisterClick: () -> Unit,
+    onLoginSuccess: (Route) -> Unit,
     viewModel: LoginViewModel = koinViewModel(),
     authViewModel: AuthViewModel = koinInject()
 ) {
@@ -127,11 +130,9 @@ fun LoginScreen(
                 onClick = {
                     viewModel.login {
                         authViewModel.login()
-                        val redirect = authViewModel.redirectRoute ?: "home"
+                        val redirect = authViewModel.redirectRoute ?: Home
                         authViewModel.redirectRoute = null
-                        navController.navigate(redirect) {
-                            popUpTo("login") { inclusive = true }
-                        }
+                        onLoginSuccess(redirect)
                     }
                 },
                 enabled = !isLoading
@@ -146,9 +147,7 @@ fun LoginScreen(
                 TuThorText(
                     text = "Konto erstellen",
                     textColor = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable {
-                        navController.navigate("register")
-                    }
+                    modifier = Modifier.clickable {onRegisterClick()}
                 )
             }
         }

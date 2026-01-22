@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -27,14 +27,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+    onSearchClick: () -> Unit
+) {
+    ClearSearchOnEnter()
 
     LazyColumn(
         modifier = Modifier
@@ -85,9 +89,7 @@ fun HomeScreen(navController: NavController) {
                 TuThorButton(
                     "Jetzt TuThor finden",
                     backgroundColor = MaterialTheme.colorScheme.primary,
-                    onClick = {
-                        navController.navigate("search")
-                    })
+                    onClick = onSearchClick)
             }
 
             Spacer(Modifier.height(50.dp))

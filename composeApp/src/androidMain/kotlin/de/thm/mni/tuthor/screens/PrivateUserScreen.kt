@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow
@@ -45,7 +45,9 @@ import org.koin.compose.koinInject
 
 @Composable
 fun PrivateUserScreen(
-    navController: NavController,
+    onEditProfile: () -> Unit,
+    onSessionsClick: () -> Unit,
+    onEditTuThorInfo: () -> Unit,
     authViewModel: AuthViewModel = koinInject(),
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
@@ -63,9 +65,7 @@ fun PrivateUserScreen(
         ) {
             item {
                 TuThorCard(
-                    onClick = {
-                        navController.navigate("editProfileInfo")
-                    }
+                    onClick = onEditProfile
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(20.dp),
@@ -82,7 +82,7 @@ fun PrivateUserScreen(
                                 TuThorMenu(
                                     menuItems = listOf(
                                         MenuItem("Profil bearbeiten") {
-                                            navController.navigate("editProfileInfo")
+                                            onEditProfile()
                                         },
                                         MenuItem("Abmelden") {
                                             authViewModel.logout()
@@ -124,7 +124,7 @@ fun PrivateUserScreen(
                                     shape = MaterialTheme.shapes.large,
                                     style = MaterialTheme.typography.bodySmall,
                                     padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                    onClick = {navController.navigate("sessions")},
+                                    onClick = onSessionsClick,
                                     icon = {
                                         Icon(
                                             painter = painterResource(R.drawable.calendar_month),
@@ -153,7 +153,7 @@ fun PrivateUserScreen(
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                                 IconButton(
-                                    onClick = {navController.navigate("editTuthorInfo")}
+                                    onClick = onEditTuThorInfo
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Edit,
@@ -221,8 +221,8 @@ fun PrivateUserScreen(
                                     Spacer(modifier = Modifier.height(15.dp))
                                 }
 
-                                if (hasCommon == true || hasModules == true) {
-                                    if (hasCommon == true && hasModules == true) {
+                                if (hasCommon || hasModules) {
+                                    if (hasCommon && hasModules) {
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -304,7 +304,7 @@ fun PrivateUserScreen(
                                 maxWidth = 0.9f,
                                 height = 45.dp,
                                 textStyle = MaterialTheme.typography.labelMedium,
-                                onClick = {navController.navigate("editTuthorInfo")}
+                                onClick = onEditTuThorInfo
                             )
                         }
                     }

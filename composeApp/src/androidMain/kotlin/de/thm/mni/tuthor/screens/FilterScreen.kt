@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import de.thm.mni.tuthor.components.FilterItem
 import de.thm.mni.tuthor.components.HourlyRateSlider
 import de.thm.mni.tuthor.components.TuThorButton
@@ -34,7 +33,8 @@ import org.koin.compose.koinInject
 
 @Composable
 fun FilterScreen (
-    navController: NavController,
+    onBack: () -> Unit,
+    onItemClick: (SelectionType) -> Unit,
     viewModel: FilterViewModel = koinInject()
 ) {
     val loadedFilter = viewModel.workingFilter.collectAsState().value
@@ -61,7 +61,7 @@ fun FilterScreen (
         TuThorTopBar(
             text = "Filter",
             onIconClick = {
-                navController.navigate("search")
+                onBack()
                 shouldDiscardWorkingFilter = true
             },
             button = {
@@ -82,7 +82,7 @@ fun FilterScreen (
             ) {
                 item {
                     FilterItem (
-                        navController = navController,
+                        onClick = {onItemClick(SelectionType.UNIVERSITY)},
                         name = "Hochschule",
                         selectedOptions = filter.universities,
                         filterType = SelectionType.UNIVERSITY
@@ -96,7 +96,7 @@ fun FilterScreen (
                 }
                 item {
                     FilterItem (
-                        navController = navController,
+                        onClick = {onItemClick(SelectionType.FIELDOFSTUDY)},
                         name = "Studiengang",
                         selectedOptions = filter.fieldsOfStudy,
                         filterType = SelectionType.FIELDOFSTUDY
@@ -111,7 +111,7 @@ fun FilterScreen (
                 item {
                     /*TODO: only gets modules*/
                     FilterItem (
-                        navController = navController,
+                        onClick = {onItemClick(SelectionType.MODULE)},
                         name = "Allgemeine Skills / Module",
                         selectedOptions = filter.modules,
                         filterType = SelectionType.MODULE,
@@ -150,7 +150,7 @@ fun FilterScreen (
                     height = 35.dp,
                     onClick = {/*TODO: implement filtered search*/
                         viewModel.applyWorkingFilter()
-                        navController.navigate("search")
+                        onBack()
                     }
                 )
             }

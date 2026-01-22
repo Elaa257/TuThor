@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -37,8 +37,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import coil3.compose.rememberAsyncImagePainter
+import de.thm.mni.tuthor.Home
+import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.ImageUploader
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
@@ -54,7 +56,8 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreenMultiStep(
-    navController: NavController,
+    onLoginClick: () -> Unit,
+    onRegisterSuccess: (Route) -> Unit,
     viewModel : RegisterViewModel = koinViewModel(),
     authViewModel : AuthViewModel = koinInject()
 ) {
@@ -167,9 +170,7 @@ fun RegisterScreenMultiStep(
                         TuThorText(
                             text = "Anmelden",
                             textColor = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable {
-                                navController.navigate("login")
-                            }
+                            modifier = Modifier.clickable {onLoginClick()}
                         )
                     }
                 }
@@ -403,11 +404,9 @@ fun RegisterScreenMultiStep(
                             onClick = {
                                 viewModel.register {
                                     authViewModel.login()
-                                    val redirect = authViewModel.redirectRoute ?: "home"
+                                    val redirect = authViewModel.redirectRoute ?: Home
                                     authViewModel.redirectRoute = null
-                                    navController.navigate(redirect) {
-                                        popUpTo("register") { inclusive = true }
-                                    }
+                                    onRegisterSuccess(redirect)
                                 }
                             }
                         )
