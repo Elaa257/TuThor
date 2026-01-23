@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor.fieldOfStudy
 
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+
 
 class FieldOfStudyService(
     private val fieldOfStudyRepo : FieldOfStudyRepo = FieldOfStudyRepo()
@@ -15,8 +17,8 @@ class FieldOfStudyService(
     fun findByName(name: String): List<FieldOfStudyResponseDTO> {
         return fieldOfStudyRepo.findByName(name).map{it.toResponseDTO()}
     }
-    fun getAll(): List<FieldOfStudyResponseDTO> {
-        return fieldOfStudyRepo.getAll().map{it.toResponseDTO()}
+    fun getAll(): List<FieldOfStudyResponseDTO> = transaction {
+        fieldOfStudyRepo.getAll().map{it.toResponseDTO()}
     }
     fun update(dto: FieldOfStudyUpdateDTO): FieldOfStudyResponseDTO {
 

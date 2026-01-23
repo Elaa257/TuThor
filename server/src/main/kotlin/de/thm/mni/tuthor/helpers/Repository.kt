@@ -16,9 +16,9 @@ interface Repository<E : IntEntity> {
 
 
 
-    fun getAll(): List<E> = transaction {
+    fun getAll(): List<E> =
         entityClass.all().orderBy(entityClass.table.id to SortOrder.ASC).toList()
-    }
+
 
     fun delete(id: Int): Boolean = transaction {
         val entity = entityClass.findById(id) ?: return@transaction false

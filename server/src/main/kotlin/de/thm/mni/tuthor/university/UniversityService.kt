@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.university
 
-
-
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
 class UniversityService(
@@ -18,8 +17,8 @@ class UniversityService(
     fun findByName(name: String): List<UniversityResponseDTO> {
         return universityRepo.findByName(name).map{it.toResponseDTO()}
     }
-    fun getAll(): List<UniversityResponseDTO> {
-        return universityRepo.getAll().map{it.toResponseDTO()}
+    fun getAll(): List<UniversityResponseDTO> = transaction{
+         universityRepo.getAll().map{it.toResponseDTO()}
     }
     fun update(dto: UniversityUpdateDTO): UniversityResponseDTO {
 

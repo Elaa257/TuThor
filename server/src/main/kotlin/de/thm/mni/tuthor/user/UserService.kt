@@ -20,7 +20,7 @@ class UserService(
         return userRepo.findByName(name).map{it.toResponseDTO()}
     }
     fun getAllUsers(): List<UserResponseDTO> {
-        return userRepo.getAll().map{it.toResponseDTO()}
+        return transaction{userRepo.getAll().map{it.toResponseDTO()}}
     }
     fun update(dto: UserUpdateDTO): UserResponseDTO? {
         if(dto.name ==null) return null

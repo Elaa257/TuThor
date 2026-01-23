@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor.course
 
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+
 
 class CourseService(
     private val repo : CourseRepo = CourseRepo()
@@ -15,8 +17,8 @@ class CourseService(
     fun findByName(name: String): List<CourseResponseDTO> {
         return repo.findByName(name).map{it.toResponseDTO()}
     }
-    fun getAll(): List<CourseResponseDTO> {
-        return repo.getAll().map{it.toResponseDTO()}
+    fun getAll(): List<CourseResponseDTO> = transaction {
+        repo.getAll().map{it.toResponseDTO()}
     }
     fun update(dto: CourseUpdateDTO): CourseResponseDTO {
 

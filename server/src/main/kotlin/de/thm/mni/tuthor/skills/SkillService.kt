@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor.skills
 
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+
 
 class SkillService(
     private val skillRepo : SkillRepo = SkillRepo()
@@ -15,8 +17,8 @@ class SkillService(
     fun findByName(name: String): List<SkillResponseDTO> {
         return skillRepo.findByName(name).map{it.toResponseDTO()}
     }
-    fun getAll(): List<SkillResponseDTO> {
-        return skillRepo.getAll().map{it.toResponseDTO()}
+    fun getAll(): List<SkillResponseDTO> = transaction{
+        skillRepo.getAll().map{it.toResponseDTO()}
     }
     fun update(dto: SkillUpdateDTO): SkillResponseDTO {
 
