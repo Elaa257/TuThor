@@ -18,7 +18,8 @@ val client = HttpClient(CIO) {
     }
 }
 
-/*TODO: local IPv4-address*/
-val baseUrl = "http://192.168.178.20:8080"
+//Port-Forwarding
+//adb reverse tcp:8080 tcp:8080
+val baseUrl = "http://localhost:8080"
 
 val baseUrlEmulator = "http://10.0.2.2:8080"

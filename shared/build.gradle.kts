@@ -18,6 +18,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.0")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
