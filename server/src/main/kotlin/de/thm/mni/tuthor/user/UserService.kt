@@ -10,21 +10,27 @@ class UserService(
 ){
 
     fun getById(id: Int): UserResponseDTO {
-        return userRepo.getById(id).toResponseDTO()
+        return transaction {
+            userRepo.getById(id).toResponseDTO()
+        }
     }
     fun create(dto: UserCreateDTO): UserResponseDTO {
         return transaction{userRepo.create(dto.hashPassword()).toResponseDTO()
     }}
 
     fun findByName(name: String): List<UserResponseDTO> {
-        return userRepo.findByName(name).map{it.toResponseDTO()}
+        return transaction {
+            userRepo.findByName(name).map { it.toResponseDTO() }
+        }
     }
     fun getAllUsers(): List<UserResponseDTO> {
         return transaction{userRepo.getAll().map{it.toResponseDTO()}}
     }
     fun update(dto: UserUpdateDTO): UserResponseDTO? {
         if(dto.name ==null) return null
-        return userRepo.update(dto).toResponseDTO()
+        return transaction {
+            userRepo.update(dto).toResponseDTO()
+        }
     }
     fun delete(id : Int) : Boolean{
         return userRepo.delete(id)

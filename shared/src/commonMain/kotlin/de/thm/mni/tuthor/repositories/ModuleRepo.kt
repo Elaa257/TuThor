@@ -7,8 +7,4 @@ class ModuleRepo (private val api: ModuleApi) {
     suspend fun getAllModules(): List<Module> {
         return api.getModules()
     }
-
-    suspend fun getModulesById(ids: List<Int>): List<Module> {
-        return api.getModulesById(ids)
-    }
 }

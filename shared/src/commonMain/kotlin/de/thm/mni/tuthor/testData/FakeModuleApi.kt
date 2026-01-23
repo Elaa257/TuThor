@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.testData
 import de.thm.mni.tuthor.api.ModuleApi
 import de.thm.mni.tuthor.types.Module
 
+/*
 class FakeModuleApi : ModuleApi {
     private val allModules = listOf(
         Module(id = 1, name = "Mathematik I"),
@@ -28,4 +29,4 @@ class FakeModuleApi : ModuleApi {
         }
         return modules
     }
-}
+}*/

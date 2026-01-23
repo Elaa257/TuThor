@@ -1,15 +1,13 @@
 package de.thm.mni.tuthor.viewModels
 
 import android.content.Context
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.AuthManager
-import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.AuthStorage
+import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.repositories.LoginRepo
 import kotlinx.coroutines.launch
 
@@ -43,16 +41,12 @@ class AuthViewModel(
             return
         }
 
-        Log.d("AuthViewModel", "login() aufgerufen")
-
         viewModelScope.launch {
             showLoading()
             errorMessage = null
             try {
-                Log.d("AuthViewModel", "try")
                 val response = loginRepo.login(email, password)
                 if (response != null) {
-                    Log.d("AuthViewModel", response.toString())
                     AuthManager.token = response.token
                     AuthStorage.saveToken(context, response.token)
                     isLoggedIn = true
@@ -81,10 +75,21 @@ class AuthViewModel(
         }
     }
 
-    fun deleteProfile(context: Context, userId: Int) {
-        logout(context)
+    fun deleteProfile(context: Context, userId: Int, onSuccess: () -> Unit) {
         viewModelScope.launch {
-            // TODO: implement
+            showLoading()
+            errorMessage = null
+            try {
+                val response = loginRepo.deleteUser(userId)
+                if (response) {
+                    logout(context)
+                    onSuccess()
+                }
+            } catch (e: Exception) {
+                errorMessage = "Account löschen fehlgeschlagen: ${e.message}"
+            } finally {
+                hideLoading()
+            }
         }
     }
 }

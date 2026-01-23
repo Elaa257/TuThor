@@ -19,6 +19,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -53,6 +54,11 @@ fun PrivateUserScreen(
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
     val currentUser by profileViewModel.user.collectAsState()
+    val errorMessage by profileViewModel.errorMessage.collectAsState()
+
+    errorMessage?.let {
+        Text(it, color = MaterialTheme.colorScheme.error)
+    }
 
     currentUser?.let { user ->
 
@@ -95,23 +101,24 @@ fun PrivateUserScreen(
                             }
                         }
                         Spacer(modifier = Modifier.height(12.dp))
-                        Row {
-                            TuThorText(
-                                text = user.name,
-                                style = MaterialTheme.typography.displayMedium
-                            )
-                        }
+                        TuThorText(
+                            text = user.name,
+                            style = MaterialTheme.typography.displayMedium,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center
+                        )
                         Spacer(modifier = Modifier.height(14.dp))
-                        Row {
-                            TuThorText(
-                                text = user.fieldOfStudy.name
-                            )
-                        }
-                        Row {
-                            TuThorText(
-                                text = user.university.name
-                            )
-                        }
+                        TuThorText(
+                            text = user.fieldOfStudy.name,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(5.dp))
+                        TuThorText(
+                            text = user.university.name,
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center
+                        )
 
                         if(user.isTuThor()) {
                             Spacer(modifier = Modifier.height(20.dp))

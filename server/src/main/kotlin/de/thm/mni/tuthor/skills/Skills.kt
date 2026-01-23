@@ -21,15 +21,15 @@ class Skill(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<Skill>(Skills)
 
     fun toResponseDTO(): SkillResponseDTO {
-        return SkillResponseDTO(name = name, id = id.value, description = description)
+        return SkillResponseDTO(name = name, id = id.value)
     }
 
 
 }
 @Serializable
-data class SkillResponseDTO(val id : Int, val name : String, val description: String)
+data class SkillResponseDTO(val id : Int, val name : String)
 @Serializable
-data class SkillCreateDTO(val name : String, val description: String)
+data class SkillCreateDTO(val name : String)
 @Serializable
-data class SkillUpdateDTO(val id : Int, val name : String? = null, val description: String? = null)
+data class SkillUpdateDTO(val id : Int, val name : String? = null)
 

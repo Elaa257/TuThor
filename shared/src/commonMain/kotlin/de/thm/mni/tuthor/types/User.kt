@@ -1,12 +1,12 @@
 package de.thm.mni.tuthor.types
 
 import de.thm.mni.tuthor.dto.UserDTO
+import de.thm.mni.tuthor.dto.UserProfileDTO
 
 data class User(
     val id : Int,
     val name: String,
     val email: String,
-    val password: String,
     val fieldOfStudy: FieldOfStudy,
     val university: University,
     val payPerHour: Int?,
@@ -16,20 +16,5 @@ data class User(
 ) {
     fun isTuThor(): Boolean {
         return commonSkills.isNotEmpty() || modules.isNotEmpty()|| (payPerHour != null)
-    }
-
-    fun toDTO(): UserDTO {
-        return UserDTO(
-            id = id,
-            name = name,
-            email = email,
-            password = password,
-            university = university.id,
-            fieldOfStudy = fieldOfStudy.id,
-            moduleIds = modules.map { it.id },
-            skillIds = commonSkills.map { it.id },
-            hourlyRate = payPerHour ?: 0,
-            profileImageUrl = profileImageUrl
-        )
     }
 }

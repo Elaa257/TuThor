@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.viewModels
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -177,6 +178,8 @@ class ProfileViewModel(
             return
         }
 
+        Log.d("ProfileViewModel", "saveProfile() aufgerufen")
+
         viewModelScope.launch {
             showLoading()
             _errorMessage.value = null
@@ -189,6 +192,7 @@ class ProfileViewModel(
                         payPerHour = payPerHourInput?.takeIf { it.isNotBlank() }?.toIntOrNull() ?: user.payPerHour
                     )
                     userRepository.updateUser(updatedUser)
+
                     _user.value = updatedUser
                 }
 

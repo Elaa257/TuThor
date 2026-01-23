@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.testData
 import de.thm.mni.tuthor.api.FieldOfStudyApi
 import de.thm.mni.tuthor.types.FieldOfStudy
 
+/*
 class FakeFieldOfStudyApi : FieldOfStudyApi {
     private val allFieldsofStudy = listOf(
         FieldOfStudy(id = 1, name = "Bachelor Informatik"),
@@ -28,4 +29,4 @@ class FakeFieldOfStudyApi : FieldOfStudyApi {
         }
         return fieldsOfStudy
     }
-}
+}*/

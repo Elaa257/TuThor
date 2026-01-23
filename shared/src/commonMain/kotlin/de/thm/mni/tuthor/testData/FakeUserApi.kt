@@ -1,11 +1,6 @@
 package de.thm.mni.tuthor.testData
 
-import de.thm.mni.tuthor.api.UserApi
-import de.thm.mni.tuthor.dto.CreateUserDTO
-import de.thm.mni.tuthor.dto.UpdateUserDTO
-import de.thm.mni.tuthor.dto.UserDTO
-import kotlinx.coroutines.delay
-
+/*
 class FakeUserApi : UserApi {
 
     private var testUser = UserDTO(
@@ -45,7 +40,8 @@ class FakeUserApi : UserApi {
     override suspend fun searchUsers(
         query: String?,
         page: Int,
-        size: Int
+        size: Int,
+        filters: UserProfileFilterDTO?
     ): List<UserDTO> {
         delay(500)
 
@@ -72,7 +68,22 @@ class FakeUserApi : UserApi {
         TODO("Not yet implemented")
     }
 
+    override suspend fun patchUserSkills(
+        userId: Int,
+        skills: List<Int>
+    ): UserDTO? {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun patchUserCourses(
+        userId: Int,
+        courses: List<Int>
+    ): UserDTO? {
+        TODO("Not yet implemented")
+    }
+
     override suspend fun deleteUser(id: Int): Boolean {
         TODO("Not yet implemented")
     }
 }
+*/
