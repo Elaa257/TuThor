@@ -3,9 +3,12 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.intl.Locale
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -77,6 +80,12 @@ fun App() {
     val navController = rememberNavController()
 
     val authViewModel: AuthViewModel = koinInject()
+
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        authViewModel.loadTokenOnAppStart(context)
+    }
 
     val isLoading by LoadingManager.isLoading.collectAsState()
 

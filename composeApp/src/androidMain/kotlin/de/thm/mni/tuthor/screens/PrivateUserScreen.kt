@@ -85,7 +85,7 @@ fun PrivateUserScreen(
                                             onEditProfile()
                                         },
                                         MenuItem("Abmelden") {
-                                            authViewModel.logout()
+                                            //authViewModel.logout() TODO
                                         })
 
                                 )

@@ -35,15 +35,17 @@ class UserRepositoryImpl(
     }
 
     override suspend fun getUser(id: Int): User {
-        val dto = api.getUser(id)
+        /*val dto = api.getUser(id)
 
-        return userMapper.map(dto)
+        return userMapper.map(dto)*/
+        TODO()
     }
 
     override suspend fun updateUser(user: User): User {
-        val dto = user.toDTO()
+        /*val dto = user.toDTO()
         val updatedDTO = api.updateUser(dto)
-        return userMapper.map(updatedDTO)
+        return userMapper.map(updatedDTO)*/
+        TODO()
     }
 
 }

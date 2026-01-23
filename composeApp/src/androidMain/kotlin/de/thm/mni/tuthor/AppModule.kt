@@ -1,7 +1,9 @@
 package de.thm.mni.tuthor
 
 import androidx.lifecycle.SavedStateHandle
+import de.thm.mni.tuthor.api.AuthApi
 import de.thm.mni.tuthor.api.FieldOfStudyApi
+import de.thm.mni.tuthor.api.KtorLoginApi
 import de.thm.mni.tuthor.api.ModuleApi
 import de.thm.mni.tuthor.api.SessionApi
 import de.thm.mni.tuthor.api.SkillApi
@@ -9,6 +11,7 @@ import de.thm.mni.tuthor.api.UniversityApi
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
+import de.thm.mni.tuthor.repositories.LoginRepo
 import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.repositories.SkillRepo
@@ -44,6 +47,8 @@ val appModule = module {
     single<SkillApi> { FakeSkillApi() }
     single<SessionApi> { FakeSessionApi() }
 
+    single<AuthApi> { KtorLoginApi() }
+
     // Repositories
     single { UserRepositoryImpl(get(), get()) }
     single { UniversityRepository(get()) }
@@ -51,6 +56,7 @@ val appModule = module {
     single { ModuleRepo(get()) }
     single { SkillRepo(get()) }
     single { SessionRepository(get()) }
+    single { LoginRepo(get()) }
 
     // Mapper
     single {
@@ -63,7 +69,7 @@ val appModule = module {
     }
 
     // ViewModels
-    single { AuthViewModel() }
+    single { AuthViewModel(get()) }
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }
