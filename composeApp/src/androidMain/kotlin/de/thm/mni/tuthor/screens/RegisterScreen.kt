@@ -403,7 +403,7 @@ fun RegisterScreenMultiStep(
                             style = MaterialTheme.typography.labelMedium,
                             onClick = {
                                 viewModel.register {
-                                    authViewModel.login()
+                                    //authViewModel.login() TODO
                                     val redirect = authViewModel.redirectRoute ?: Home
                                     authViewModel.redirectRoute = null
                                     onRegisterSuccess(redirect)

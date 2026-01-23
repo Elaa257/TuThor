@@ -19,6 +19,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -45,8 +46,10 @@ fun LoginScreen(
     val password = viewModel.password
     val passwordVisible = viewModel.passwordVisible
     val errorMessage = viewModel.errorMessage
+    val authErrorMessage = authViewModel.errorMessage
 
     val isLoading by viewModel.isLoading.collectAsState()
+    val context = LocalContext.current
 
     LazyColumn(
         modifier = Modifier
@@ -120,6 +123,10 @@ fun LoginScreen(
                 Text(it, color = MaterialTheme.colorScheme.error)
             }
 
+            authErrorMessage?.let {
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
+
             Spacer(Modifier.height(10.dp))
 
             // LOGIN BUTTON
@@ -127,10 +134,9 @@ fun LoginScreen(
                 text = if (isLoading) "Bitte warten..." else "Einloggen",
                 backgroundColor = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.small,
-                enabled = !isLoading
+                enabled = !isLoading,
             ) {
-                viewModel.login {
-                    authViewModel.login()
+                authViewModel.login(email, password, context) {
                     val redirect = authViewModel.redirectRoute ?: Home
                     authViewModel.redirectRoute = null
                     onLoginSuccess(redirect)

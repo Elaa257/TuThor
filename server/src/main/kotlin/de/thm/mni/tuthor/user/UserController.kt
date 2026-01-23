@@ -97,7 +97,6 @@ class UserController(val route: Route) {
                  * @tag User
                  */
                 patch {
-
                     val request = call.receive<UserUpdateDTO>()
                     requireSameIdOrAdmin(listOf(request.id))
                     val updatedDTO = service.update(request)

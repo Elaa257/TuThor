@@ -3,14 +3,15 @@ package de.thm.mni.tuthor.repos
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import de.thm.mni.tuthor.api.UserApi
+import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.dto.UpdateUserDTO
+import de.thm.mni.tuthor.dto.toUser
 import de.thm.mni.tuthor.pager.UserPagingSource
 import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.types.User
-import de.thm.mni.tuthor.util.UserMapper
 
 class UserRepositoryImpl(
-    private val api: UserApi,
-    private val userMapper: UserMapper
+    private val api: UserApi
 ) : UserRepository {
 
     override suspend fun searchUsers(query: String?): Pager<Int, User> {
@@ -22,7 +23,6 @@ class UserRepositoryImpl(
             pagingSourceFactory = {
                 UserPagingSource(
                     api = api,
-                    userMapper = userMapper,
                     query = query)
             }
         )
@@ -30,20 +30,59 @@ class UserRepositoryImpl(
 
     override suspend fun getCurrentUser(): User {
         val dto = api.getCurrentUser()
-
-        return userMapper.map(dto)
+            ?: throw IllegalStateException("Current user could not be loaded")
+        return dto.toUser()
     }
 
     override suspend fun getUser(id: Int): User {
         val dto = api.getUser(id)
-
-        return userMapper.map(dto)
+            ?: throw IllegalStateException("User with id $id could not be loaded")
+        return dto.toUser()
     }
-
     override suspend fun updateUser(user: User): User {
-        val dto = user.toDTO()
-        val updatedDTO = api.updateUser(dto)
-        return userMapper.map(updatedDTO)
+        try {
+            val dto = UpdateUserDTO(
+                id = user.id,
+                name = user.name,
+                university = user.university.id,
+                fieldOfStudy = user.fieldOfStudy.id
+            )
+
+            api.updateUser(dto)
+                ?: throw IllegalStateException("User with id $user.id could not be updated")
+
+            api.patchUserSkills(user.id, user.commonSkills.map { it.id })
+                ?: throw IllegalStateException("Skills for user with id ${user.id} could not be updated")
+
+            val updatedUserDTO = api.patchUserCourses(user.id, user.modules.map { it.id })
+                ?: throw IllegalStateException("Modules for user with id ${user.id} could not be updated")
+
+            return updatedUserDTO.toUser()
+
+        } catch (e: Exception) {
+            throw IllegalStateException("updateUser failed: ${e.message}")
+        }
     }
 
+    override suspend fun createUser(createUserDTO: CreateUserDTO): User {
+        val dto = api.createUser(createUserDTO)
+
+        return dto.toUser()
+    }
+
+    override suspend fun patchUserSkills(
+        userId: Int,
+        skills: List<Int>
+    ): User? {
+        val dto = api.patchUserSkills(userId, skills)
+        return dto?.toUser()
+    }
+
+    override suspend fun patchUserCourses(
+        userId: Int,
+        courses: List<Int>
+    ): User? {
+        val dto = api.patchUserCourses(userId, courses)
+        return dto?.toUser()
+    }
 }

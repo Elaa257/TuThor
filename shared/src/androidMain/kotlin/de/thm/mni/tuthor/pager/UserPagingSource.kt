@@ -3,26 +3,40 @@ package de.thm.mni.tuthor.pager
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import de.thm.mni.tuthor.api.UserApi
+import de.thm.mni.tuthor.dto.UserProfileFilterDTO
+import de.thm.mni.tuthor.dto.toUser
 import de.thm.mni.tuthor.types.User
-import de.thm.mni.tuthor.util.UserMapper
 
 class UserPagingSource(
     private val api: UserApi,
-    private val userMapper: UserMapper,
-    private val query: String?
+    private val query: String?,
+    private val universities: List<Int>? = null,
+    private val skills: List<Int>? = null,
+    private val fieldsOfStudy: List<Int>? = null,
+    private val hourlyRate: Int? = null
 ) : PagingSource<Int, User>() {
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, User> {
         return try {
             val page = params.key ?: 0
 
+            val filters = UserProfileFilterDTO(
+                universities = universities,
+                skills = skills,
+                fieldsOfStudy = fieldsOfStudy,
+                hourlyRate = hourlyRate
+            )
+
             val userDTOS = api.searchUsers(
                 query = query.takeIf { !it.isNullOrBlank() },
                 page = page,
-                size = params.loadSize
+                size = params.loadSize,
+                filters = filters
             )
 
-            val users = userMapper.mapList(userDTOS)
+            val users = userDTOS.map { userDTO ->
+                userDTO.toUser()
+            }
 
             LoadResult.Page(
                 data = users,
@@ -33,6 +47,7 @@ class UserPagingSource(
             LoadResult.Error(e)
         }
     }
+
 
     override fun getRefreshKey(state: PagingState<Int, User>): Int? {
         return state.anchorPosition?.let {

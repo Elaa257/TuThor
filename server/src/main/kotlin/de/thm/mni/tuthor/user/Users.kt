@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.user
 
 import de.thm.mni.tuthor.course.Course
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudy
+import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyResponseDTO
 import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
 import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.junctionTables.UserCourses
@@ -10,6 +11,7 @@ import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.skills.Skill
 import de.thm.mni.tuthor.university.Universities
 import de.thm.mni.tuthor.university.University
+import de.thm.mni.tuthor.university.UniversityResponseDTO
 import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
@@ -51,11 +53,11 @@ class User(id: EntityID<Int>) : IntEntity(id) {
     fun toResponseDTO(): UserResponseDTO {
         return UserResponseDTO(
             name = name,
-            university = university.id.value,
+            university = university.toResponseDTO(),
             id = id.value,
             email = email,
-            hourlyRate = hourlyRate.toString() ,
-            fieldOfStudy = fieldOfStudy.id.value
+            hourlyRate = hourlyRate ,
+            fieldOfStudy = fieldOfStudy.toResponseDTO()
         )
     }
 
@@ -63,7 +65,7 @@ class User(id: EntityID<Int>) : IntEntity(id) {
 
 
 @Serializable
-data class UserResponseDTO(val id : Int, val university : Int, val name : String, val email : String, val hourlyRate : String? = "0.00", val fieldOfStudy : Int)
+data class UserResponseDTO(val id : Int, val university : UniversityResponseDTO, val name : String, val email : String, val hourlyRate : Int?, val fieldOfStudy : FieldOfStudyResponseDTO)
 @Serializable
 data class UserCreateDTO(val name : String, val university : Int, val email : String, val password : String, val fieldOfStudy : Int){
     fun hashPassword(): UserCreateDTO{
@@ -72,5 +74,5 @@ data class UserCreateDTO(val name : String, val university : Int, val email : St
     }
 }
 @Serializable
-data class UserUpdateDTO(val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null)
+data class UserUpdateDTO(val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null, val hourlyRate: Int? = null)
 

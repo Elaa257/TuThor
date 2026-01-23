@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.repositories
 
+import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.types.User
 
 interface UserRepository {
@@ -10,4 +11,10 @@ interface UserRepository {
     suspend fun getUser(id: Int): User
 
     suspend fun updateUser(user: User): User
+
+    suspend fun createUser(createUserDTO: CreateUserDTO): User
+
+    suspend fun patchUserSkills(userId: Int, skills: List<Int>): User?
+
+    suspend fun patchUserCourses(userId: Int, courses: List<Int>): User?
 }

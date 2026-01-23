@@ -7,8 +7,4 @@ class FieldOfStudyRepo(private val api: FieldOfStudyApi) {
     suspend fun getAllFieldsOfStudy(): List<FieldOfStudy> {
         return api.getAllFieldsOfStudy()
     }
-
-    suspend fun getFieldsOfStudyById(ids: List<Int>): List<FieldOfStudy> {
-        return api.getFieldsOfStudyById(ids)
-    }
 }

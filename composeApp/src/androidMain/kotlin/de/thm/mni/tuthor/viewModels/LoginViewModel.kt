@@ -3,10 +3,8 @@ package de.thm.mni.tuthor.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
 
-class LoginViewModel : BaseViewModel() {
+class LoginViewModel: BaseViewModel() {
     var email by mutableStateOf("")
         private set
 
@@ -19,6 +17,7 @@ class LoginViewModel : BaseViewModel() {
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+
     fun onEmailChange(newEmail: String) {
         email = newEmail
     }
@@ -29,30 +28,5 @@ class LoginViewModel : BaseViewModel() {
 
     fun togglePasswordVisibility() {
         passwordVisible = !passwordVisible
-    }
-
-    fun login(onSuccess: () -> Unit) {
-        if (email.isBlank() || password.isBlank()) {
-            errorMessage = "E-Mail und Passwort dürfen nicht leer sein"
-            return
-        }
-
-        viewModelScope.launch {
-            showLoading()
-            errorMessage = null
-            try {
-                // TODO: Backend-Connection
-                // val response = backend.login(email, password)
-                // if (response.success) onSuccess()
-
-                // Simuliert Backend
-                kotlinx.coroutines.delay(1000)
-                onSuccess()
-            } catch (e: Exception) {
-                errorMessage = "Login fehlgeschlagen: ${e.message}"
-            } finally {
-                hideLoading()
-            }
-        }
     }
 }

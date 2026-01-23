@@ -1,5 +1,8 @@
 package de.thm.mni.tuthor.dto
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class SessionDTO (
     val userId: Int? = null,
     val providerId: Int,

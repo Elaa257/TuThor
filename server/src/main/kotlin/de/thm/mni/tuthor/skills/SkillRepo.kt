@@ -14,7 +14,7 @@ class SkillRepo : Repository<Skill>{
     fun create(dto : SkillCreateDTO): Skill {
              return transaction { Skill.new {
                  name = dto.name
-                 description = dto.description} }
+                 description = ""} } /*TODO*/
 
     }
 
