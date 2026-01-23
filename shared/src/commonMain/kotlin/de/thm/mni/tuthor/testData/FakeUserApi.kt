@@ -1,6 +1,8 @@
 package de.thm.mni.tuthor.testData
 
 import de.thm.mni.tuthor.api.UserApi
+import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.dto.UpdateUserDTO
 import de.thm.mni.tuthor.dto.UserDTO
 import kotlinx.coroutines.delay
 
@@ -11,11 +13,11 @@ class FakeUserApi : UserApi {
         name = "Max Mustermann",
         email = "max@example.com",
         password = "secret",
-        universityId = 1,
-        fieldOfStudyId = 1,
+        university = 1,
+        fieldOfStudy = 1,
         moduleIds = listOf(1, 2),
         skillIds = listOf(1, 2),
-        payPerHour = 20,
+        hourlyRate = 20,
         profileImageUrl = null
     )
 
@@ -31,13 +33,14 @@ class FakeUserApi : UserApi {
         return testUser
     }
 
+    /*
     override suspend fun updateUser(userDTO: UserDTO): UserDTO {
         testUser = userDTO
         allUsers = (1..12).map { id ->
             testUser.copy(id = id)}
         delay(500)
         return testUser
-    }
+    }*/
 
     override suspend fun searchUsers(
         query: String?,
@@ -59,5 +62,17 @@ class FakeUserApi : UserApi {
         if (fromIndex >= filtered.size) return emptyList()
 
         return filtered.subList(fromIndex, toIndex)
+    }
+
+    override suspend fun createUser(request: CreateUserDTO): UserDTO {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun updateUser(request: UpdateUserDTO): UserDTO? {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun deleteUser(id: Int): Boolean {
+        TODO("Not yet implemented")
     }
 }

@@ -199,7 +199,7 @@ fun EditProfileInformationScreen(
         if (showDeleteDialog) {
             TuthorAlertDialog(
                 onConfirm = {
-                    authViewModel.deleteProfile(editingUser.id)
+                    //authViewModel.deleteProfile(editingUser.id) TODO
                     showDeleteDialog = false
                 },
                 onDismiss = { showDeleteDialog = false },

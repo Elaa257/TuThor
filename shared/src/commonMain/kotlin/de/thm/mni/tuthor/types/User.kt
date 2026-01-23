@@ -24,11 +24,11 @@ data class User(
             name = name,
             email = email,
             password = password,
-            universityId = university.id,
-            fieldOfStudyId = fieldOfStudy.id,
+            university = university.id,
+            fieldOfStudy = fieldOfStudy.id,
             moduleIds = modules.map { it.id },
             skillIds = commonSkills.map { it.id },
-            payPerHour = payPerHour ?: 0,
+            hourlyRate = payPerHour ?: 0,
             profileImageUrl = profileImageUrl
         )
     }

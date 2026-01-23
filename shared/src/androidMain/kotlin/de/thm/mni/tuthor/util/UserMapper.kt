@@ -16,11 +16,11 @@ class UserMapper(
 ) {
     suspend fun map(dto: UserDTO): User {
         val universities = universityRepo
-            .getUniversitiesById(listOf(dto.universityId))
+            .getUniversitiesById(listOf(dto.university))
             .associateBy { it.id }
 
         val fields = fieldRepo
-            .getFieldsOfStudyById(listOf(dto.fieldOfStudyId))
+            .getFieldsOfStudyById(listOf(dto.fieldOfStudy))
             .associateBy { it.id }
 
         val modules = moduleRepo
@@ -42,8 +42,8 @@ class UserMapper(
     suspend fun mapList(dtos: List<UserDTO>): List<User>  {
         if (dtos.isEmpty()) return emptyList()
 
-        val universityIds = dtos.map { it.universityId }.distinct()
-        val fieldIds = dtos.map { it.fieldOfStudyId }.distinct()
+        val universityIds = dtos.map { it.university }.distinct()
+        val fieldIds = dtos.map { it.fieldOfStudy }.distinct()
         val moduleIds = dtos.flatMap { it.moduleIds }.distinct()
         val skillIds = dtos.flatMap { it.skillIds }.distinct()
 

@@ -10,13 +10,21 @@ data class UserDTO(
     val id: Int,
     val name: String,
     val email: String,
-    val password: String,
-    val universityId: Int,
-    val fieldOfStudyId: Int,
+    val password: String?,
+    val university: Int,
+    val fieldOfStudy: Int,
     val moduleIds: List<Int> = emptyList(),
     val skillIds: List<Int> = emptyList(),
-    val payPerHour: Int?,
+    val hourlyRate: Int?,
     val profileImageUrl: String?
+)
+
+data class CreateUserDTO(
+    val name : String, val university : Int, val email : String, val password : String, val fieldOfStudy : Int
+)
+
+data class UpdateUserDTO(
+    val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null
 )
 
 fun UserDTO.toUser(
@@ -25,22 +33,22 @@ fun UserDTO.toUser(
     modules: Map<Int, Module>,
     skills: Map<Int, Skill>
 ): User {
-    val university = universities[universityId]
-        ?: error("University with id=$universityId not found")
+    val university = universities[university]
+        ?: error("University with id=$university not found")
 
-    val fieldOfStudy = fields[fieldOfStudyId]
-        ?: error("FieldOfStudy with id=$fieldOfStudyId not found")
+    val fieldOfStudy = fields[fieldOfStudy]
+        ?: error("FieldOfStudy with id=$fieldOfStudy not found")
 
     return User(
         id = id,
         name = name,
         email = email,
-        password = password,
+        password = password?: "",
         university = university,
         fieldOfStudy = fieldOfStudy,
         modules = moduleIds.mapNotNull { modules[it] },
         commonSkills = skillIds.mapNotNull { skills[it] },
-        payPerHour = payPerHour,
+        payPerHour = hourlyRate,
         profileImageUrl = profileImageUrl
     )
 }
