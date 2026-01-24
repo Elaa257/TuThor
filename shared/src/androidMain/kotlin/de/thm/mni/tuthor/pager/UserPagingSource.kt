@@ -34,14 +34,16 @@ class UserPagingSource(
                 filters = filters
             )
 
-            val users = userDTOS.map { userDTO ->
+            val users = userDTOS?.map { userDTO ->
                 userDTO.toUser()
             }
 
+            val endOfPaginationReached = if(users == null) true else users.size < params.loadSize
+
             LoadResult.Page(
-                data = users,
+                data = users ?: emptyList(),
                 prevKey = if (page == 0) null else page - 1,
-                nextKey = if (users.isEmpty()) null else page + 1
+                nextKey = if (endOfPaginationReached) null else page + 1
             )
         } catch (e: Exception) {
             LoadResult.Error(e)

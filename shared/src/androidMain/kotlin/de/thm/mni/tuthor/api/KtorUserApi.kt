@@ -50,16 +50,23 @@ class KtorUserApi : UserApi {
         page: Int,
         size: Int,
         filters: UserProfileFilterDTO?
-    ): List<UserProfileDTO> {
-        return client.get(usersUrl) {
-            contentType(ContentType.Application.Json)
+    ): List<UserProfileDTO>? {
+        return try {
+            val response = client.get(profileUrl) {
+                contentType(ContentType.Application.Json)
 
-            setBody(filters ?: UserProfileFilterDTO())
+                setBody(filters ?: UserProfileFilterDTO())
 
-            query?.let { parameter("query", it) }
-            parameter("page", page)
-            parameter("size", size)
-        }.body()
+                query?.let { parameter("query", it) }
+                parameter("page", page)
+                parameter("size", size)
+            }
+
+            response.body<List<UserProfileDTO>>()
+        } catch (e: Exception) {
+            Log.d("ProfileViewModel","Search users failed: ${e.message}")
+            null
+        }
     }
 
     /*use as register*/
@@ -71,15 +78,10 @@ class KtorUserApi : UserApi {
 
     override suspend fun updateUser(request: UpdateUserDTO): UserDTO? {
         return try {
-            Log.d("ProfileViewModel", "tryAPi")
-
             val response = client.patch(usersUrl) {
                 contentType(ContentType.Application.Json)
                 setBody(request)
             }
-
-            Log.d("ProfileViewModel", "STATUS: ${response.status}")
-            Log.d("ProfileViewModel", "BODY RAW: ${response.bodyAsText()}")
 
             response.body<UserDTO>()
         } catch (e: Exception) {
