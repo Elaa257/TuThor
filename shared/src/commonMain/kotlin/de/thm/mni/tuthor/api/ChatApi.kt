@@ -1,0 +1,11 @@
+package de.thm.mni.tuthor.api
+
+import de.thm.mni.tuthor.types.Message
+
+interface ChatApi {
+    suspend fun getMessages(chatId: Int): List<Message>
+
+    suspend fun sendMessage(chatId: Int, content: String): Message?
+
+    suspend fun createChat(user1Id: Int, user2Id: Int): Int?
+}
