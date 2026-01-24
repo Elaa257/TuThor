@@ -4,6 +4,8 @@ package de.thm.mni.tuthor
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.auth.LoginController
+import de.thm.mni.tuthor.chat.ChatController
+
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
@@ -14,6 +16,7 @@ import de.thm.mni.tuthor.helpers.KeyLoader.Companion.loadPublicKey
 import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
+
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
 import de.thm.mni.tuthor.sessions.SessionController
@@ -168,6 +171,9 @@ fun Application.module() {
         loginController.login()
         val userProfileController = UserProfileController(this)
         userProfileController.routes()
+        val chatController = ChatController(this)
+        chatController.routes()
+
 
 
 

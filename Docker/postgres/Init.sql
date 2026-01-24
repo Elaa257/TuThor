@@ -81,6 +81,7 @@ create table sessions (
 );
 alter sequence sessions_id_seq owned by sessions.id;
 
+
 -- DATA INSERTION
 INSERT INTO universities (name) VALUES
                                     ('THM - Technische Hochschule Mittelhessen'),

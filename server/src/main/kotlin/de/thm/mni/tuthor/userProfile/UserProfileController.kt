@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.userProfile
 
+import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.user.UserRepo
 import io.ktor.http.*
@@ -8,6 +9,8 @@ import io.ktor.server.plugins.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import de.thm.mni.tuthor.skills.SkillResponseDTO
+import de.thm.mni.tuthor.course.CourseResponseDTO
 
 class UserProfileController(private val route : Route) {
     private val path = "/user-profile"
@@ -18,6 +21,19 @@ class UserProfileController(private val route : Route) {
         getFullUserInfo()
         patchUserInfo()
         getFilteredUsers()
+        getCurrentUser()
+    }
+
+    fun getCurrentUser() {
+        route.route("/me") {
+            authenticate {
+                get() {
+                    val user = getAuthenticatedUser()
+                    val response = service.getUserProfile(user.id)
+                    call.respond(HttpStatusCode.OK, response)
+                }
+            }
+        }
     }
 
     fun getFilteredUsers() {
@@ -33,7 +49,6 @@ class UserProfileController(private val route : Route) {
                 val filters = call.receive<UserProfileFilterDTO>()
                 val response = service.getByFilters(filters)
                 call.respond(HttpStatusCode.OK, response)
-
             }
         }
     }
@@ -54,7 +69,7 @@ class UserProfileController(private val route : Route) {
             /**
              * Get all relevant courses for a user
              * @path userId The ID of the relevant user
-             * @response 200 [List<CourseResponseDTO>] List of courses was sent
+             * @response 200  [CourseResponseDTO] List of courses was sent
              * @response 400 Bad request
              * @tag UserProfile
              * */
@@ -67,7 +82,7 @@ class UserProfileController(private val route : Route) {
             /**
              * Get all relevant skills for a user
              * @path userId The ID of the relevant user
-             * @response 200 [List<SkillResponseDTO>] List of courses was sent
+             * @response 200 [SkillResponseDTO] List of courses was sent
              * @response 400 Bad request
              * @tag UserProfile
              * */

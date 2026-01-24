@@ -32,10 +32,11 @@ class UserProfileService(val repository : UserRepo){
         return getUserProfile(userId)
     }
 
-    fun getByFilters(filters: UserProfileFilterDTO) = transaction {
+    fun getByFilters(filters: UserProfileFilterDTO) = transaction { //TODO query search
         repository.getAll().map{it.load(User::skills, User::courses, User::university)}.filter{
+            (filters.skills ?: filters.hourlyRate ?: filters.modules ?: filters.universities ?: filters.fieldsOfStudy )?: return@filter true
            if(filters.skills != null) {
-               for (skill in it.skills) if(filters.skills.contains(skill.id.value)) return@filter true
+               for (skill in it.skills) if(filters.skills.contains(skill.id.value)) return@filter true //doesn't try to filter if all are null
            }
             if(filters.modules != null){
                 for(course in it.courses) if(filters.modules.contains(course.id.value)) return@filter true
