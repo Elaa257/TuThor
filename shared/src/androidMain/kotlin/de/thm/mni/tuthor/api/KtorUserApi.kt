@@ -11,10 +11,6 @@ import de.thm.mni.tuthor.dto.UserDTO
 import de.thm.mni.tuthor.dto.UserProfileDTO
 import de.thm.mni.tuthor.dto.UserProfileFilterDTO
 import de.thm.mni.tuthor.dto.UserSkillsDTO
-import de.thm.mni.tuthor.types.FieldOfStudy
-import de.thm.mni.tuthor.types.Module
-import de.thm.mni.tuthor.types.Skill
-import de.thm.mni.tuthor.types.University
 import io.ktor.client.call.body
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
@@ -37,41 +33,17 @@ class KtorUserApi : UserApi {
     override suspend fun getUser(id: Int): UserProfileDTO? =
         client.get("$profileUrl/$id").body()
 
-
-    /*
-    override suspend fun getCurrentUser(): UserDTO? {
+    override suspend fun getCurrentUser(): UserProfileDTO? {
         return try {
-            client.get(profileUrl) {
-                contentType(ContentType.Application.Json)
-                AuthManager.token?.let { token ->
-                    header(HttpHeaders.Authorization, "Bearer $token")
-                }
-            }.body()
+            val response = client.get("$baseUrl/me")
+
+            Log.d("UserProfileApi", "GET /me → ${response.status}")
+            response.body()
         } catch (e: Exception) {
-            println("Fetch current user failed: ${e.message}")
+            Log.e("UserProfileApi", "Failed to load current user", e)
             null
         }
-    }*/
-
-    override suspend fun getCurrentUser(): UserProfileDTO {
-        return UserProfileDTO(
-            user = UserDTO(
-                id = 6,
-                name = "Max Mustermann",
-                email = "max@example.com",
-                university = University(1, "THM - Technische Hochschule Mittelhessen"),
-                fieldOfStudy = FieldOfStudy(1, "Informatik"),
-                hourlyRate = 20
-            ),
-            skills = listOf(Skill(1, "Kotlin"), Skill(2, "SQL")),
-            courses = listOf(
-                Module(1, "Programmieren 1"),
-                Module(2, "Datenbanken"),
-                Module(3, "Diskrete Mathematik")
-            )
-        )
     }
-
 
     override suspend fun searchUsers(
         query: String?,
