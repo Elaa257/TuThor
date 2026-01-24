@@ -19,14 +19,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.Home
 import de.thm.mni.tuthor.R
-import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
@@ -38,7 +35,7 @@ import org.koin.compose.koinInject
 @Composable
 fun LoginScreen(
     onRegisterClick: () -> Unit,
-    onLoginSuccess: (Route) -> Unit,
+    onLoginSuccess: (email: String, password: String) -> Unit,
     viewModel: LoginViewModel = koinViewModel(),
     authViewModel: AuthViewModel = koinInject()
 ) {
@@ -49,7 +46,6 @@ fun LoginScreen(
     val authErrorMessage = authViewModel.errorMessage
 
     val isLoading by viewModel.isLoading.collectAsState()
-    val context = LocalContext.current
 
     LazyColumn(
         modifier = Modifier
@@ -136,11 +132,7 @@ fun LoginScreen(
                 shape = MaterialTheme.shapes.small,
                 enabled = !isLoading,
             ) {
-                authViewModel.login(email, password, context) {
-                    val redirect = authViewModel.redirectRoute ?: Home
-                    authViewModel.redirectRoute = null
-                    onLoginSuccess(redirect)
-                }
+                onLoginSuccess(email, password)
             }
 
             Spacer(Modifier.height(20.dp))

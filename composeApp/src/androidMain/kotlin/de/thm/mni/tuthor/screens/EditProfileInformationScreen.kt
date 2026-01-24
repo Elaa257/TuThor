@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.ImageUploader
@@ -50,8 +49,6 @@ fun EditProfileInformationScreen(
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
-
-    val context = LocalContext.current
 
     LaunchedEffect(editingUser) {
         if (editingUser == null) {
@@ -202,7 +199,7 @@ fun EditProfileInformationScreen(
         if (showDeleteDialog) {
             TuthorAlertDialog(
                 onConfirm = {
-                    authViewModel.deleteProfile(context,editingUser.id) {
+                    authViewModel.deleteProfile(editingUser.id) {
                         showDeleteDialog = false
                     }
                 },

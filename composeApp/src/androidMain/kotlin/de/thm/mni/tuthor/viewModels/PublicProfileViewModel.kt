@@ -27,7 +27,7 @@ class PublicProfileViewModel(
             loader = { userRepository.getUser(userId) },
             target = _user,
             onError = {
-                _errorMessage.value = "User konnte nicht geladen werden"
+                _errorMessage.value = "Nutzer konnte nicht geladen werden"
             }
         )
     }

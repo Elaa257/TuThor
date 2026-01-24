@@ -10,17 +10,21 @@ val Context.dataStore by preferencesDataStore("auth_prefs")
 
 private val TOKEN_KEY = stringPreferencesKey("jwt_token")
 
-object AuthStorage {
+class AuthStorage(
+    context: Context
+) {
 
-    suspend fun saveToken(context: Context, token: String) {
-        context.dataStore.edit { it[TOKEN_KEY] = token }
+    private val appContext = context.applicationContext
+
+    suspend fun saveToken(token: String) {
+        appContext.dataStore.edit { it[TOKEN_KEY] = token }
     }
 
-    suspend fun getToken(context: Context): String? {
-        return context.dataStore.data.first()[TOKEN_KEY]
+    suspend fun getToken(): String? {
+        return appContext.dataStore.data.first()[TOKEN_KEY]
     }
 
-    suspend fun clearToken(context: Context) {
-        context.dataStore.edit { it.remove(TOKEN_KEY) }
+    suspend fun clearToken() {
+        appContext.dataStore.edit { it.remove(TOKEN_KEY) }
     }
 }

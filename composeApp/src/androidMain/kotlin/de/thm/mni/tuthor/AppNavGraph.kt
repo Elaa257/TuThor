@@ -7,9 +7,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.intl.Locale
-import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
@@ -39,53 +36,85 @@ import de.thm.mni.tuthor.viewModels.ChatViewModel
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
 @Serializable
-sealed interface Route
-@Serializable object Home : Route
-@Serializable object Login : Route
-@Serializable object Register : Route
-@Serializable object Search : Route
-@Serializable object Filter : Route
-@Serializable object Messages : Route
-@Serializable object PrivateUser : Route
-@Serializable object EditTuthorInfo : Route
-@Serializable object Sessions : Route
-@Serializable object EditProfileInfo : Route
+sealed interface Route {
+    val requiresAuth: Boolean
+}
+
+@Serializable object Home : Route {
+    override val requiresAuth = false
+}
+
+@Serializable object Login : Route {
+    override val requiresAuth = false
+}
+
+@Serializable object Register : Route {
+    override val requiresAuth = false
+}
+
+@Serializable object Search : Route {
+    override val requiresAuth = false
+}
+
+@Serializable object Filter : Route {
+    override val requiresAuth = false
+}
+
+@Serializable object Messages : Route {
+    override val requiresAuth = true
+}
+
+@Serializable object PrivateUser : Route {
+    override val requiresAuth = true
+}
+
+@Serializable object EditTuthorInfo : Route {
+    override val requiresAuth = true
+}
+
+@Serializable object Sessions : Route {
+    override val requiresAuth = true
+}
+
+@Serializable object EditProfileInfo : Route {
+    override val requiresAuth = true
+}
 
 @Serializable
-data class Booking(val userId: Int) : Route
+data class Booking(val userId: Int) : Route {
+    override val requiresAuth = true
+}
 
 @Serializable
-data class FilterDetails(val type: SelectionType) : Route
-
-
-@Serializable
-data class InfoDetails(val type: SelectionType) : Route
-
+data class FilterDetails(val type: SelectionType) : Route {
+    override val requiresAuth = false
+}
 
 @Serializable
-data class PublicUser(val userId: Int) : Route
-
+data class InfoDetails(val type: SelectionType) : Route {
+    override val requiresAuth = true
+}
 
 @Serializable
-data class Chat(val chatId: Int) : Route
+data class PublicUser(val userId: Int) : Route {
+    override val requiresAuth = true
+}
 
+@Serializable
+data class Chat(val chatId: Int) : Route {
+    override val requiresAuth = true
+}
 
 @Composable
 @Preview
-fun App() {
+fun AppNavGraph(
+    authState: AuthState,
+    authViewModel: AuthViewModel
+) {
     val navController = rememberNavController()
-
-    val authViewModel: AuthViewModel = koinInject()
-
-    val context = LocalContext.current
-
-    LaunchedEffect(Unit) {
-        authViewModel.loadTokenOnAppStart(context)
-    }
 
     val isLoading by LoadingManager.isLoading.collectAsState()
 
@@ -108,9 +137,9 @@ fun App() {
             ) {
                 composable<Login> {
                     LoginScreen(
-                        onLoginSuccess = { redirect ->
-                            navController.navigate(redirect) {
-                                popUpTo(Login) { inclusive = true }
+                        onLoginSuccess = { email, password ->
+                            authViewModel.login(email, password) {
+                                navController.popBackStack()
                             }
                         },
                         onRegisterClick = {navController.navigate(Register)}
@@ -120,7 +149,7 @@ fun App() {
                     RegisterScreenMultiStep(
                         onRegisterSuccess = { redirect ->
                             navController.navigate(redirect) {
-                                popUpTo(Register) { inclusive = true }
+                                popUpTo(Register) { inclusive = true } /*TODO*/
                             }
                         },
                         onLoginClick = {navController.navigate(Login)}
@@ -162,9 +191,16 @@ fun App() {
                 /*Routes for logged in users*/
 
                 composable<Messages> {
-                    PrivateScreen(authViewModel, navController, Messages) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(Messages) { inclusive = false }
+                            }
+                        }
+                    ) {
                         MessagesScreen(
-                            onChatClick = {chatId ->
+                            onChatClick = { chatId ->
                                 navController.navigate(Chat(chatId))
                             }
                         )
@@ -172,7 +208,14 @@ fun App() {
                 }
 
                 composable<PrivateUser> {
-                    PrivateScreen(authViewModel, navController, PrivateUser) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(PrivateUser) { inclusive = false }
+                            }
+                        }
+                    ) {
                         PrivateUserScreen(
                             onEditProfile = {navController.navigate(EditProfileInfo)},
                             onSessionsClick = {navController.navigate(Sessions)},
@@ -182,7 +225,14 @@ fun App() {
                 }
 
                 composable<EditTuthorInfo> {
-                    PrivateScreen(authViewModel, navController, EditTuthorInfo) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(EditTuthorInfo) { inclusive = false }
+                            }
+                        }
+                    ) {
                         EditTuThorInfoScreen(
                             onBack = {navController.navigate(PrivateUser)},
                             onSessionsClick = {navController.navigate(Sessions)},
@@ -194,7 +244,14 @@ fun App() {
                 }
 
                 composable<Sessions> {
-                    PrivateScreen(authViewModel, navController, Sessions) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(Sessions) { inclusive = false }
+                            }
+                        }
+                    ) {
                         SessionScreen(
                             onBack = {navController.popBackStack()}
                         )
@@ -204,14 +261,30 @@ fun App() {
                 composable<InfoDetails> { entry ->
                     val route = entry.toRoute<InfoDetails>()
 
-                    InfoDetailsScreen(
-                        onBack = { navController.popBackStack() },
-                        type = route.type
-                    )
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(route) { inclusive = false }
+                            }
+                        }
+                    ) {
+                        InfoDetailsScreen(
+                            onBack = { navController.popBackStack() },
+                            type = route.type
+                        )
+                    }
                 }
 
                 composable<EditProfileInfo> {
-                    PrivateScreen(authViewModel, navController, EditProfileInfo) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(EditProfileInfo) { inclusive = false }
+                            }
+                        }
+                    ) {
                         EditProfileInformationScreen(
                             onBack = {navController.navigate(PrivateUser)}
                         )
@@ -221,7 +294,13 @@ fun App() {
                 composable<PublicUser> { entry ->
                     val route = entry.toRoute<PublicUser>()
 
-                    PrivateScreen(authViewModel, navController, route) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(route) { inclusive = false }
+                            }
+                    }) {
                         PublicUserScreen(
                             onBack = { navController.navigate(Search) },
                             onBookingClick = {userId ->
@@ -235,8 +314,13 @@ fun App() {
 
                 dialog<Booking> {entry ->
                     val route = entry.toRoute<Booking>()
-
-                    PrivateScreen(authViewModel, navController, route) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(route) { inclusive = false }
+                            }
+                    }) {
                         BookingDialog(
                             onDismissRequest = { navController.popBackStack() },
                             onConfirmation = {chatId ->
@@ -252,8 +336,13 @@ fun App() {
                     val chatViewModel: ChatViewModel = koinViewModel(
                         parameters = { parametersOf(entry.savedStateHandle) }
                     )
-
-                    PrivateScreen(authViewModel, navController, route) {
+                    AuthGuard(
+                        authState = authState,
+                        onNotLoggedIn = {
+                            navController.navigate(Login) {
+                                popUpTo(route) { inclusive = false }
+                            }
+                    }) {
                         ChatScreen(
                             chatViewModel = chatViewModel,
                             onBack = { navController.popBackStack() }
@@ -266,13 +355,18 @@ fun App() {
 }
 
 @Composable
-fun PrivateScreen(authViewModel: AuthViewModel, navController: NavController, targetRoute: Route, content: @Composable () -> Unit) {
-    if (authViewModel.isLoggedIn) {
+fun AuthGuard(
+    authState: AuthState,
+    onNotLoggedIn: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    if (authState is AuthState.LoggedIn) {
         content()
-    } else {
-        authViewModel.redirectRoute = targetRoute
-        navController.navigate(Login) {
-            popUpTo(Home) { inclusive = false }
+    }
+
+    LaunchedEffect(authState) {
+        if (authState !is AuthState.LoggedIn) {
+            onNotLoggedIn()
         }
     }
 }

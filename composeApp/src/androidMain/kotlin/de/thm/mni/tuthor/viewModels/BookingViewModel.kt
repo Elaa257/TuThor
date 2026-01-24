@@ -45,12 +45,15 @@ class BookingViewModel(
             loader = { userRepository.getUser(userId) },
             target = _user,
             onError = { throwable ->
-                _errorMessage.value = "User konnte nicht geladen werden"
+                _errorMessage.value = "Nutzer konnte nicht geladen werden"
             }
         )
 
         loadItems(
-            loader = {sessionRepository.getFreeSessions(1)}, _sessionsByDate
+            loader = {sessionRepository.getFreeSessions(1)}, _sessionsByDate,
+            onError = { throwable ->
+                _errorMessage.value = "Termine konnten nicht geladen werden"
+            }
         )
 
         viewModelScope.launch {
@@ -59,8 +62,8 @@ class BookingViewModel(
                 _sessionsByDate.collect { map ->
                     _selectedSessions.value = map.values.firstOrNull().orEmpty()
                 }
-            } catch (e: Exception) {
-                _errorMessage.value = "Sessions konnten nicht geladen werden: ${e.message}"
+            } catch (_: Exception) {
+                _errorMessage.value = "Termine konnten nicht geladen werden"
             } finally {
                 hideLoading()
             }
