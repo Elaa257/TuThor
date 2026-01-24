@@ -16,10 +16,9 @@ import androidx.compose.ui.unit.sp
 import de.thm.mni.tuthor.types.Message
 
 @Composable
-fun MessageBubble(message: Message) {
-    /*TODO: currentUser*/
-    val backgroundColor = if(message.senderId == 1) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
-    val alignment = if (message.senderId == 1) Alignment.End else Alignment.Start
+fun MessageBubble(message: Message, currentUserId: Int) {
+    val backgroundColor = if(message.senderId == currentUserId) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
+    val alignment = if (message.senderId == currentUserId) Alignment.End else Alignment.Start
 
     Column(
         horizontalAlignment = alignment,
@@ -31,12 +30,12 @@ fun MessageBubble(message: Message) {
                 .padding(12.dp)
         ) {
             Text(
-                text = message.text,
+                text = message.content,
                 fontSize = 16.sp
             )
         }
         Text(
-            text = message.time,
+            text = message.timeStamp,
             fontSize = 12.sp,
             modifier = Modifier.padding(top = 2.dp)
         )
