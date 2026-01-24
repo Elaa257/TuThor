@@ -28,6 +28,7 @@ fun ChatScreen(
     ClearSearchOnEnter()
 
     val messages = chatViewModel.messages.collectAsState().value
+    val currentUser = chatViewModel.user.collectAsState().value
 
     LaunchedEffect(Unit) {
         chatViewModel.loadMessages()
@@ -38,7 +39,7 @@ fun ChatScreen(
             .fillMaxSize().padding(horizontal = 5.dp)
     ) {
         TuThorTopBar(
-            text = "Rick",
+            text = "Rick", /*TODO get name*/
             onIconClick = onBack
         )
 
@@ -48,7 +49,7 @@ fun ChatScreen(
         ) {
             messages?.let { messages ->
                 items(messages) { message ->
-                    MessageBubble(message, 1) /*TODO: get current user*/
+                    MessageBubble(message, currentUser!!.id)
                     Spacer(modifier = Modifier.height(4.dp))
                 }
             }

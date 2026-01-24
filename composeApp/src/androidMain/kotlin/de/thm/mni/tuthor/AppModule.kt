@@ -87,7 +87,8 @@ val appModule = module {
     viewModel { (handle: SavedStateHandle) ->
         ChatViewModel(
             savedStateHandle = handle,
-            chatRepository = get()
+            chatRepository = get(),
+            userRepository = get()
         ) }
     viewModel { (handle: SavedStateHandle) ->
         BookingViewModel(

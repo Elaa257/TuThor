@@ -18,7 +18,7 @@ class AuthViewModel(
     private val authStorage: AuthStorage
 ) : BaseViewModel() {
 
-    private val _authState = MutableStateFlow<AuthState>(AuthState.Loading)
+    private val _authState = MutableStateFlow<AuthState>(AuthState.LoggedOut)
     val authState = _authState.asStateFlow()
 
     var errorMessage: String? by mutableStateOf(null)
@@ -43,7 +43,7 @@ class AuthViewModel(
     }
 
     private suspend fun loadTokenOnAppStart() {
-        _authState.value = AuthState.Loading
+        showLoading()
         val token = authStorage.getToken()
         if (token != null) {
             AuthManager.token = token
@@ -51,6 +51,7 @@ class AuthViewModel(
         } else {
             _authState.value = AuthState.LoggedOut
         }
+        hideLoading()
     }
 
     fun login(

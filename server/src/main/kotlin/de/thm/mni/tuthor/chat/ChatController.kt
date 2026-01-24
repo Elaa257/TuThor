@@ -19,6 +19,7 @@ class ChatController (val route : Route) {
         sendMessage()
         getChat()
         deleteChat()
+        getUserChats()
     }
 
     fun createChat() {

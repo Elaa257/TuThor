@@ -3,7 +3,6 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -36,6 +35,7 @@ import de.thm.mni.tuthor.viewModels.ChatViewModel
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
 @Serializable
@@ -110,11 +110,11 @@ data class Chat(val chatId: Int) : Route {
 
 @Composable
 @Preview
-fun AppNavGraph(
-    authState: AuthState,
-    authViewModel: AuthViewModel
-) {
+fun App() {
     val navController = rememberNavController()
+
+    val authViewModel: AuthViewModel = koinInject()
+    val authState by authViewModel.authState.collectAsState()
 
     val isLoading by LoadingManager.isLoading.collectAsState()
 
@@ -202,7 +202,8 @@ fun AppNavGraph(
                         MessagesScreen(
                             onChatClick = { chatId ->
                                 navController.navigate(Chat(chatId))
-                            }
+                            },
+                            onSearchTuThorClick = {navController.navigate(Search)}
                         )
                     }
                 }
@@ -350,23 +351,6 @@ fun AppNavGraph(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun AuthGuard(
-    authState: AuthState,
-    onNotLoggedIn: () -> Unit,
-    content: @Composable () -> Unit
-) {
-    if (authState is AuthState.LoggedIn) {
-        content()
-    }
-
-    LaunchedEffect(authState) {
-        if (authState !is AuthState.LoggedIn) {
-            onNotLoggedIn()
         }
     }
 }

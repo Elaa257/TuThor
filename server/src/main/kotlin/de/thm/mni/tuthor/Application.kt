@@ -5,6 +5,7 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.chat.ChatController
+import de.thm.mni.tuthor.chat.Chats
 
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.Courses
@@ -16,6 +17,7 @@ import de.thm.mni.tuthor.helpers.KeyLoader.Companion.loadPublicKey
 import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
+import de.thm.mni.tuthor.messages.Messages
 
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
@@ -59,18 +61,19 @@ fun main() {
         user = "myuser",
         password = "mypassword"
     )
-transaction {
-    SchemaUtils.create(Universities)
-    SchemaUtils.create(Users)
-    SchemaUtils.create(FieldsOfStudy)
-    SchemaUtils.create(Courses)
-    SchemaUtils.create(Skills)
-    SchemaUtils.create(Ratings)
-    SchemaUtils.create(UserSkills)
-    SchemaUtils.create(UserCourses)
-    SchemaUtils.create(Sessions)
-
-}
+    transaction {
+        SchemaUtils.create(Universities)
+        SchemaUtils.create(Users)
+        SchemaUtils.create(FieldsOfStudy)
+        SchemaUtils.create(Courses)
+        SchemaUtils.create(Skills)
+        SchemaUtils.create(Ratings)
+        SchemaUtils.create(UserSkills)
+        SchemaUtils.create(UserCourses)
+        SchemaUtils.create(Sessions)
+        SchemaUtils.create(Chats)
+        SchemaUtils.create(Messages)
+    }
 
         embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
