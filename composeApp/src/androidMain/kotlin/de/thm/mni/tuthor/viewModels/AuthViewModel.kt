@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.AuthEventBus
 import de.thm.mni.tuthor.AuthManager
 import de.thm.mni.tuthor.AuthState
 import de.thm.mni.tuthor.AuthStorage
@@ -25,8 +26,20 @@ class AuthViewModel(
 
     init {
         viewModelScope.launch {
+            AuthEventBus.logout.collect {
+                performLogout()
+            }
+        }
+
+        viewModelScope.launch {
             loadTokenOnAppStart()
         }
+    }
+
+    private suspend fun performLogout() {
+        authStorage.clearToken()
+        AuthManager.token = null
+        _authState.value = AuthState.LoggedOut
     }
 
     private suspend fun loadTokenOnAppStart() {
@@ -34,7 +47,7 @@ class AuthViewModel(
         val token = authStorage.getToken()
         if (token != null) {
             AuthManager.token = token
-            _authState.value = AuthState.LoggedIn(userId = token)
+            _authState.value = AuthState.LoggedIn
         } else {
             _authState.value = AuthState.LoggedOut
         }
@@ -61,7 +74,7 @@ class AuthViewModel(
                     AuthManager.token = response.token
                     authStorage.saveToken(response.token)
 
-                    _authState.value = AuthState.LoggedIn(userId = response.token)
+                    _authState.value = AuthState.LoggedIn
 
                     onSuccess?.invoke()
                 }
@@ -76,9 +89,7 @@ class AuthViewModel(
 
     fun logout() {
         viewModelScope.launch {
-            authStorage.clearToken()
-            AuthManager.token = null
-            _authState.value = AuthState.LoggedOut
+            performLogout()
         }
     }
 

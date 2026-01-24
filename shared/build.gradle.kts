@@ -30,6 +30,7 @@ kotlin {
             implementation("io.ktor:ktor-client-cio:2.3.0")
             implementation("io.ktor:ktor-client-content-negotiation:2.3.0")
             implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.0")
+            implementation("io.ktor:ktor-client-auth:2.3.0")
 
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
