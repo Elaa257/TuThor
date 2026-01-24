@@ -30,7 +30,7 @@ data class UserProfileFilterDTO(
     val skills: List<Int> ? = null,
     val modules: List<Int> ? = null,
     val fieldsOfStudy: List<Int> ? = null,
-    val hourlyRate: Int ? = null
+    val hourlyRate: Int? = null
 )
 @Serializable
 data class UserSkillsDTO(val skills : List<Int>)

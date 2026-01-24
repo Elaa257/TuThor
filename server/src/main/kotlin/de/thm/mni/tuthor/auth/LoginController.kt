@@ -4,6 +4,9 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.user.User
+import de.thm.mni.tuthor.user.UserCreateDTO
+import de.thm.mni.tuthor.user.UserRepo
+import de.thm.mni.tuthor.user.UserService
 import de.thm.mni.tuthor.user.Users
 import io.ktor.http.*
 import io.ktor.server.request.*
@@ -15,6 +18,7 @@ import java.security.interfaces.RSAPrivateKey
 import java.util.*
 
 class LoginController (val route : Route, val privateKey: RSAPrivateKey){
+    val userService = UserService(UserRepo())
     fun login() {
         /**
          * Log in as a user with email and password
@@ -62,5 +66,31 @@ class LoginController (val route : Route, val privateKey: RSAPrivateKey){
             }
         }
     }
+    }
+    fun register(){//TODO change in the great refactoring
+        route.route(
+            /**
+             * Register a new user with email and password
+             * @body application/json [UserCreateDTO]
+             * @response 201 [UserRegisterDTO] User successfully registered and logged in
+             * @response 400 The request was invalid
+             */
+            "/register"){
+            post{
+                val requestDTO = call.receive<UserCreateDTO>()
+                val createdUser = userService.create(requestDTO)
+                val token = JWT.create()
+                    .withIssuer("de.thm.mni.tuthor")
+                    .withAudience("tuthor-users")
+                    .withClaim("userId", createdUser.id.toString())
+                    .withClaim("role", Role.USER.value)
+                    .withExpiresAt(Date(System.currentTimeMillis() + 3_600_000)) // 1 hour TODO maybe refresh tokens
+                    .sign(Algorithm.RSA256(null, privateKey))
+
+                val responseDTO = UserRegisterDTO(createdUser, token)
+                call.respond(responseDTO)
+
+            }
+        }
     }
 }
