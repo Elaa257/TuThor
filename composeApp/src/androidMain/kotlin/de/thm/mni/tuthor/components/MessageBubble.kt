@@ -17,8 +17,8 @@ import de.thm.mni.tuthor.types.Message
 
 @Composable
 fun MessageBubble(message: Message, currentUserId: Int) {
-    val backgroundColor = if(message.senderId == currentUserId) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
-    val alignment = if (message.senderId == currentUserId) Alignment.End else Alignment.Start
+    val backgroundColor = if(message.sender == currentUserId) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
+    val alignment = if (message.sender == currentUserId) Alignment.End else Alignment.Start
 
     Column(
         horizontalAlignment = alignment,

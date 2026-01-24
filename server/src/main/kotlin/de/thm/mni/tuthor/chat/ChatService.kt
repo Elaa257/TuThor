@@ -10,7 +10,7 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 class ChatService {
     val repository = ChatRepo()
     fun createChat(chat : ChatCreateDTO) : ChatResponseDTO {
-       return transaction{ repository.create(chat.user1, chat.user2)}.toResponseDTO()
+        return transaction{ repository.create(chat.user1, chat.user2).toResponseDTO()}
     }
     fun getChat(id : Int) : ChatResponseDTO {
         return transaction{ val chat = repository.getById(id) ?: throw IdNotFoundException(id, "Chat")
@@ -35,19 +35,17 @@ class ChatService {
         if(user.id != chat.user1.id.value && user.id != chat.user2.id.value && user.role != Role.ADMIN) throw NotAuthorizedException("User does not have permission to view this chat")
         return@transaction chat.messages.map{it.toResponseDTO()}
     }
-    fun getUserChats(user: AuthenticatedUser){
-        transaction{
-            val chat = repository.getUserChats(user.id).map{
+    fun getUserChats(user: AuthenticatedUser) =transaction{
+        return@transaction repository.getUserChats(user.id).map{
                 it ->
-                val otherUser = if(user.id == it.user1.id.value) it.user1.toChatViewDTO()
-                    else{it.user2.toChatViewDTO()}
+            val otherUser = if(user.id == it.user1.id.value) it.user1.toChatViewDTO()
+            else{it.user2.toChatViewDTO()}
 
-                ChatViewResponseDTO(
-                    otherUser = otherUser,
-                    chatId = it.id.value,
-                    lastMessage = it.messages.first().toResponseDTO()
-                )
-            }
+            ChatViewResponseDTO(
+                otherUser = otherUser,
+                chatId = it.id.value,
+                lastMessage = it.messages.first().toResponseDTO()
+            )
         }
     }
 }

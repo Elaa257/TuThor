@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 data class Message(
     val id: Int,
     val chatId: Int,
-    val senderId: Int,
+    val sender: Int,
     val content: String,
     val timeStamp: String)
 

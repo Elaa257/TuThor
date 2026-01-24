@@ -3,6 +3,8 @@ package de.thm.mni.tuthor.api
 import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
+import de.thm.mni.tuthor.types.ChatUiModel
+import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import de.thm.mni.tuthor.types.Message
 import de.thm.mni.tuthor.types.MessageCreateDTO
 import io.ktor.client.call.body
@@ -51,6 +53,30 @@ class KtorChatApi : ChatApi{
         } catch (e: Exception) {
             Log.e("ChatApi", "Failed to create chat", e)
             null
+        }
+    }
+
+    override suspend fun getChat(chatId: Int): ChatUiModel? {
+        return try {
+            val response = client.get("$path/$chatId")
+
+            Log.d("ChatApi", "GET /chat/$chatId → ${response.status}")
+            response.body()
+        } catch (e: Exception) {
+            Log.e("ChatApi", "Failed to load chat", e)
+            null
+        }
+    }
+
+    override suspend fun getUserChats(): List<ChatViewResponseDTO> {
+        return try {
+            val response = client.get(path)
+
+            Log.d("ChatApi", "GET /chat → ${response}")
+            response.body()
+        } catch (e: Exception) {
+            Log.e("ChatApi", "Failed to load user chats", e)
+            emptyList()
         }
     }
 }

@@ -1,40 +1,30 @@
 package de.thm.mni.tuthor.viewModels
 
 import de.thm.mni.tuthor.repositories.ChatRepo
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-
-val testmessage = Message(
-    1,
-    1,
-    2,
-    "Never gonna give you up, never gonna let you down\nNever gonna run around and desert you",
-    "12:00"
-)
 
 class MessagesOverviewViewModel (
     private val chatRepository: ChatRepo
 ) : BaseViewModel() {
 
-    private val _chats = MutableStateFlow (
-        listOf(
-            ChatUiModel(1,user1Id = 1, user2Id = 2, listOf(testmessage)),
-            ChatUiModel(2, user1Id = 1, user2Id = 2,listOf(testmessage)),
-            ChatUiModel(3, user1Id = 1, user2Id = 2,listOf(testmessage)),
-            ChatUiModel(4, user1Id = 1, user2Id = 2,listOf(testmessage)),
-        )
-    )
+    private val _chats = MutableStateFlow<List<ChatViewResponseDTO>?>(emptyList())
 
-    val chats: StateFlow<List<ChatUiModel>> = _chats
+    val chats: StateFlow<List<ChatViewResponseDTO>?> = _chats
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
     init {
-
+        loadItem(
+            loader = chatRepository::getUserChats,
+            target = _chats,
+            onError = { throwable ->
+                _errorMessage.value = "Chats konnten nicht geladen werden"
+            }
+        )
     }
 
 }
