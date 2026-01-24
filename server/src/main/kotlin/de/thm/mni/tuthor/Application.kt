@@ -37,6 +37,7 @@ import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.cors.routing.*
+
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.plugins.swagger.*
 import io.ktor.server.request.*
@@ -169,6 +170,7 @@ fun Application.module() {
         sessionController.routes()
         val loginController = LoginController(this,privateKey)
         loginController.login()
+        loginController.register()
         val userProfileController = UserProfileController(this)
         userProfileController.routes()
         val chatController = ChatController(this)

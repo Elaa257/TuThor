@@ -23,7 +23,7 @@ create table users (
                        id serial primary key,
                        name varchar(128) not null,
                        university integer not null constraint fk_users_university__id references universities on delete restrict,
-                       email varchar(255) not null,
+                       email varchar(255) unique not null,
                        password_hash varchar(64) not null,
                        hourly_rate numeric(10, 2),
                        field_of_studies integer not null constraint fk_users_field_of_studies__id references fields_of_studies on delete cascade,
