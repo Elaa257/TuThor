@@ -14,38 +14,22 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.SmallProfileImage
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.Message
-
-/*TODO: Replace*/
-val testmessage = Message(
-    1,
-    1,
-    2,
-    "Never gonna give you up, never gonna let you down\nNever gonna run around and desert you",
-    "12:00"
-)
+import de.thm.mni.tuthor.viewModels.MessagesOverviewViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun MessagesScreen(
     onChatClick: (Int) -> Unit,
-    //chatViewModel: ChatViewModel = koinViewModel()
+    messagesViewModel: MessagesOverviewViewModel = koinViewModel()
 ) {
-    //val chats = chatViewModel.chats.collectAsState().value
-    //val receivers by chatViewModel.receivers.collectAsState()
-
-    val chats : List<ChatUiModel> = listOf(
-        ChatUiModel(1,user1Id = 1, user2Id = 2, listOf(testmessage)),
-        ChatUiModel(2, user1Id = 1, user2Id = 2,listOf(testmessage)),
-        ChatUiModel(3, user1Id = 1, user2Id = 2,listOf(testmessage)),
-        ChatUiModel(4, user1Id = 1, user2Id = 2,listOf(testmessage)),
-    )
+    val chats = messagesViewModel.chats.collectAsState().value
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -83,7 +67,7 @@ fun MessagesScreen(
                             )
 
                             Text(
-                                text = chat.messages.first().text,
+                                text = chat.messages.first().content,
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(top = 10.dp),
                                 maxLines = 1,
