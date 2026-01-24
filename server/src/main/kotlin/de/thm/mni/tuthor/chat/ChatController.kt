@@ -14,16 +14,23 @@ class ChatController (val route : Route) {
     val service = ChatService()
     val path = "/chat"
 
-    fun routes(){
+    fun routes() {
         createChat()
         sendMessage()
         getChat()
         deleteChat()
     }
+
     fun createChat() {
-            route.route(path) {
-                authenticate {
-                    //TODO: OpenApi
+        route.route(path) {
+            authenticate {
+                /**
+                 * Create a new chat between two users
+                 * @body application/json [ChatCreateDTO] The chat creation data
+                 * @response 200 [ChatResponseDTO] Chat created
+                 * @response 400 The request was invalid
+                 * @tag Chat
+                 */
                 post {
                     val chat = call.receive<ChatCreateDTO>()
                     requireSameIdOrAdmin(listOf(chat.user1, chat.user2))
@@ -32,10 +39,18 @@ class ChatController (val route : Route) {
             }
         }
     }
+
     fun sendMessage() {
         route.route(path) {
             authenticate {
-                //TODO: OpenAPI, check if Chat exists
+                /**
+                 * Send a message to a chat
+                 * @path chatId The ID of the chat
+                 * @body application/json [MessageCreateDTO] The message content
+                 * @response 200 [MessageResponseDTO] Message sent
+                 * @response 400 Invalid chatId or request body
+                 * @tag Chat
+                 */
                 post("/{chatId}/message") {
                     val chatId = call.parameters["chatId"]?.toInt() ?: throw BadRequestException("Bad Request")
                     val message = call.receive<MessageCreateDTO>()
@@ -45,35 +60,57 @@ class ChatController (val route : Route) {
                         user = user,
                         chatId = chatId,
                     )
-                    call.respond(HttpStatusCode.OK,response)
+                    call.respond(HttpStatusCode.OK, response)
                 }
             }
         }
     }
-    fun getChat(){
-        route.route(path){
+
+    fun getChat() {
+        route.route(path) {
             authenticate {
-                //TODO OpenAPI
-                get("/{chatId}/messages"){
+                /**
+                 * Get all messages from a chat
+                 * @path chatId The ID of the chat
+                 * @response 200 [List<MessageResponseDTO>] List of chat messages
+                 * @response 400 Invalid chatId
+                 * @tag Chat
+                 */
+                get("/{chatId}/messages") {
                     val user = getAuthenticatedUser()
                     val chatId = call.parameters["chatId"]?.toInt() ?: throw BadRequestException("Bad Request")
                     val messages = service.getChatMessages(user, chatId = chatId)
                     call.respond(HttpStatusCode.OK, messages)
                 }
-                //TODO OpenAPI
-                get("/{chatId}"){
+
+                /**
+                 * Get chat details
+                 * @path chatId The ID of the chat
+                 * @response 200 [ChatResponseDTO] Chat details
+                 * @response 400 Invalid chatId
+                 * @tag Chat
+                 */
+                get("/{chatId}") {
                     val user = getAuthenticatedUser()
                     val chatId = call.parameters["chatId"]?.toInt() ?: throw BadRequestException("Bad Request")
                     val chat = service.getChat(chatId)
+                    call.respond(HttpStatusCode.OK, chat)
                 }
-
             }
         }
     }
-    fun deleteChat(){
-        route.route(path){
+
+    fun deleteChat() {
+        route.route(path) {
             authenticate {
-                delete("/{chatId}"){
+                /**
+                 * Delete a chat
+                 * @path chatId The ID of the chat to delete
+                 * @response 200 Chat deleted successfully
+                 * @response 400 Invalid chatId
+                 * @tag Chat
+                 */
+                delete("/{chatId}") {
                     val user = getAuthenticatedUser()
                     val chatId = call.parameters["chatId"]?.toIntOrNull() ?: throw BadRequestException("Bad Request")
                     service.deleteChat(chatId, user)
@@ -82,5 +119,20 @@ class ChatController (val route : Route) {
             }
         }
     }
-
+    fun getUserChats(){
+        route.route(path) {
+            authenticate {
+                /**
+                 * get all chats belonging to the logged in user
+                 * @response 200 [List<ChatViewResponseDTO>] List of all the users Chats, sorted by most recent message
+                 * @tag Chat
+                 */
+                get {
+                    val user = getAuthenticatedUser()
+                    val response = service.getUserChats(user)
+                    call.respond(HttpStatusCode.OK, response)
+                }
+            }
+        }
+    }
 }
