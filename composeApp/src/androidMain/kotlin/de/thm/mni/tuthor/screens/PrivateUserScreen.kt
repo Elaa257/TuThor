@@ -19,7 +19,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -56,7 +55,8 @@ fun PrivateUserScreen(
     val errorMessage by profileViewModel.errorMessage.collectAsState()
 
     errorMessage?.let {
-        Text(it, color = MaterialTheme.colorScheme.error)
+        TuThorText(modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp), text = it, textColor = MaterialTheme.colorScheme.error,
+            textAlign = TextAlign.Center )
     }
 
     currentUser?.let { user ->

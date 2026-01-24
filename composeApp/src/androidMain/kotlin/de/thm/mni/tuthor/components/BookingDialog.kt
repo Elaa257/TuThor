@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import de.thm.mni.tuthor.util.formatDateForDisplay
@@ -52,6 +53,8 @@ fun BookingDialog(
     val selectedDateIndex by bookingViewModel.selectedDateIndex.collectAsState()
 
     val selectedSessions by bookingViewModel.selectedSessions.collectAsState()
+
+    val errorMessage by bookingViewModel.errorMessage.collectAsState()
 
     Dialog(onDismissRequest = { onDismissRequest() }) {
         TuThorCard {
@@ -244,6 +247,12 @@ fun BookingDialog(
                         verticalArrangement = Arrangement.Bottom,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        errorMessage?.let {
+                            TuThorText(modifier = Modifier.fillMaxWidth(), text = it, textColor = MaterialTheme.colorScheme.error,
+                                textAlign = TextAlign.Center )
+                            Spacer(Modifier.height(10.dp))
+                        }
+
                         SmallButton(
                             text = if (selectedSlot != null) "Termin anfragen" else "Wähle einen Termin",
                             backgroundColor = MaterialTheme.colorScheme.primary,

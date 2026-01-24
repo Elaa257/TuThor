@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -34,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorDatePickerDialog
@@ -74,6 +77,8 @@ fun SessionScreen(
         }
     }
 
+    val errorMessage by calendarViewModel.errorMessage.collectAsState()
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
 
@@ -110,6 +115,12 @@ fun SessionScreen(
                     .padding(horizontal = 16.dp, vertical = 5.dp)
             ) {
                 item {
+                    errorMessage?.let {
+                        TuThorText(modifier = Modifier.fillMaxWidth(), text = it, textColor = MaterialTheme.colorScheme.error,
+                            textAlign = TextAlign.Center )
+                        Spacer(Modifier.height(20.dp))
+                    }
+
                     if (!hasAnyFilteredSessions) {
                         TuThorText(
                             text = "Keine Termine vorhanden",
