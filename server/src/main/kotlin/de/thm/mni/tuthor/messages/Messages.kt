@@ -2,6 +2,7 @@ package de.thm.mni.tuthor.messages
 
 
 import de.thm.mni.tuthor.chat.Chat
+import de.thm.mni.tuthor.chat.ChatResponseDTO
 import de.thm.mni.tuthor.chat.Chats
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.Users
@@ -27,11 +28,12 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
     var chat by Chat referencedOn Messages.chatId
     var timeStamp by Messages.timestamp
 
-    fun toResponseDTO() {
-        MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp)
+    fun toResponseDTO() : MessageResponseDTO {
+       return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp)
     }
 }
 
 @Serializable
 data class MessageResponseDTO(val id :Int ,val sender : Int, val chatId : Int , val content : String, val timeStamp : LocalDateTime)
+@Serializable
 data class MessageCreateDTO(val content : String)

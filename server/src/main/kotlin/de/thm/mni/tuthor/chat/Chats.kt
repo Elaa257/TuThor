@@ -27,4 +27,4 @@ class Chat(id: EntityID<Int>) : IntEntity(id) {
 data class ChatCreateDTO(val user1 : Int, val user2 : Int)
 
 @Serializable
-data class ChatResponseDTO(val chatId : Int, val user1 : Int, val user2 : Int, val messages : MessageResponseDTO)
+data class ChatResponseDTO(val chatId : Int, val user1 : Int, val user2 : Int, val messages : List<MessageResponseDTO>)
