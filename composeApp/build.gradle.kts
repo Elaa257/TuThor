@@ -17,6 +17,7 @@ kotlin {
     
     sourceSets {
         androidMain.dependencies {
+            implementation(kotlin("reflect"))
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation("androidx.compose.material:material-icons-core:1.7.8")

@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
@@ -20,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.FilterItem
 import de.thm.mni.tuthor.components.HourlyRateSlider
@@ -38,6 +41,7 @@ fun FilterScreen (
     viewModel: FilterViewModel = koinInject()
 ) {
     val loadedFilter = viewModel.workingFilter.collectAsState().value
+    val errorMessage by viewModel.errorMessage.collectAsState()
 
     LaunchedEffect(loadedFilter) {
         if (loadedFilter == null) {
@@ -118,6 +122,12 @@ fun FilterScreen (
                     )
                 }
                 item {
+                    HorizontalDivider(
+                        thickness = 2.dp,
+                        color = MaterialTheme.colorScheme.tertiaryContainer
+                    )
+                }
+                item {
                     FilterItem (
                         onClick = {onItemClick(SelectionType.MODULE)},
                         name = "Fachbezogene Module",
@@ -133,18 +143,13 @@ fun FilterScreen (
                     )
                 }
                 item {
-                    HorizontalDivider(
-                        thickness = 2.dp,
-                        color = MaterialTheme.colorScheme.tertiaryContainer
-                    )
-                }
-                item {
                     HourlyRateSlider(
                         value = filter.hourlyRate.toFloat(),
                         onRateChanged = { viewModel.updateHourlyRate(it.toInt()) }
                     )
                 }
             }
+
             HorizontalDivider(
                 thickness = 2.dp,
                 modifier = Modifier
@@ -157,6 +162,12 @@ fun FilterScreen (
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
+                errorMessage?.let {
+                    TuThorText(modifier = Modifier.fillMaxWidth(), text = it, textColor = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center )
+                    Spacer(Modifier.height(10.dp))
+                }
+
                 TuThorButton (
                     text = "Ergebnisse anzeigen",
                     backgroundColor = MaterialTheme.colorScheme.primary,

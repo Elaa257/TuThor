@@ -33,10 +33,15 @@ import de.thm.mni.tuthor.viewModels.PublicProfileViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
+import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
 val appModule = module {
+
+    single {
+        AuthStorage(androidContext())
+    }
 
     // APIs /*TODO: use real api*/
     //single<UserApi> { FakeUserApi() }
@@ -63,7 +68,7 @@ val appModule = module {
     single { LoginRepo(get(), get()) }
 
     // ViewModels
-    single { AuthViewModel(get()) }
+    single { AuthViewModel(get(), get()) }
     single { FilterViewModel() }
     single { SearchViewModel(get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }

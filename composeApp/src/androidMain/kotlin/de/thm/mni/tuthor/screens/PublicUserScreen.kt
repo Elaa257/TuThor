@@ -47,6 +47,13 @@ fun PublicUserScreen(
 ) {
     val userById by profileViewModel.user.collectAsState()
 
+    val errorMessage by profileViewModel.errorMessage.collectAsState()
+
+    errorMessage?.let {
+        TuThorText(modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp), text = it, textColor = MaterialTheme.colorScheme.error,
+            textAlign = TextAlign.Center )
+    }
+
     userById?.let {user ->
         val hasCommon = user.commonSkills.isNotEmpty()
         val hasModules = user.modules.isNotEmpty()

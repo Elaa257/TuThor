@@ -1,41 +1,50 @@
 package de.thm.mni.tuthor.viewModels
 
-import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.AuthManager
+import de.thm.mni.tuthor.AuthState
 import de.thm.mni.tuthor.AuthStorage
-import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.repositories.LoginRepo
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/*TODO?
-   class AuthViewModel(
-    application: Application
-) : AndroidViewModel(application*/
 class AuthViewModel(
-    private val loginRepo: LoginRepo
+    private val authRepository: LoginRepo,
+    private val authStorage: AuthStorage
 ) : BaseViewModel() {
 
-    var isLoggedIn by mutableStateOf(false)
+    private val _authState = MutableStateFlow<AuthState>(AuthState.Loading)
+    val authState = _authState.asStateFlow()
+
+    var errorMessage: String? by mutableStateOf(null)
         private set
 
-    var redirectRoute: Route? = null
-
-    var errorMessage by mutableStateOf<String?>(null)
-        private set
-
-    fun loadTokenOnAppStart(context: Context) {
+    init {
         viewModelScope.launch {
-            val token = AuthStorage.getToken(context)
-            AuthManager.token = token
-            isLoggedIn = token != null
+            loadTokenOnAppStart()
         }
     }
 
-    fun login(email: String, password: String, context: Context, onSuccess: () -> Unit) {
+    private suspend fun loadTokenOnAppStart() {
+        _authState.value = AuthState.Loading
+        val token = authStorage.getToken()
+        if (token != null) {
+            AuthManager.token = token
+            _authState.value = AuthState.LoggedIn(userId = token)
+        } else {
+            _authState.value = AuthState.LoggedOut
+        }
+    }
+
+    fun login(
+        email: String,
+        password: String,
+        onSuccess: (() -> Unit)? = null
+    ) {
         if (email.isBlank() || password.isBlank()) {
             errorMessage = "E-Mail und Passwort dürfen nicht leer sein"
             return
@@ -44,49 +53,47 @@ class AuthViewModel(
         viewModelScope.launch {
             showLoading()
             errorMessage = null
+
             try {
-                val response = loginRepo.login(email, password)
+                val response = authRepository.login(email, password)
+
                 if (response != null) {
                     AuthManager.token = response.token
-                    AuthStorage.saveToken(context, response.token)
-                    isLoggedIn = true
-                    onSuccess()
+                    authStorage.saveToken(response.token)
+
+                    _authState.value = AuthState.LoggedIn(userId = response.token)
+
+                    onSuccess?.invoke()
                 }
-            } catch (e: Exception) {
-                errorMessage = "Login fehlgeschlagen: ${e.message}"
+            } catch (_: Exception) {
+                errorMessage = "Login fehlgeschlagen"
+                _authState.value = AuthState.LoggedOut
             } finally {
                 hideLoading()
             }
         }
     }
 
-    fun logout(context: Context) {
+    fun logout() {
         viewModelScope.launch {
+            authStorage.clearToken()
             AuthManager.token = null
-            AuthStorage.clearToken(context)
-        }
-        isLoggedIn = false
-        redirectRoute = null
-    }
-
-    fun loadToken(context: Context) {
-        viewModelScope.launch {
-            AuthManager.token = AuthStorage.getToken(context)
+            _authState.value = AuthState.LoggedOut
         }
     }
 
-    fun deleteProfile(context: Context, userId: Int, onSuccess: () -> Unit) {
+    fun deleteProfile(userId: Int, onSuccess: () -> Unit) {
         viewModelScope.launch {
             showLoading()
             errorMessage = null
             try {
-                val response = loginRepo.deleteUser(userId)
+                val response = authRepository.deleteUser(userId)
                 if (response) {
-                    logout(context)
+                    logout()
                     onSuccess()
                 }
-            } catch (e: Exception) {
-                errorMessage = "Account löschen fehlgeschlagen: ${e.message}"
+            } catch (_: Exception) {
+                errorMessage = "Account konnte nicht gelöscht werden"
             } finally {
                 hideLoading()
             }

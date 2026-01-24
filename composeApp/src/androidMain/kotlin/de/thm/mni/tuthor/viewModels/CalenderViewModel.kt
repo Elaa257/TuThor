@@ -40,7 +40,7 @@ class CalendarViewModel(
             loader = { userRepository.getCurrentUser() },
             target = _user,
             onError = { throwable ->
-                _errorMessage.value = "User konnte nicht geladen werden"
+                _errorMessage.value = "Termine konnten nicht geladen werden"
             }
         )
 
@@ -95,8 +95,8 @@ class CalendarViewModel(
                     cancelAddingSession()
                     onSuccess?.invoke()
                 }
-            } catch (e: Exception) {
-                _errorMessage.value = "Fehler beim Löschen: ${e.message}"
+            } catch (_: Exception) {
+                _errorMessage.value = "Zeitslot konnte nicht gelöscht werden"
             } finally {
                 hideLoading()
             }
@@ -135,8 +135,8 @@ class CalendarViewModel(
                     cancelAddingSession()
                     onSuccess?.invoke()
                 }
-            } catch (e: Exception) {
-                _errorMessage.value = "Fehler beim Speichern: ${e.message}"
+            } catch (_: Exception) {
+                _errorMessage.value = "Termin konnte nicht gespeichert werden"
             } finally {
                 hideLoading()
             }

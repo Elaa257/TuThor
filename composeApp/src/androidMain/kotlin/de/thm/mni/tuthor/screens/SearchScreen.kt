@@ -20,6 +20,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
@@ -110,7 +111,8 @@ fun SearchScreen(
             contentAlignment = Alignment.Center
         ) {
             if (users.loadState.refresh is LoadState.Error) {
-                Text("Fehler beim Laden")
+                TuThorText(modifier = Modifier.fillMaxWidth(), text = "Suchergebnisse konnten nicht geladen werden", textColor = MaterialTheme.colorScheme.error,
+                    textAlign = TextAlign.Center )
             } else if (users.loadState.refresh is LoadState.NotLoading && users.itemCount == 0) {
                 Text("Keine Ergebnisse")
             } else {

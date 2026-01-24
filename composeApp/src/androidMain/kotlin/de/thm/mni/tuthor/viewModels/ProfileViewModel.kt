@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor.viewModels
 
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -52,7 +51,7 @@ class ProfileViewModel(
             loader = { userRepository.getCurrentUser() },
             target = _user,
             onError = { throwable ->
-                _errorMessage.value = "User konnte nicht geladen werden"
+                _errorMessage.value = "Profil konnte nicht geladen werden"
             }
         )
 
@@ -152,8 +151,8 @@ class ProfileViewModel(
 
                     onSuccess?.invoke()
                 }
-            } catch (e: Exception) {
-                _errorMessage.value = "Fehler beim Löschen der Sessions: ${e.message}"
+            } catch (_: Exception) {
+                _errorMessage.value = "TuThor-Angaben konnten nicht vollständig gelöscht werden"
             }finally {
                 hideLoading()
             }
@@ -178,8 +177,6 @@ class ProfileViewModel(
             return
         }
 
-        Log.d("ProfileViewModel", "saveProfile() aufgerufen")
-
         viewModelScope.launch {
             showLoading()
             _errorMessage.value = null
@@ -202,8 +199,8 @@ class ProfileViewModel(
 
                 _workingUser.value = null
                 onSuccess?.invoke()
-            } catch (e: Exception) {
-                _errorMessage.value = "Fehler beim Speichern: ${e.message}"
+            } catch (_: Exception) {
+                _errorMessage.value = "Änderungen konnten nicht gespeichert werden"
             } finally {
                 hideLoading()
             }

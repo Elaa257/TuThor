@@ -196,7 +196,7 @@ class RegisterViewModel(
                 kotlinx.coroutines.delay(1000)
                 onSuccess()
             } catch (e: Exception) {
-                errorMessage = "Registrierung fehlgeschlagen: ${e.message}" /*TODO: make user friendly*/
+                errorMessage = "Registrierung konnte nicht abgeschlossen werden"
             } finally {
                 hideLoading()
             }

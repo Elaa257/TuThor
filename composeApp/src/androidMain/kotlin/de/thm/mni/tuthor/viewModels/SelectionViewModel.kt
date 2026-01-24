@@ -31,13 +31,26 @@ class SelectionViewModel (
     private val _modules = MutableStateFlow<List<Module>>(emptyList())
     val modules: StateFlow<List<Module>> = _modules
 
-    init {
-        loadItems(uniRepo::getAllUniversities, _universities)
-        loadItems(fieldOfStudyRepo::getAllFieldsOfStudy, _fieldsOfStudy)
-        loadItems(skillRepo::getAllSkills, _skills)
-        loadItems(moduleRepo::getAllModules, _modules)
-    }
-
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+
+    init {
+        loadItems(uniRepo::getAllUniversities, _universities,
+            onError = { throwable ->
+                _errorMessage.value = "Universitäten konnten nicht geladen werden"
+            })
+        loadItems(fieldOfStudyRepo::getAllFieldsOfStudy, _fieldsOfStudy,
+            onError = { throwable ->
+                _errorMessage.value = "Studiengänge konnten nicht geladen werden"
+            })
+        loadItems(skillRepo::getAllSkills, _skills,
+            onError = { throwable ->
+                _errorMessage.value = "Allgemeine Skills konnten nicht geladen werden"
+            })
+        loadItems(moduleRepo::getAllModules, _modules,
+            onError = { throwable ->
+                _errorMessage.value = "Module konnten nicht geladen werden"
+            })
+    }
+
 }

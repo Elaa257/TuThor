@@ -38,7 +38,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.rememberAsyncImagePainter
-import de.thm.mni.tuthor.Home
 import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.ImageUploader
@@ -404,9 +403,9 @@ fun RegisterScreenMultiStep(
                             onClick = {
                                 viewModel.register {
                                     //authViewModel.login() TODO
-                                    val redirect = authViewModel.redirectRoute ?: Home
-                                    authViewModel.redirectRoute = null
-                                    onRegisterSuccess(redirect)
+                                    //val redirect = authViewModel.redirectRoute ?: Home
+                                    //authViewModel.redirectRoute = null
+                                    //onRegisterSuccess(redirect)
                                 }
                             }
                         )
