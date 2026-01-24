@@ -1,0 +1,43 @@
+package de.thm.mni.tuthor.chat
+
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.messages.Message
+import de.thm.mni.tuthor.messages.Messages
+import de.thm.mni.tuthor.user.User
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.or
+import org.jetbrains.exposed.v1.jdbc.SizedIterable
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+
+class ChatRepo{
+    fun getById(id : Int) = Chat.findById(id)
+    fun getAll() = Chat.all()
+    fun create(user1 : Int, user2 : Int) = Chat.new {
+        this.user1 = User[user1]
+        this.user2 = User[user2]
+    }
+    fun getByIds(user1 : Int, user2 : Int) = Chat.find{((Chats.user2 eq user1).and( Chats.user1 eq user2))
+        .or((Chats.user2 eq user2).and(Chats.user1 eq user1))  }.first()
+
+    fun delete(id : Int) {
+      val chat =  Chat.findById(id) ?: throw IdNotFoundException(id, "Chat")
+        chat.delete()
+    }
+    @OptIn(ExperimentalTime::class)
+    fun createMessage(chatId : Int, messageContent : String, sender : Int) {
+        Message.new{
+            this.sender = User[sender]
+            this.chat = Chat[chatId]
+            this.content = messageContent
+            this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
+        }
+    }
+    fun getMessages(chatId : Int): SizedIterable<Message> {
+        return Message.find{ Messages.chatId eq chatId }.orderBy(Messages.chatId to SortOrder.DESC)
+    }
+}

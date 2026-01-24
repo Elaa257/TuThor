@@ -1,3 +1,7 @@
+To start the backend, first run the clean task, then build and then run ./gradlew :server:buildOpenApi . THen Run ApplicationKt 
+
+
+
 This is a Kotlin Multiplatform project targeting Android, Server.
 
 * [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.

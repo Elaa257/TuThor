@@ -56,7 +56,6 @@ class LoginController (val route : Route, val privateKey: RSAPrivateKey){
                     .withClaim("role", userRecord.role)
                     .withExpiresAt(Date(System.currentTimeMillis() + 3_600_000)) // 1 hour TODO maybe refresh tokens
                     .sign(Algorithm.RSA256(null, privateKey))
-                print(token)
                 call.respond(HttpStatusCode.OK, LoginResponseDTO(token))
             } else {
                 call.respond(HttpStatusCode.Unauthorized, "Invalid email or password")

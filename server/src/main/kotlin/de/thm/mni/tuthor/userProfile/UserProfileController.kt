@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.userProfile
 
+import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.user.UserRepo
 import io.ktor.http.*
@@ -18,6 +19,19 @@ class UserProfileController(private val route : Route) {
         getFullUserInfo()
         patchUserInfo()
         getFilteredUsers()
+        getCurrentUser()
+    }
+
+    fun getCurrentUser() {
+        route.route("/me") {
+            authenticate {
+                get() {
+                    val user = getAuthenticatedUser()
+                    val response = service.getUserProfile(user.id)
+                    call.respond(HttpStatusCode.OK, response)
+                }
+            }
+        }
     }
 
     fun getFilteredUsers() {
@@ -33,7 +47,6 @@ class UserProfileController(private val route : Route) {
                 val filters = call.receive<UserProfileFilterDTO>()
                 val response = service.getByFilters(filters)
                 call.respond(HttpStatusCode.OK, response)
-
             }
         }
     }
