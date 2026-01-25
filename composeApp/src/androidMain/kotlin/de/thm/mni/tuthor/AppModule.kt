@@ -30,6 +30,7 @@ import de.thm.mni.tuthor.viewModels.BookingViewModel
 import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ChatViewModel
 import de.thm.mni.tuthor.viewModels.FilterViewModel
+import de.thm.mni.tuthor.viewModels.HomeViewModel
 import de.thm.mni.tuthor.viewModels.LoginViewModel
 import de.thm.mni.tuthor.viewModels.MessagesOverviewViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
@@ -76,7 +77,7 @@ val appModule = module {
     // ViewModels
     single { AuthViewModel(get(), get()) }
     single { FilterViewModel() }
-    single { SearchViewModel(get()) }
+    single { SearchViewModel(get(), get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }
     single { ProfileViewModel(get(), get(), get(), get()) }
     single { CalendarViewModel(
@@ -104,4 +105,5 @@ val appModule = module {
     viewModel { MessagesOverviewViewModel(get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
+    viewModel { HomeViewModel(get()) }
 }

@@ -1,9 +1,9 @@
 package de.thm.mni.tuthor.types
 
 data class TuThorFilter(
-    val universities: List<University> = listOf(),
-    val skills: List<Skill> = listOf(),
-    val modules: List<Module> = listOf(),
-    val fieldsOfStudy: List<FieldOfStudy> = listOf(),
-    val hourlyRate: Int = 15
+    val universities: List<University>? = null,
+    val skills: List<Skill>? = null,
+    val modules: List<Module>? = null,
+    val fieldsOfStudy: List<FieldOfStudy>? = null,
+    val hourlyRate: Int? = null
 )

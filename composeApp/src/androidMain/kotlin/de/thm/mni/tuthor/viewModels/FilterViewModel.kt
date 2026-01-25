@@ -26,15 +26,22 @@ class FilterViewModel : BaseViewModel() {
         _workingFilter.value  = _filterState.value.copy()
     }
 
-    fun applyWorkingFilter() {
+    fun applyWorkingFilter(onApply: ((TuThorFilter) -> Unit)? = null) {
         _workingFilter.value?.let {
             _filterState.value = it
+            onApply?.invoke(it)
         }
         _workingFilter.value = null
     }
 
     fun discardWorkingFilter() {
         _workingFilter.value = null
+    }
+
+    fun setSubjectFilter(subject: Module) {
+        _workingFilter.value = _filterState.value.copy(
+            modules = listOf(subject)
+        )
     }
 
     fun toggleUniversity(university: University) {
@@ -78,19 +85,18 @@ class FilterViewModel : BaseViewModel() {
     }
 
     fun reset() {
-        _workingFilter.value = TuThorFilter()
+        _workingFilter.value = null
         _filterState.value = TuThorFilter()
     }
 
-    /*TODO: implement filtered search*/
-    fun getFilteredUsers(onSuccess: (() -> Unit)? = null) {
+    fun getFilteredUsers(onApply: (TuThorFilter) -> Unit, onSuccess: (() -> Unit)? = null) {
         viewModelScope.launch {
             showLoading()
             try {
-                applyWorkingFilter()
+                applyWorkingFilter(onApply)
 
                 onSuccess?.invoke()
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 _errorMessage.value = "Filter konnten nicht angewendet werden"
             } finally {
                 hideLoading()

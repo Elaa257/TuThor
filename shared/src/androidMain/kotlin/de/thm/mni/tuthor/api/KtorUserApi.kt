@@ -37,7 +37,6 @@ class KtorUserApi : UserApi {
         return try {
             val response = client.get("$baseUrl/me")
 
-            Log.d("UserProfileApi", "GET /me → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("UserProfileApi", "Failed to load current user", e)
@@ -49,22 +48,27 @@ class KtorUserApi : UserApi {
         query: String?,
         page: Int,
         size: Int,
-        filters: UserProfileFilterDTO?
+        filters: UserProfileFilterDTO
     ): List<UserProfileDTO>? {
         return try {
-            val response = client.get(profileUrl) {
-                contentType(ContentType.Application.Json)
+            val body = filters.toJsonObject()
 
-                setBody(filters ?: UserProfileFilterDTO())
+            Log.d("filter-body", body.toString())
+
+            val response = client.post(profileUrl) {
+                contentType(ContentType.Application.Json)
+                setBody(body)
 
                 query?.let { parameter("query", it) }
                 parameter("page", page)
                 parameter("size", size)
             }
 
+            Log.d("filter-body", response.toString())
+
             response.body<List<UserProfileDTO>>()
         } catch (e: Exception) {
-            Log.d("ProfileViewModel","Search users failed: ${e.message}")
+            Log.d("filter-body","Search users failed: ${e.message}")
             null
         }
     }

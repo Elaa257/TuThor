@@ -164,7 +164,9 @@ fun App() {
 
                 composable<Search> {
                     SearchScreen(
-                        onBack = {navController.navigate(Home)},
+                        onBack = {
+                            navController.navigate(Home)
+                        },
                         onFilterClick = { navController.navigate(Filter) },
                         onUserClick = { userId ->
                             navController.navigate(PublicUser(userId))}

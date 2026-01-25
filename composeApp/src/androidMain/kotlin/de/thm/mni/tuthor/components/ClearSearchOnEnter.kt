@@ -13,6 +13,7 @@ fun ClearSearchOnEnter(
 ) {
     LaunchedEffect(Unit) {
         searchViewModel.clearQuery()
+        searchViewModel.clearFilter()
         filterViewModel.reset()
     }
 }

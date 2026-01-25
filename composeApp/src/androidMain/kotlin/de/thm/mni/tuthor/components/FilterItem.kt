@@ -24,7 +24,7 @@ fun FilterItem (
     onClick: (SelectionType) -> Unit,
     name: String,
     buttonText: String = "aus Liste auswählen",
-    selectedOptions: List<SelectableItem>,
+    selectedOptions: List<SelectableItem>?,
     filterType: SelectionType,
     chipColor: Color = MaterialTheme.colorScheme.secondary
 ) {
@@ -52,7 +52,7 @@ fun FilterItem (
                 )
             }
         }
-        if (selectedOptions.isNotEmpty()) {
+        if (selectedOptions?.isNotEmpty() == true) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth().padding(top = 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

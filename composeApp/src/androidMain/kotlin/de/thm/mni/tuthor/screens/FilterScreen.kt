@@ -31,6 +31,7 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.FilterViewModel
+import de.thm.mni.tuthor.viewModels.SearchViewModel
 import org.koin.compose.koinInject
 
 
@@ -38,7 +39,8 @@ import org.koin.compose.koinInject
 fun FilterScreen (
     onBack: () -> Unit,
     onItemClick: (SelectionType) -> Unit,
-    viewModel: FilterViewModel = koinInject()
+    viewModel: FilterViewModel = koinInject(),
+    searchViewModel: SearchViewModel = koinInject()
 ) {
     val loadedFilter = viewModel.workingFilter.collectAsState().value
     val errorMessage by viewModel.errorMessage.collectAsState()
@@ -71,7 +73,10 @@ fun FilterScreen (
             button = {
                 Box (
                     modifier = Modifier
-                        .clickable { viewModel.reset() }
+                        .clickable {
+                            viewModel.reset()
+                            searchViewModel.clearFilter()
+                        }
                 ){
                     TuThorText(text = "Zurücksetzen",
                         style = MaterialTheme.typography.bodyMedium
@@ -144,7 +149,7 @@ fun FilterScreen (
                 }
                 item {
                     HourlyRateSlider(
-                        value = filter.hourlyRate.toFloat(),
+                        value = filter.hourlyRate?.toFloat() ?: 5f,
                         onRateChanged = { viewModel.updateHourlyRate(it.toInt()) }
                     )
                 }
@@ -174,8 +179,11 @@ fun FilterScreen (
                     textStyle = MaterialTheme.typography.bodyLarge,
                     height = 35.dp,
                     onClick = {
-                        viewModel.getFilteredUsers()
-                        onBack()
+                        viewModel.getFilteredUsers(
+                            onApply = { appliedFilter ->
+                            searchViewModel.setFilter(appliedFilter) },
+                            onSuccess = onBack
+                        )
                     }
                 )
             }
