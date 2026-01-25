@@ -2,9 +2,11 @@ package de.thm.mni.tuthor.repositories
 
 import de.thm.mni.tuthor.api.AuthApi
 import de.thm.mni.tuthor.api.UserApi
+import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.dto.LoginResponseDTO
+import de.thm.mni.tuthor.dto.UserRegisterDTO
 
-class LoginRepo(
+class AuthRepo(
     private val authApi: AuthApi,
     private val userApi: UserApi
 ) {
@@ -15,5 +17,9 @@ class LoginRepo(
 
     suspend fun deleteUser(id: Int): Boolean {
         return userApi.deleteUser(id)
+    }
+
+    suspend fun register(request: CreateUserDTO): UserRegisterDTO? {
+        return authApi.register(request)
     }
 }

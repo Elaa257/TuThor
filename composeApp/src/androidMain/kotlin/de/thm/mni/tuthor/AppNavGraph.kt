@@ -147,9 +147,12 @@ fun App() {
                 }
                 composable<Register> {
                     RegisterScreenMultiStep(
-                        onRegisterSuccess = { redirect ->
-                            navController.navigate(redirect) {
-                                popUpTo(Register) { inclusive = true } /*TODO*/
+                        onRegisterSuccess = { input ->
+                            authViewModel.register(input) {
+                                navController.popBackStack(
+                                    route = Login,
+                                    inclusive = true
+                                )
                             }
                         },
                         onLoginClick = {navController.navigate(Login)}

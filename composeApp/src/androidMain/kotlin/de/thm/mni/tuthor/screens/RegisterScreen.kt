@@ -39,13 +39,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.rememberAsyncImagePainter
 import de.thm.mni.tuthor.R
-import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.components.ImageUploader
 import de.thm.mni.tuthor.components.PasswordRuleItem
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorDropdown
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
+import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
@@ -56,9 +56,9 @@ import org.koin.compose.koinInject
 @Composable
 fun RegisterScreenMultiStep(
     onLoginClick: () -> Unit,
-    onRegisterSuccess: (Route) -> Unit,
+    onRegisterSuccess: (CreateUserDTO) -> Unit,
     viewModel : RegisterViewModel = koinViewModel(),
-    authViewModel : AuthViewModel = koinInject()
+    authViewModel: AuthViewModel = koinInject()
 ) {
     var step by remember { mutableStateOf(1) }
 
@@ -72,8 +72,8 @@ fun RegisterScreenMultiStep(
     val lastName = viewModel.lastName
 
     // Study information
-    val selectedUniversity = viewModel.university
-    val selectedFieldOfStudy = viewModel.fieldOfStudy
+    val selectedUniversity = viewModel.university.collectAsState()
+    val selectedFieldOfStudy = viewModel.fieldOfStudy.collectAsState()
 
     // Account
     val email = viewModel.email
@@ -83,6 +83,8 @@ fun RegisterScreenMultiStep(
     val confirmPasswordVisible = viewModel.confirmPasswordVisible
 
     val errorMessage = viewModel.errorMessage
+
+    val authError = authViewModel.errorMessage
 
     // Profile image
     val profileImageUri = viewModel.profileImageUri
@@ -188,11 +190,11 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(6.dp))
 
                     TuThorDropdown(
-                        value = selectedUniversity,
+                        value = selectedUniversity.value?.name ?: "",
                         options = universities,
                         labelProvider = {it.name},
                         onClick = {
-                            viewModel.onUniversityChange(it.name)
+                            viewModel.onUniversityChange(it)
                         }
                     )
 
@@ -202,11 +204,11 @@ fun RegisterScreenMultiStep(
                     Spacer(Modifier.height(6.dp))
 
                     TuThorDropdown(
-                        value = selectedFieldOfStudy,
+                        value = selectedFieldOfStudy.value?.name ?: "",
                         options = fieldsOfStudy,
                         labelProvider = {it.name},
                         onClick = {
-                            viewModel.onFieldOfStudyChange(it.name)
+                            viewModel.onFieldOfStudyChange(it)
                         }
                     )
 
@@ -381,6 +383,10 @@ fun RegisterScreenMultiStep(
                         Text(it, color = MaterialTheme.colorScheme.error)
                     }
 
+                    authError?.let {
+                        Text(it, color = MaterialTheme.colorScheme.error)
+                    }
+
                     Spacer(Modifier.height(10.dp))
 
                     Row(
@@ -401,11 +407,8 @@ fun RegisterScreenMultiStep(
                             enabled = !isLoading && viewModel.isPasswordValid(),
                             style = MaterialTheme.typography.labelMedium,
                             onClick = {
-                                viewModel.register {
-                                    //authViewModel.login() TODO
-                                    //val redirect = authViewModel.redirectRoute ?: Home
-                                    //authViewModel.redirectRoute = null
-                                    //onRegisterSuccess(redirect)
+                                viewModel.register { request ->
+                                    onRegisterSuccess(request)
                                 }
                             }
                         )

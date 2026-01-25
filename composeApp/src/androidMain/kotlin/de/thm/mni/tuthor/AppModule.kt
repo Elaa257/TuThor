@@ -6,7 +6,7 @@ import de.thm.mni.tuthor.api.ChatApi
 import de.thm.mni.tuthor.api.FieldOfStudyApi
 import de.thm.mni.tuthor.api.KtorChatApi
 import de.thm.mni.tuthor.api.KtorFieldOfStudyApi
-import de.thm.mni.tuthor.api.KtorLoginApi
+import de.thm.mni.tuthor.api.KtorAuthApi
 import de.thm.mni.tuthor.api.KtorModuleApi
 import de.thm.mni.tuthor.api.KtorSkillApi
 import de.thm.mni.tuthor.api.KtorUniversityApi
@@ -19,7 +19,7 @@ import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
-import de.thm.mni.tuthor.repositories.LoginRepo
+import de.thm.mni.tuthor.repositories.AuthRepo
 import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.repositories.SkillRepo
@@ -56,7 +56,7 @@ val appModule = module {
     //single<SkillApi> { FakeSkillApi() }
     single<SessionApi> { FakeSessionApi() }
 
-    single<AuthApi> { KtorLoginApi() }
+    single<AuthApi> { KtorAuthApi() }
     single<UserApi> { KtorUserApi() }
     single<UniversityApi> { KtorUniversityApi() }
     single<FieldOfStudyApi> { KtorFieldOfStudyApi() }
@@ -71,7 +71,7 @@ val appModule = module {
     single { ModuleRepo(get()) }
     single { SkillRepo(get()) }
     single { SessionRepository(get()) }
-    single { LoginRepo(get(), get()) }
+    single { AuthRepo(get(), get()) }
     single { ChatRepo(get()) }
 
     // ViewModels

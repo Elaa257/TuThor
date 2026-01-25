@@ -8,13 +8,14 @@ import de.thm.mni.tuthor.AuthEventBus
 import de.thm.mni.tuthor.AuthManager
 import de.thm.mni.tuthor.AuthState
 import de.thm.mni.tuthor.AuthStorage
-import de.thm.mni.tuthor.repositories.LoginRepo
+import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.repositories.AuthRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class AuthViewModel(
-    private val authRepository: LoginRepo,
+    private val authRepository: AuthRepo,
     private val authStorage: AuthStorage
 ) : BaseViewModel() {
 
@@ -81,6 +82,30 @@ class AuthViewModel(
                 }
             } catch (_: Exception) {
                 errorMessage = "Login fehlgeschlagen"
+                _authState.value = AuthState.LoggedOut
+            } finally {
+                hideLoading()
+            }
+        }
+    }
+
+    fun register(request: CreateUserDTO, onSuccess: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            errorMessage = null
+            showLoading()
+            try {
+                val response = authRepository.register(request)
+
+                if (response != null) {
+                    AuthManager.token = response.token
+                    authStorage.saveToken(response.token)
+
+                    _authState.value = AuthState.LoggedIn
+
+                    onSuccess?.invoke()
+                }
+            } catch (_: Exception) {
+                errorMessage = "Registrierung fehlgeschlagen"
                 _authState.value = AuthState.LoggedOut
             } finally {
                 hideLoading()

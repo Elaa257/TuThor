@@ -8,3 +8,6 @@ data class LoginDTO(
 
 @Serializable
 data class LoginResponseDTO(val token : String)
+
+@Serializable
+data class UserRegisterDTO(val user : UserDTO, val token : String)
