@@ -1,10 +1,12 @@
 package de.thm.mni.tuthor.viewModels
 
+import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class MessagesOverviewViewModel (
     private val chatRepository: ChatRepo
@@ -18,13 +20,22 @@ class MessagesOverviewViewModel (
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
     init {
-        loadItem(
-            loader = chatRepository::getUserChats,
-            target = _chats,
-            onError = { throwable ->
-                _errorMessage.value = "Chats konnten nicht geladen werden"
-            }
-        )
+        loadChats()
     }
 
+    fun loadChats() {
+        _errorMessage.value = null
+        viewModelScope.launch {
+            showLoading()
+            try {
+                val result = chatRepository.getUserChats()
+                _chats.value = emptyList()
+                _chats.value = result
+            } catch (_: Exception) {
+                _errorMessage.value = "Chats konnten nicht geladen werden"
+            } finally {
+                hideLoading()
+            }
+        }
+    }
 }

@@ -67,6 +67,7 @@ class ChatViewModel(
     }
 
     fun loadMessages() {
+        _errorMessage.value = null
         viewModelScope.launch {
             showLoading()
             try {
