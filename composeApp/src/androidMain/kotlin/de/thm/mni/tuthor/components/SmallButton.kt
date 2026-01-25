@@ -1,7 +1,9 @@
 package de.thm.mni.tuthor.components
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,6 +15,7 @@ import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,11 +39,17 @@ fun SmallButton(
     Box(
         modifier = Modifier
             .sizeIn(minWidth = 130.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = LocalIndication.current,
+                enabled = enabled,
+                onClick = onClick
+            )
+
             .background(
                 color = if(enabled) backgroundColor else MaterialTheme.colorScheme.primaryContainer,
                 shape)
-            .padding(padding)
-            .clickable { if (enabled) onClick() },
+            .padding(padding),
         contentAlignment = Alignment.Center,
     ) {
         Row(

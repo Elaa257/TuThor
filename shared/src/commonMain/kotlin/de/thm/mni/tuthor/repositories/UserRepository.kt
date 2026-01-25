@@ -1,10 +1,11 @@
 package de.thm.mni.tuthor.repositories
 
 import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.User
 
 interface UserRepository {
-    suspend fun searchUsers(query: String?): Any
+    suspend fun searchUsers(query: String?, filter: TuThorFilter?): Any
 
     suspend fun getCurrentUser(): User
 

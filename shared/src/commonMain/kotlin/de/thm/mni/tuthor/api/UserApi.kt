@@ -15,8 +15,8 @@ interface UserApi {
         query: String?,
         page: Int,
         size: Int,
-        filters: UserProfileFilterDTO?
-    ): List<UserProfileDTO>
+        filters: UserProfileFilterDTO
+    ): List<UserProfileDTO>?
     suspend fun createUser(request: CreateUserDTO): UserProfileDTO
     suspend fun updateUser(request: UpdateUserDTO): UserDTO?
 

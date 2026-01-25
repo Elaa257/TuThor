@@ -45,7 +45,7 @@ class BookingViewModel(
             loader = { userRepository.getUser(userId) },
             target = _user,
             onError = { throwable ->
-                _errorMessage.value = "Termine konnte nicht geladen werden"
+                _errorMessage.value = "Termine konnten nicht geladen werden"
             }
         )
 

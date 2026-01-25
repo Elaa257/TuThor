@@ -181,16 +181,13 @@ class ProfileViewModel(
             showLoading()
             _errorMessage.value = null
             try {
-                _workingUser.value?.let {
-                    _user.value = it
-                }
-                _user.value?.let { user ->
+                _workingUser.value?.let { user ->
                     val updatedUser = user.copy(
                         payPerHour = payPerHourInput?.takeIf { it.isNotBlank() }?.toIntOrNull() ?: user.payPerHour
                     )
-                    userRepository.updateUser(updatedUser)
+                    val newUser = userRepository.updateUser(updatedUser)
 
-                    _user.value = updatedUser
+                    _user.value = newUser
                 }
 
                 if(_isDeletingTuThor.value) {
@@ -198,6 +195,7 @@ class ProfileViewModel(
                 }
 
                 _workingUser.value = null
+                payPerHourInput = null
                 onSuccess?.invoke()
             } catch (_: Exception) {
                 _errorMessage.value = "Änderungen konnten nicht gespeichert werden"

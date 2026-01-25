@@ -14,38 +14,29 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import de.thm.mni.tuthor.components.EmptyChatsCard
 import de.thm.mni.tuthor.components.SmallProfileImage
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.Message
-
-/*TODO: Replace*/
-val testmessage = Message(
-    1,
-    1,
-    2,
-    "Never gonna give you up, never gonna let you down\nNever gonna run around and desert you",
-    "12:00"
-)
+import de.thm.mni.tuthor.viewModels.MessagesOverviewViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun MessagesScreen(
     onChatClick: (Int) -> Unit,
-    //chatViewModel: ChatViewModel = koinViewModel()
+    onSearchTuThorClick: () ->Unit,
+    messagesViewModel: MessagesOverviewViewModel = koinViewModel()
 ) {
-    //val chats = chatViewModel.chats.collectAsState().value
-    //val receivers by chatViewModel.receivers.collectAsState()
+    val chats = messagesViewModel.chats.collectAsState().value
 
-    val chats : List<ChatUiModel> = listOf(
-        ChatUiModel(1,user1Id = 1, user2Id = 2, listOf(testmessage)),
-        ChatUiModel(2, user1Id = 1, user2Id = 2,listOf(testmessage)),
-        ChatUiModel(3, user1Id = 1, user2Id = 2,listOf(testmessage)),
-        ChatUiModel(4, user1Id = 1, user2Id = 2,listOf(testmessage)),
-    )
+    LaunchedEffect(Unit) {
+        messagesViewModel.loadChats()
+    }
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -55,17 +46,21 @@ fun MessagesScreen(
             text = "Chats"
         )
 
+        if(chats?.isEmpty() == true) {
+            EmptyChatsCard(
+                onSearchTuThorClick = onSearchTuThorClick
+            )
+        }
+
         LazyColumn(
             modifier = Modifier.padding(11.dp)
         ) {
-            itemsIndexed(chats) { index, chat ->
-
-                //receivers[chat.id]?.let { receiver ->}
-
+            chats?.let { it ->
+                itemsIndexed(it) { index, chat ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {onChatClick(chat.id)}
+                            .clickable {onChatClick(chat.chatId)}
                             .padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 16.dp)
                     ) {
 
@@ -78,12 +73,12 @@ fun MessagesScreen(
                                 .padding(top = 12.dp, bottom = 14.dp)
                         ) {
                             TuThorText(
-                                text = "Test",
+                                text = chat.otherUser.name,
                                 style = MaterialTheme.typography.titleMedium,
                             )
 
                             Text(
-                                text = chat.messages.first().text,
+                                text = chat.lastMessage.content,
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(top = 10.dp),
                                 maxLines = 1,
@@ -99,6 +94,8 @@ fun MessagesScreen(
                     }
                 }
 
+            }
         }
+
     }
 }

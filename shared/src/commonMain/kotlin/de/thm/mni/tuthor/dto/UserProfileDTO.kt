@@ -36,7 +36,7 @@ data class CreateUserDTO(
 
 @Serializable
 data class UpdateUserDTO(
-    val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null, //val hourlyRate: Int?
+    val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null, val hourlyRate: Int?
 )
 
 fun UserProfileDTO.toUser(): User {

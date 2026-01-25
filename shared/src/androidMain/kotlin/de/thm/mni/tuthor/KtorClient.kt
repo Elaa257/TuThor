@@ -1,19 +1,31 @@
 package de.thm.mni.tuthor
 
-import io.ktor.client.*
-import io.ktor.client.engine.cio.*
-import io.ktor.client.plugins.DefaultRequest
-import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
+import io.ktor.client.plugins.HttpResponseValidator
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.header
-import io.ktor.http.HttpHeaders
-import io.ktor.serialization.kotlinx.json.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.serialization.kotlinx.json.json
+
 
 val client = HttpClient(CIO) {
     install(ContentNegotiation) { json() }
 
-    install(DefaultRequest) {
+    defaultRequest {
+        header("Accept", "application/json")
+
         AuthManager.token?.let { token ->
-            header(HttpHeaders.Authorization, "Bearer $token")
+            header("Authorization", "Bearer $token")
+        }
+    }
+
+    HttpResponseValidator {
+        validateResponse { response ->
+            if (response.status == HttpStatusCode.Unauthorized) {
+                AuthEventBus.triggerLogout()
+            }
         }
     }
 }

@@ -96,23 +96,24 @@ fun PublicUserScreen(
                                 ProfileImage()
                             }
                             Spacer(modifier = Modifier.height(12.dp))
-                            Row {
-                                TuThorText(
-                                    text = user.name,
-                                    style = MaterialTheme.typography.displayMedium
-                                )
-                            }
+                            TuThorText(
+                                text = user.name,
+                                style = MaterialTheme.typography.displayMedium,
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Center
+                            )
                             Spacer(modifier = Modifier.height(14.dp))
-                            Row {
-                                TuThorText(
-                                    text = user.fieldOfStudy.name
-                                )
-                            }
-                            Row {
-                                TuThorText(
-                                    text = user.university.name
-                                )
-                            }
+                            TuThorText(
+                                text = user.fieldOfStudy.name,
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(5.dp))
+                            TuThorText(
+                                text = user.university.name,
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Center
+                            )
                             Spacer(modifier = Modifier.height(35.dp))
                             Row(
                                 modifier = Modifier.fillMaxWidth(),

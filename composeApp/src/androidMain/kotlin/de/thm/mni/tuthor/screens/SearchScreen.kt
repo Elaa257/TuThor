@@ -33,15 +33,6 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.viewModels.SearchViewModel
 import org.koin.compose.koinInject
 
-/*TODO: replace*/
-val allItems = listOf(
-    "Mathematik",
-    "Lineare Algebra",
-    "Analysis",
-    "Softwaretechnik",
-    "Datenbanken"
-)
-
 @Composable
 fun SearchScreen(
     onBack: () -> Unit,
@@ -54,17 +45,21 @@ fun SearchScreen(
 
     val users = viewModel.users.collectAsLazyPagingItems()
 
+    val searchSuggestions = viewModel.searchSuggestions.collectAsState().value
+
     LaunchedEffect(users) {
         viewModel.observeLoadState(users)
     }
 
     val searchResults = buildList {
-        if (query.isNotBlank() && allItems.none { it.equals(query, true) }) {
+        val suggestionNames = searchSuggestions?.map { it.name } ?: emptyList()
+
+        if (query.isNotBlank() && suggestionNames.none { it.equals(query, true) }) {
             add(query)
         }
 
         addAll(
-            allItems.filter {
+            suggestionNames.filter {
                 it.contains(query, ignoreCase = true)
             }
         )
