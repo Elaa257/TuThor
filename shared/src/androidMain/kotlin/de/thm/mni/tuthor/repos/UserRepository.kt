@@ -47,7 +47,8 @@ class UserRepositoryImpl(
                 id = user.id,
                 name = user.name,
                 university = user.university.id,
-                fieldOfStudy = user.fieldOfStudy.id
+                fieldOfStudy = user.fieldOfStudy.id,
+                hourlyRate = user.payPerHour
             )
 
             api.updateUser(dto)
