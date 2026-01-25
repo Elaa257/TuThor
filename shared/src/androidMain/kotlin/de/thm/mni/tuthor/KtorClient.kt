@@ -3,27 +3,21 @@ package de.thm.mni.tuthor
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.HttpResponseValidator
-import io.ktor.http.HttpStatusCode
-import io.ktor.client.plugins.auth.Auth
-import io.ktor.client.plugins.auth.providers.BearerTokens
-import io.ktor.client.plugins.auth.providers.bearer
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.request.header
+import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 
 
 val client = HttpClient(CIO) {
     install(ContentNegotiation) { json() }
 
-    install(Auth) {
-        bearer {
-            loadTokens {
-                AuthManager.token?.let {
-                    BearerTokens(
-                        accessToken = it,
-                        refreshToken = ""
-                    )
-                }
-            }
+    defaultRequest {
+        header("Accept", "application/json")
+
+        AuthManager.token?.let { token ->
+            header("Authorization", "Bearer $token")
         }
     }
 

@@ -19,7 +19,6 @@ import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -37,7 +36,7 @@ class KtorUserApi : UserApi {
         return try {
             val response = client.get("$baseUrl/me")
 
-            response.body()
+            response.body<UserProfileDTO?>()
         } catch (e: Exception) {
             Log.e("UserProfileApi", "Failed to load current user", e)
             null
@@ -51,20 +50,14 @@ class KtorUserApi : UserApi {
         filters: UserProfileFilterDTO
     ): List<UserProfileDTO>? {
         return try {
-            val body = filters.toJsonObject()
-
-            Log.d("filter-body", body.toString())
-
             val response = client.post(profileUrl) {
                 contentType(ContentType.Application.Json)
-                setBody(body)
+                setBody(filters.toJsonObject())
 
                 query?.let { parameter("query", it) }
                 parameter("page", page)
                 parameter("size", size)
             }
-
-            Log.d("filter-body", response.toString())
 
             response.body<List<UserProfileDTO>>()
         } catch (e: Exception) {
@@ -105,10 +98,6 @@ class KtorUserApi : UserApi {
                 }
                 setBody(UserSkillsDTO(skills))
             }
-
-            Log.d("ProfileViewModel", "STATUS: ${response.status}")
-            Log.d("ProfileViewModel", "BODY RAW: ${response.bodyAsText()}")
-
             response.body<UserProfileDTO>()
         } catch (e: Exception) {
             println("patchUserSkills failed: ${e.message}")
