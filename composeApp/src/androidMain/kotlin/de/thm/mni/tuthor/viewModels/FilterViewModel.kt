@@ -85,7 +85,7 @@ class FilterViewModel : BaseViewModel() {
     }
 
     fun reset() {
-        _workingFilter.value = null
+        _workingFilter.value = TuThorFilter()
         _filterState.value = TuThorFilter()
     }
 
