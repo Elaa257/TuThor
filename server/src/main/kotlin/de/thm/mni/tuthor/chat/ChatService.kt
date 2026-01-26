@@ -4,8 +4,13 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
+import de.thm.mni.tuthor.messages.MessageResponseDTO
+import io.ktor.server.websocket.DefaultWebSocketServerSession
+import io.ktor.websocket.Frame
+import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.dao.load
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.util.concurrent.ConcurrentHashMap
 
 class ChatService {
     val repository = ChatRepo()
@@ -30,8 +35,9 @@ class ChatService {
 
         }
     }
-    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int) = transaction{
+    fun addMessage(message :String, userId : Int, chatId : Int) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages) ?: throw IdNotFoundException(chatId, "Chat")
+        return@transaction repository.createMessage(messageContent = message, sender = userId, chatId = chatId).toResponseDTO()
        requireMemberOrAdmin(user, chat)
         return@transaction repository.createMessage(messageContent = message, sender = user.id, chatId = chatId).toResponseDTO()
     }
@@ -53,6 +59,36 @@ class ChatService {
                 )
             }
         }
+
+    private val sessions =
+        ConcurrentHashMap<Int, MutableSet<DefaultWebSocketServerSession>>()
+
+    fun join(
+        chatId: Int,
+        userId: Int,
+        session: DefaultWebSocketServerSession
+    ) {
+        sessions.getOrPut(chatId) { mutableSetOf() }.add(session)
+    }
+
+    fun leave(chatId: Int, session: DefaultWebSocketServerSession) {
+        sessions[chatId]?.remove(session)
+    }
+
+    suspend fun broadcast(chatId: Int, message: MessageResponseDTO) {
+        val json = Json.encodeToString(message)
+        sessions[chatId]?.forEach {
+            it.send(Frame.Text(json))
+        }
+    }
+
+    fun userIsInChat(chatId: Int, userId: Int): Boolean = transaction {
+        val chat = repository.getById(chatId) ?: return@transaction false
+        chat.user1.id.value == userId || chat.user2.id.value == userId
+    }
+
+
+
     fun requireMemberOrAdmin(user : AuthenticatedUser, chat : Chat) {
         if(user.id != chat.user1.id.value && user.id != chat.user2.id.value && user.role != Role.ADMIN) throw NotAuthorizedException("User does not have permission to view this chat")
     }

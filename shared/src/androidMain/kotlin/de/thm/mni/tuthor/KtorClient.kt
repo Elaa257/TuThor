@@ -5,6 +5,7 @@ import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.request.header
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -12,6 +13,8 @@ import io.ktor.serialization.kotlinx.json.json
 
 val client = HttpClient(CIO) {
     install(ContentNegotiation) { json() }
+
+    install(WebSockets) {}
 
     defaultRequest {
         header("Accept", "application/json")
@@ -33,5 +36,7 @@ val client = HttpClient(CIO) {
 //Port-Forwarding
 //adb reverse tcp:8080 tcp:8080
 val baseUrl = "http://localhost:8080"
+
+val socketBaseUrl = "ws://localhost:8080"
 
 val baseUrlEmulator = "http://10.0.2.2:8080"
