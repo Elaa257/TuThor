@@ -23,7 +23,7 @@ class ChatRepo{
         this.user2 = User[user2]
     }
     fun getByIds(user1 : Int, user2 : Int) = Chat.find{((Chats.user2 eq user1).and( Chats.user1 eq user2))
-        .or((Chats.user2 eq user2).and(Chats.user1 eq user1))  }.first()
+        .or((Chats.user2 eq user2).and(Chats.user1 eq user1))  }.firstOrNull()
 
     fun delete(id : Int) {
       val chat =  Chat.findById(id) ?: throw IdNotFoundException(id, "Chat")
@@ -39,14 +39,17 @@ class ChatRepo{
         }
     }
     fun getMessages(chatId : Int): SizedIterable<Message> {
-        return Message.find{ Messages.chatId eq chatId }.orderBy(Messages.chatId to SortOrder.DESC)
+        return Message.find{ Messages.chatId eq chatId }.orderBy(Messages.chatId to SortOrder.ASC)
     }
     fun getLastMessage(chatId :Int) : Message? {
-        return Message.find{ Messages.chatId eq chatId }.orderBy(Messages.timestamp to SortOrder.DESC).limit(1).firstOrNull()
+        println(Message.find{ Messages.chatId eq chatId }.orderBy(Messages.chatId to SortOrder.ASC).firstOrNull()?.content)
+        return Message.find{ Messages.chatId eq chatId }.orderBy(Messages.id to SortOrder.ASC).toList().firstOrNull()
     }
     fun getUserChats(userId : Int): List<Chat> {
         val chats = Chat.find{(Chats.user1 eq userId) or (Chats.user2 eq userId)}
-            .sortedByDescending { getLastMessage(it.id.value)?.timeStamp}.map{it.load(Chat::messages, Chat::user1, Chat::user2)}
+            .map{it.load(Chat::messages, Chat::user1, Chat::user2)}
+            .toList()
+            .sortedByDescending { getLastMessage(it.id.value)?.timeStamp}
         return chats
     }
 }

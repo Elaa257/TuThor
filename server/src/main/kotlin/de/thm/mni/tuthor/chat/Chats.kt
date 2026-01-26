@@ -39,7 +39,7 @@ data class ChatCreateDTO(val user1 : Int, val user2 : Int)
 @Serializable
 data class ChatResponseDTO(val chatId : Int, val user1 : Int, val user2 : Int, val messages : List<MessageResponseDTO>)
 @Serializable
-data class ChatViewResponseDTO(val otherUser: UserChatViewDTO, val chatId : Int, val lastMessage : MessageResponseDTO)
+data class ChatViewResponseDTO(val otherUser: UserChatViewDTO, val chatId : Int, val lastMessage : MessageResponseDTO?)
 
 
 @Serializable
