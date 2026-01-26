@@ -8,13 +8,14 @@ import de.thm.mni.tuthor.dto.UpdateUserDTO
 import de.thm.mni.tuthor.dto.toUser
 import de.thm.mni.tuthor.pager.UserPagingSource
 import de.thm.mni.tuthor.repositories.UserRepository
+import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.User
 
 class UserRepositoryImpl(
     private val api: UserApi
 ) : UserRepository {
 
-    override suspend fun searchUsers(query: String?): Pager<Int, User> {
+    override suspend fun searchUsers(query: String?, filter: TuThorFilter?): Pager<Int, User> {
         return Pager(
             config = PagingConfig(
                 pageSize = 10,
@@ -23,7 +24,8 @@ class UserRepositoryImpl(
             pagingSourceFactory = {
                 UserPagingSource(
                     api = api,
-                    query = query)
+                    query = query,
+                    filter = filter)
             }
         )
     }
@@ -45,7 +47,8 @@ class UserRepositoryImpl(
                 id = user.id,
                 name = user.name,
                 university = user.university.id,
-                fieldOfStudy = user.fieldOfStudy.id
+                fieldOfStudy = user.fieldOfStudy.id,
+                hourlyRate = user.payPerHour
             )
 
             api.updateUser(dto)

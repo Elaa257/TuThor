@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -32,13 +33,23 @@ import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
+import de.thm.mni.tuthor.viewModels.FilterViewModel
+import de.thm.mni.tuthor.viewModels.HomeViewModel
+import de.thm.mni.tuthor.viewModels.SearchViewModel
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 
 @Composable
 fun HomeScreen(
-    onSearchClick: () -> Unit
+    onSearchClick: () -> Unit,
+    filterViewModel: FilterViewModel = koinInject(),
+    searchViewModel: SearchViewModel = koinInject(),
+    homeViewModel: HomeViewModel = koinViewModel()
 ) {
     ClearSearchOnEnter()
+
+    val mostSearchedModules = homeViewModel.modules.collectAsState()
 
     LazyColumn(
         modifier = Modifier
@@ -106,17 +117,19 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                /*TODO: Get most searched modules*/
-                listOf(
-                    "Lineare Algebra",
-                    "Mathe 1",
-                    "Softwareengineering",
-                    "Java"
-                ).forEach { subject ->
+                mostSearchedModules.value.forEach { subject ->
                     SmallButton(
-                        text = subject,
+                        text = subject.name,
                         shape = MaterialTheme.shapes.extraSmall,
-                        onClick = { /*TODO: Navigate to filtered Search */ })
+                        onClick = {
+                            filterViewModel.setSubjectFilter(subject)
+
+                            filterViewModel.getFilteredUsers(
+                                onApply = { appliedFilter ->
+                                    searchViewModel.setFilter(appliedFilter) },
+                                onSuccess = onSearchClick
+                            )
+                        })
                 }
             }
 

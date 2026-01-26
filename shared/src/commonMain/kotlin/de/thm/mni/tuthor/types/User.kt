@@ -1,8 +1,5 @@
 package de.thm.mni.tuthor.types
 
-import de.thm.mni.tuthor.dto.UserDTO
-import de.thm.mni.tuthor.dto.UserProfileDTO
-
 data class User(
     val id : Int,
     val name: String,

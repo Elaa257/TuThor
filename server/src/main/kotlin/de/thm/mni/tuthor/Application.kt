@@ -61,20 +61,19 @@ fun main() {
         user = "myuser",
         password = "mypassword"
     )
-transaction {
-    SchemaUtils.create(Universities)
-    SchemaUtils.create(Users)
-    SchemaUtils.create(FieldsOfStudy)
-    SchemaUtils.create(Courses)
-    SchemaUtils.create(Skills)
-    SchemaUtils.create(Ratings)
-    SchemaUtils.create(UserSkills)
-    SchemaUtils.create(UserCourses)
-    SchemaUtils.create(Sessions)
-    SchemaUtils.create(Chats)
-    SchemaUtils.create(Messages)
-
-}
+    transaction {
+        SchemaUtils.create(Universities)
+        SchemaUtils.create(Users)
+        SchemaUtils.create(FieldsOfStudy)
+        SchemaUtils.create(Courses)
+        SchemaUtils.create(Skills)
+        SchemaUtils.create(Ratings)
+        SchemaUtils.create(UserSkills)
+        SchemaUtils.create(UserCourses)
+        SchemaUtils.create(Sessions)
+        SchemaUtils.create(Chats)
+        SchemaUtils.create(Messages)
+    }
 
         embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)

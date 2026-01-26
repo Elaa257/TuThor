@@ -4,20 +4,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.AuthEventBus
 import de.thm.mni.tuthor.AuthManager
 import de.thm.mni.tuthor.AuthState
 import de.thm.mni.tuthor.AuthStorage
-import de.thm.mni.tuthor.repositories.LoginRepo
+import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.repositories.AuthRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class AuthViewModel(
-    private val authRepository: LoginRepo,
+    private val authRepository: AuthRepo,
     private val authStorage: AuthStorage
 ) : BaseViewModel() {
 
-    private val _authState = MutableStateFlow<AuthState>(AuthState.Loading)
+    private val _authState = MutableStateFlow<AuthState>(AuthState.LoggedOut)
     val authState = _authState.asStateFlow()
 
     var errorMessage: String? by mutableStateOf(null)
@@ -25,19 +27,32 @@ class AuthViewModel(
 
     init {
         viewModelScope.launch {
+            AuthEventBus.logout.collect {
+                performLogout()
+            }
+        }
+
+        viewModelScope.launch {
             loadTokenOnAppStart()
         }
     }
 
+    private suspend fun performLogout() {
+        authStorage.clearToken()
+        AuthManager.token = null
+        _authState.value = AuthState.LoggedOut
+    }
+
     private suspend fun loadTokenOnAppStart() {
-        _authState.value = AuthState.Loading
+        showLoading()
         val token = authStorage.getToken()
         if (token != null) {
             AuthManager.token = token
-            _authState.value = AuthState.LoggedIn(userId = token)
+            _authState.value = AuthState.LoggedIn
         } else {
             _authState.value = AuthState.LoggedOut
         }
+        hideLoading()
     }
 
     fun login(
@@ -61,7 +76,7 @@ class AuthViewModel(
                     AuthManager.token = response.token
                     authStorage.saveToken(response.token)
 
-                    _authState.value = AuthState.LoggedIn(userId = response.token)
+                    _authState.value = AuthState.LoggedIn
 
                     onSuccess?.invoke()
                 }
@@ -74,11 +89,33 @@ class AuthViewModel(
         }
     }
 
+    fun register(request: CreateUserDTO, onSuccess: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            errorMessage = null
+            showLoading()
+            try {
+                val response = authRepository.register(request)
+
+                if (response != null) {
+                    AuthManager.token = response.token
+                    authStorage.saveToken(response.token)
+
+                    _authState.value = AuthState.LoggedIn
+
+                    onSuccess?.invoke()
+                }
+            } catch (_: Exception) {
+                errorMessage = "Registrierung fehlgeschlagen"
+                _authState.value = AuthState.LoggedOut
+            } finally {
+                hideLoading()
+            }
+        }
+    }
+
     fun logout() {
         viewModelScope.launch {
-            authStorage.clearToken()
-            AuthManager.token = null
-            _authState.value = AuthState.LoggedOut
+            performLogout()
         }
     }
 

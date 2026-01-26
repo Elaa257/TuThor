@@ -38,14 +38,14 @@ class UserProfileController(private val route : Route) {
 
     fun getFilteredUsers() {
         /**
-         * Get all user profiles, optionally filtered by  for a user's profile
-         * @body application/json [UserProfileFilterDTO] optional filters
+         * Filter user profiles
+         *
          * @response 200 [] was sent
          * @response 400 Bad request
          * @tag UserProfile
          * */
-        route.route("$path/"){
-            get{
+        route.route(path){
+            post {
                 val filters = call.receive<UserProfileFilterDTO>()
                 val response = service.getByFilters(filters)
                 call.respond(HttpStatusCode.OK, response)

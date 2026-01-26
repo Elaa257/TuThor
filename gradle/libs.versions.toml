@@ -24,6 +24,7 @@ material3 = "1.4.0"
 pagingCommon = "3.3.6"
 pagingCommonJvm = "3.3.6"
 navigationSafeArgsGenerator = "2.9.6"
+playServicesAuth = "21.5.0"
 
 
 [libraries]
@@ -56,6 +57,7 @@ androidx-material3 = { group = "androidx.compose.material3", name = "material3",
 androidx-paging-common = { group = "androidx.paging", name = "paging-common", version.ref = "pagingCommon" }
 androidx-paging-common-jvm = { group = "androidx.paging", name = "paging-common-jvm", version.ref = "pagingCommonJvm" }
 androidx-navigation-safe-args-generator = { group = "androidx.navigation", name = "navigation-safe-args-generator", version.ref = "navigationSafeArgsGenerator" }
+play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

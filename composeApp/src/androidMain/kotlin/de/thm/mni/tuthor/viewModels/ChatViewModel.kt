@@ -1,27 +1,32 @@
 package de.thm.mni.tuthor.viewModels
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
+import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.types.ChatUiModel
 import de.thm.mni.tuthor.types.Message
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
-/*TODO: replace*/
 class ChatViewModel(
     savedStateHandle: SavedStateHandle,
+    private val chatRepository: ChatRepo,
     private val userRepository: UserRepositoryImpl,
 ) : BaseViewModel() {
-
-    private val _receivers = MutableStateFlow<Map<Int, User>>(emptyMap())
-
-    val receivers: StateFlow<Map<Int, User>> = _receivers
 
     private val chatId: Int = checkNotNull(
         savedStateHandle["chatId"]
     )
+
+    private val _user = MutableStateFlow<User?>(null)
+    val user: StateFlow<User?> = _user
+
+    private val _chat = MutableStateFlow<ChatUiModel?>( null)
+    val chat: StateFlow<ChatUiModel?> = _chat
+
     private val _messages = MutableStateFlow (
             listOf(
                 Message(1, 1, 2,"We're no strangers to love", "12:00"),
@@ -36,44 +41,53 @@ class ChatViewModel(
             )
         )
 
-    private val _chat = MutableStateFlow (
-        ChatUiModel(
-            id = chatId,
-            user1Id = 1,
-            user2Id = 2,
-            messages = _messages.value
-        )
-    )
-    val chat: StateFlow<ChatUiModel> = _chat
-
-    private val _chats = MutableStateFlow (
-        listOf(
-        ChatUiModel(1, user1Id = 1, user2Id = 2, messages = _messages.value),
-        ChatUiModel(2, user1Id = 1, user2Id = 2, messages = _messages.value),
-        ChatUiModel(3, user1Id = 1, user2Id = 2, messages = _messages.value),
-        ChatUiModel(4, user1Id = 1, user2Id = 2, messages = _messages.value))
-    )
-
-    val chats: StateFlow<List<ChatUiModel>> = _chats
+    val messages: StateFlow<List<Message>?> = _messages
 
     private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+    val errorMessage: StateFlow<String?> = _errorMessage
 
-    /*
     init {
-        collectAndLoadIntoMap(
-            source = _chats,
-            keySelector = { chat -> chat.id },
-            loader = { chat -> userRepository.getUser(chat.user2Id) },
-            target = _receivers,
-            onError = {
-                _errorMessage.value = "Empfänger konnte nicht geladen werden"
+        loadItem(
+            loader = { userRepository.getCurrentUser() },
+            target = _user,
+            onError = { throwable ->
+                _errorMessage.value = "Chat konnte nicht geladen werden"
             }
         )
-    }*/
 
-    fun sendMessage(text: String, time: String) {
-        val updated = _messages.value + Message(1, 1, 1, text, time)
-        _chat.value = _chat.value.copy(messages = updated)
+        loadItem(
+            loader = { chatRepository.getChat(chatId) },
+            target = _chat,
+            onError = { throwable ->
+                _errorMessage.value = "Chat konnte nicht geladen werden"
+            }
+        )
+
+        loadMessages()
+    }
+
+    fun loadMessages() {
+        _errorMessage.value = null
+        viewModelScope.launch {
+            showLoading()
+            try {
+                val result = chatRepository.getMessages(chatId)
+                _messages.value = emptyList()
+                _messages.value = result
+            } catch (_: Exception) {
+                _errorMessage.value = "Nachrichten konnten nicht geladen werden"
+            } finally {
+                hideLoading()
+            }
+        }
+    }
+
+    fun sendMessage(text: String) {
+        viewModelScope.launch {
+            val sentMessage = chatRepository.sendMessage(chatId, text)
+            if(sentMessage != null) {
+                _messages.value = _messages.value + sentMessage
+            }
+        }
     }
 }

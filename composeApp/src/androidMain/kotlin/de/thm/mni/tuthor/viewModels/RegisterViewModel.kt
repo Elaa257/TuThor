@@ -5,17 +5,15 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
 import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.types.EmailRule
 import de.thm.mni.tuthor.types.FieldOfStudy
 import de.thm.mni.tuthor.types.PasswordRule
-import de.thm.mni.tuthor.types.RegisterRequest
 import de.thm.mni.tuthor.types.University
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
 
 class RegisterViewModel(
     private val uniRepo: UniversityRepository,
@@ -39,11 +37,13 @@ class RegisterViewModel(
     var lastName by mutableStateOf("")
         private set
 
-    var fieldOfStudy by mutableStateOf("")
-        private set
+    private val _fieldOfStudy = MutableStateFlow<FieldOfStudy?>(null)
 
-    var university by mutableStateOf("")
-        private set
+    val fieldOfStudy: StateFlow<FieldOfStudy?> = _fieldOfStudy
+
+    private val _university = MutableStateFlow<University?>(null)
+
+    val university: StateFlow<University?> = _university
 
     var email by mutableStateOf("")
         private set
@@ -83,13 +83,13 @@ class RegisterViewModel(
         clearError()
     }
 
-    fun onFieldOfStudyChange(newFieldOfStudy: String) {
-        fieldOfStudy = newFieldOfStudy
+    fun onFieldOfStudyChange(newFieldOfStudy: FieldOfStudy) {
+        _fieldOfStudy.value = newFieldOfStudy
         clearError()
     }
 
-    fun onUniversityChange(newUniversity: String) {
-        university = newUniversity
+    fun onUniversityChange(newUniversity: University) {
+        _university.value = newUniversity
         clearError()
     }
 
@@ -139,18 +139,18 @@ class RegisterViewModel(
     }
 
     fun getFirstEmptyField(): String? {
-        val fields = listOf(
-            "Vorname" to firstName,
-            "Nachname" to lastName,
-            "Studiengang" to fieldOfStudy,
-            "Bildungseinrichtung" to university,
-            "E-Mail" to email,
-            "Passwort" to password,
-            "Passwort bestätigen" to confirmPassword
-        )
-
-        return fields.firstOrNull { it.second.isBlank() }?.first
+        return when {
+            firstName.isBlank() -> "Vorname"
+            lastName.isBlank() -> "Nachname"
+            fieldOfStudy.value == null -> "Studiengang"
+            university.value == null -> "Bildungseinrichtung"
+            email.isBlank() -> "E-Mail"
+            password.isBlank() -> "Passwort"
+            confirmPassword.isBlank() -> "Passwort bestätigen"
+            else -> null
+        }
     }
+
 
     fun isPasswordValid(): Boolean =
         passwordRuleStates.values.all { it }
@@ -159,7 +159,7 @@ class RegisterViewModel(
         _profileImageUri.value = uri
     }
 
-    fun register(onSuccess: () -> Unit) {
+    fun register(onSuccess: (CreateUserDTO) -> Unit) {
         clearError()
 
         val emptyField = getFirstEmptyField()
@@ -176,30 +176,14 @@ class RegisterViewModel(
             return
         }
 
-        val request = RegisterRequest(
+        val request = CreateUserDTO(
             name = "$firstName $lastName",
-            fieldOfStudy = fieldOfStudy,
-            university = university,
+            fieldOfStudy = fieldOfStudy.value!!.id,
+            university = university.value?.id!!,
             email = email,
             password = password
         )
 
-        viewModelScope.launch {
-            errorMessage = null
-            showLoading()
-            try {
-                // TODO: Backend-Connection
-                // val response = backend.register(request)
-                // if (response.success) onSuccess()
-
-                // Simuliert Backend
-                kotlinx.coroutines.delay(1000)
-                onSuccess()
-            } catch (e: Exception) {
-                errorMessage = "Registrierung konnte nicht abgeschlossen werden"
-            } finally {
-                hideLoading()
-            }
-        }
+        onSuccess(request)
     }
 }
