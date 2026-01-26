@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.viewModels
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
@@ -27,19 +28,7 @@ class ChatViewModel(
     private val _chat = MutableStateFlow<ChatUiModel?>( null)
     val chat: StateFlow<ChatUiModel?> = _chat
 
-    private val _messages = MutableStateFlow (
-            listOf(
-                Message(1, 1, 2,"We're no strangers to love", "12:00"),
-                Message(1, 1, 1, "You know the rules and so do I", "12:00"),
-                Message(1, 1, 2, "A full commitment's what I'm thinkin' of\nYou wouldn't get this from any other guy",  "12:00"),
-                Message(
-                    1, 1, 1,
-                    "I just wanna tell you how I'm feeling\nGotta make you understand",
-                    "12:00"
-                ),
-                Message(1, 1, 2,"Never gonna give you up, never gonna let you down\nNever gonna run around and desert you", "12:00"),
-            )
-        )
+    private val _messages = MutableStateFlow<List<Message>?> (null)
 
     val messages: StateFlow<List<Message>?> = _messages
 
@@ -51,6 +40,7 @@ class ChatViewModel(
             loader = { userRepository.getCurrentUser() },
             target = _user,
             onError = { throwable ->
+                Log.d("ChatApi", "check")
                 _errorMessage.value = "Chat konnte nicht geladen werden"
             }
         )
@@ -75,6 +65,7 @@ class ChatViewModel(
                 _messages.value = emptyList()
                 _messages.value = result
             } catch (_: Exception) {
+                Log.d("ChatApi", "check getmessages")
                 _errorMessage.value = "Nachrichten konnten nicht geladen werden"
             } finally {
                 hideLoading()
@@ -86,7 +77,7 @@ class ChatViewModel(
         viewModelScope.launch {
             val sentMessage = chatRepository.sendMessage(chatId, text)
             if(sentMessage != null) {
-                _messages.value = _messages.value + sentMessage
+                _messages.value = _messages.value?.plus(sentMessage)
             }
         }
     }

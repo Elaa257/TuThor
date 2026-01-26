@@ -48,9 +48,11 @@ fun ChatScreen(
             reverseLayout = false
         ) {
             messages?.let { messages ->
-                items(messages) { message ->
-                    MessageBubble(message, currentUser!!.id)
-                    Spacer(modifier = Modifier.height(4.dp))
+                currentUser?.let { user ->
+                    items(messages) { message ->
+                        MessageBubble(message, user.id)
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
                 }
             }
         }
