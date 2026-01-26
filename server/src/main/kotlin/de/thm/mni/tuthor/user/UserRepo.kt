@@ -63,6 +63,7 @@ class UserRepo : Repository<User>{
             throw IdNotFoundException(dto.university, "University")
             else it.university
             it.fieldOfStudy =if(dto.fieldOfStudy != null) FieldOfStudy[dto.fieldOfStudy] else it.fieldOfStudy
+            it.hourlyRate = dto.hourlyRate?: it.hourlyRate
         } ?: throw IdNotFoundException(dto.id, entityName)
         }
     }
