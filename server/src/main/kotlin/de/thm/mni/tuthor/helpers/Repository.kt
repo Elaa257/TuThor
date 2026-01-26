@@ -12,7 +12,7 @@ interface Repository<E : IntEntity> {
     val entityName:String
 
 
-    fun getById(id: Int): E = entityClass.findById(id)?: throw IdNotFoundException(id, entityName )
+    fun getById(id: Int): E? = entityClass.findById(id)?: throw IdNotFoundException(id, entityName )
 
 
 

@@ -27,7 +27,8 @@ create table users (
                        password_hash varchar(64) not null,
                        hourly_rate numeric(10, 2),
                        field_of_studies integer not null constraint fk_users_field_of_studies__id references fields_of_studies on delete cascade,
-                       role varchar(255) default 'user' not null constraint chk_role_valid check (role IN ('admin', 'user'))
+                       role varchar(255) default 'user' not null constraint chk_role_valid check (role IN ('admin', 'user')),
+                       has_profile_picture boolean default false not null
 );
 
 -- 5. Courses

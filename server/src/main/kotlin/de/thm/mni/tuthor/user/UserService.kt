@@ -1,6 +1,7 @@
 package de.thm.mni.tuthor.user
 
 
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.skills.SkillResponseDTO
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
@@ -11,7 +12,7 @@ class UserService(
 
     fun getById(id: Int): UserResponseDTO {
         return transaction {
-            userRepo.getById(id).toResponseDTO()
+            userRepo.getById(id)?.toResponseDTO() ?:throw IdNotFoundException(id,"User")
         }
     }
     fun create(dto: UserCreateDTO): UserResponseDTO {
@@ -35,7 +36,5 @@ class UserService(
     fun delete(id : Int) : Boolean{
         return userRepo.delete(id)
     }
-    private fun getAllSkills(userId : Int): List<SkillResponseDTO> = transaction {userRepo.getById(userId).skills.map{it.toResponseDTO()} }
-    private fun getAllCourses(userId : Int) = transaction {userRepo.getById(userId).courses.map{it.toResponseDTO()}}
 
 }

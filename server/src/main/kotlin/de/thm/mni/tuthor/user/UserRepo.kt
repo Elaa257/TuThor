@@ -25,15 +25,13 @@ import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
-class UserRepo : Repository<User>{
+class UserRepo : Repository<User> {
     override val entityClass = User
-    override val entityName: String = "User"
+    override  val entityName: String = "User"
 
-    override fun getById(id: Int): User {
-        val user =User.find { Users.id eq id }.singleOrNull() ?: throw IdNotFoundException(id)
-        for (skill in user.skills) {
-            println(skill)
-        }
+    override fun getById(id: Int): User? {
+        val user =User.findById(id)
+
         return user
         }
     fun create(dto : UserCreateDTO): User {
@@ -87,7 +85,7 @@ class UserRepo : Repository<User>{
 
         }
     }
-    fun getFileredUsers(filters : UserProfileFilterDTO, query : String? ) : List<User> {
+    fun getFilteredUsers(filters : UserProfileFilterDTO, query : String? ) : List<User> {
         var condition: Op<Boolean> = Op.TRUE
         if (!query.isNullOrBlank()) {
             val search = "%${query.lowercase()}%"

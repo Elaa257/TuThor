@@ -13,7 +13,8 @@ fun User.toProfileResponseDTO(): UserProfileResponseDTO {
     return UserProfileResponseDTO(
         user = toResponseDTO(),
         skills = this.skills.map { it.toResponseDTO() },
-        courses = this.courses.map { it.toResponseDTO() }
+        courses = this.courses.map { it.toResponseDTO() },
+        profilePic = if(hasProfilePicture) "profile-pics/$id/profileImage.jpg" else null
     )
 }
 
@@ -22,7 +23,8 @@ fun User.toProfileResponseDTO(): UserProfileResponseDTO {
 data class UserProfileResponseDTO(
     val user: UserResponseDTO,
     val skills: List<SkillResponseDTO>,
-    val courses: List<CourseResponseDTO>
+    val courses: List<CourseResponseDTO>,
+    val profilePic : String?
 )
 @Serializable
 data class UserProfileFilterDTO(
