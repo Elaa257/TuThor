@@ -34,7 +34,7 @@ object Users : IntIdTable("users") {
     val role = varchar("role", 255)
         .default("user")
         .check("chk_role_valid") { it inList listOf("admin", "user") }
-
+    val hasProfilePicture = bool("has_profile_picture").default(false)
 }
 
 class User(id: EntityID<Int>) : IntEntity(id) {
@@ -45,6 +45,7 @@ class User(id: EntityID<Int>) : IntEntity(id) {
     var role by Users.role
     var hourlyRate by Users.hourlyRate
     var skills by Skill via UserSkills
+    var hasProfilePicture by Users.hasProfilePicture
     var courses by Course via UserCourses
     var fieldOfStudy  by FieldOfStudy referencedOn Users.fieldOfStudy
 

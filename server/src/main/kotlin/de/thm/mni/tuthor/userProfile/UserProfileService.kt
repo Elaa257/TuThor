@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.userProfile
 
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserRepo
 import org.jetbrains.exposed.v1.dao.load
@@ -8,13 +9,13 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 class UserProfileService(val repository : UserRepo){
     fun getUserProfile(userId : Int): UserProfileResponseDTO {
         return transaction {
-            val user = repository.getById(userId).load(User::skills,User::courses).toProfileResponseDTO()
+            val user = requireUserbyId(userId).load(User::skills,User::courses).toProfileResponseDTO()
 
             return@transaction user
         }
     }
-    fun getAllCourses(id : Int) =transaction{ repository.getById(id).courses.map{it.toResponseDTO()}}
-    fun getAllSkills(id : Int) =transaction{ repository.getById(id).skills.map{it.toResponseDTO()}}
+    fun getAllCourses(id : Int) =transaction{ requireUserbyId(id).courses.map{it.toResponseDTO()}}
+    fun getAllSkills(id : Int) =transaction{ requireUserbyId(id).skills.map{it.toResponseDTO()}}
 
     fun deleteUser(id : Int){
         repository.delete(id)
@@ -33,7 +34,7 @@ class UserProfileService(val repository : UserRepo){
     }
 
     fun getByFilters(filters: UserProfileFilterDTO, query: String?) = transaction { //TODO query search
-     repository.getFileredUsers(filters, query).map{it -> it.toProfileResponseDTO()}
+     repository.getFilteredUsers(filters, query).map{ it -> it.toProfileResponseDTO()}
     }
     fun User.matchesQuery(query: String?): Boolean {
         if (query.isNullOrBlank()) return true
@@ -43,5 +44,7 @@ class UserProfileService(val repository : UserRepo){
         courses.forEach {if(it.name.lowercase().contains(q)) return true}
         return name.lowercase().contains(q)
     }
-
+    private fun requireUserbyId(id : Int) : User{
+            return repository.getById(id) ?: throw IdNotFoundException(id, "User")
+    }
 }

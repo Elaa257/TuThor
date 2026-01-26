@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.skills
 
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
@@ -8,7 +9,7 @@ class SkillService(
 ){
 
     fun getById(id: Int): SkillResponseDTO {
-        return skillRepo.getById(id).toResponseDTO()
+        return skillRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id, "Skill")
     }
     fun create(dto: SkillCreateDTO): SkillResponseDTO {
         return skillRepo.create(dto).toResponseDTO()

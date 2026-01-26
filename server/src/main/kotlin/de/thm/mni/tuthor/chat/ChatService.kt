@@ -9,11 +9,15 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class ChatService {
     val repository = ChatRepo()
-    fun createChat(chat : ChatCreateDTO) : ChatResponseDTO {
+    fun createChat(chat : ChatCreateDTO, user : AuthenticatedUser) : ChatResponseDTO {
+        if(chat.user1 != user.id && chat.user2 != user.id && user.role != Role.ADMIN) {
+            throw NotAuthorizedException()
+        }
        return transaction{ repository.create(chat.user1, chat.user2).toResponseDTO()}
     }
-    fun getChat(id : Int) : ChatResponseDTO {
+    fun getChat(id : Int, user : AuthenticatedUser) : ChatResponseDTO {
         return transaction{ val chat = repository.getById(id) ?: throw IdNotFoundException(id, "Chat")
+            requireMemberOrAdmin(user, chat)
             return@transaction chat.toResponseDTO()
 
         }
@@ -21,18 +25,19 @@ class ChatService {
     fun deleteChat(chatId: Int, user : AuthenticatedUser) {
         transaction{
             val chat = repository.getById(chatId) ?: throw IdNotFoundException(chatId, "Chat")
-            if (chat.user1.id.value == user.id || chat.user2.id.value == user.id || user.role == Role.ADMIN) {
-                chat.delete()
-            } else throw NotAuthorizedException("User ${user.id} is not authorized to delete this chat")
+            requireMemberOrAdmin(user, chat)
+            chat.delete()
+
         }
     }
     fun addMessage(message :String, user : AuthenticatedUser, chatId : Int) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages) ?: throw IdNotFoundException(chatId, "Chat")
+       requireMemberOrAdmin(user, chat)
         return@transaction repository.createMessage(messageContent = message, sender = user.id, chatId = chatId).toResponseDTO()
     }
     fun getChatMessages(user : AuthenticatedUser, chatId : Int) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages, Chat::user1, Chat::user2) ?: throw IdNotFoundException(chatId, "Chat")
-        if(user.id != chat.user1.id.value && user.id != chat.user2.id.value && user.role != Role.ADMIN) throw NotAuthorizedException("User does not have permission to view this chat")
+        requireMemberOrAdmin(user, chat)
         return@transaction chat.messages.map{it.toResponseDTO()}
     }
     fun getUserChats(user: AuthenticatedUser) =transaction{
@@ -48,5 +53,7 @@ class ChatService {
                 )
             }
         }
-
+    fun requireMemberOrAdmin(user : AuthenticatedUser, chat : Chat) {
+        if(user.id != chat.user1.id.value && user.id != chat.user2.id.value && user.role != Role.ADMIN) throw NotAuthorizedException("User does not have permission to view this chat")
+    }
 }

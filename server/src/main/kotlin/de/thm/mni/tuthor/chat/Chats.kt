@@ -27,8 +27,8 @@ class Chat(id: EntityID<Int>) : IntEntity(id) {
         this.load(Chat::user1, Chat::user2, Chat::messages)
         return ChatResponseDTO(
             chatId = this.id.value,
-            user1 = this.user1.id.value,
-            user2 = this.user2.id.value,
+            user1 = this.user1.toChatViewDTO(),
+            user2 = this.user2.toChatViewDTO(),
             messages = this.messages.map { it.toResponseDTO() }
         )
     }
@@ -37,14 +37,14 @@ class Chat(id: EntityID<Int>) : IntEntity(id) {
 data class ChatCreateDTO(val user1 : Int, val user2 : Int)
 
 @Serializable
-data class ChatResponseDTO(val chatId : Int, val user1 : Int, val user2 : Int, val messages : List<MessageResponseDTO>)
+data class ChatResponseDTO(val chatId: Int, val user1: UserChatViewDTO, val user2: UserChatViewDTO, val messages: List<MessageResponseDTO>)
 @Serializable
 data class ChatViewResponseDTO(val otherUser: UserChatViewDTO, val chatId : Int, val lastMessage : MessageResponseDTO?)
 
 
 @Serializable
-data class UserChatViewDTO(val name: String)
+data class UserChatViewDTO(val name: String, val id : Int)
 
 fun User.toChatViewDTO() : UserChatViewDTO {
-    return UserChatViewDTO(this.name)
+    return UserChatViewDTO(this.name, this.id.value)
 }

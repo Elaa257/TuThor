@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.fieldOfStudy
 
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
@@ -8,7 +9,7 @@ class FieldOfStudyService(
 ){
 
     fun getById(id: Int): FieldOfStudyResponseDTO {
-        return fieldOfStudyRepo.getById(id).toResponseDTO()
+        return fieldOfStudyRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id,"FieldOfStudy")
     }
     fun create(dto: FieldOfStudyCreateDTO): FieldOfStudyResponseDTO {
         return fieldOfStudyRepo.create(dto).toResponseDTO()

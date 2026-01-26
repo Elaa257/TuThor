@@ -18,6 +18,7 @@ import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.messages.Messages
+import de.thm.mni.tuthor.profilePicture.ProfilePictureController
 
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
@@ -36,6 +37,7 @@ import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.engine.*
+import io.ktor.server.http.content.staticFiles
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.cors.routing.*
@@ -51,6 +53,7 @@ import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.io.File
 
 
 fun main() {
@@ -178,6 +181,9 @@ fun Application.module() {
         userProfileController.routes()
         val chatController = ChatController(this)
         chatController.routes()
+        val profilePictureController = ProfilePictureController(this)
+        profilePictureController.upload()
+        staticFiles("/profile-pics", File("uploads"))
 
 
 

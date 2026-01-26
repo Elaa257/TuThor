@@ -2,6 +2,7 @@ package de.thm.mni.tuthor.sessions
 
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
@@ -11,7 +12,7 @@ class SessionService(
 
     fun getById(id: Int, user: AuthenticatedUser): SessionResponseDTO {
          return transaction {
-            val session = sessionRepo.getById(id).toResponseDTO()
+            val session = sessionRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id,"Session")
              if(session.providerId != user.id && session.userId != user.id && user.role != Role.ADMIN){
                  throw NotAuthorizedException()
              }
