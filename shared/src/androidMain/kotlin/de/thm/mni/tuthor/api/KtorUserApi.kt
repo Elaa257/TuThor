@@ -45,8 +45,6 @@ class KtorUserApi : UserApi {
 
     override suspend fun searchUsers(
         query: String?,
-        page: Int,
-        size: Int,
         filters: UserProfileFilterDTO
     ): List<UserProfileDTO>? {
         return try {
@@ -55,8 +53,6 @@ class KtorUserApi : UserApi {
                 setBody(filters.toJsonObject())
 
                 query?.let { parameter("query", it) }
-                parameter("page", page)
-                parameter("size", size)
             }
 
             response.body<List<UserProfileDTO>>()

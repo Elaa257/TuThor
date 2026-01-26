@@ -13,8 +13,6 @@ interface UserApi {
     suspend fun getUser(id: Int): UserProfileDTO?
     suspend fun searchUsers(
         query: String?,
-        page: Int,
-        size: Int,
         filters: UserProfileFilterDTO
     ): List<UserProfileDTO>?
     suspend fun createUser(request: CreateUserDTO): UserProfileDTO
