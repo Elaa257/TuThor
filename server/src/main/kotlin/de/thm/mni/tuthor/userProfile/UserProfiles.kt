@@ -28,7 +28,7 @@ data class UserProfileResponseDTO(
 data class UserProfileFilterDTO(
     val universities: List<Int> ? = null,
     val skills: List<Int> ? = null,
-    val modules: List<Int> ? = null,
+    val courses: List<Int> ? = null,
     val fieldsOfStudy: List<Int> ? = null,
     val hourlyRate: Int? = null
 )
