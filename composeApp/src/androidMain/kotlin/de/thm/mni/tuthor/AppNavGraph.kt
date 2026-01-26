@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
@@ -108,6 +109,16 @@ data class Chat(val chatId: Int) : Route {
     override val requiresAuth = true
 }
 
+fun NavController.navigateTopLevel(route: Route) {
+    navigate(route) {
+        popUpTo(route) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = false
+    }
+}
+
 @Composable
 @Preview
 fun App() {
@@ -123,9 +134,9 @@ fun App() {
         Scaffold(
             bottomBar = {
                 BottomNavBar(
-                    onSearchClick = { navController.navigate(Home) },
-                    onChatClick = { navController.navigate(Messages) },
-                    onUserClick = { navController.navigate(PrivateUser) }
+                    onSearchClick = { navController.navigateTopLevel(Home) },
+                    onChatClick = { navController.navigateTopLevel(Messages) },
+                    onUserClick = { navController.navigateTopLevel(PrivateUser) }
                 )
             }
         ) { padding ->
@@ -139,7 +150,13 @@ fun App() {
                     LoginScreen(
                         onLoginSuccess = { email, password ->
                             authViewModel.login(email, password) {
-                                navController.popBackStack()
+                                val routeToNavigate = authViewModel.pendingRoute ?: Home
+
+                                navController.navigate(routeToNavigate) {
+                                    popUpTo(routeToNavigate) { inclusive = false }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
                         },
                         onRegisterClick = {navController.navigate(Register)}
@@ -149,10 +166,13 @@ fun App() {
                     RegisterScreenMultiStep(
                         onRegisterSuccess = { input ->
                             authViewModel.register(input) {
-                                navController.popBackStack(
-                                    route = Login,
-                                    inclusive = true
-                                )
+                                val routeToNavigate = authViewModel.pendingRoute ?: Home
+
+                                navController.navigate(routeToNavigate) {
+                                    popUpTo(routeToNavigate) { inclusive = false }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
                         },
                         onLoginClick = {navController.navigate(Login)}
@@ -168,7 +188,7 @@ fun App() {
                 composable<Search> {
                     SearchScreen(
                         onBack = {
-                            navController.navigate(Home)
+                            navController.popBackStack()
                         },
                         onFilterClick = { navController.navigate(Filter) },
                         onUserClick = { userId ->
@@ -178,7 +198,7 @@ fun App() {
 
                 composable<Filter> { backStackEntry ->
                     FilterScreen(
-                        onBack = {navController.navigate(Search)},
+                        onBack = {navController.popBackStack()},
                         onItemClick = { filterType ->
                             navController.navigate(FilterDetails(filterType))}
                     )
@@ -199,16 +219,15 @@ fun App() {
                     AuthGuard(
                         authState = authState,
                         onNotLoggedIn = {
-                            navController.navigate(Login) {
-                                popUpTo(Messages) { inclusive = false }
-                            }
+                            authViewModel.requireLogin(Messages)
+                            navController.navigate(Login)
                         }
                     ) {
                         MessagesScreen(
                             onChatClick = { chatId ->
                                 navController.navigate(Chat(chatId))
                             },
-                            onSearchTuThorClick = {navController.navigate(Search)}
+                            onSearchTuThorClick = { navController.navigateTopLevel(Search) }
                         )
                     }
                 }
@@ -240,7 +259,7 @@ fun App() {
                         }
                     ) {
                         EditTuThorInfoScreen(
-                            onBack = {navController.navigate(PrivateUser)},
+                            onBack = {navController.popBackStack()},
                             onSessionsClick = {navController.navigate(Sessions)},
                             onInfoDetailsClick = { selectionType ->
                                 navController.navigate(InfoDetails(selectionType))
@@ -292,7 +311,7 @@ fun App() {
                         }
                     ) {
                         EditProfileInformationScreen(
-                            onBack = {navController.navigate(PrivateUser)}
+                            onBack = {navController.popBackStack()}
                         )
                     }
                 }
@@ -308,7 +327,7 @@ fun App() {
                             }
                     }) {
                         PublicUserScreen(
-                            onBack = { navController.navigate(Search) },
+                            onBack = { navController.popBackStack() },
                             onBookingClick = {userId ->
                                 navController.navigate(Booking(userId))},
                             onChatClick = {chatId ->

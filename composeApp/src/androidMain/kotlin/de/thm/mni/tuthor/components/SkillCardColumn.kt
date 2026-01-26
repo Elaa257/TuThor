@@ -22,7 +22,7 @@ fun SkillCardColumn(
     title: String,
     items: List<SelectableItem>,
     color: Color = MaterialTheme.colorScheme.secondary,
-    contentPadding: PaddingValues = PaddingValues(top = 10.dp, bottom = 25.dp, start = 10.dp, end = 5.dp),
+    contentPadding: PaddingValues = PaddingValues(top = 10.dp, bottom = 25.dp, start = 10.dp, end = 10.dp),
     card: @Composable (modifier: Modifier, content: @Composable BoxScope.() -> Unit) -> Unit = { m, c ->
             TuThorCard(modifier = m, content = c)
         }
