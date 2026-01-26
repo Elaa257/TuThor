@@ -32,25 +32,16 @@ class UserProfileService(val repository : UserRepo){
         return getUserProfile(userId)
     }
 
-    fun getByFilters(filters: UserProfileFilterDTO) = transaction { //TODO query search
-        repository.getAll().map{it.load(User::skills, User::courses, User::university)}.filter{
-            (filters.skills ?: filters.hourlyRate ?: filters.modules ?: filters.universities ?: filters.fieldsOfStudy )?: return@filter true
-           if(filters.skills != null) {
-               for (skill in it.skills) if(filters.skills.contains(skill.id.value)) return@filter true //doesn't try to filter if all are null
-           }
-            if(filters.modules != null){
-                for(course in it.courses) if(filters.modules.contains(course.id.value)) return@filter true
-
-            }
-            if(filters.universities != null){
-                if(filters.universities.contains(it.university.id.value)) return@filter true
-            }
-            if(filters.fieldsOfStudy != null){
-                if(filters.fieldsOfStudy.contains(it.fieldOfStudy.id.value)) return@filter true
-            }
-            if(filters.hourlyRate != null && filters.hourlyRate > (it.hourlyRate ?: Integer.MAX_VALUE)) return@filter true
-            return@filter false
-        }.map{it.toProfileResponseDTO()}
-
+    fun getByFilters(filters: UserProfileFilterDTO, query: String?) = transaction { //TODO query search
+     repository.getFileredUsers(filters, query).map{it -> it.toProfileResponseDTO()}
     }
+    fun User.matchesQuery(query: String?): Boolean {
+        if (query.isNullOrBlank()) return true
+
+        val q = query.lowercase()
+        skills.forEach {if(it.name.lowercase().contains(q)) return true}
+        courses.forEach {if(it.name.lowercase().contains(q)) return true}
+        return name.lowercase().contains(q)
+    }
+
 }

@@ -21,7 +21,7 @@ class UserProfileController(private val route : Route) {
         getFullUserInfo()
         patchUserInfo()
         getFilteredUsers()
-        getCurrentUser()
+        getCurrentUser( )
     }
 
     fun getCurrentUser() {
@@ -38,16 +38,18 @@ class UserProfileController(private val route : Route) {
 
     fun getFilteredUsers() {
         /**
-         * Filter user profiles
+         * Filter user profiles by courses, skills, hourly rate, universities and fields of study.
+         * Returns users tuThoring in the set skills or courses with each of the other filters applied as a logical and.
          *
-         * @response 200 [] was sent
+         * @response 200 [List<UserProfileResponseDTO>] containing the fitting users
          * @response 400 Bad request
          * @tag UserProfile
          * */
         route.route(path){
             post {
                 val filters = call.receive<UserProfileFilterDTO>()
-                val response = service.getByFilters(filters)
+                val queries = call.request.queryParameters
+                val response = service.getByFilters(filters, queries["query"])
                 call.respond(HttpStatusCode.OK, response)
             }
         }

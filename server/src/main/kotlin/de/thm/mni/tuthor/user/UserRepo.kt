@@ -1,17 +1,27 @@
 package de.thm.mni.tuthor.user
 
+import de.thm.mni.tuthor.course.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudy
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
+import de.thm.mni.tuthor.skills.Skills
 import de.thm.mni.tuthor.university.University
+import de.thm.mni.tuthor.userProfile.UserProfileFilterDTO
+import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.inList
+import org.jetbrains.exposed.v1.core.inSubQuery
+import org.jetbrains.exposed.v1.core.lessEq
 import org.jetbrains.exposed.v1.core.like
 import org.jetbrains.exposed.v1.core.lowerCase
+import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
@@ -53,6 +63,7 @@ class UserRepo : Repository<User>{
             throw IdNotFoundException(dto.university, "University")
             else it.university
             it.fieldOfStudy =if(dto.fieldOfStudy != null) FieldOfStudy[dto.fieldOfStudy] else it.fieldOfStudy
+            it.hourlyRate = dto.hourlyRate?: it.hourlyRate
         } ?: throw IdNotFoundException(dto.id, entityName)
         }
     }
@@ -75,6 +86,68 @@ class UserRepo : Repository<User>{
 
 
         }
+    }
+    fun getFileredUsers(filters : UserProfileFilterDTO, query : String? ) : List<User> {
+        var condition: Op<Boolean> = Op.TRUE
+        if (!query.isNullOrBlank()) {
+            val search = "%${query.lowercase()}%"
+
+            // 1. Matches user name
+            val nameMatch = Users.name.lowerCase() like search
+
+            // 2. Matches a skill name
+            val skillMatch = Users.id inSubQuery (
+                    (UserSkills innerJoin Skills)
+                        .select(UserSkills.user)
+                        .where { Skills.name.lowerCase() like search }
+                    )
+
+            // 3. Matches a course name
+            val courseMatch = Users.id inSubQuery (
+                    (UserCourses innerJoin Courses)
+                        .select(UserCourses.user)
+                        .where { Courses.name.lowerCase() like search }
+                    )
+
+            // Combine with OR: "Name match OR Skill match OR Course match"
+            condition = condition and (nameMatch or skillMatch or courseMatch)
+        }
+        filters.universities?.let {
+            condition = condition and (Users.university inList it)
+
+        }
+        filters.hourlyRate?.let {
+            condition = condition and (Users.hourlyRate lessEq it)
+        }
+        filters.fieldsOfStudy?.let {
+            condition = condition and (Users.fieldOfStudy inList it)
+        }
+        // Updated Skills Filter
+        var skillFilter: Op<Boolean> = Op.FALSE
+        filters.skills?.let { skillIds ->
+            skillFilter = (Users.id inSubQuery (
+                    UserSkills
+                        .select(UserSkills.user) // Put the column directly here!
+                        .where { UserSkills.skill inList skillIds }
+                    ))
+        }
+
+        var courseFilter: Op<Boolean> = Op.FALSE
+        // Updated Courses Filter
+        filters.courses?.let { courseIds ->
+            courseFilter = (Users.id inSubQuery (
+                    UserCourses
+                        .select(UserCourses.user) // Put the column directly here!
+                        .where { UserCourses.course inList courseIds }
+                    ))
+        }
+        if (filters.courses == null && filters.skills == null) {
+            skillFilter = Op.TRUE
+            courseFilter = Op.TRUE
+        }
+        condition = condition and (skillFilter or courseFilter)
+
+        return User.find { condition}.toList()
     }
 
 }
