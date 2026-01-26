@@ -6,7 +6,6 @@ import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.chat.ChatController
 import de.thm.mni.tuthor.chat.Chats
-
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
@@ -18,7 +17,6 @@ import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.messages.Messages
-
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
 import de.thm.mni.tuthor.sessions.SessionController
@@ -30,21 +28,28 @@ import de.thm.mni.tuthor.university.UniversityController
 import de.thm.mni.tuthor.user.UserController
 import de.thm.mni.tuthor.user.Users
 import de.thm.mni.tuthor.userProfile.UserProfileController
-import io.ktor.http.*
-import io.ktor.serialization.kotlinx.json.*
-import io.ktor.server.application.*
-import io.ktor.server.auth.*
-import io.ktor.server.auth.jwt.*
-import io.ktor.server.engine.*
-import io.ktor.server.netty.*
-import io.ktor.server.plugins.contentnegotiation.*
-import io.ktor.server.plugins.cors.routing.*
-
-import io.ktor.server.plugins.statuspages.*
-import io.ktor.server.plugins.swagger.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.application.Application
+import io.ktor.server.application.install
+import io.ktor.server.auth.Authentication
+import io.ktor.server.auth.jwt.JWTPrincipal
+import io.ktor.server.auth.jwt.jwt
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.server.plugins.cors.routing.CORS
+import io.ktor.server.plugins.statuspages.StatusPages
+import io.ktor.server.plugins.swagger.swaggerUI
+import io.ktor.server.request.path
+import io.ktor.server.response.respond
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.IgnoreTrailingSlash
+import io.ktor.server.routing.get
+import io.ktor.server.routing.route
+import io.ktor.server.routing.routing
+import io.ktor.server.websocket.WebSockets
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
@@ -151,6 +156,13 @@ fun Application.module() {
                 } else null
             }
         }
+    }
+
+    install(WebSockets) {
+        java.time.Duration.ofSeconds(15)
+        java.time.Duration.ofSeconds(30)
+        maxFrameSize = Long.MAX_VALUE
+        masking = false
     }
 
 

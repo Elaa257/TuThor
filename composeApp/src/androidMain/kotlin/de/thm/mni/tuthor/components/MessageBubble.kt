@@ -26,7 +26,7 @@ fun MessageBubble(message: Message, currentUserId: Int) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Box(
-            modifier = Modifier.fillMaxWidth(0.9f)
+            modifier = Modifier
                 .background(backgroundColor, RoundedCornerShape(12.dp))
                 .padding(12.dp)
         ) {

@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.viewModels
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.ChatSocketManager
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.types.ChatUiModel
@@ -28,12 +29,14 @@ class ChatViewModel(
     private val _chat = MutableStateFlow<ChatUiModel?>( null)
     val chat: StateFlow<ChatUiModel?> = _chat
 
-    private val _messages = MutableStateFlow<List<Message>?> (null)
+    private val _messages = MutableStateFlow<List<Message>> (emptyList())
 
-    val messages: StateFlow<List<Message>?> = _messages
+    val messages: StateFlow<List<Message>> = _messages
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage
+
+    private val socketManager = ChatSocketManager()
 
     init {
         loadItem(
@@ -65,7 +68,6 @@ class ChatViewModel(
                 _messages.value = emptyList()
                 _messages.value = result
             } catch (_: Exception) {
-                Log.d("ChatApi", "check getmessages")
                 _errorMessage.value = "Nachrichten konnten nicht geladen werden"
             } finally {
                 hideLoading()
@@ -75,10 +77,24 @@ class ChatViewModel(
 
     fun sendMessage(text: String) {
         viewModelScope.launch {
-            val sentMessage = chatRepository.sendMessage(chatId, text)
-            if(sentMessage != null) {
-                _messages.value = _messages.value?.plus(sentMessage)
+            socketManager.sendMessage(text)
+        }
+    }
+
+
+    fun connectSocket() {
+        viewModelScope.launch {
+            socketManager.connect(chatId)
+            socketManager.listen(this) { message ->
+                _messages.value = _messages.value + message
             }
         }
     }
+
+    fun disconnectSocket() {
+        viewModelScope.launch {
+            socketManager.disconnect()
+        }
+    }
+
 }
