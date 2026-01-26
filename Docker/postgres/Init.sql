@@ -79,7 +79,46 @@ create table sessions (
                           end_time time not null,
                           series boolean default false not null
 );
+
+
 alter sequence sessions_id_seq owned by sessions.id;
+
+create table chats
+(
+    id    serial
+        primary key,
+    user1 integer not null
+        constraint fk_chats_user1__id
+            references users
+            on update restrict on delete restrict,
+    user2 integer not null
+        constraint fk_chats_user2__id
+            references users
+            on update restrict on delete restrict
+);
+
+alter table chats
+    owner to myuser;
+
+create table messages
+(
+    id        serial
+        primary key,
+    sender_id integer   not null
+        constraint fk_messages_sender_id__id
+            references users
+            on update restrict on delete restrict,
+    chat_id   integer   not null
+        constraint fk_messages_chat_id__id
+            references chats
+            on update restrict on delete restrict,
+    content   text      not null,
+    timestamp timestamp not null
+);
+
+alter table messages
+    owner to myuser;
+
 
 
 -- DATA INSERTION
@@ -99,11 +138,11 @@ INSERT INTO fields_of_studies (name) VALUES
 
 -- Added field_of_studies ID (the 6th value) to match the table schema
 INSERT INTO users (name, university, email, password_hash, hourly_rate, field_of_studies, role) VALUES
-                                                                                                    ('Alice Freeman', 1, 'alice.f@stud.thm.de', 'hash_a1', 15.00, 1, 'user'),
-                                                                                                    ('Bob Builder', 1, 'bob.b@stud.thm.de', 'hash_b2', 18.50, 2, 'user'),
-                                                                                                    ('Charlie Root', 2, 'charlie.r@uni-giessen.de', 'hash_c3', 0.00, 1, 'admin'),
-                                                                                                    ('Diana Prince', 3, 'diana.p@uni-marburg.de', 'hash_d4', 22.00, 5, 'user'),
-                                                                                                    ('Edward Norton', 1, 'ed.n@stud.thm.de', 'hash_e5', 12.00, 2, 'user');
+                                                                                                    ('Alice Freeman', 1, 'alice.f@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi',15.00, 1, 'user'),
+                                                                                                    ('Bob Builder', 1, 'bob.b@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 18.50, 2, 'user'),
+                                                                                                    ('Charlie Root', 2, 'charlie.r@uni-giessen.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 0.00, 1, 'admin'),
+                                                                                                    ('Diana Prince', 3, 'diana.p@uni-marburg.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 22.00, 5, 'user'),
+                                                                                                    ('Edward Norton', 1, 'ed.n@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 12.00, 2, 'user');
 
 INSERT INTO courses (name) VALUES
                                ('Programmieren 1'), ('Datenbanken'), ('Diskrete Mathematik'), ('Algorithmen & Datenstrukturen'), ('Netzwerktechnik');
@@ -124,6 +163,35 @@ INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series) 
 
 INSERT INTO ratings (description, rater_id, ratee_id, rating) VALUES
                                                                   ('Great explanation!', 5, 1, 5), ('Very patient', 2, 4, 4), ('Expert level', 1, 4, 5), ('Helpful', 5, 2, 4), ('Exam prep', 1, 2, 5);
+
+INSERT INTO chats (user1, user2) VALUES
+                                     (1, 2), -- Alice ↔ Bob
+                                     (1, 4), -- Alice ↔ Diana
+                                     (2, 5), -- Bob ↔ Edward
+                                     (4, 5); -- Diana ↔ Edward
+
+
+INSERT INTO messages (sender_id, chat_id, content, timestamp) VALUES
+                                                                  (1, 1, 'Hey Bob, are you ready for the database exam?', '2026-01-20 09:10:00'),
+                                                                  (2, 1, 'Not really 😅 Still struggling with joins.', '2026-01-20 09:12:00'),
+                                                                  (1, 1, 'I can help you later today if you want.', '2026-01-20 09:15:00'),
+                                                                  (2, 1, 'That would be awesome, thanks!', '2026-01-20 09:17:00');
+
+INSERT INTO messages (sender_id, chat_id, content, timestamp) VALUES
+                                                                  (4, 2, 'Hi Alice, are you available for math tutoring this week?', '2026-01-21 14:00:00'),
+                                                                  (1, 2, 'Hi Diana! Yes, I have time on Thursday.', '2026-01-21 14:05:00'),
+                                                                  (4, 2, 'Perfect. Let’s do Thursday afternoon then.', '2026-01-21 14:07:00');
+
+INSERT INTO messages (sender_id, chat_id, content, timestamp) VALUES
+                                                                  (5, 3, 'Hey Bob, are you still offering help with networking?', '2026-01-22 18:30:00'),
+                                                                  (2, 3, 'Yes, sure! What topic do you need help with?', '2026-01-22 18:34:00'),
+                                                                  (5, 3, 'Mainly subnetting and routing basics.', '2026-01-22 18:36:00'),
+                                                                  (2, 3, 'No problem, we can cover that in one session.', '2026-01-22 18:40:00');
+INSERT INTO messages (sender_id, chat_id, content, timestamp) VALUES
+                                                                  (4, 4, 'Hi Edward, how did the last session go?', '2026-01-23 11:00:00'),
+                                                                  (5, 4, 'Really well! Thanks again for your help.', '2026-01-23 11:05:00'),
+                                                                  (4, 4, 'Glad to hear that 😊 Let me know if you need anything else.', '2026-01-23 11:07:00');
+
 
 -- SYNC SEQUENCES (Crucial for Exposed)
 SELECT setval('universities_id_seq', (SELECT MAX(id) FROM universities));

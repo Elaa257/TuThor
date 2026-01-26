@@ -38,8 +38,8 @@ class ChatService {
     fun getUserChats(user: AuthenticatedUser) =transaction{
             return@transaction repository.getUserChats(user.id).map{
                 it ->
-                val otherUser = if(user.id == it.user1.id.value) it.user1.toChatViewDTO()
-                    else{it.user2.toChatViewDTO()}
+                val otherUser = if(user.id == it.user1.id.value) it.user2.toChatViewDTO()
+                    else{it.user1.toChatViewDTO()}
 
                 ChatViewResponseDTO(
                     otherUser = otherUser,
