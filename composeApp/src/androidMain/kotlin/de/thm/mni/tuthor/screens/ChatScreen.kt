@@ -2,13 +2,9 @@ package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -76,7 +72,7 @@ fun ChatScreen(
 
         LazyColumn(
             state = listState,
-            modifier = Modifier.imePadding().weight(0.8f).padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.weight(0.8f).padding(horizontal = 12.dp),
             reverseLayout = false
         ) {
             currentUser?.let { user ->
@@ -87,13 +83,6 @@ fun ChatScreen(
                     MessageBubble(message, user.id)
                     Spacer(modifier = Modifier.height(4.dp))
                 }
-            }
-            item {
-                Spacer(
-                    Modifier.windowInsetsBottomHeight(
-                        WindowInsets.systemBars
-                    )
-                )
             }
         }
         ChatInput { text ->
