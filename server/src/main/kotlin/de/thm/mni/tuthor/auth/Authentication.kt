@@ -7,6 +7,7 @@ import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.routing.*
+import io.ktor.server.websocket.DefaultWebSocketServerSession
 
 
 data class AuthenticatedUser(val id: Int, val role: Role)
@@ -51,6 +52,22 @@ fun RoutingContext.requireRole(vararg allowed: Role): String {
 
     return AuthenticatedUser(userId, Role.from(role))
 }
+
+fun DefaultWebSocketServerSession.getAuthenticatedUser(): AuthenticatedUser  {
+    // Get the JWTPrincipal
+    val principal = call.principal<JWTPrincipal>()
+        ?: throw NotAuthenticatedException()
+
+    // Read userId claim
+    val userId = principal.payload.getClaim("userId").asString()?.toIntOrNull()
+        ?: throw NotAuthorizedException()
+
+    val role = principal.payload.getClaim("role").asString()
+        ?: throw NotAuthenticatedException()
+
+    return AuthenticatedUser(userId, Role.from(role))
+}
+
 fun RoutingContext.requireSameIdOrAdmin( ids : List<Int>){
     val principal = call.principal<JWTPrincipal>()
     ?: throw NotAuthenticatedException()

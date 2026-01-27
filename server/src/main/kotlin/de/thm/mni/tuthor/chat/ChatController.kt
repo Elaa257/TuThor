@@ -1,20 +1,15 @@
 package de.thm.mni.tuthor.chat
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.messages.MessageCreateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
-import io.ktor.server.auth.jwt.JWTPrincipal
 import io.ktor.server.plugins.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import io.ktor.server.websocket.webSocket
-import io.ktor.websocket.CloseReason
-import io.ktor.websocket.Frame
-import io.ktor.websocket.close
-import io.ktor.websocket.readText
+import io.ktor.server.websocket.*
+import io.ktor.websocket.*
 
 class ChatController (val route : Route) {
     val service = ChatService()
@@ -35,27 +30,14 @@ class ChatController (val route : Route) {
                 val chatId = call.parameters["chatId"]?.toIntOrNull()
                     ?: return@webSocket close(CloseReason(CloseReason.Codes.CANNOT_ACCEPT, "Invalid chatId"))
 
-                val principal = call.principal<JWTPrincipal>()
-                    ?: run {
-                        close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "Unauthorized"))
-                        return@webSocket
-                    }
+                val user = getAuthenticatedUser()
 
-                val userId = principal.payload
-                    .getClaim("userId")
-                    .asString()
-                    ?.toIntOrNull()
-                    ?: run {
-                        close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "Invalid token"))
-                        return@webSocket
-                    }
-
-                if (!service.userIsInChat(chatId, userId)) {
+                if (!service.userIsInChat(chatId, user.id)) {
                     close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "Forbidden"))
                     return@webSocket
                 }
 
-                service.join(chatId, userId, this)
+                service.join(chatId, user.id, this)
                 //service.markChatAsRead(chatId, userId) TODO
 
                 try {
@@ -65,7 +47,7 @@ class ChatController (val route : Route) {
 
                             val message = service.addMessage(
                                 chatId = chatId,
-                                userId = userId,
+                                user = user,
                                 message = content
                             )
 
@@ -78,7 +60,6 @@ class ChatController (val route : Route) {
             }
         }
     }
-
 
     fun createChat() {
         route.route(path) {
@@ -116,7 +97,7 @@ class ChatController (val route : Route) {
                     val user = getAuthenticatedUser()
                     val response = service.addMessage(
                         message = message.content,
-                        userId = user.id,
+                        user = user,
                         chatId = chatId,
                     )
                     call.respond(HttpStatusCode.OK, response)
