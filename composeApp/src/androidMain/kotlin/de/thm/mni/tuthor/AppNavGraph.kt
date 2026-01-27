@@ -119,6 +119,7 @@ fun NavController.navigateTopLevel(route: Route) {
     }
 }
 
+
 @Composable
 @Preview
 fun App() {
@@ -129,14 +130,24 @@ fun App() {
 
     val isLoading by LoadingManager.isLoading.collectAsState()
 
+    /*
+    LaunchedEffect(authState) {
+        if (authState == AuthState.LoggedOut) {
+            navController.navigate(Login) {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+    }*/
+
+
     LoadingOverlay(isLoading = isLoading) {
 
         Scaffold(
             bottomBar = {
                 BottomNavBar(
-                    onSearchClick = { navController.navigateTopLevel(Home) },
-                    onChatClick = { navController.navigateTopLevel(Messages) },
-                    onUserClick = { navController.navigateTopLevel(PrivateUser) }
+                    onSearchClick = { navController.navigate(Home) },
+                    onChatClick = { navController.navigate(Messages) },
+                    onUserClick = { navController.navigate(PrivateUser) }
                 )
             }
         ) { padding ->
@@ -152,8 +163,8 @@ fun App() {
                             authViewModel.login(email, password) {
                                 val routeToNavigate = authViewModel.pendingRoute ?: Home
 
-                                navController.navigate(routeToNavigate) {
-                                    popUpTo(routeToNavigate) { inclusive = false }
+                                navController.navigate(Home) {
+                                    popUpTo(Home) { inclusive = false }
                                     launchSingleTop = true
                                     restoreState = true
                                 }
@@ -227,7 +238,7 @@ fun App() {
                             onChatClick = { chatId ->
                                 navController.navigate(Chat(chatId))
                             },
-                            onSearchTuThorClick = { navController.navigateTopLevel(Search) }
+                            onSearchTuThorClick = { navController.navigate(Search) }
                         )
                     }
                 }
@@ -242,6 +253,7 @@ fun App() {
                         }
                     ) {
                         PrivateUserScreen(
+                            //authViewModel = ,
                             onEditProfile = {navController.navigate(EditProfileInfo)},
                             onSessionsClick = {navController.navigate(Sessions)},
                             onEditTuThorInfo = {navController.navigate(EditTuthorInfo)}
