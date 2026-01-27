@@ -63,6 +63,21 @@ class ProfileViewModel(
         loadItems(fieldOfStudyRepo::getAllFieldsOfStudy, _fieldsOfStudy)
     }
 
+    fun loadProfile() {
+        viewModelScope.launch {
+            try {
+                _user.value = userRepository.getCurrentUser()
+            } catch (e: Exception) {
+                _errorMessage.value = "Profil konnte nicht geladen werden"
+            }
+        }
+    }
+
+    fun clear() {
+        _user.value = null
+        _errorMessage.value = null
+    }
+
     fun startEditing() {
         _user.value?.let { user ->
             _workingUser.value  = user.copy(

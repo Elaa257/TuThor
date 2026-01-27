@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -27,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import de.thm.mni.tuthor.AuthState
 import de.thm.mni.tuthor.R
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
@@ -48,11 +50,21 @@ fun PrivateUserScreen(
     onEditProfile: () -> Unit,
     onSessionsClick: () -> Unit,
     onEditTuThorInfo: () -> Unit,
-    authViewModel: AuthViewModel = koinInject(),
+    authViewModel: AuthViewModel,
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
     val currentUser by profileViewModel.user.collectAsState()
     val errorMessage by profileViewModel.errorMessage.collectAsState()
+
+    val authState by authViewModel.authState.collectAsState()
+
+    LaunchedEffect(authState) {
+        when (authState) {
+            AuthState.LoggedIn -> profileViewModel.loadProfile()
+            AuthState.LoggedOut -> profileViewModel.clear()
+            else -> Unit
+        }
+    }
 
     errorMessage?.let {
         TuThorText(modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp), text = it, textColor = MaterialTheme.colorScheme.error,

@@ -18,7 +18,6 @@ import kotlinx.coroutines.launch
 
 class AuthViewModel(
     private val authRepository: AuthRepo,
-    private val authStorage: AuthStorage
     private val authStorage: AuthStorage,
     private val imageUploadRepo: ImageUploadRepo
 ) : BaseViewModel() {
