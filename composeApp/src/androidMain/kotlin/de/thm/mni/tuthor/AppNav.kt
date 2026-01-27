@@ -3,11 +3,9 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
@@ -23,21 +21,16 @@ import de.thm.mni.tuthor.screens.FilterDetailsScreen
 import de.thm.mni.tuthor.screens.FilterScreen
 import de.thm.mni.tuthor.screens.HomeScreen
 import de.thm.mni.tuthor.screens.InfoDetailsScreen
-import de.thm.mni.tuthor.screens.LoginScreen
 import de.thm.mni.tuthor.screens.MessagesScreen
 import de.thm.mni.tuthor.screens.PrivateUserScreen
 import de.thm.mni.tuthor.screens.PublicUserScreen
-import de.thm.mni.tuthor.screens.RegisterScreenMultiStep
 import de.thm.mni.tuthor.screens.SearchScreen
 import de.thm.mni.tuthor.screens.SessionScreen
-import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.util.LoadingManager
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.ChatViewModel
-import kotlinx.serialization.Serializable
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
 
@@ -53,9 +46,9 @@ fun AppNav(authViewModel: AuthViewModel) {
         Scaffold(
             bottomBar = {
                 BottomNavBar(
-                    onSearchClick = { navController.navigate(Home) },
-                    onChatClick = { navController.navigate(Messages) },
-                    onUserClick = { navController.navigate(PrivateUser) }
+                    onSearchClick = { navController.navigateTopLevel(Home) },
+                    onChatClick = { navController.navigateTopLevel(Messages) },
+                    onUserClick = { navController.navigateTopLevel(PrivateUser) }
                 )
             }
         ) { padding ->

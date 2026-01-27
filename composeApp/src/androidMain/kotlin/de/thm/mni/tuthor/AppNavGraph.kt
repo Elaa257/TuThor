@@ -3,7 +3,6 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -120,7 +119,7 @@ fun NavController.navigateTopLevel(route: Route) {
     }
 }
 
-/*
+
 @Composable
 @Preview
 fun App() {
@@ -254,7 +253,7 @@ fun App() {
                         }
                     ) {
                         PrivateUserScreen(
-                            authViewModel = ,
+                            //authViewModel = ,
                             onEditProfile = {navController.navigate(EditProfileInfo)},
                             onSessionsClick = {navController.navigate(Sessions)},
                             onEditTuThorInfo = {navController.navigate(EditTuthorInfo)}
@@ -390,4 +389,4 @@ fun App() {
             }
         }
     }
-}*/
+}

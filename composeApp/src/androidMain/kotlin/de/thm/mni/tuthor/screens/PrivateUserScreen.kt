@@ -50,10 +50,9 @@ fun PrivateUserScreen(
     onEditProfile: () -> Unit,
     onSessionsClick: () -> Unit,
     onEditTuThorInfo: () -> Unit,
-    authViewModel: AuthViewModel,
+    authViewModel: AuthViewModel = koinInject(),
     profileViewModel: ProfileViewModel = koinViewModel()
 ) {
-    val currentUser by profileViewModel.user.collectAsState()
     val errorMessage by profileViewModel.errorMessage.collectAsState()
 
     val authState by authViewModel.authState.collectAsState()
@@ -65,6 +64,8 @@ fun PrivateUserScreen(
             else -> Unit
         }
     }
+
+    val currentUser by profileViewModel.user.collectAsState()
 
     errorMessage?.let {
         TuThorText(modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp), text = it, textColor = MaterialTheme.colorScheme.error,
@@ -104,6 +105,7 @@ fun PrivateUserScreen(
                                         },
                                         MenuItem("Abmelden") {
                                             authViewModel.logout()
+                                            profileViewModel.clear()
                                         })
 
                                 )
