@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.chat
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.messages.MessageCreateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -74,8 +73,7 @@ class ChatController (val route : Route) {
                  */
                 post {
                     val chat = call.receive<ChatCreateDTO>()
-                    requireSameIdOrAdmin(listOf(chat.user1, chat.user2))
-                    call.respond(HttpStatusCode.OK, service.createChat(chat))
+                    call.respond(HttpStatusCode.OK, service.createChat(chat, getAuthenticatedUser()))
                 }
             }
         }
@@ -132,9 +130,8 @@ class ChatController (val route : Route) {
                  * @tag Chat
                  */
                 get("/{chatId}") {
-                    val user = getAuthenticatedUser()
                     val chatId = call.parameters["chatId"]?.toInt() ?: throw BadRequestException("Bad Request")
-                    val chat = service.getChat(chatId)
+                    val chat = service.getChat(chatId, getAuthenticatedUser())
                     call.respond(HttpStatusCode.OK, chat)
                 }
             }
