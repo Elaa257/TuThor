@@ -1,7 +1,9 @@
 package de.thm.mni.tuthor.viewModels
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.ChatSocketManager
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.types.ChatUiModel
@@ -27,30 +29,21 @@ class ChatViewModel(
     private val _chat = MutableStateFlow<ChatUiModel?>( null)
     val chat: StateFlow<ChatUiModel?> = _chat
 
-    private val _messages = MutableStateFlow (
-            listOf(
-                Message(1, 1, 2,"We're no strangers to love", "12:00"),
-                Message(1, 1, 1, "You know the rules and so do I", "12:00"),
-                Message(1, 1, 2, "A full commitment's what I'm thinkin' of\nYou wouldn't get this from any other guy",  "12:00"),
-                Message(
-                    1, 1, 1,
-                    "I just wanna tell you how I'm feeling\nGotta make you understand",
-                    "12:00"
-                ),
-                Message(1, 1, 2,"Never gonna give you up, never gonna let you down\nNever gonna run around and desert you", "12:00"),
-            )
-        )
+    private val _messages = MutableStateFlow<List<Message>> (emptyList())
 
-    val messages: StateFlow<List<Message>?> = _messages
+    val messages: StateFlow<List<Message>> = _messages
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage
+
+    private val socketManager = ChatSocketManager()
 
     init {
         loadItem(
             loader = { userRepository.getCurrentUser() },
             target = _user,
             onError = { throwable ->
+                Log.d("ChatApi", "check")
                 _errorMessage.value = "Chat konnte nicht geladen werden"
             }
         )
@@ -84,10 +77,24 @@ class ChatViewModel(
 
     fun sendMessage(text: String) {
         viewModelScope.launch {
-            val sentMessage = chatRepository.sendMessage(chatId, text)
-            if(sentMessage != null) {
-                _messages.value = _messages.value + sentMessage
+            socketManager.sendMessage(text)
+        }
+    }
+
+
+    fun connectSocket() {
+        viewModelScope.launch {
+            socketManager.connect(chatId)
+            socketManager.listen(this) { message ->
+                _messages.value = _messages.value + message
             }
         }
     }
+
+    fun disconnectSocket() {
+        viewModelScope.launch {
+            socketManager.disconnect()
+        }
+    }
+
 }

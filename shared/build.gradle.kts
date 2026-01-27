@@ -24,6 +24,8 @@ kotlin {
             implementation(libs.kotlin.test)
         }
         androidMain.dependencies {
+            implementation("io.ktor:ktor-client-websockets:2.3.0")
+
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
             implementation("io.ktor:ktor-client-core:2.3.0")

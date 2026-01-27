@@ -46,7 +46,7 @@ dependencies {
     implementation("io.ktor:ktor-server-host-common:3.3.1")
     implementation("io.ktor:ktor-server-status-pages:3.3.1")
     implementation("org.mindrot:jbcrypt:0.4")
-
+    implementation("io.ktor:ktor-server-websockets")
 
 
 

@@ -6,7 +6,6 @@ import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.chat.ChatController
 import de.thm.mni.tuthor.chat.Chats
-
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
@@ -19,7 +18,6 @@ import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.messages.Messages
 import de.thm.mni.tuthor.profilePicture.ProfilePictureController
-
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
 import de.thm.mni.tuthor.sessions.SessionController
@@ -37,16 +35,16 @@ import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.engine.*
-import io.ktor.server.http.content.staticFiles
+import io.ktor.server.http.content.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.cors.routing.*
-
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.plugins.swagger.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import io.ktor.server.websocket.*
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
@@ -154,6 +152,13 @@ fun Application.module() {
                 } else null
             }
         }
+    }
+
+    install(WebSockets) {
+        java.time.Duration.ofSeconds(15)
+        java.time.Duration.ofSeconds(30)
+        maxFrameSize = Long.MAX_VALUE
+        masking = false
     }
 
 

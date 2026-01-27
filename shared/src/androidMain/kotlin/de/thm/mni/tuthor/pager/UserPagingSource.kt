@@ -21,15 +21,13 @@ class UserPagingSource(
             val filters = UserProfileFilterDTO(
                 universities = filter?.universities?.map { it.id },
                 skills = filter?.skills?.map { it.id },
-                modules = filter?.modules?.map { it.id },
+                courses = filter?.modules?.map { it.id },
                 fieldsOfStudy = filter?.fieldsOfStudy?.map { it.id },
                 hourlyRate = filter?.hourlyRate
             )
 
             val userDTOS = api.searchUsers(
                 query = query.takeIf { !it.isNullOrBlank() },
-                page = page,
-                size = params.loadSize,
                 filters = filters
             )
 

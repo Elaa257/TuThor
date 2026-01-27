@@ -78,7 +78,7 @@ fun MessagesScreen(
                             )
 
                             Text(
-                                text = chat.lastMessage.content,
+                                text = chat.lastMessage?.content ?: "",
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(top = 10.dp),
                                 maxLines = 1,

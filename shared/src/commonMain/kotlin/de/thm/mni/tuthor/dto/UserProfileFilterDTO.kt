@@ -12,7 +12,7 @@ data class UserProfileFilterDTO(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val skills: List<Int>? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val modules: List<Int>? = null,
+    val courses: List<Int>? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val fieldsOfStudy: List<Int>? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER)
@@ -22,7 +22,7 @@ data class UserProfileFilterDTO(
         return buildJsonObject {
             universities?.let { put("universities", Json.encodeToJsonElement(it)) }
             skills?.let { put("skills", Json.encodeToJsonElement(it)) }
-            modules?.let { put("modules", Json.encodeToJsonElement(it)) }
+            courses?.let { put("courses", Json.encodeToJsonElement(it)) }
             fieldsOfStudy?.let { put("fieldsOfStudy", Json.encodeToJsonElement(it)) }
             hourlyRate?.let { put("hourlyRate", JsonPrimitive(it)) }
         }

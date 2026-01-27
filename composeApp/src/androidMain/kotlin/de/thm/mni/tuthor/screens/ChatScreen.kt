@@ -7,9 +7,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.ChatInput
@@ -30,8 +36,29 @@ fun ChatScreen(
     val messages = chatViewModel.messages.collectAsState().value
     val currentUser = chatViewModel.user.collectAsState().value
 
+    val listState = rememberLazyListState()
+    var initialScrollDone by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
-        chatViewModel.loadMessages()
+        chatViewModel.connectSocket()
+    }
+
+    LaunchedEffect(messages.size) {
+        if (messages.isEmpty()) return@LaunchedEffect
+
+        if (!initialScrollDone) {
+            listState.scrollToItem(messages.lastIndex)
+            initialScrollDone = true
+        } else {
+            listState.animateScrollToItem(messages.lastIndex)
+        }
+    }
+
+
+    DisposableEffect(Unit) {
+        onDispose {
+            chatViewModel.disconnectSocket()
+        }
     }
 
     Column(
@@ -44,19 +71,23 @@ fun ChatScreen(
         )
 
         LazyColumn(
-            modifier = Modifier.weight(0.8f).padding(horizontal = 12.dp, vertical = 10.dp),
+            state = listState,
+            modifier = Modifier.weight(0.8f).padding(horizontal = 12.dp),
             reverseLayout = false
         ) {
-            messages?.let { messages ->
-                items(messages) { message ->
-                    MessageBubble(message, currentUser!!.id)
+            currentUser?.let { user ->
+                items(
+                    messages,
+                    key = { it.id }
+                ) { message ->
+                    MessageBubble(message, user.id)
                     Spacer(modifier = Modifier.height(4.dp))
                 }
             }
         }
-
         ChatInput { text ->
             chatViewModel.sendMessage(text)
         }
     }
+
 }

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.util.formatTimeForDisplay
 
 @Composable
 fun MessageBubble(message: Message, currentUserId: Int) {
@@ -25,7 +26,7 @@ fun MessageBubble(message: Message, currentUserId: Int) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Box(
-            modifier = Modifier.fillMaxWidth(0.9f)
+            modifier = Modifier
                 .background(backgroundColor, RoundedCornerShape(12.dp))
                 .padding(12.dp)
         ) {
@@ -35,7 +36,7 @@ fun MessageBubble(message: Message, currentUserId: Int) {
             )
         }
         Text(
-            text = message.timeStamp,
+            text = formatTimeForDisplay(message.timeStamp),
             fontSize = 12.sp,
             modifier = Modifier.padding(top = 2.dp)
         )

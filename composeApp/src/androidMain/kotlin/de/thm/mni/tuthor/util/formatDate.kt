@@ -2,6 +2,7 @@ package de.thm.mni.tuthor.util
 
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -10,6 +11,14 @@ fun formatDateForDisplay(dateString: String): String {
     val outputFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
     val date = LocalDate.parse(dateString, inputFormatter)
+    return date.format(outputFormatter)
+}
+
+fun formatTimeForDisplay(dateString: String): String {
+    val inputFormatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+    val outputFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
+
+    val date = LocalDateTime.parse(dateString, inputFormatter)
     return date.format(outputFormatter)
 }
 
