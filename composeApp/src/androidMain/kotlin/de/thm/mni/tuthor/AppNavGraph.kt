@@ -164,8 +164,8 @@ fun App() {
                 }
                 composable<Register> {
                     RegisterScreenMultiStep(
-                        onRegisterSuccess = { input ->
-                            authViewModel.register(input) {
+                        onRegisterSuccess = { input, url ->
+                            authViewModel.register(input, url) {
                                 val routeToNavigate = authViewModel.pendingRoute ?: Home
 
                                 navController.navigate(routeToNavigate) {

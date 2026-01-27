@@ -12,6 +12,7 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.http.isSuccess
 
 class KtorAuthApi : AuthApi {
 
@@ -24,7 +25,12 @@ class KtorAuthApi : AuthApi {
                 setBody(LoginDTO(email, password))
             }
 
-            response.body<LoginResponseDTO>()
+            return if (response.status.isSuccess()) {
+                response.body<LoginResponseDTO>()
+            } else {
+                val errorBody = response.body<String>()
+                throw IllegalStateException(errorBody)
+            }
         } catch (e: Exception) {
             Log.d("AuthViewModel","Login failed: ${e.message}")
             null
@@ -38,7 +44,12 @@ class KtorAuthApi : AuthApi {
                 setBody(request)
             }
 
-            response.body<UserRegisterDTO>()
+            return if (response.status.isSuccess()) {
+                response.body<UserRegisterDTO>()
+            } else {
+                val errorBody = response.body<String>()
+                throw IllegalStateException(errorBody)
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             null

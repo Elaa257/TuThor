@@ -14,7 +14,8 @@ data class UserProfileDTO(
     val user: UserDTO,
     val skills: List<Skill> = emptyList(),
     @SerialName("courses")
-    val courses: List<Module> = emptyList()
+    val courses: List<Module> = emptyList(),
+    val profilePic : String?
 )
 
 @Serializable
@@ -25,7 +26,6 @@ data class UserDTO(
     val university: University,
     val fieldOfStudy: FieldOfStudy,
     val hourlyRate: Int?,
-    //val profileImageUrl: String?
 )
 
 
@@ -49,6 +49,6 @@ fun UserProfileDTO.toUser(): User {
         modules = courses,
         commonSkills = skills,
         payPerHour = user.hourlyRate,
-        //profileImageUrl = profileImageUrl
+        profileImageUrl = profilePic
     )
 }
