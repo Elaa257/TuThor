@@ -41,8 +41,8 @@ alter sequence courses_id_seq owned by courses.id;
 -- 6. Skills
 create table skills (
                         id integer default nextval('skills_id_seq'::regclass) not null primary key,
-                        name varchar(128) not null constraint skills_name_unique unique,
-                        description varchar(128) not null
+                        name varchar(128) not null constraint skills_name_unique unique
+
 );
 alter sequence skills_id_seq owned by skills.id;
 
@@ -148,8 +148,8 @@ INSERT INTO users (name, university, email, password_hash, hourly_rate, field_of
 INSERT INTO courses (name) VALUES
                                ('Programmieren 1'), ('Datenbanken'), ('Diskrete Mathematik'), ('Algorithmen & Datenstrukturen'), ('Netzwerktechnik');
 
-INSERT INTO skills (name, description) VALUES
-                                           ('Kotlin', 'Backend development with Ktor'), ('SQL', 'PostgreSQL optimization'), ('Java', 'OOP principles'), ('Python', 'Scripting'), ('Docker', 'Containerization');
+INSERT INTO skills (name) VALUES
+                                           ('Kotlin'), ('SQL'), ('Java'), ('Python'), ('Docker');
 
 INSERT INTO user_skills ("user", skill) VALUES (1, 1), (1, 2), (2, 3), (2, 5), (4, 4), (4, 1), (5, 2), (1, 5);
 

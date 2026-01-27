@@ -12,23 +12,23 @@ class SkillRepo : Repository<Skill>{
     override val entityName: String = "Skill"
 
     fun create(dto : SkillCreateDTO): Skill {
-             return transaction { Skill.new {
+             return  Skill.new {
                  name = dto.name
-                 description = ""} } /*TODO*/
+                }
 
     }
 
     fun findByName(name : String) : List<Skill>{
-       return transaction { Skill.find { Skills.name.lowerCase() like "%$name%".lowercase() }
+       return  Skill.find { Skills.name.lowerCase() like "%$name%".lowercase() }
            .orderBy(Skills.id to SortOrder.ASC)
-           .toList() }
+           .toList()
     }
 
      fun update(dto: SkillUpdateDTO): Skill {
 
 
-        return transaction{ Skill.findByIdAndUpdate(dto.id) {
+        return  Skill.findByIdAndUpdate(dto.id) {
             it.name = dto.name ?: it.name }?:throw IdNotFoundException(dto.id, entityName)
-        }
+
     }
 }
