@@ -10,7 +10,7 @@ data class ChatUiModel (
 )
 
 @Serializable
-data class UserChatViewDTO(val name: String)
+data class UserChatViewDTO(val name: String, val id : Int)
 
 @Serializable
 data class ChatViewResponseDTO(val otherUser: UserChatViewDTO, val chatId : Int, val lastMessage : Message?)
