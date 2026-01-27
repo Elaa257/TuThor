@@ -11,6 +11,7 @@ import de.thm.mni.tuthor.AuthStorage
 import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.repositories.AuthRepo
+import de.thm.mni.tuthor.repositories.ImageUploadRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -18,6 +19,8 @@ import kotlinx.coroutines.launch
 class AuthViewModel(
     private val authRepository: AuthRepo,
     private val authStorage: AuthStorage
+    private val authStorage: AuthStorage,
+    private val imageUploadRepo: ImageUploadRepo
 ) : BaseViewModel() {
 
     private val _authState = MutableStateFlow<AuthState>(AuthState.LoggedOut)
@@ -98,7 +101,7 @@ class AuthViewModel(
         }
     }
 
-    fun register(request: CreateUserDTO, onSuccess: (() -> Unit)? = null) {
+    fun register(request: CreateUserDTO, imageUrl: String?, onSuccess: (() -> Unit)? = null) {
         viewModelScope.launch {
             errorMessage = null
             showLoading()
@@ -110,6 +113,10 @@ class AuthViewModel(
                     authStorage.saveToken(response.token)
 
                     _authState.value = AuthState.LoggedIn
+
+                    if(imageUrl != null) {
+                        imageUploadRepo.uploadImage(imageUrl)
+                    }
 
                     onSuccess?.invoke()
                 }

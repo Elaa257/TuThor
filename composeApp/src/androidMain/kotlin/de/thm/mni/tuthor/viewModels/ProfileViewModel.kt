@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
+import de.thm.mni.tuthor.repositories.ImageUploadRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.repositories.UniversityRepository
 import de.thm.mni.tuthor.types.FieldOfStudy
@@ -23,7 +24,8 @@ class ProfileViewModel(
     private val uniRepo: UniversityRepository,
     private val fieldOfStudyRepo: FieldOfStudyRepo,
     private val userRepository: UserRepositoryImpl,
-    private val sessionRepository: SessionRepository
+    private val sessionRepository: SessionRepository,
+    private val imageUploadRepo: ImageUploadRepo
 ) : BaseViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)
@@ -42,6 +44,8 @@ class ProfileViewModel(
         private set
 
     private val _isDeletingTuThor = MutableStateFlow(false)
+
+    private val _updatedProfileImage = MutableStateFlow<String?>(null)
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
@@ -77,6 +81,7 @@ class ProfileViewModel(
         _workingUser.value = null
         payPerHourInput = null
         _isDeletingTuThor.value = false
+        _updatedProfileImage.value = null
     }
 
     fun onPayPerHourChange(input: String) {
@@ -110,6 +115,7 @@ class ProfileViewModel(
     fun updateProfileImage(newImageUrl: String?) {
         _workingUser.value?.let {
             _workingUser.value = it.copy(profileImageUrl = newImageUrl)
+            _updatedProfileImage.value = newImageUrl
         }
     }
 
@@ -185,6 +191,10 @@ class ProfileViewModel(
                     val updatedUser = user.copy(
                         payPerHour = payPerHourInput?.takeIf { it.isNotBlank() }?.toIntOrNull() ?: user.payPerHour
                     )
+                    _updatedProfileImage.value?.let { image ->
+                        imageUploadRepo.uploadImage(image)
+                    }
+
                     val newUser = userRepository.updateUser(updatedUser)
 
                     _user.value = newUser
@@ -196,6 +206,7 @@ class ProfileViewModel(
 
                 _workingUser.value = null
                 payPerHourInput = null
+                _updatedProfileImage.value = null
                 onSuccess?.invoke()
             } catch (_: Exception) {
                 _errorMessage.value = "Änderungen konnten nicht gespeichert werden"

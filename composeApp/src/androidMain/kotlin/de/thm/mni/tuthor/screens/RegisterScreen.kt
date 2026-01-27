@@ -56,7 +56,7 @@ import org.koin.compose.koinInject
 @Composable
 fun RegisterScreenMultiStep(
     onLoginClick: () -> Unit,
-    onRegisterSuccess: (CreateUserDTO) -> Unit,
+    onRegisterSuccess: (CreateUserDTO, String?) -> Unit,
     viewModel : RegisterViewModel = koinViewModel(),
     authViewModel: AuthViewModel = koinInject()
 ) {
@@ -375,7 +375,7 @@ fun RegisterScreenMultiStep(
                     ImageUploader(
                         onSelected = {
                                 uri ->
-                            viewModel.onProfileImageSelected(uri)
+                            viewModel.onProfileImageSelected(uri.toString())
                         }
                     )
 
@@ -407,8 +407,8 @@ fun RegisterScreenMultiStep(
                             enabled = !isLoading && viewModel.isPasswordValid(),
                             style = MaterialTheme.typography.labelMedium,
                             onClick = {
-                                viewModel.register { request ->
-                                    onRegisterSuccess(request)
+                                viewModel.register { request, url ->
+                                    onRegisterSuccess(request, url)
                                 }
                             }
                         )

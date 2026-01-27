@@ -4,9 +4,11 @@ import androidx.lifecycle.SavedStateHandle
 import de.thm.mni.tuthor.api.AuthApi
 import de.thm.mni.tuthor.api.ChatApi
 import de.thm.mni.tuthor.api.FieldOfStudyApi
+import de.thm.mni.tuthor.api.ImageUploadApi
 import de.thm.mni.tuthor.api.KtorChatApi
 import de.thm.mni.tuthor.api.KtorFieldOfStudyApi
 import de.thm.mni.tuthor.api.KtorAuthApi
+import de.thm.mni.tuthor.api.KtorImageUploadApi
 import de.thm.mni.tuthor.api.KtorModuleApi
 import de.thm.mni.tuthor.api.KtorSkillApi
 import de.thm.mni.tuthor.api.KtorUniversityApi
@@ -20,6 +22,7 @@ import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
 import de.thm.mni.tuthor.repositories.AuthRepo
+import de.thm.mni.tuthor.repositories.ImageUploadRepo
 import de.thm.mni.tuthor.repositories.ModuleRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.repositories.SkillRepo
@@ -63,6 +66,7 @@ val appModule = module {
     single<ModuleApi> { KtorModuleApi() }
     single<SkillApi> { KtorSkillApi() }
     single<ChatApi> { KtorChatApi() }
+    single<ImageUploadApi> { KtorImageUploadApi(androidContext()) }
 
     // Repositories
     single { UserRepositoryImpl(get()) }
@@ -73,13 +77,14 @@ val appModule = module {
     single { SessionRepository(get()) }
     single { AuthRepo(get(), get()) }
     single { ChatRepo(get()) }
+    single { ImageUploadRepo(get()) }
 
     // ViewModels
-    single { AuthViewModel(get(), get()) }
+    single { AuthViewModel(get(), get(), get()) }
     single { FilterViewModel() }
     single { SearchViewModel(get(), get()) }
     single { SelectionViewModel(get(), get(), get(), get()) }
-    single { ProfileViewModel(get(), get(), get(), get()) }
+    single { ProfileViewModel(get(), get(), get(), get(), get()) }
     single { CalendarViewModel(
         get(),
         sessionRepository = get()
