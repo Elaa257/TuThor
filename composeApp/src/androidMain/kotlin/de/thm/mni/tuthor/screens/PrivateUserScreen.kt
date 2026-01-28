@@ -105,7 +105,6 @@ fun PrivateUserScreen(
                                         },
                                         MenuItem("Abmelden") {
                                             authViewModel.logout()
-                                            profileViewModel.clear()
                                         })
 
                                 )
@@ -272,7 +271,7 @@ fun PrivateUserScreen(
                                             )
                                         }
                                     } else {
-                                        if (hasCommon == true) {
+                                        if (hasCommon) {
                                             SkillCardFlowRow(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 title = "Allgemein",

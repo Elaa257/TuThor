@@ -8,7 +8,6 @@ import de.thm.mni.tuthor.AuthEventBus
 import de.thm.mni.tuthor.AuthManager
 import de.thm.mni.tuthor.AuthState
 import de.thm.mni.tuthor.AuthStorage
-import de.thm.mni.tuthor.Route
 import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.repositories.AuthRepo
 import de.thm.mni.tuthor.repositories.ImageUploadRepo
@@ -22,10 +21,8 @@ class AuthViewModel(
     private val imageUploadRepo: ImageUploadRepo
 ) : BaseViewModel() {
 
-    private val _authState = MutableStateFlow<AuthState>(AuthState.LoggedOut)
+    private val _authState = MutableStateFlow<AuthState>(AuthState.Loading)
     val authState = _authState.asStateFlow()
-
-    var pendingRoute: Route? = null
 
     var errorMessage: String? by mutableStateOf(null)
         private set
@@ -60,11 +57,6 @@ class AuthViewModel(
         hideLoading()
     }
 
-    fun requireLogin(target: Route) {
-        pendingRoute = target
-    }
-
-
     fun login(
         email: String,
         password: String,
@@ -94,7 +86,6 @@ class AuthViewModel(
                 errorMessage = "Login fehlgeschlagen"
                 _authState.value = AuthState.LoggedOut
             } finally {
-                pendingRoute = null
                 hideLoading()
             }
         }
@@ -123,7 +114,6 @@ class AuthViewModel(
                 errorMessage = "Registrierung fehlgeschlagen"
                 _authState.value = AuthState.LoggedOut
             } finally {
-                pendingRoute = null
                 hideLoading()
             }
         }

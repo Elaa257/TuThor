@@ -3,8 +3,6 @@ package de.thm.mni.tuthor
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -13,7 +11,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import de.thm.mni.tuthor.components.BookingDialog
 import de.thm.mni.tuthor.components.BottomNavBar
-import de.thm.mni.tuthor.components.LoadingOverlay
 import de.thm.mni.tuthor.screens.ChatScreen
 import de.thm.mni.tuthor.screens.EditProfileInformationScreen
 import de.thm.mni.tuthor.screens.EditTuThorInfoScreen
@@ -26,22 +23,16 @@ import de.thm.mni.tuthor.screens.PrivateUserScreen
 import de.thm.mni.tuthor.screens.PublicUserScreen
 import de.thm.mni.tuthor.screens.SearchScreen
 import de.thm.mni.tuthor.screens.SessionScreen
-import de.thm.mni.tuthor.util.LoadingManager
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.ChatViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-
 @Composable
 @Preview
 fun AppNav(authViewModel: AuthViewModel) {
     val navController = rememberNavController()
-
-    val isLoading by LoadingManager.isLoading.collectAsState()
-
-    LoadingOverlay(isLoading = isLoading) {
 
         Scaffold(
             bottomBar = {
@@ -61,7 +52,7 @@ fun AppNav(authViewModel: AuthViewModel) {
 
                 composable<Home> {
                     HomeScreen(
-                        onSearchClick = {navController.navigate(Search)},
+                        onSearchClick = { navController.navigate(Search) },
                     )
                 }
 
@@ -72,19 +63,21 @@ fun AppNav(authViewModel: AuthViewModel) {
                         },
                         onFilterClick = { navController.navigate(Filter) },
                         onUserClick = { userId ->
-                            navController.navigate(PublicUser(userId))}
+                            navController.navigate(PublicUser(userId))
+                        }
                     )
                 }
 
                 composable<Filter> { backStackEntry ->
                     FilterScreen(
-                        onBack = {navController.popBackStack()},
+                        onBack = { navController.popBackStack() },
                         onItemClick = { filterType ->
-                            navController.navigate(FilterDetails(filterType))}
+                            navController.navigate(FilterDetails(filterType))
+                        }
                     )
                 }
 
-                composable<FilterDetails> {entry ->
+                composable<FilterDetails> { entry ->
                     val route = entry.toRoute<FilterDetails>()
 
                     FilterDetailsScreen(
@@ -92,8 +85,6 @@ fun AppNav(authViewModel: AuthViewModel) {
                         type = route.type
                     )
                 }
-
-                /*Routes for logged in users*/
 
                 composable<Messages> {
                     MessagesScreen(
@@ -107,16 +98,16 @@ fun AppNav(authViewModel: AuthViewModel) {
                 composable<PrivateUser> {
                     PrivateUserScreen(
                         authViewModel = authViewModel,
-                        onEditProfile = {navController.navigate(EditProfileInfo)},
-                        onSessionsClick = {navController.navigate(Sessions)},
-                        onEditTuThorInfo = {navController.navigate(EditTuthorInfo)}
+                        onEditProfile = { navController.navigate(EditProfileInfo) },
+                        onSessionsClick = { navController.navigate(Sessions) },
+                        onEditTuThorInfo = { navController.navigate(EditTuthorInfo) }
                     )
                 }
 
                 composable<EditTuthorInfo> {
                     EditTuThorInfoScreen(
-                        onBack = {navController.popBackStack()},
-                        onSessionsClick = {navController.navigate(Sessions)},
+                        onBack = { navController.popBackStack() },
+                        onSessionsClick = { navController.navigate(Sessions) },
                         onInfoDetailsClick = { selectionType ->
                             navController.navigate(InfoDetails(selectionType))
                         }
@@ -125,7 +116,7 @@ fun AppNav(authViewModel: AuthViewModel) {
 
                 composable<Sessions> {
                     SessionScreen(
-                        onBack = {navController.popBackStack()}
+                        onBack = { navController.popBackStack() }
                     )
                 }
 
@@ -140,7 +131,7 @@ fun AppNav(authViewModel: AuthViewModel) {
 
                 composable<EditProfileInfo> {
                     EditProfileInformationScreen(
-                        onBack = {navController.popBackStack()}
+                        onBack = { navController.popBackStack() }
                     )
                 }
 
@@ -149,19 +140,20 @@ fun AppNav(authViewModel: AuthViewModel) {
 
                     PublicUserScreen(
                         onBack = { navController.popBackStack() },
-                        onBookingClick = {userId ->
-                            navController.navigate(Booking(userId))},
-                        onChatClick = {chatId ->
+                        onBookingClick = { userId ->
+                            navController.navigate(Booking(userId))
+                        },
+                        onChatClick = { chatId ->
                             navController.navigate(Chat(chatId))
                         }
                     )
                 }
 
-                dialog<Booking> {entry ->
+                dialog<Booking> { entry ->
                     val route = entry.toRoute<Booking>()
                     BookingDialog(
                         onDismissRequest = { navController.popBackStack() },
-                        onConfirmation = {chatId ->
+                        onConfirmation = { chatId ->
                             navController.navigate(Chat(chatId))
                         }
                     )
@@ -181,5 +173,4 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
             }
         }
-    }
 }
