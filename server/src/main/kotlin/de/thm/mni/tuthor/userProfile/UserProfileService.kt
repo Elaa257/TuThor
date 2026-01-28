@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.userProfile
 
+import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserRepo
@@ -33,8 +34,8 @@ class UserProfileService(val repository : UserRepo){
         return getUserProfile(userId)
     }
 
-    fun getByFilters(filters: UserProfileFilterDTO, query: String?) = transaction { //TODO query search
-     repository.getFilteredUsers(filters, query).map{ it -> it.toProfileResponseDTO()}
+    fun getByFilters(filters: UserProfileFilterDTO, query: String?, user : AuthenticatedUser) = transaction { //TODO query search
+     repository.getFilteredUsers(filters, query, user).map{ it -> it.toProfileResponseDTO()}
     }
     fun User.matchesQuery(query: String?): Boolean {
         if (query.isNullOrBlank()) return true

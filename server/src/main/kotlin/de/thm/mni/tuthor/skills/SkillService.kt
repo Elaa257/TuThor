@@ -9,24 +9,26 @@ class SkillService(
 ){
 
     fun getById(id: Int): SkillResponseDTO {
-        return skillRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id, "Skill")
+        return transaction {
+            skillRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id, "Skill")
+        }
     }
-    fun create(dto: SkillCreateDTO): SkillResponseDTO {
-        return skillRepo.create(dto).toResponseDTO()
+    fun create(dto: SkillCreateDTO): SkillResponseDTO = transaction {
+        skillRepo.create(dto).toResponseDTO()
     }
 
-    fun findByName(name: String): List<SkillResponseDTO> {
-        return skillRepo.findByName(name).map{it.toResponseDTO()}
+    fun findByName(name: String): List<SkillResponseDTO> = transaction {
+         skillRepo.findByName(name).map{it.toResponseDTO()}
     }
     fun getAll(): List<SkillResponseDTO> = transaction{
         skillRepo.getAll().map{it.toResponseDTO()}
     }
-    fun update(dto: SkillUpdateDTO): SkillResponseDTO {
+    fun update(dto: SkillUpdateDTO): SkillResponseDTO = transaction {
 
-        return skillRepo.update(dto).toResponseDTO()
+        skillRepo.update(dto).toResponseDTO()
     }
-    fun delete(id : Int) : Boolean{
-        return skillRepo.delete(id)
+    fun delete(id : Int) : Boolean = transaction {
+        skillRepo.delete(id)
     }
 
 }

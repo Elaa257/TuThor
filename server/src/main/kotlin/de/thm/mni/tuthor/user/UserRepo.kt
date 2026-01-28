@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.user
 
+import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.course.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudy
 import de.thm.mni.tuthor.helpers.IdNotFoundException
@@ -18,6 +19,7 @@ import org.jetbrains.exposed.v1.core.inSubQuery
 import org.jetbrains.exposed.v1.core.lessEq
 import org.jetbrains.exposed.v1.core.like
 import org.jetbrains.exposed.v1.core.lowerCase
+import org.jetbrains.exposed.v1.core.neq
 import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
@@ -62,6 +64,7 @@ class UserRepo : Repository<User> {
             else it.university
             it.fieldOfStudy =if(dto.fieldOfStudy != null) FieldOfStudy[dto.fieldOfStudy] else it.fieldOfStudy
             it.hourlyRate = dto.hourlyRate?: it.hourlyRate
+            it.hasProfilePicture = dto.profilePicture ?: it.hasProfilePicture
         } ?: throw IdNotFoundException(dto.id, entityName)
         }
     }
@@ -85,7 +88,7 @@ class UserRepo : Repository<User> {
 
         }
     }
-    fun getFilteredUsers(filters : UserProfileFilterDTO, query : String? ) : List<User> {
+    fun getFilteredUsers(filters : UserProfileFilterDTO, query : String?, user : AuthenticatedUser) : List<User> {
         var condition: Op<Boolean> = Op.TRUE
         if (!query.isNullOrBlank()) {
             val search = "%${query.lowercase()}%"
@@ -143,6 +146,9 @@ class UserRepo : Repository<User> {
             skillFilter = Op.TRUE
             courseFilter = Op.TRUE
         }
+
+        val notSelfCondition = Users.id neq user.id
+        condition = condition and notSelfCondition
         condition = condition and (skillFilter or courseFilter)
 
         return User.find { condition}.toList()

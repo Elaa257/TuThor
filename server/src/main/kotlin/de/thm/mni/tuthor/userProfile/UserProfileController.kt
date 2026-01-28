@@ -45,12 +45,16 @@ class UserProfileController(private val route : Route) {
          * @response 400 Bad request
          * @tag UserProfile
          * */
-        route.route(path){
-            post {
-                val filters = call.receive<UserProfileFilterDTO>()
-                val queries = call.request.queryParameters
-                val response = service.getByFilters(filters, queries["query"])
-                call.respond(HttpStatusCode.OK, response)
+
+            route.route(path) {
+                authenticate{
+                post {
+                    val filters = call.receive<UserProfileFilterDTO>()
+                    val queries = call.request.queryParameters
+                    val user = getAuthenticatedUser()
+                    val response = service.getByFilters(filters, queries["query"], user)
+                    call.respond(HttpStatusCode.OK, response)
+                }
             }
         }
     }
