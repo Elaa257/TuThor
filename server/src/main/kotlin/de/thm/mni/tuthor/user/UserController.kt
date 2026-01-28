@@ -100,10 +100,6 @@ class UserController(val route: Route) {
                     val request = call.receive<UserUpdateDTO>()
                     requireSameIdOrAdmin(listOf(request.id))
                     val updatedDTO = service.update(request)
-                        ?: return@patch call.respond(
-                            HttpStatusCode.BadRequest,
-                            "Update request was empty"
-                        )
 
                     call.respond(HttpStatusCode.OK, updatedDTO)
                 }

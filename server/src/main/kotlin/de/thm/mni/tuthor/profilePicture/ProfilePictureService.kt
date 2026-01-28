@@ -2,6 +2,7 @@ package de.thm.mni.tuthor.profilePicture
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.user.UserRepo
+import de.thm.mni.tuthor.user.UserUpdateDTO
 import io.ktor.utils.io.core.Input
 import io.ktor.utils.io.core.endOfInput
 import io.ktor.utils.io.core.readAvailable
@@ -30,6 +31,7 @@ class ProfilePictureService {
         file.outputStream().use { output ->
             channel.copyTo(output)
         }
+        userRepo.update(UserUpdateDTO(id = userId, profilePicture = true))
 
     }
 }
