@@ -21,10 +21,11 @@ class ChatService {
         }
        return transaction{ repository.create(chat.user1, chat.user2).toResponseDTO()}
     }
-    fun getChat(id : Int, user : AuthenticatedUser) : ChatResponseDTO {
+    fun getChat(id : Int, user : AuthenticatedUser) : ChatFullViewResponseDTO {
         return transaction{ val chat = repository.getById(id) ?: throw IdNotFoundException(id, "Chat")
             requireMemberOrAdmin(user, chat)
-            return@transaction chat.toResponseDTO()
+            val otherUser = (if (chat.user1.id.value != user.id) chat.user1 else chat.user2)
+            return@transaction ChatFullViewResponseDTO(otherUser.toChatViewDTO(),chat.toResponseDTO())
 
         }
     }
@@ -98,10 +99,10 @@ class ChatService {
 
             val chat = getChat(chatId, user)
 
-            val otherUser = if(user.id == chat.user1.id) chat.user2 else chat.user1
+
 
             val overviewUpdate = ChatViewResponseDTO(
-                otherUser = otherUser,
+                otherUser = chat.otherUser,
                 chatId = chatId,
                 lastMessage = message
             )

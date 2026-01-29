@@ -41,10 +41,12 @@ data class ChatResponseDTO(val chatId: Int, val user1: UserChatViewDTO, val user
 @Serializable
 data class ChatViewResponseDTO(val otherUser: UserChatViewDTO, val chatId : Int, val lastMessage : MessageResponseDTO?)
 
+@Serializable
+data class ChatFullViewResponseDTO(val otherUser : UserChatViewDTO,val chat : ChatResponseDTO)
 
 @Serializable
-data class UserChatViewDTO(val name: String, val id : Int)
+data class UserChatViewDTO(val name: String, val id : Int, val profilePicture : String? = null)
 
 fun User.toChatViewDTO() : UserChatViewDTO {
-    return UserChatViewDTO(this.name, this.id.value)
+    return UserChatViewDTO(this.name, this.id.value, if(hasProfilePicture) "profile-pics/$id/profileImage.jpg" else null )
 }

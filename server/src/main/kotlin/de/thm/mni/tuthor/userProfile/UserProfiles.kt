@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.userProfile
 
 import de.thm.mni.tuthor.course.CourseResponseDTO
-import de.thm.mni.tuthor.skills.SkillResponseDTO
+import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserResponseDTO
 import kotlinx.serialization.Serializable

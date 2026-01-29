@@ -28,7 +28,7 @@ import de.thm.mni.tuthor.sessions.SessionController
 import de.thm.mni.tuthor.sessions.SessionRepo
 import de.thm.mni.tuthor.sessions.Sessions
 import de.thm.mni.tuthor.skills.SkillController
-import de.thm.mni.tuthor.skills.Skills
+import de.thm.mni.tuthor.skills.models.Skills
 import de.thm.mni.tuthor.university.Universities
 import de.thm.mni.tuthor.university.UniversityController
 import de.thm.mni.tuthor.user.UserController

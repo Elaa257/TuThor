@@ -9,7 +9,7 @@ import io.ktor.server.plugins.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import de.thm.mni.tuthor.skills.SkillResponseDTO
+import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.course.CourseResponseDTO
 import de.thm.mni.tuthor.sessions.SessionResponseDTO
 
