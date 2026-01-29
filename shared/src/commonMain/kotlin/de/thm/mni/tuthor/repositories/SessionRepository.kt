@@ -2,6 +2,8 @@ package de.thm.mni.tuthor.repositories
 
 import de.thm.mni.tuthor.api.SessionApi
 import de.thm.mni.tuthor.dto.SessionCreateDTO
+import de.thm.mni.tuthor.dto.SessionCreateRequestResponseDTO
+import de.thm.mni.tuthor.dto.SessionRequestCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.types.SessionsByDate
 
@@ -16,8 +18,14 @@ class SessionRepository (private val api: SessionApi) {
     suspend fun createSession(session: SessionCreateDTO): SessionResponseDTO =
         api.createSession(session)
 
-    suspend fun bookSession(sessionId: Int, userId: Int) =
+    suspend fun bookSession(sessionId: Int, userId: Int) {
         api.bookSession(sessionId, userId)
+    }
+
+    suspend fun createSessionRequest(sessionId : Int, userId : Int): SessionCreateRequestResponseDTO {
+        val dto = SessionRequestCreateDTO(sessionId, userId)
+        return api.createSessionRequest(dto)
+    }
 
     suspend fun deleteSession(id: Int) =
         api.deleteSession(id)
