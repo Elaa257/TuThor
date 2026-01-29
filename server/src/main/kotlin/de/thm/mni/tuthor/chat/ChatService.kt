@@ -10,6 +10,7 @@ import io.ktor.websocket.Frame
 import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.dao.load
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 
 class ChatService {
@@ -62,6 +63,16 @@ class ChatService {
     private val sessions =
         ConcurrentHashMap<Int, MutableSet<DefaultWebSocketServerSession>>()
 
+    private val overviewSessions = Collections.synchronizedSet<DefaultWebSocketServerSession>(mutableSetOf())
+
+    fun addSessionToOverview(session: DefaultWebSocketServerSession) {
+        overviewSessions.add(session)
+    }
+
+    fun removeSessionFromOverview(session: DefaultWebSocketServerSession) {
+        overviewSessions.remove(session)
+    }
+
     fun join(
         chatId: Int,
         userId: Int,
@@ -80,6 +91,26 @@ class ChatService {
             it.send(Frame.Text(json))
         }
     }
+
+    suspend fun broadcastChatOverviewUpdate(user: AuthenticatedUser, chatId: Int, message: MessageResponseDTO) {
+        overviewSessions.forEach { session ->
+            if (!userIsInChat(chatId, user.id)) return@forEach
+
+            val chat = getChat(chatId, user)
+
+            val otherUser = if(user.id == chat.user1.id) chat.user2 else chat.user1
+
+            val overviewUpdate = ChatViewResponseDTO(
+                otherUser = otherUser,
+                chatId = chatId,
+                lastMessage = message
+            )
+
+            val json = Json.encodeToString(overviewUpdate)
+            session.send(Frame.Text(json))
+        }
+    }
+
 
     fun userIsInChat(chatId: Int, userId: Int): Boolean = transaction {
         val chat = repository.getById(chatId) ?: return@transaction false

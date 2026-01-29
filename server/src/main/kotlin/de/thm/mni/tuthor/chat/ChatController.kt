@@ -22,6 +22,7 @@ class ChatController (val route : Route) {
         deleteChat()
         getUserChats()
         chatWebSocket()
+        chatOverviewWebSocket()
     }
 
     fun chatWebSocket() {
@@ -52,10 +53,30 @@ class ChatController (val route : Route) {
                             )
 
                             service.broadcast(chatId, message)
+                            service.broadcastChatOverviewUpdate(user, chatId, message)
                         }
                     }
                 } finally {
                     service.leave(chatId, this)
+                }
+            }
+        }
+    }
+
+    fun chatOverviewWebSocket() {
+        route.authenticate {
+            webSocket("/chat/overview/ws") {
+
+                service.addSessionToOverview(this)
+                try {
+                    for (frame in incoming) {
+                        if (frame is Frame.Text) {
+                            val text = frame.readText()
+                            println("Overview socket received: $text")
+                        }
+                    }
+                } finally {
+                    service.removeSessionFromOverview(this)
                 }
             }
         }
