@@ -1,13 +1,22 @@
 package de.thm.mni.tuthor.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -17,15 +26,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.ChatInput
 import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.MessageBubble
 import de.thm.mni.tuthor.components.TuThorTopBar
+import de.thm.mni.tuthor.util.rememberImeVisible
 import de.thm.mni.tuthor.viewModels.ChatViewModel
 
 
 /*TODO: use real data*/
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChatScreen(
     chatViewModel: ChatViewModel,
@@ -41,6 +53,19 @@ fun ChatScreen(
 
     LaunchedEffect(Unit) {
         chatViewModel.connectSocket()
+    }
+
+    val imeVisible = rememberImeVisible()
+
+    val offsetPx = with(LocalDensity.current) { 20.dp.toPx() }.toInt()
+
+    LaunchedEffect(imeVisible) {
+        if (imeVisible && messages.isNotEmpty()) {
+            listState.animateScrollToItem(messages.lastIndex)
+            val lastIndex = messages.lastIndex
+
+            listState.animateScrollToItem(lastIndex, scrollOffset = offsetPx)
+        }
     }
 
     LaunchedEffect(messages.size) {
@@ -61,33 +86,43 @@ fun ChatScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize().padding(horizontal = 5.dp)
-    ) {
-        TuThorTopBar(
-            text = "Rick", /*TODO get name*/
-            onIconClick = onBack
-        )
+    Scaffold(
+        topBar = {
+            TuThorTopBar(
+                text = "Rick", /*TODO get name*/
+                onIconClick = onBack
+            )
+        },
 
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.weight(0.8f).padding(horizontal = 12.dp),
-            reverseLayout = false
+        contentWindowInsets = ScaffoldDefaults
+            .contentWindowInsets
+            .exclude(WindowInsets.navigationBars)
+            .exclude(WindowInsets.ime),
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize().padding(paddingValues)
         ) {
-            currentUser?.let { user ->
-                items(
-                    messages,
-                    key = { it.id }
-                ) { message ->
-                    MessageBubble(message, user.id)
-                    Spacer(modifier = Modifier.height(4.dp))
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp, bottom = 4.dp),
+                reverseLayout = false
+            ) {
+                currentUser?.let { user ->
+                    items(
+                        messages,
+                        key = { it.id }
+                    ) { message ->
+                        MessageBubble(message, user.id)
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
                 }
             }
-        }
-        ChatInput { text ->
-            chatViewModel.sendMessage(text)
+            ChatInput(
+                modifier = Modifier.fillMaxWidth().imePadding()
+            ) { text ->
+                chatViewModel.sendMessage(text)
+            }
         }
     }
-
 }

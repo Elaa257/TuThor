@@ -1,6 +1,8 @@
 package de.thm.mni.tuthor
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,7 +17,9 @@ import de.thm.mni.tuthor.viewModels.AuthViewModel
 fun LoginNav(authViewModel: AuthViewModel) {
     val navController = rememberNavController()
 
-    Scaffold { padding ->
+    Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing
+    ) { padding ->
 
             NavHost(
                 navController = navController,
