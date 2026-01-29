@@ -8,7 +8,7 @@ import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
 import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
-import de.thm.mni.tuthor.skills.Skill
+import de.thm.mni.tuthor.skills.models.Skill
 import de.thm.mni.tuthor.university.Universities
 import de.thm.mni.tuthor.university.University
 import de.thm.mni.tuthor.university.UniversityResponseDTO

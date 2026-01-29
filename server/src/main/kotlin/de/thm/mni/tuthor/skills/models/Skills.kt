@@ -1,8 +1,7 @@
-package de.thm.mni.tuthor.skills
+package de.thm.mni.tuthor.skills.models
 
 
 
-import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -21,13 +20,4 @@ class Skill(id: EntityID<Int>) : IntEntity(id) {
     fun toResponseDTO(): SkillResponseDTO {
         return SkillResponseDTO(name = name, id = id.value)
     }
-
-
 }
-@Serializable
-data class SkillResponseDTO(val id : Int, val name : String)
-@Serializable
-data class SkillCreateDTO(val name : String)
-@Serializable
-data class SkillUpdateDTO(val id : Int, val name : String? = null)
-

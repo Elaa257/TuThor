@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.junctionTables
 
 import de.thm.mni.tuthor.junctionTables.UserCourses.course
-import de.thm.mni.tuthor.skills.Skills
+import de.thm.mni.tuthor.skills.models.Skills
 import de.thm.mni.tuthor.user.Users
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.Table

@@ -1,25 +1,24 @@
 package de.thm.mni.tuthor.skills
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.skills.models.SkillCreateDTO
+import de.thm.mni.tuthor.skills.models.SkillDomain
+import de.thm.mni.tuthor.skills.models.SkillResponseDTO
+import de.thm.mni.tuthor.skills.models.SkillUpdateDTO
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
 class SkillService(
-    private val skillRepo : SkillRepo = SkillRepo()
+    private val skillRepo : ISkillRepo = SkillRepo()
 ){
 
     fun getById(id: Int): SkillResponseDTO {
-        return transaction {
-            skillRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id, "Skill")
-        }
+        return skillRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id, "Skill")
     }
     fun create(dto: SkillCreateDTO): SkillResponseDTO = transaction {
         skillRepo.create(dto).toResponseDTO()
     }
 
-    fun findByName(name: String): List<SkillResponseDTO> = transaction {
-         skillRepo.findByName(name).map{it.toResponseDTO()}
-    }
     fun getAll(): List<SkillResponseDTO> = transaction{
         skillRepo.getAll().map{it.toResponseDTO()}
     }
@@ -30,5 +29,8 @@ class SkillService(
     fun delete(id : Int) : Boolean = transaction {
         skillRepo.delete(id)
     }
-
+    fun SkillDomain.toResponseDTO() : SkillResponseDTO = SkillResponseDTO(
+        id = this.id,
+        name = this.name
+    )
 }

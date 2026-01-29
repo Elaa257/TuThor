@@ -1,12 +1,6 @@
 package serviceTests
 
 import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.skills.SkillCreateDTO
-import de.thm.mni.tuthor.skills.SkillService
-import de.thm.mni.tuthor.university.UniversityCreateDTO
-import de.thm.mni.tuthor.university.UniversityService
-import de.thm.mni.tuthor.course.CourseCreateDTO
-import de.thm.mni.tuthor.course.CourseService
 
 import kotlin.test.*
 import org.jetbrains.exposed.v1.jdbc.Database

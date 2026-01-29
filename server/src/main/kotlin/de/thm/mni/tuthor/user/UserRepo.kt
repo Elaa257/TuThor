@@ -7,7 +7,7 @@ import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
-import de.thm.mni.tuthor.skills.Skills
+import de.thm.mni.tuthor.skills.models.Skills
 import de.thm.mni.tuthor.university.University
 import de.thm.mni.tuthor.userProfile.UserProfileFilterDTO
 import org.jetbrains.exposed.v1.core.Op
