@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.viewModels
 
 import androidx.lifecycle.viewModelScope
-import de.thm.mni.tuthor.ChatOverviewSocketManager
+import de.thm.mni.tuthor.api.ChatOverviewSocketManager
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -2,9 +2,7 @@ package de.thm.mni.tuthor.repositories
 
 import de.thm.mni.tuthor.api.SessionApi
 import de.thm.mni.tuthor.dto.SessionCreateDTO
-import de.thm.mni.tuthor.dto.SessionDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
-import de.thm.mni.tuthor.types.Session
 import de.thm.mni.tuthor.types.SessionsByDate
 
 class SessionRepository (private val api: SessionApi) {

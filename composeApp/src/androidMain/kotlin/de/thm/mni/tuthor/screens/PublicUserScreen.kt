@@ -135,7 +135,11 @@ fun PublicUserScreen(
                                     shape = MaterialTheme.shapes.large,
                                     style = MaterialTheme.typography.bodySmall,
                                     padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                    onClick = {onChatClick(1)}, /*TODO: create new chat / navigate to existing*/
+                                    onClick = {
+                                        profileViewModel.createOrGetChat(user.id) { chatId ->
+                                            onChatClick(chatId)
+                                        }
+                                    },
                                     textColor = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                             }

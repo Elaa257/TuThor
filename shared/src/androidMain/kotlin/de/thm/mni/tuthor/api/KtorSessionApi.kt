@@ -1,16 +1,19 @@
 package de.thm.mni.tuthor.api
 
-import de.thm.mni.tuthor.AuthManager
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.dto.SessionCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.dto.SessionUpdateDTO
 import de.thm.mni.tuthor.types.SessionsByDate
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.http.*
+import io.ktor.client.call.body
+import io.ktor.client.request.delete
+import io.ktor.client.request.get
+import io.ktor.client.request.patch
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 
 class KtorSessionApi (): SessionApi {
     override suspend fun getSessionsForUser(): SessionsByDate {

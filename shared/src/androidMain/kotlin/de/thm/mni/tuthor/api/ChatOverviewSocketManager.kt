@@ -1,7 +1,9 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.api
 
 import android.util.Log
-import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.client
+import de.thm.mni.tuthor.socketBaseUrl
+import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import io.ktor.client.plugins.websocket.webSocketSession
 import io.ktor.client.request.url
 import io.ktor.websocket.Frame
@@ -14,23 +16,20 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
-class ChatSocketManager() {
+class ChatOverviewSocketManager {
 
     private var session: WebSocketSession? = null
 
-    suspend fun connect(chatId: Int) {
-        Log.d("sockets", "connected")
+    suspend fun connect(scope: CoroutineScope, onUpdate: (ChatViewResponseDTO) -> Unit) {
+        Log.d("sockets", "overview connected")
         session = client.webSocketSession {
-            url("$socketBaseUrl/chat/$chatId/ws")
+            url("${socketBaseUrl}/chat/overview/ws")
         }
+        listen(scope, onUpdate)
     }
 
-    suspend fun sendMessage(text: String) {
-        session?.send(Frame.Text(text))
-    }
-
-    fun listen(scope: CoroutineScope, onMessage: (Message) -> Unit) {
-        Log.d("sockets", "listen")
+    private fun listen(scope: CoroutineScope, onUpdate: (ChatViewResponseDTO) -> Unit) {
+        Log.d("sockets", "overview listen")
         val ws = session ?: return
 
         scope.launch(Dispatchers.IO) {
@@ -38,14 +37,13 @@ class ChatSocketManager() {
                 for (frame in ws.incoming) {
                     if (!isActive) break
                     if (frame is Frame.Text) {
-                        val messageJson = frame.readText()
-                        Log.d("sockets", "received: $messageJson")
-                        val message = Json.decodeFromString<Message>(messageJson)
-                        onMessage(message)
+                        val json = frame.readText()
+                        val update = Json.Default.decodeFromString<ChatViewResponseDTO>(json)
+                        onUpdate(update)
                     }
                 }
             } catch (e: Exception) {
-                Log.e("sockets", "WebSocket listen error", e)
+                Log.e("sockets", "Overview WebSocket listen error", e)
             }
         }
     }

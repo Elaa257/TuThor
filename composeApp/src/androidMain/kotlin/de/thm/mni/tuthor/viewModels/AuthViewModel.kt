@@ -4,10 +4,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import de.thm.mni.tuthor.AuthEventBus
-import de.thm.mni.tuthor.AuthManager
-import de.thm.mni.tuthor.AuthState
-import de.thm.mni.tuthor.AuthStorage
+import de.thm.mni.tuthor.auth.AuthEventBus
+import de.thm.mni.tuthor.auth.AuthManager
+import de.thm.mni.tuthor.auth.AuthState
+import de.thm.mni.tuthor.auth.AuthStorage
 import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.repositories.AuthRepo
 import de.thm.mni.tuthor.repositories.ImageUploadRepo
