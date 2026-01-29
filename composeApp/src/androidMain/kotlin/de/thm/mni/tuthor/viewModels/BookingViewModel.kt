@@ -27,6 +27,9 @@ class BookingViewModel(
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
 
+    private val _currentUser = MutableStateFlow<User?>(null)
+    val currentUser: StateFlow<User?> = _currentUser
+
     private val _sessionsByDate = MutableStateFlow<SessionsByDate>(emptyMap())
     val sessionsByDate: StateFlow<SessionsByDate> = _sessionsByDate
 
@@ -58,6 +61,14 @@ class BookingViewModel(
             loader = {userRepository.getFreeSessions(userId)}, _sessionsByDate,
             onError = { throwable ->
                 _errorMessage.value = "Termine konnten nicht geladen werden"
+            }
+        )
+
+        loadItem(
+            loader = { userRepository.getCurrentUser() },
+            target = _user,
+            onError = { throwable ->
+                _errorMessage.value = "Profil konnte nicht geladen werden"
             }
         )
 
@@ -99,11 +110,10 @@ class BookingViewModel(
     fun sendBookingRequest(onSuccess: (Int) -> Unit) {
         viewModelScope.launch {
             try {
-                val chatId = chatRepository.getOrCreateChat(user.value!!.id)
 
-                //chatRepository.sendBookingRequest(chatId, )
+                val response = sessionRepository.createSessionRequest(_selectedBookingSlot.value!!.id, currentUser.value!!.id)
 
-                onSuccess(chatId)
+                onSuccess(response.chatId)
             } catch (_: Exception) {
                 _errorMessage.value = "Termin konnte nicht angefragt werden"
             }

@@ -34,3 +34,20 @@ data class SessionUpdateDTO(
     val start: String?, val end: String?,
     val free: Boolean?, val series: Boolean?
 )
+
+@Serializable
+data class SessionRequestResponseDTO(val id : Int, val session : SessionResponseDTO, val user : UserDTO, val status : Status)
+@Serializable
+data class SessionRequestCreateDTO(val session : Int, val user : Int)
+@Serializable
+data class SessionRequestUpdateDTO(val id : Int, val session : Int? = null, val user : Int? = null)
+
+
+@Serializable
+data class SessionCreateRequestResponseDTO(val sessionRequestResponseDTO: SessionRequestResponseDTO, val chatId: Int)
+
+enum class Status {
+    PENDING,
+    ACCEPTED,
+    REJECTED
+}
