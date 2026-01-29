@@ -9,6 +9,7 @@ import de.thm.mni.tuthor.types.SessionsByDate
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 
+/*
 class FakeSessionApi: SessionApi {
 
     private var sessionsForTestUser = mutableMapOf(
@@ -222,4 +223,4 @@ class FakeSessionApi: SessionApi {
         TODO("Not yet implemented")
     }
 
-}
+}*/

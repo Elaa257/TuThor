@@ -7,11 +7,11 @@ import de.thm.mni.tuthor.types.SessionsByDate
 
 class SessionRepository (private val api: SessionApi) {
 
-    suspend fun loadSessions(): SessionsByDate =
-        api.getSessionsForUser()
-
-    suspend fun getFreeSessions(providerId: Int): SessionsByDate =
-        api.getFreeSessions(providerId)
+    suspend fun loadSessions(): SessionsByDate {
+        val sessionList = api.getSessionsForUser()
+        return sessionList.groupBy { it.date }
+            .toSortedMap()
+    }
 
     suspend fun createSession(session: SessionCreateDTO): SessionResponseDTO =
         api.createSession(session)
