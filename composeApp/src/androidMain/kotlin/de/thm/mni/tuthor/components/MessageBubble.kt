@@ -42,3 +42,28 @@ fun MessageBubble(message: Message, currentUserId: Int) {
         )
     }
 }
+
+/*
+val isSender = message.sender == currentUserId
+
+if (message.type == "booking_request") {
+    if (!isSender) {
+        // Empfänger sieht Button
+        SmallButton(
+            text = "Annehmen",
+            onClick = { viewModel.confirmBooking(message.id) }
+        )
+    } else {
+        // Sender sieht Status
+        val statusText = when(message.type) {
+            "booking_request" -> "Noch nicht angenommen"
+            "booking_confirmed" -> "Anfrage angenommen"
+            else -> ""
+        }
+        TuThorText(text = statusText)
+    }
+} else {
+    // Normale Nachricht
+    TuThorText(text = message.content)
+}
+ */

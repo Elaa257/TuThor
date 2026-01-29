@@ -1,6 +1,7 @@
 package de.thm.mni.tuthor.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,11 +21,14 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TuThorTopBar(
+    modifier: Modifier = Modifier,
     text: String = "",
     onIconClick: (() -> Unit)? = null,
     button: (@Composable () -> Unit)? = null,
     subScreen: Boolean = false
 ) {
+    Column(modifier = modifier.fillMaxWidth()) {
+
     Row(
         modifier = Modifier
             .fillMaxWidth().height(68.dp)
@@ -58,5 +62,5 @@ fun TuThorTopBar(
         modifier = Modifier
             .fillMaxWidth()
             .shadow(8.dp),
-    )
+    )}
 }

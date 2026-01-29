@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor
 
+import de.thm.mni.tuthor.auth.AuthEventBus
+import de.thm.mni.tuthor.auth.AuthManager
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.HttpResponseValidator

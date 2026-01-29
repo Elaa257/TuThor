@@ -1,6 +1,8 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.api
 
 import android.util.Log
+import de.thm.mni.tuthor.client
+import de.thm.mni.tuthor.socketBaseUrl
 import de.thm.mni.tuthor.types.Message
 import io.ktor.client.plugins.websocket.webSocketSession
 import io.ktor.client.request.url
@@ -21,7 +23,7 @@ class ChatSocketManager() {
     suspend fun connect(chatId: Int) {
         Log.d("sockets", "connected")
         session = client.webSocketSession {
-            url("$socketBaseUrl/chat/$chatId/ws")
+            url("${socketBaseUrl}/chat/$chatId/ws")
         }
     }
 
@@ -40,7 +42,7 @@ class ChatSocketManager() {
                     if (frame is Frame.Text) {
                         val messageJson = frame.readText()
                         Log.d("sockets", "received: $messageJson")
-                        val message = Json.decodeFromString<Message>(messageJson)
+                        val message = Json.Default.decodeFromString<Message>(messageJson)
                         onMessage(message)
                     }
                 }

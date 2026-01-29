@@ -26,4 +26,21 @@ class ChatRepo(private val api: ChatApi) {
     suspend fun getUserChats(): List<ChatViewResponseDTO> {
         return api.getUserChats()
     }
+
+    suspend fun getOrCreateChat(otherUserId: Int): Int {
+        TODO()
+    }
+
+    suspend fun sendBookingRequest(
+        chatId: Int,
+        date: String,
+        start: String,
+        end: String,
+        price: String
+    ) {
+        val content = "Anfrage für $date von $start bis $end"
+        val meta = mapOf("date" to date, "start" to start, "end" to end, "price" to price)
+
+        TODO()
+    }
 }

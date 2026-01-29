@@ -48,9 +48,9 @@ fun BookingDialog(
 ) {
     val sessionsByDate by bookingViewModel.sessionsByDate.collectAsState()
 
-    val selectedSlot by bookingViewModel.selectedSlot.collectAsState()
-
     val selectedDateIndex by bookingViewModel.selectedDateIndex.collectAsState()
+
+    val selectedBookingSlot by bookingViewModel.selectedBookingSlot.collectAsState()
 
     val selectedSessions by bookingViewModel.selectedSessions.collectAsState()
 
@@ -64,7 +64,9 @@ fun BookingDialog(
                 )
                 if (selectedSessions.isEmpty() && bookingViewModel.isLoading.collectAsState().value) {
                     Column(
-                        modifier = Modifier.fillMaxWidth().height(200.dp)
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(200.dp)
                             .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.5f)),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -74,7 +76,9 @@ fun BookingDialog(
                 } else {
 
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -175,7 +179,8 @@ fun BookingDialog(
                     }
 
                     Column(
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 15.dp)
                     ) {
                         if (selectedSessions.isEmpty()) {
@@ -195,6 +200,8 @@ fun BookingDialog(
                             )
 
                             selectedSessions.forEachIndexed { index, session ->
+                                val isSelected = selectedBookingSlot?.id == session.id
+
                                 TuThorCard(
                                     colors = CardDefaults.cardColors(
                                         containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -205,10 +212,10 @@ fun BookingDialog(
                                     modifier = Modifier
                                         .fillMaxWidth(),
                                     onClick = {
-                                        if (selectedSlot != null && index == selectedSlot) {
-                                            bookingViewModel.toggleSelectedSlot(null)
+                                        if (isSelected) {
+                                            bookingViewModel.clearSlotSelection()
                                         } else {
-                                            bookingViewModel.toggleSelectedSlot(index)
+                                            bookingViewModel.selectSlot(session)
                                         }
                                     }
                                 ) {
@@ -227,7 +234,7 @@ fun BookingDialog(
                                                 .padding(vertical = 20.dp)
                                         )
 
-                                        if (selectedSlot != null && index == selectedSlot) {
+                                        if (isSelected) {
                                             Icon(
                                                 imageVector = Icons.Filled.CheckCircle,
                                                 contentDescription = "Zeitslot ausgewählt",
@@ -254,11 +261,15 @@ fun BookingDialog(
                         }
 
                         SmallButton(
-                            text = if (selectedSlot != null) "Termin anfragen" else "Wähle einen Termin",
+                            text = if (selectedBookingSlot  != null) "Termin anfragen" else "Wähle einen Termin",
                             backgroundColor = MaterialTheme.colorScheme.primary,
-                            enabled = selectedSlot != null,
+                            enabled = selectedBookingSlot != null,
                             style = MaterialTheme.typography.bodySmall,
-                            onClick = {onConfirmation(1)} /*TODO: create new chat / navigate to existing*/
+                            onClick = {
+                                bookingViewModel.sendBookingRequest(
+                                    onSuccess = onConfirmation
+                                )
+                            }
                         )
                         Spacer(modifier = Modifier.height(18.dp))
                         SmallButton(

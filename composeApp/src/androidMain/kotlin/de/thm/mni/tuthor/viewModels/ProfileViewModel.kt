@@ -66,8 +66,9 @@ class ProfileViewModel(
     fun loadProfile() {
         viewModelScope.launch {
             try {
+                clear()
                 _user.value = userRepository.getCurrentUser()
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 _errorMessage.value = "Profil konnte nicht geladen werden"
             }
         }

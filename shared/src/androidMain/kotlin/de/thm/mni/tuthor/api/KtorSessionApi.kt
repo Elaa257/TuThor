@@ -1,81 +1,64 @@
 package de.thm.mni.tuthor.api
 
-import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
-import de.thm.mni.tuthor.dto.*
-import de.thm.mni.tuthor.types.Session
+import de.thm.mni.tuthor.dto.SessionCreateDTO
+import de.thm.mni.tuthor.dto.SessionResponseDTO
+import de.thm.mni.tuthor.dto.SessionUpdateDTO
+import de.thm.mni.tuthor.types.SessionsByDate
 import io.ktor.client.call.body
-import io.ktor.client.request.*
+import io.ktor.client.request.delete
+import io.ktor.client.request.get
+import io.ktor.client.request.patch
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
-/*
-class KtorSessionApi : SessionApi {
-
-    private val path = "$baseUrl/sessions"
-
-    override suspend fun createSession(dto: SessionDTO): Session {
-        return try {
-            val response = client.post(path) {
-                contentType(ContentType.Application.Json)
-                setBody(dto)
-            }
-
-            Log.d("SessionApi", "POST /sessions → ${response.status}")
-            response.body()
-        } catch (e: Exception) {
-            Log.e("SessionApi", "Create session failed", e)
-            throw e
-        }
+class KtorSessionApi (): SessionApi {
+    override suspend fun getSessionsForUser(): SessionsByDate {
+        TODO("Not yet implemented")
     }
 
-    override suspend fun getAllSessions(): List<Session> {
-        return try {
-            val response = client.get(path)
-
-            Log.d("SessionApi", "GET /sessions → ${response.status}")
-            response.body()
-        } catch (e: Exception) {
-            Log.e("SessionApi", "Get all sessions failed", e)
-            emptyList()
-        }
+    override suspend fun getFreeSessions(providerId: Int): SessionsByDate {
+        TODO("Not yet implemented")
     }
 
-    override suspend fun getSessionById(id: Int): Session {
-        return try {
-            val response = client.get("$path/$id")
-
-            Log.d("SessionApi", "GET /sessions/$id → ${response.status}")
-            response.body()
-        } catch (e: Exception) {
-            Log.e("SessionApi", "Get session $id failed", e)
-            throw e
-        }
+    override suspend fun createSession(dto: SessionCreateDTO): SessionResponseDTO {
+        return client.post("$baseUrl/sessions") {
+            contentType(ContentType.Application.Json)
+            setBody(dto)
+        }.body()
     }
 
-    override suspend fun updateSession(dto: SessionUpdateDTO): Session {
-        return try {
-            val response = client.patch(path) {
-                contentType(ContentType.Application.Json)
-                setBody(dto)
-            }
+    override suspend fun bookSession(sessionId: Int, userId: Int) {
+        TODO("Not yet implemented")
+    }
 
-            Log.d("SessionApi", "PATCH /sessions → ${response.status}")
-            response.body()
-        } catch (e: Exception) {
-            Log.e("SessionApi", "Update session failed", e)
-            throw e
-        }
+    override suspend fun getSessionById(
+        id: Int
+    ): SessionResponseDTO {
+        return client.get("$baseUrl/sessions/$id").body()
+    }
+
+    override suspend fun updateSession(
+        dto: SessionUpdateDTO
+    ): SessionResponseDTO {
+        return client.patch("$baseUrl/sessions") {
+            contentType(ContentType.Application.Json)
+            setBody(dto)
+        }.body()
     }
 
     override suspend fun deleteSession(id: Int) {
-        try {
-            val response = client.delete("$path/$id")
-            Log.d("SessionApi", "DELETE /sessions/$id → ${response.status}")
-        } catch (e: Exception) {
-            Log.e("SessionApi", "Delete session failed", e)
-            throw e
-        }
+        client.delete("$baseUrl/sessions/$id")
     }
-}*/
+
+    override suspend fun deleteSessionsForDate(date: String) {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun deleteSessionsForCurrentUser() {
+        TODO("Not yet implemented")
+    }
+}

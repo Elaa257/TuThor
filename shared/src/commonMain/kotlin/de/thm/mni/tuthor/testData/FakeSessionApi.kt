@@ -1,7 +1,9 @@
 package de.thm.mni.tuthor.testData
 
 import de.thm.mni.tuthor.api.SessionApi
-import de.thm.mni.tuthor.dto.SessionDTO
+import de.thm.mni.tuthor.dto.SessionCreateDTO
+import de.thm.mni.tuthor.dto.SessionResponseDTO
+import de.thm.mni.tuthor.dto.SessionUpdateDTO
 import de.thm.mni.tuthor.types.Session
 import de.thm.mni.tuthor.types.SessionsByDate
 import kotlinx.coroutines.delay
@@ -136,28 +138,28 @@ class FakeSessionApi: SessionApi {
             .filterValues { it.isNotEmpty() }
     }
 
-    override suspend fun createSession(session: SessionDTO): Session {
+    override suspend fun createSession(dto: SessionCreateDTO): SessionResponseDTO {
         delay(300)
 
         val allSessions = sessionsForTestUser.values.flatten()
 
         val newId = (allSessions.maxOfOrNull { it.id } ?: 0) + 1
 
-        val createdSession = Session(
+        val createdSession = SessionResponseDTO(
             id = newId,
-            userId = session.userId,
-            providerId = session.providerId,
-            date = session.date,
-            start = session.start,
-            end = session.end,
-            free = session.free,
-            series = session.series
+            userId = dto.userId,
+            providerId = dto.providerId,
+            date = dto.date,
+            start = dto.start,
+            end = dto.end,
+            free = dto.free,
+            series = dto.series
             )
 
         val sessionsForDate =
-            sessionsForTestUser.getOrPut(session.date) { mutableListOf() }
+            sessionsForTestUser.getOrPut(dto.date) { mutableListOf() }
 
-        sessionsForDate.add(createdSession)
+        sessionsForDate.add(createdSession as Session)
 
         return createdSession
     }
@@ -186,6 +188,10 @@ class FakeSessionApi: SessionApi {
         }
     }
 
+    override suspend fun updateSession(dto: SessionUpdateDTO): SessionResponseDTO {
+        TODO("Not yet implemented")
+    }
+
     override suspend fun deleteSession(sessionId: Int) {
         delay(300)
 
@@ -210,6 +216,10 @@ class FakeSessionApi: SessionApi {
 
     override suspend fun deleteSessionsForCurrentUser() {
         sessionsForTestUser = mutableMapOf()
+    }
+
+    override suspend fun getSessionById(id: Int): SessionResponseDTO {
+        TODO("Not yet implemented")
     }
 
 }

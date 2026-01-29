@@ -18,6 +18,7 @@ import de.thm.mni.tuthor.api.SessionApi
 import de.thm.mni.tuthor.api.SkillApi
 import de.thm.mni.tuthor.api.UniversityApi
 import de.thm.mni.tuthor.api.UserApi
+import de.thm.mni.tuthor.auth.AuthStorage
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.repositories.FieldOfStudyRepo
@@ -100,12 +101,14 @@ val appModule = module {
         BookingViewModel(
             userRepository = get(),
             sessionRepository = get(),
-            savedStateHandle = handle
+            savedStateHandle = handle,
+            chatRepository = get()
         ) }
     viewModel { (handle: SavedStateHandle) ->
         PublicProfileViewModel(
             userRepository = get(),
-            savedStateHandle = handle
+            savedStateHandle = handle,
+            chatRepository = get()
         ) }
     viewModel { MessagesOverviewViewModel(get()) }
     viewModel { LoginViewModel() }

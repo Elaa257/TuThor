@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor
+package de.thm.mni.tuthor.auth
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
