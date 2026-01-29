@@ -41,12 +41,15 @@ import de.thm.mni.tuthor.viewModels.ChatViewModel
 @Composable
 fun ChatScreen(
     chatViewModel: ChatViewModel,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onTopBarClick: (Int) -> Unit
 ) {
     ClearSearchOnEnter()
 
     val messages = chatViewModel.messages.collectAsState().value
     val currentUser = chatViewModel.user.collectAsState().value
+
+    val chat = chatViewModel.chat.collectAsState().value
 
     val listState = rememberLazyListState()
     var initialScrollDone by remember { mutableStateOf(false) }
@@ -90,7 +93,12 @@ fun ChatScreen(
         topBar = {
             TuThorTopBar(
                 text = "Rick", /*TODO get name*/
-                onIconClick = onBack
+                onIconClick = onBack,
+                onClick = {
+                    chat?.let {
+                        onTopBarClick(it.user1.id) /*TODO*/
+                    }
+                }
             )
         },
 
