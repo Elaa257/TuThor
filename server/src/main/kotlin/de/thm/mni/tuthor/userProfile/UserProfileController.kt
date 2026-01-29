@@ -10,7 +10,7 @@ import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import de.thm.mni.tuthor.skills.models.SkillResponseDTO
-import de.thm.mni.tuthor.course.CourseResponseDTO
+import de.thm.mni.tuthor.course.models.CourseResponseDTO
 import de.thm.mni.tuthor.sessions.SessionResponseDTO
 
 class UserProfileController(private val route : Route) {

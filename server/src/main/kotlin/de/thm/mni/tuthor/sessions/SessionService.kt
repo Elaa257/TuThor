@@ -51,7 +51,8 @@ class SessionService(
     fun deleteAllForUser(user: AuthenticatedUser) {
         sessionRepo.deleteForUser(user.id)
     }
-    fun getFreeForUser(userId: Int){
-       return sessionRepo.getFreeForUser(userId)
+
+    fun getAllFromProvider(user : AuthenticatedUser) : List<SessionResponseDTO>{
+        return sessionRepo.getAllFromProvider(user.id)
     }
 }

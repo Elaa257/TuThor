@@ -1,15 +1,15 @@
 package serviceTests
 
-import de.thm.mni.tuthor.course.CourseCreateDTO
+import de.thm.mni.tuthor.course.models.CourseCreateDTO
 import de.thm.mni.tuthor.course.CourseService
-import de.thm.mni.tuthor.course.CourseUpdateDTO
+import de.thm.mni.tuthor.course.models.CourseUpdateDTO
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.skills.models.SkillCreateDTO
 import de.thm.mni.tuthor.skills.SkillService
 import de.thm.mni.tuthor.skills.models.SkillUpdateDTO
-import de.thm.mni.tuthor.university.UniversityCreateDTO
+import de.thm.mni.tuthor.university.models.UniversityCreateDTO
 import de.thm.mni.tuthor.university.UniversityService
-import de.thm.mni.tuthor.university.UniversityUpdateDTO
+import de.thm.mni.tuthor.university.models.UniversityUpdateDTO
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.assertThrows

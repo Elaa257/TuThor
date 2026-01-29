@@ -57,9 +57,17 @@ class SessionRepo : Repository<Session>{
         Session.find { Sessions.providerId eq userId }.map { it.delete() }
     }
     }
-    fun getFreeForUser(userId: Int){
-       return transaction {
-           Session.find { Sessions.providerId eq userId and Sessions.userId.isNull() }
-       }
-       }
+    fun getFreeForUser(userId: Int) : List<SessionResponseDTO> {
+      return transaction {
+
+                return@transaction Session.find { Sessions.providerId eq userId and Sessions.userId.isNull() }
+                    .map { it.toResponseDTO() }
+
+        }
+    }
+    fun getAllFromProvider(providerId: Int) : List<SessionResponseDTO> {
+        return transaction {
+            Session.find { Sessions.providerId eq providerId }.map { it.toResponseDTO() }
+        }
+    }
 }

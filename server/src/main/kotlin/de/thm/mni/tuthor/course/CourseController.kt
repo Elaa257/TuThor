@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor.course
 
+import de.thm.mni.tuthor.course.models.CourseCreateDTO
+import de.thm.mni.tuthor.course.models.CourseUpdateDTO
 import de.thm.mni.tuthor.helpers.deleteById
 import de.thm.mni.tuthor.helpers.getById
 import io.ktor.http.*
@@ -27,7 +29,7 @@ class CourseController(val route: Route) {
             /**
              * Create a new course
              * @body application/json [CourseCreateDTO] The course data
-             * @response 201 [CourseResponseDTO] Course created
+             * @response 201 [de.thm.mni.tuthor.course.models.CourseResponseDTO] Course created
              * @response 400 The request was invalid
              * @tag Course
              */
@@ -46,7 +48,7 @@ class CourseController(val route: Route) {
             /**
              * Get all courses
              * @query name Filter universities by name
-             * @response 200 [CourseResponseDTO] A list of universities
+             * @response 200 [de.thm.mni.tuthor.course.models.CourseResponseDTO] A list of universities
              * @tag Course
              */
             get {
@@ -69,7 +71,7 @@ class CourseController(val route: Route) {
              * Get a single course
              * @path id The ID of the course
              * @response 404 The course was not found
-             * @response 200 [CourseResponseDTO] The course
+             * @response 200 [de.thm.mni.tuthor.course.models.CourseResponseDTO] The course
              * @tag Course
              */
             get("/{id}") {
@@ -88,7 +90,7 @@ class CourseController(val route: Route) {
             /**
              * Update an existing course
              * @body application/json [CourseUpdateDTO] The update data
-             * @response 200 [CourseResponseDTO] Course updated
+             * @response 200 [de.thm.mni.tuthor.course.models.CourseResponseDTO] Course updated
              * @response 400 The update request was empty or invalid
              * @tag Course
              */

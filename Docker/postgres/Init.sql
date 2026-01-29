@@ -114,7 +114,8 @@ create table messages
             references chats
             on update restrict on delete restrict,
     content   text      not null,
-    timestamp timestamp not null
+    timestamp timestamp not null,
+    is_request bool not null default false
 );
 
 alter table messages

@@ -4,6 +4,8 @@ import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.requireRole
 import de.thm.mni.tuthor.helpers.deleteById
 import de.thm.mni.tuthor.helpers.getById
+import de.thm.mni.tuthor.university.models.UniversityCreateDTO
+import de.thm.mni.tuthor.university.models.UniversityUpdateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.request.*
@@ -32,7 +34,7 @@ class UniversityController(val route: Route) {
                 /**
                  * Create a new university
                  * @body application/json [UniversityCreateDTO] The university data
-                 * @response 201 [UniversityResponseDTO] University created
+                 * @response 201 [de.thm.mni.tuthor.university.models.UniversityResponseDTO] University created
                  * @response 400 The request was invalid
                  * @tag University
                  */
@@ -53,7 +55,7 @@ class UniversityController(val route: Route) {
             /**
              * Get all universities
              * @query name Filter universities by name
-             * @response 200 [UniversityResponseDTO] A list of universities
+             * @response 200 [de.thm.mni.tuthor.university.models.UniversityResponseDTO] A list of universities
              * @tag University
              */
             get {
@@ -76,7 +78,7 @@ class UniversityController(val route: Route) {
              * Get a single university
              * @path id The ID of the university
              * @response 404 The university was not found
-             * @response 200 [UniversityResponseDTO] The university
+             * @response 200 [de.thm.mni.tuthor.university.models.UniversityResponseDTO] The university
              * @tag University
              */
             get("/{id}") {
@@ -97,7 +99,7 @@ class UniversityController(val route: Route) {
                 /**
                  * Update an existing university
                  * @body application/json [UniversityUpdateDTO] The update data
-                 * @response 200 [UniversityResponseDTO] University updated
+                 * @response 200 [de.thm.mni.tuthor.university.models.UniversityResponseDTO] University updated
                  * @response 400 The update request was empty or invalid
                  * @tag University
                  */

@@ -1,14 +1,14 @@
 package de.thm.mni.tuthor.user
 
 import de.thm.mni.tuthor.auth.AuthenticatedUser
-import de.thm.mni.tuthor.course.Courses
+import de.thm.mni.tuthor.course.models.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudy
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.skills.models.Skills
-import de.thm.mni.tuthor.university.University
+import de.thm.mni.tuthor.university.models.University
 import de.thm.mni.tuthor.userProfile.UserProfileFilterDTO
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.SortOrder

@@ -1,7 +1,11 @@
 package de.thm.mni.tuthor.userProfile
 
-import de.thm.mni.tuthor.course.CourseResponseDTO
+import de.thm.mni.tuthor.course.models.CourseResponseDTO
+import de.thm.mni.tuthor.course.toDomain
+import de.thm.mni.tuthor.course.toResponseDTO
 import de.thm.mni.tuthor.skills.models.SkillResponseDTO
+import de.thm.mni.tuthor.skills.toDomain
+import de.thm.mni.tuthor.skills.toResponseDTO
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserResponseDTO
 import kotlinx.serialization.Serializable
@@ -12,8 +16,8 @@ fun User.toProfileResponseDTO(): UserProfileResponseDTO {
     this.load(User::skills,User::courses)
     return UserProfileResponseDTO(
         user = toResponseDTO(),
-        skills = this.skills.map { it.toResponseDTO() },
-        courses = this.courses.map { it.toResponseDTO() },
+        skills = this.skills.map { it.toDomain().toResponseDTO() },
+        courses = this.courses.map { it.toDomain().toResponseDTO() },
         profilePic = if(hasProfilePicture) "profile-pics/$id/profileImage.jpg" else null
     )
 }
@@ -24,7 +28,7 @@ data class UserProfileResponseDTO(
     val user: UserResponseDTO,
     val skills: List<SkillResponseDTO>,
     val courses: List<CourseResponseDTO>,
-    val profilePic : String?
+    val profilePic: String?
 )
 @Serializable
 data class UserProfileFilterDTO(

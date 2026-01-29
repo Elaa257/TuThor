@@ -46,10 +46,11 @@ class SkillRepo : ISkillRepo{
         return false
     }
 
-    fun Skill.toDomain() : SkillDomain {
+
+}
+fun Skill.toDomain() : SkillDomain {
     return SkillDomain(
         id = id.value,
         name = name
     )
-    }
 }

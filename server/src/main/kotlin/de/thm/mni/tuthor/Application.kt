@@ -7,7 +7,7 @@ import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.chat.ChatController
 import de.thm.mni.tuthor.chat.Chats
 import de.thm.mni.tuthor.course.CourseController
-import de.thm.mni.tuthor.course.Courses
+import de.thm.mni.tuthor.course.models.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
 import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
 import de.thm.mni.tuthor.helpers.HttpException
@@ -29,7 +29,7 @@ import de.thm.mni.tuthor.sessions.SessionRepo
 import de.thm.mni.tuthor.sessions.Sessions
 import de.thm.mni.tuthor.skills.SkillController
 import de.thm.mni.tuthor.skills.models.Skills
-import de.thm.mni.tuthor.university.Universities
+import de.thm.mni.tuthor.university.models.Universities
 import de.thm.mni.tuthor.university.UniversityController
 import de.thm.mni.tuthor.user.UserController
 import de.thm.mni.tuthor.user.Users
