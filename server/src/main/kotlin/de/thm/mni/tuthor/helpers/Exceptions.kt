@@ -28,7 +28,7 @@ class NotAuthorizedException(
     customMessage: String? = null
 ) : HttpException(
     message = customMessage ?: "Users need to be an admin to access this resource",
-    statusCode = HttpStatusCode.Forbidden
+    statusCode = HttpStatusCode.Unauthorized
 )
 
 class NotAuthenticatedException(
@@ -37,3 +37,4 @@ class NotAuthenticatedException(
     message = customMessage ?: "Users need to be logged in to access this resource",
     statusCode = HttpStatusCode.Unauthorized
 )
+class NotAllowedException(customMessage: String = "Action is not allowed in this context") : HttpException(customMessage, HttpStatusCode.Forbidden)

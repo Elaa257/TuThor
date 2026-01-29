@@ -12,15 +12,19 @@ import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.dao.load
 import org.jetbrains.exposed.v1.jdbc.SizedIterable
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
 class ChatRepo{
     fun getById(id : Int) = Chat.findById(id)
     fun getAll() = Chat.all()
-    fun create(user1 : Int, user2 : Int) = Chat.new {
-        this.user1 = User[user1]
-        this.user2 = User[user2]
+    fun create(user1 : Int, user2 : Int) =transaction {
+        Chat.find { (Chats.user1 eq user1) and (Chats.user2 eq user2) or ((Chats.user1 eq user2) and (Chats.user2 eq user1)) }.firstOrNull()?:
+        Chat.new {
+            this.user1 = User[user1]
+            this.user2 = User[user2]
+        }
     }
     fun getByIds(user1 : Int, user2 : Int) = Chat.find{((Chats.user2 eq user1).and( Chats.user1 eq user2))
         .or((Chats.user2 eq user2).and(Chats.user1 eq user1))  }.firstOrNull()

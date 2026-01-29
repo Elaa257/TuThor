@@ -20,7 +20,12 @@ import de.thm.mni.tuthor.messages.Messages
 import de.thm.mni.tuthor.profilePicture.ProfilePictureController
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
+import de.thm.mni.tuthor.sessionRequests.SessionRequestController
+import de.thm.mni.tuthor.sessionRequests.SessionRequestRepo
+import de.thm.mni.tuthor.sessionRequests.SessionRequestService
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
 import de.thm.mni.tuthor.sessions.SessionController
+import de.thm.mni.tuthor.sessions.SessionRepo
 import de.thm.mni.tuthor.sessions.Sessions
 import de.thm.mni.tuthor.skills.SkillController
 import de.thm.mni.tuthor.skills.Skills
@@ -74,6 +79,7 @@ fun main() {
         SchemaUtils.create(Sessions)
         SchemaUtils.create(Chats)
         SchemaUtils.create(Messages)
+        SchemaUtils.create(SessionRequests)
     }
 
         embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
@@ -188,6 +194,10 @@ fun Application.module() {
         chatController.routes()
         val profilePictureController = ProfilePictureController(this)
         profilePictureController.upload()
+        val sessionRequestController = SessionRequestController(this, SessionRequestService(SessionRequestRepo(),
+            SessionRepo()
+        ))
+        sessionRequestController.routes()
         staticFiles("/profile-pics", File("uploads"))
 
 
