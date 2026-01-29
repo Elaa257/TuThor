@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,9 +26,14 @@ fun TuThorTopBar(
     text: String = "",
     onIconClick: (() -> Unit)? = null,
     button: (@Composable () -> Unit)? = null,
-    subScreen: Boolean = false
+    subScreen: Boolean = false,
+    onClick: (() -> Unit)? = null
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier = modifier.fillMaxWidth().then(
+        if (onClick != null)
+            Modifier.clickable { onClick() }
+        else Modifier
+    )) {
 
     Row(
         modifier = Modifier
