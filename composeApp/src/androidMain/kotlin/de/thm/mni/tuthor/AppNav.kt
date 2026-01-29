@@ -171,7 +171,10 @@ fun AppNav(authViewModel: AuthViewModel) {
 
                     ChatScreen(
                         chatViewModel = chatViewModel,
-                        onBack = { navController.popBackStack() }
+                        onBack = { navController.popBackStack() },
+                        onTopBarClick = { userId ->
+                            navController.navigate(PublicUser(userId))
+                        }
                     )
                 }
             }
