@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ChatUiModel (
     val chatId: Int,
-    val user1: Int,
-    val user2: Int,
+    val user1: UserChatViewDTO,
+    val user2: UserChatViewDTO,
     val messages: List<Message>
 )
 
