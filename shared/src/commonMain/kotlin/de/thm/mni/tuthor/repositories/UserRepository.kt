@@ -11,7 +11,7 @@ interface UserRepository {
 
     suspend fun getUser(id: Int): User
 
-    suspend fun updateUser(user: User): User
+    suspend fun updateUser(user: User, hasNewImage: Boolean?): User
 
     suspend fun createUser(createUserDTO: CreateUserDTO): User
 

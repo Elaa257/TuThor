@@ -28,8 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.auth.AuthState
 import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.auth.AuthState
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow

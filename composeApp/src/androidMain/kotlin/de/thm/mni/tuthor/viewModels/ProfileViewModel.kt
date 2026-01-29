@@ -46,6 +46,7 @@ class ProfileViewModel(
     private val _isDeletingTuThor = MutableStateFlow(false)
 
     private val _updatedProfileImage = MutableStateFlow<String?>(null)
+    val updatedProfileImage: StateFlow<String?> = _updatedProfileImage
 
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
@@ -207,11 +208,16 @@ class ProfileViewModel(
                     val updatedUser = user.copy(
                         payPerHour = payPerHourInput?.takeIf { it.isNotBlank() }?.toIntOrNull() ?: user.payPerHour
                     )
+                    var hasImage: Boolean? = null
                     _updatedProfileImage.value?.let { image ->
                         imageUploadRepo.uploadImage(image)
+                        hasImage = true
+                    }
+                    if(_updatedProfileImage.value == null && _user.value?.profileImageUrl != null) {
+                        hasImage = false
                     }
 
-                    val newUser = userRepository.updateUser(updatedUser)
+                    val newUser = userRepository.updateUser(updatedUser, hasImage)
 
                     _user.value = newUser
                 }

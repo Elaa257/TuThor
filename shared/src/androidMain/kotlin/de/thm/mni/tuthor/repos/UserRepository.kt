@@ -41,18 +41,19 @@ class UserRepositoryImpl(
             ?: throw IllegalStateException("User with id $id could not be loaded")
         return dto.toUser()
     }
-    override suspend fun updateUser(user: User): User {
+    override suspend fun updateUser(user: User, hasNewImage: Boolean?): User {
         try {
             val dto = UpdateUserDTO(
                 id = user.id,
                 name = user.name,
                 university = user.university.id,
                 fieldOfStudy = user.fieldOfStudy.id,
-                hourlyRate = user.payPerHour
+                hourlyRate = user.payPerHour,
+                profilePicture = hasNewImage
             )
 
             api.updateUser(dto)
-                ?: throw IllegalStateException("User with id $user.id could not be updated")
+                ?: throw IllegalStateException("User with id ${user.id} could not be updated")
 
             api.patchUserSkills(user.id, user.commonSkills.map { it.id })
                 ?: throw IllegalStateException("Skills for user with id ${user.id} could not be updated")
