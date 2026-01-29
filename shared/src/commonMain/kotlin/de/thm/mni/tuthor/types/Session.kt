@@ -1,5 +1,7 @@
 package de.thm.mni.tuthor.types
 
+import de.thm.mni.tuthor.dto.SessionResponseDTO
+
 data class Session (
     val id: Int,
     val userId: Int? = null,
@@ -11,4 +13,4 @@ data class Session (
     val series: Boolean
 )
 
-typealias SessionsByDate = Map<String, List<Session>>
+typealias SessionsByDate = Map<String, List<SessionResponseDTO>>
