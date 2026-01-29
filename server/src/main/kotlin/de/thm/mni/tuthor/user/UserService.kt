@@ -2,11 +2,7 @@ package de.thm.mni.tuthor.user
 
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.skills.SkillResponseDTO
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
-import java.io.File
-import java.nio.file.Files
-import kotlin.io.path.Path
 
 
 class UserService(
@@ -32,7 +28,7 @@ class UserService(
     }
     fun update(dto: UserUpdateDTO): UserResponseDTO {
 
-        Files.deleteIfExists(Path("uploads/${dto.id}/profileImage.jpg"))
+        //Files.deleteIfExists(Path("uploads/${dto.id}/profileImage.jpg"))
         return transaction {
             userRepo.update(dto).toResponseDTO()
         }

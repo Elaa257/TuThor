@@ -16,14 +16,10 @@ import io.ktor.http.isSuccess
 
 class KtorImageUploadApi(private val context: Context): ImageUploadApi {
     override suspend fun uploadProfilePicture(uriString: String) {
-        Log.d("upload", "upload")
-        //require(imageFile.exists()) { "File does not exist" }
 
         val uri = Uri.parse(uriString)
         val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             ?: throw IllegalStateException("Cannot read image from URI $uri")
-
-        //Log.d("upload", "file exists=${imageFile.exists()} size=${imageFile.length()}")
 
         val fileName = "profile_image.jpg"
 
