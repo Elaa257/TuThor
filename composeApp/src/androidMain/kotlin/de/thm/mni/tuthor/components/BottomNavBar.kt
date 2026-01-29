@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -22,14 +21,14 @@ import de.thm.mni.tuthor.R
 
 @Composable
 fun BottomNavBar(
+    modifier: Modifier = Modifier,
     onSearchClick: () -> Unit = {},
     onChatClick: () -> Unit = {},
     onUserClick: () -> Unit = {}
 ) {
     Column (
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
     ){
         HorizontalDivider(thickness = 1.dp)
         Row(

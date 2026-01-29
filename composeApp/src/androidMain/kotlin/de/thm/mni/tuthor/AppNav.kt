@@ -1,6 +1,10 @@
 package de.thm.mni.tuthor
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,11 +36,15 @@ import org.koin.core.parameter.parametersOf
 @Composable
 @Preview
 fun AppNav(authViewModel: AuthViewModel) {
-    val navController = rememberNavController()
+        val navController = rememberNavController()
 
         Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
                 BottomNavBar(
+                    modifier = Modifier.windowInsetsPadding(
+                        WindowInsets.navigationBars
+                    ),
                     onSearchClick = { navController.navigateTopLevel(Home) },
                     onChatClick = { navController.navigateTopLevel(Messages) },
                     onUserClick = { navController.navigateTopLevel(PrivateUser) }
@@ -136,8 +144,6 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
 
                 composable<PublicUser> { entry ->
-                    val route = entry.toRoute<PublicUser>()
-
                     PublicUserScreen(
                         onBack = { navController.popBackStack() },
                         onBookingClick = { userId ->
@@ -150,7 +156,6 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
 
                 dialog<Booking> { entry ->
-                    val route = entry.toRoute<Booking>()
                     BookingDialog(
                         onDismissRequest = { navController.popBackStack() },
                         onConfirmation = { chatId ->
@@ -160,8 +165,6 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
 
                 composable<Chat> { entry ->
-                    val route = entry.toRoute<Chat>()
-
                     val chatViewModel: ChatViewModel = koinViewModel(
                         parameters = { parametersOf(entry.savedStateHandle) }
                     )
