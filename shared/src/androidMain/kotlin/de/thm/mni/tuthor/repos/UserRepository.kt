@@ -8,7 +8,6 @@ import de.thm.mni.tuthor.dto.UpdateUserDTO
 import de.thm.mni.tuthor.dto.toUser
 import de.thm.mni.tuthor.pager.UserPagingSource
 import de.thm.mni.tuthor.repositories.UserRepository
-import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.User
 
@@ -42,13 +41,6 @@ class UserRepositoryImpl(
             ?: throw IllegalStateException("User with id $id could not be loaded")
         return dto.toUser()
     }
-
-    override suspend fun getFreeSessions(userId: Int): SessionsByDate {
-        val sessionList = api.getFreeSessions(userId)
-        return sessionList.groupBy { it.date }
-            .toSortedMap()
-    }
-
     override suspend fun updateUser(user: User, hasNewImage: Boolean?): User {
         try {
             val dto = UpdateUserDTO(
