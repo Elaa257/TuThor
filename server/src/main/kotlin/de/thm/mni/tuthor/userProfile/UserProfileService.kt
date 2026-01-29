@@ -33,16 +33,8 @@ class UserProfileService(val repository : UserRepo){
         return getUserProfile(userId)
     }
 
-    fun getByFilters(filters: UserProfileFilterDTO, query: String?) = transaction { //TODO query search
+    fun getByFilters(filters: UserProfileFilterDTO, query: String?) = transaction {
      repository.getFilteredUsers(filters, query).map{ it -> it.toProfileResponseDTO()}
-    }
-    fun User.matchesQuery(query: String?): Boolean {
-        if (query.isNullOrBlank()) return true
-
-        val q = query.lowercase()
-        skills.forEach {if(it.name.lowercase().contains(q)) return true}
-        courses.forEach {if(it.name.lowercase().contains(q)) return true}
-        return name.lowercase().contains(q)
     }
     private fun requireUserbyId(id : Int) : User{
             return repository.getById(id) ?: throw IdNotFoundException(id, "User")

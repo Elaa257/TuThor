@@ -1,10 +1,8 @@
 package de.thm.mni.tuthor.api
 
 import de.thm.mni.tuthor.dto.SessionCreateDTO
-import de.thm.mni.tuthor.dto.SessionDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.dto.SessionUpdateDTO
-import de.thm.mni.tuthor.types.Session
 import de.thm.mni.tuthor.types.SessionsByDate
 
 interface SessionApi {

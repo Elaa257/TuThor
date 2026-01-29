@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.api
 
 import android.util.Log
-import de.thm.mni.tuthor.AuthManager
+import de.thm.mni.tuthor.auth.AuthManager
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.dto.CreateUserDTO

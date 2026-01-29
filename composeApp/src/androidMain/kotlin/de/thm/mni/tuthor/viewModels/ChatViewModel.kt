@@ -1,9 +1,8 @@
 package de.thm.mni.tuthor.viewModels
 
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import de.thm.mni.tuthor.ChatSocketManager
+import de.thm.mni.tuthor.api.ChatSocketManager
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.types.ChatUiModel
@@ -43,7 +42,6 @@ class ChatViewModel(
             loader = { userRepository.getCurrentUser() },
             target = _user,
             onError = { throwable ->
-                Log.d("ChatApi", "check")
                 _errorMessage.value = "Chat konnte nicht geladen werden"
             }
         )
