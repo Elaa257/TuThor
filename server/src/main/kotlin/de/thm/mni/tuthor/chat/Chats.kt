@@ -41,6 +41,8 @@ data class ChatResponseDTO(val chatId: Int, val user1: UserChatViewDTO, val user
 @Serializable
 data class ChatViewResponseDTO(val otherUser: UserChatViewDTO, val chatId : Int, val lastMessage : MessageResponseDTO?)
 
+@Serializable
+data class ChatFullViewResponseDTO(val otherUser : UserChatViewDTO,val chat : ChatResponseDTO)
 
 @Serializable
 data class UserChatViewDTO(val name: String, val id : Int)

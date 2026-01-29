@@ -32,7 +32,11 @@ class UserService(
     }
     fun update(dto: UserUpdateDTO): UserResponseDTO {
 
-        Files.deleteIfExists(Path("uploads/${dto.id}/profileImage.jpg"))
+        if(dto.profilePicture != null && dto.profilePicture) {
+            Files.deleteIfExists(Path("uploads/${dto.id}/profileImage.jpg"))
+        }
+
+
         return transaction {
             userRepo.update(dto).toResponseDTO()
         }
