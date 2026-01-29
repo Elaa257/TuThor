@@ -4,6 +4,8 @@ import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.dto.SessionCreateDTO
+import de.thm.mni.tuthor.dto.SessionCreateRequestResponseDTO
+import de.thm.mni.tuthor.dto.SessionRequestCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.dto.SessionUpdateDTO
 import io.ktor.client.call.body
@@ -38,6 +40,15 @@ class KtorSessionApi (): SessionApi {
 
     override suspend fun bookSession(sessionId: Int, userId: Int) {
         TODO("Not yet implemented")
+    }
+
+    override suspend fun createSessionRequest(
+        dto: SessionRequestCreateDTO
+    ): SessionCreateRequestResponseDTO {
+        return client.post("$baseUrl/session-request") {
+            contentType(ContentType.Application.Json)
+            setBody(dto)
+        }.body()
     }
 
     override suspend fun getSessionById(

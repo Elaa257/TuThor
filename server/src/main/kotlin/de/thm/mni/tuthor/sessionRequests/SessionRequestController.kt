@@ -1,10 +1,9 @@
 package de.thm.mni.tuthor.sessionRequests
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyCreateDTO
-import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyResponseDTO
+import de.thm.mni.tuthor.sessionRequests.models.SessionCreateRequestResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
-import de.thm.mni.tuthor.sessionRequests.models.*
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.auth.authenticate
 import io.ktor.server.plugins.BadRequestException
@@ -35,7 +34,7 @@ class SessionRequestController(val route : Routing, val service : SessionRequest
                 /**
                  * Create a new Session Request
                  * @body application/json [SessionRequestCreateDTO] The data for the request
-                 * @response 201 [SessionRequestResponseDTO] Request has been created
+                 * @response 201 [SessionCreateRequestResponseDTO] Request has been created
                  * @response 400 The request was invalid
                  * @tag SessionRequest
                  */
