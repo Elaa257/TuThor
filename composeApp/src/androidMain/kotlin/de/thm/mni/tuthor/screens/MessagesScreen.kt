@@ -14,6 +14,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -35,7 +36,14 @@ fun MessagesScreen(
     val chats = messagesViewModel.chats.collectAsState().value
 
     LaunchedEffect(Unit) {
-        messagesViewModel.loadChats()
+        messagesViewModel.startListeningOverview()
+    }
+
+
+    DisposableEffect(Unit) {
+        onDispose {
+            messagesViewModel.disconnectSocket()
+        }
     }
 
     Column(
