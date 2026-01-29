@@ -120,13 +120,14 @@ class UserController(val route: Route) {
                  * @tag User
                  */
                 delete("/{id}") {
-                    val id = call.parameters["id"]?.toInt()
+                    val id = call.parameters["id"]?.toIntOrNull()
                         ?: throw BadRequestException("Bad Request: Id missing")
 
                     requireSameIdOrAdmin(listOf(id))
                     if (service.delete(id)) {
                         call.respond(HttpStatusCode.OK, "User $id deleted successfully")
                     }
+                    call.respond(HttpStatusCode.OK)
 
 
                 }

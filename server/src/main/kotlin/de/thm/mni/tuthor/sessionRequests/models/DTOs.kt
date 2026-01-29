@@ -1,0 +1,12 @@
+package de.thm.mni.tuthor.sessionRequests.models
+
+import de.thm.mni.tuthor.sessions.SessionResponseDTO
+import de.thm.mni.tuthor.user.UserResponseDTO
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class SessionRequestResponseDTO(val id : Int, val session : SessionResponseDTO, val user : UserResponseDTO, val status : Status)
+@Serializable
+data class SessionRequestCreateDTO(val session : Int, val user : Int)
+@Serializable
+data class SessionRequestUpdateDTO(val id : Int, val session : Int? = null, val user : Int? = null)

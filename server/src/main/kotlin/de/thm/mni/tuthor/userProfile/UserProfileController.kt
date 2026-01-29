@@ -11,6 +11,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import de.thm.mni.tuthor.skills.SkillResponseDTO
 import de.thm.mni.tuthor.course.CourseResponseDTO
+import de.thm.mni.tuthor.sessions.SessionResponseDTO
 
 class UserProfileController(private val route : Route) {
     private val path = "/user-profile"
@@ -97,6 +98,18 @@ class UserProfileController(private val route : Route) {
                 val skills = service.getAllSkills(id)
                 call.respond(HttpStatusCode.OK, skills)
 
+            }
+            /**
+             * Get all free Sessions for a TuThor
+             * @path userId The ID of the relevant user
+             * @response 200 [SessionResponseDTO] List of courses was sent
+             * @response 400 Bad request
+             * @tag UserProfile
+             * */
+            get("/{userId}/sessions"){
+                val id = call.parameters["userId"]?.toInt() ?: throw BadRequestException("Bad Request: Id missing")
+                val sessions = service.getFreeSessions(id)
+                call.respond(HttpStatusCode.OK, sessions)
             }
         }
     }

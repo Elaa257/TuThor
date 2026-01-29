@@ -22,6 +22,7 @@ class SessionController(val route: Route) {
         byId()
         update()
         delete()
+        deleteAll()
     }
 
 
@@ -98,9 +99,9 @@ class SessionController(val route: Route) {
                  * @tag Session
                  */
                 patch {
-                    requireRole(Role.ADMIN)
                     val request = call.receive<SessionUpdateDTO>()
-                    val updatedDTO = service.update(request)
+                    val user = getAuthenticatedUser()
+                    val updatedDTO = service.update(request, user)
 
                     call.respond(HttpStatusCode.OK, updatedDTO)
                 }
@@ -115,7 +116,6 @@ class SessionController(val route: Route) {
                 /**
                  * Delete a single session
                  * @path id The ID of the session
-                 * @response 404 The session was not found
                  * @response 200 The session was deleted
                  * @tag Session
                  */
@@ -124,6 +124,27 @@ class SessionController(val route: Route) {
                         ?: call.respond(HttpStatusCode.BadRequest)
                     val user = getAuthenticatedUser()
                     service.delete(id as Int,  user)
+                    call.respond(HttpStatusCode.OK)
+                }
+            }
+        }
+    }
+
+    fun deleteAll(){
+        route.route(path) {
+            authenticate {
+                delete {
+                    val user = getAuthenticatedUser()
+                    service.deleteAllForUser(user)
+                }
+            }
+        }
+    }
+    fun getFree(){
+        route.route(path) {
+            authenticate {
+                get{
+
                 }
             }
         }

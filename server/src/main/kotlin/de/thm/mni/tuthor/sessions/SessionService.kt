@@ -32,8 +32,12 @@ class SessionService(
         }
     }
 
-    fun update(dto: SessionUpdateDTO): SessionResponseDTO {
+    fun update(dto: SessionUpdateDTO, user : AuthenticatedUser): SessionResponseDTO {
         return transaction {
+            val session = sessionRepo.getById(dto.id)?.toResponseDTO()
+            if(session != null && session.providerId != user.id &&user.role != Role.ADMIN){ throw NotAuthorizedException("User does not have access to this resource")
+
+            }
             sessionRepo.update(dto).toResponseDTO()
         }
     }
@@ -43,5 +47,11 @@ class SessionService(
 
             sessionRepo.delete(id)
         }
+    }
+    fun deleteAllForUser(user: AuthenticatedUser) {
+        sessionRepo.deleteForUser(user.id)
+    }
+    fun getFreeForUser(userId: Int){
+       return sessionRepo.getFreeForUser(userId)
     }
 }
