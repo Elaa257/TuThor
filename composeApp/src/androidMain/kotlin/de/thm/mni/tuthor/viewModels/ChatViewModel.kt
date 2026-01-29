@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.api.ChatSocketManager
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
-import de.thm.mni.tuthor.types.ChatUiModel
+import de.thm.mni.tuthor.types.ChatFullViewResponseDTO
 import de.thm.mni.tuthor.types.Message
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,8 +25,8 @@ class ChatViewModel(
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
 
-    private val _chat = MutableStateFlow<ChatUiModel?>( null)
-    val chat: StateFlow<ChatUiModel?> = _chat
+    private val _chat = MutableStateFlow<ChatFullViewResponseDTO?>( null)
+    val chat: StateFlow<ChatFullViewResponseDTO?> = _chat
 
     private val _messages = MutableStateFlow<List<Message>> (emptyList())
 

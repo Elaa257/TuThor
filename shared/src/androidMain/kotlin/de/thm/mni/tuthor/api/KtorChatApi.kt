@@ -3,7 +3,7 @@ package de.thm.mni.tuthor.api
 import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
-import de.thm.mni.tuthor.types.ChatUiModel
+import de.thm.mni.tuthor.types.ChatFullViewResponseDTO
 import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import de.thm.mni.tuthor.types.Message
 import de.thm.mni.tuthor.types.MessageCreateDTO
@@ -11,7 +11,8 @@ import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.*
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 
 class KtorChatApi : ChatApi{
 
@@ -56,7 +57,7 @@ class KtorChatApi : ChatApi{
         }
     }
 
-    override suspend fun getChat(chatId: Int): ChatUiModel? {
+    override suspend fun getChat(chatId: Int): ChatFullViewResponseDTO? {
         return try {
             val response = client.get("$path/$chatId")
 

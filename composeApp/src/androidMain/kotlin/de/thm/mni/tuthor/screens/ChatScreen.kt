@@ -36,7 +36,6 @@ import de.thm.mni.tuthor.util.rememberImeVisible
 import de.thm.mni.tuthor.viewModels.ChatViewModel
 
 
-/*TODO: use real data*/
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChatScreen(
@@ -92,11 +91,11 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             TuThorTopBar(
-                text = "Rick", /*TODO get name*/
+                text = chat?.otherUser?.name ?: "",
                 onIconClick = onBack,
                 onClick = {
                     chat?.let {
-                        onTopBarClick(it.user1.id) /*TODO*/
+                        onTopBarClick(it.otherUser.id)
                     }
                 }
             )

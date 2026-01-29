@@ -72,7 +72,9 @@ fun MessagesScreen(
                             .padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 16.dp)
                     ) {
 
-                        SmallProfileImage() /*TODO add profileimage*/
+                        SmallProfileImage(
+                            imageUrl = chat.otherUser.profilePicture
+                        )
 
                         Spacer(modifier = Modifier.width(10.dp))
 
