@@ -1,11 +1,16 @@
 package de.thm.mni.tuthor.userProfile
 
 import de.thm.mni.tuthor.auth.AuthenticatedUser
+import de.thm.mni.tuthor.course.toDomain
+import de.thm.mni.tuthor.course.toResponseDTO
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.sessions.SessionRepo
+import de.thm.mni.tuthor.sessions.SessionResponseDTO
 
 import de.thm.mni.tuthor.sessions.SessionService
 import de.thm.mni.tuthor.sessions.Sessions.userId
+import de.thm.mni.tuthor.skills.toDomain
+import de.thm.mni.tuthor.skills.toResponseDTO
 import de.thm.mni.tuthor.user.User
 import de.thm.mni.tuthor.user.UserRepo
 import org.jetbrains.exposed.v1.dao.load
@@ -19,8 +24,8 @@ class UserProfileService(val repository : UserRepo, val sessionRepo : SessionRep
             return@transaction user
         }
     }
-    fun getAllCourses(id : Int) =transaction{ requireUserById(id).courses.map{it.toResponseDTO()}}
-    fun getAllSkills(id : Int) =transaction{ requireUserById(id).skills.map{it.toResponseDTO()}}
+    fun getAllCourses(id : Int) =transaction{ requireUserById(id).courses.map{it.toDomain().toResponseDTO()}}
+    fun getAllSkills(id : Int) =transaction{ requireUserById(id).skills.map{it.toDomain().toResponseDTO()}}
 
     fun deleteUser(id : Int){
         repository.delete(id)
@@ -42,8 +47,8 @@ class UserProfileService(val repository : UserRepo, val sessionRepo : SessionRep
      repository.getFilteredUsers(filters, query, user).map{ it -> it.toProfileResponseDTO()}
     }
 
-    fun getFreeSessions(userId : Int){
-       return sessionRepo.getFreeForUser(userId)
+    fun getFreeSessions(userId : Int) : List<SessionResponseDTO> = transaction {
+        sessionRepo.getFreeForUser(userId)
     }
 
     private fun requireUserById(id : Int) : User{

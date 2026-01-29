@@ -1,8 +1,7 @@
-package de.thm.mni.tuthor.university
+package de.thm.mni.tuthor.university.models
 
 
 
-import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -21,13 +20,6 @@ class University(id: EntityID<Int>) : IntEntity(id) {
     fun toResponseDTO(): UniversityResponseDTO {
         return UniversityResponseDTO(name = name, id = id.value)
     }
-
-
 }
-@Serializable
-data class UniversityResponseDTO(val id : Int, val name : String)
-@Serializable
-data class UniversityCreateDTO(val name : String)
-@Serializable
-data class UniversityUpdateDTO(val id : Int, val name : String? = null)
+data class UniversityDomain(val id : Int, val name: String)
 

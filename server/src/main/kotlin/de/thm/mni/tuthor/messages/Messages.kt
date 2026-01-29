@@ -20,6 +20,7 @@ object Messages : IntIdTable("messages") {
     val chatId = reference("chat_id", Chats)
     val content = text("content")
     val timestamp = datetime("timestamp")
+    val isRequest = bool("is_request")
 }
 class Message(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<Message>(Messages)
@@ -27,6 +28,8 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
     var content by  Messages.content
     var chat by Chat referencedOn Messages.chatId
     var timeStamp by Messages.timestamp
+    var isRequest by Messages.isRequest
+
 
     fun toResponseDTO() : MessageResponseDTO {
        return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString())

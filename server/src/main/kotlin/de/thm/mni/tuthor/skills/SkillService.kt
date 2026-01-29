@@ -29,8 +29,9 @@ class SkillService(
     fun delete(id : Int) : Boolean = transaction {
         skillRepo.delete(id)
     }
-    fun SkillDomain.toResponseDTO() : SkillResponseDTO = SkillResponseDTO(
-        id = this.id,
-        name = this.name
-    )
+
 }
+fun SkillDomain.toResponseDTO() : SkillResponseDTO = SkillResponseDTO(
+    id = this.id,
+    name = this.name
+)

@@ -21,3 +21,5 @@ class Skill(id: EntityID<Int>) : IntEntity(id) {
         return SkillResponseDTO(name = name, id = id.value)
     }
 }
+
+data class SkillDomain(val id : Int, val name : String)

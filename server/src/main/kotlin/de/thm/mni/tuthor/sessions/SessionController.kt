@@ -57,8 +57,11 @@ class SessionController(val route: Route) {
                  * @tag Session
                  */
                 get {
-                    requireRole(Role.ADMIN)
-                    val sessions = service.getAll()
+                    val user = getAuthenticatedUser()
+
+                    val sessions = if (user.role == Role.ADMIN) {
+                        service.getAll()
+                    } else service.getAllFromProvider(user)
                     call.respond(status = HttpStatusCode.OK, message = sessions)
                 }
             }

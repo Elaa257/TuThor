@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.user
 
 
-import de.thm.mni.tuthor.course.Course
+import de.thm.mni.tuthor.course.models.Course
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudy
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyResponseDTO
 import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
@@ -9,9 +9,9 @@ import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.skills.models.Skill
-import de.thm.mni.tuthor.university.Universities
-import de.thm.mni.tuthor.university.University
-import de.thm.mni.tuthor.university.UniversityResponseDTO
+import de.thm.mni.tuthor.university.models.Universities
+import de.thm.mni.tuthor.university.models.University
+import de.thm.mni.tuthor.university.models.UniversityResponseDTO
 import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
