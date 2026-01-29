@@ -5,6 +5,7 @@ import de.thm.mni.tuthor.auth.AuthManager
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.dto.UpdateUserDTO
 import de.thm.mni.tuthor.dto.UserCoursesDTO
 import de.thm.mni.tuthor.dto.UserDTO
@@ -120,5 +121,18 @@ class KtorUserApi : UserApi {
     override suspend fun deleteUser(id: Int): Boolean {
         val response = client.delete("$usersUrl/$id")
         return response.status == HttpStatusCode.OK
+    }
+
+    override suspend fun getFreeSessions(userId: Int): List<SessionResponseDTO> {
+        return try {
+            val response = client.get("$baseUrl/$userId/sessions")
+
+            Log.d("SessionApi", "GET /$userId/sessions → ${response.status}")
+
+            response.body()
+        } catch (e: Exception) {
+            Log.e("SessionApi", "Failed to load sessions for user $userId", e)
+            emptyList()
+        }
     }
 }

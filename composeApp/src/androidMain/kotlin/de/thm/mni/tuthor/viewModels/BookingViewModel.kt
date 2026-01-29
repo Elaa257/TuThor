@@ -3,10 +3,10 @@ package de.thm.mni.tuthor.viewModels
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.dto.SelectedSession
+import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
-import de.thm.mni.tuthor.types.Session
 import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,8 +33,8 @@ class BookingViewModel(
     private val _selectedDateIndex = MutableStateFlow(0)
     val selectedDateIndex: StateFlow<Int> = _selectedDateIndex
 
-    private val _selectedSessions = MutableStateFlow<List<Session>>(emptyList())
-    val selectedSessions: StateFlow<List<Session>> = _selectedSessions
+    private val _selectedSessions = MutableStateFlow<List<SessionResponseDTO>>(emptyList())
+    val selectedSessions: StateFlow<List<SessionResponseDTO>> = _selectedSessions
 
     private val _selectedBookingSlot =
         MutableStateFlow<SelectedSession?>(null)
@@ -55,7 +55,7 @@ class BookingViewModel(
         )
 
         loadItems(
-            loader = {sessionRepository.getFreeSessions(1)}, _sessionsByDate,
+            loader = {userRepository.getFreeSessions(userId)}, _sessionsByDate,
             onError = { throwable ->
                 _errorMessage.value = "Termine konnten nicht geladen werden"
             }
@@ -75,7 +75,7 @@ class BookingViewModel(
         }
     }
 
-    fun selectSlot(session: Session) {
+    fun selectSlot(session: SessionResponseDTO) {
         _selectedBookingSlot.value = SelectedSession (
             providerId = user.value!!.id,
             date = session.date,
@@ -90,7 +90,7 @@ class BookingViewModel(
     }
 
 
-    fun changeSelectedDate(index: Int, sessions: List<Session>) {
+    fun changeSelectedDate(index: Int, sessions: List<SessionResponseDTO>) {
         _selectedDateIndex.value = index
         _selectedSessions.value = sessions
         clearSlotSelection()

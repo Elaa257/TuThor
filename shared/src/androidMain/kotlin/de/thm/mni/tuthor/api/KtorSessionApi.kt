@@ -1,11 +1,11 @@
 package de.thm.mni.tuthor.api
 
+import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.dto.SessionCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.dto.SessionUpdateDTO
-import de.thm.mni.tuthor.types.SessionsByDate
 import io.ktor.client.call.body
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
@@ -16,12 +16,17 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
 class KtorSessionApi (): SessionApi {
-    override suspend fun getSessionsForUser(): SessionsByDate {
-        TODO("Not yet implemented")
-    }
+    override suspend fun getSessionsForUser(): List<SessionResponseDTO>  {
+        return try {
+            val response = client.get("$baseUrl/sessions")
 
-    override suspend fun getFreeSessions(providerId: Int): SessionsByDate {
-        TODO("Not yet implemented")
+            Log.d("SessionApi", "GET /sessions → ${response.status}")
+
+            response.body()
+        } catch (e: Exception) {
+            Log.e("SessionApi", "Failed to load all sessions", e)
+            emptyList()
+        }
     }
 
     override suspend fun createSession(dto: SessionCreateDTO): SessionResponseDTO {
