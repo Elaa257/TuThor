@@ -72,7 +72,7 @@ fun MessagesScreen(
                             .padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 16.dp)
                     ) {
 
-                        SmallProfileImage()
+                        SmallProfileImage() /*TODO add profileimage*/
 
                         Spacer(modifier = Modifier.width(10.dp))
 

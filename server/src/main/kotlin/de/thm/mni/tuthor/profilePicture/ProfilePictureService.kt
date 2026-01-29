@@ -1,13 +1,12 @@
 package de.thm.mni.tuthor.profilePicture
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.user.basic.UserRepo
-import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
-import java.io.File
-
-import io.ktor.utils.io.*
-import io.ktor.utils.io.jvm.javaio.* // For toInputStream() if needed
+import de.thm.mni.tuthor.user.UserRepo
+import de.thm.mni.tuthor.user.UserUpdateDTO
+import io.ktor.utils.io.ByteReadChannel
+import io.ktor.utils.io.jvm.javaio.copyTo
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.io.File
 
 
 class ProfilePictureService {
@@ -23,7 +22,6 @@ class ProfilePictureService {
 
         val file = File(rootDir, "profileImage.jpg")
 
-        // Ktor provides a helpful extension to stream a channel to a file
         file.outputStream().use { output ->
             channel.copyTo(output)
         }

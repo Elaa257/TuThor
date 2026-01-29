@@ -50,6 +50,8 @@ fun EditProfileInformationScreen(
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
 
+    val newProfileImage = profileViewModel.updatedProfileImage.collectAsState()
+
     LaunchedEffect(editingUser) {
         if (editingUser == null) {
             profileViewModel.startEditing()
@@ -103,7 +105,8 @@ fun EditProfileInformationScreen(
                 // profile image
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     ProfileImage(
-                        imageUrl = user.profileImageUrl
+                        imageUrl = user.profileImageUrl,
+                        isNewImage = newProfileImage.value != null
                     )
 
                     Row(

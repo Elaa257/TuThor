@@ -93,7 +93,7 @@ fun PublicUserScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                             ) {
-                                ProfileImage()
+                                ProfileImage(user.profileImageUrl)
                             }
                             Spacer(modifier = Modifier.height(12.dp))
                             TuThorText(
