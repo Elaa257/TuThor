@@ -7,6 +7,8 @@ import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.jvm.javaio.copyTo
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.io.File
+import java.nio.file.Files
+import kotlin.io.path.Path
 
 
 class ProfilePictureService {
@@ -17,6 +19,8 @@ class ProfilePictureService {
         transaction{
             userRepo.getById(userId)?: throw IdNotFoundException(userId, "User")
         }
+        Files.deleteIfExists(Path("uploads/${userId}/profileImage.jpg"))
+
         val rootDir = File(storagePath, userId.toString())
         if (!rootDir.exists()) rootDir.mkdirs()
 
