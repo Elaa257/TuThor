@@ -1,13 +1,9 @@
 package de.thm.mni.tuthor.profilePicture
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.user.UserRepo
-import de.thm.mni.tuthor.user.UserUpdateDTO
-import io.ktor.utils.io.core.Input
-import io.ktor.utils.io.core.endOfInput
-import io.ktor.utils.io.core.readAvailable
+import de.thm.mni.tuthor.user.basic.UserRepo
+import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
 import java.io.File
-import java.io.InputStream
 
 import io.ktor.utils.io.*
 import io.ktor.utils.io.jvm.javaio.* // For toInputStream() if needed

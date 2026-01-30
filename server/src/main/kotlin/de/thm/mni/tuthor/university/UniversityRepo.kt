@@ -55,10 +55,11 @@ class UniversityRepo : IUniversityRepo {
         } ?: false
     }
 
-    private fun University.toDomain(): UniversityDomain {
-        return UniversityDomain(
-            id = id.value,
-            name = name
-        )
-    }
+
+}
+fun University.toDomain(): UniversityDomain {
+    return UniversityDomain(
+        id = id.value,
+        name = name
+    )
 }

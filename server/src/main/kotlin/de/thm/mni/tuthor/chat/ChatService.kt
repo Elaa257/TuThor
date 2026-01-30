@@ -112,6 +112,10 @@ class ChatService {
         }
     }
 
+    fun markChatAsRead(chatId: Int, userId : Int){
+        repository.markChatAsRead(chatId, userId)
+    }
+
 
     fun userIsInChat(chatId: Int, userId: Int): Boolean = transaction {
         val chat = repository.getById(chatId) ?: return@transaction false

@@ -1,13 +1,12 @@
 package serviceTests
 
-import de.thm.mni.tuthor.repositories.UserRepository
 import de.thm.mni.tuthor.university.UniversityService
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.UserCreateDTO
-import de.thm.mni.tuthor.user.UserRepo
-import de.thm.mni.tuthor.user.UserService
-import de.thm.mni.tuthor.userProfile.UserProfileFilterDTO
-import de.thm.mni.tuthor.userProfile.UserProfileService
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
+import de.thm.mni.tuthor.user.basic.UserRepo
+import de.thm.mni.tuthor.user.basic.UserService
+import de.thm.mni.tuthor.user.userProfile.UserProfileFilterDTO
+import de.thm.mni.tuthor.user.userProfile.UserProfileService
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.test.BeforeTest
 import kotlin.test.Test

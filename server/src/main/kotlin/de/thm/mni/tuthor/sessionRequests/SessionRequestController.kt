@@ -1,8 +1,6 @@
 package de.thm.mni.tuthor.sessionRequests
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyCreateDTO
-import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
 import de.thm.mni.tuthor.sessionRequests.models.*
 import io.ktor.http.HttpStatusCode

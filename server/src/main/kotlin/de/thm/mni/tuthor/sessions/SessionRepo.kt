@@ -4,7 +4,7 @@ import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.Repository
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
 import de.thm.mni.tuthor.sessionRequests.models.Status
-import de.thm.mni.tuthor.user.User
+import de.thm.mni.tuthor.user.basic.models.User
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import org.jetbrains.exposed.v1.core.and
@@ -20,7 +20,7 @@ class SessionRepo : Repository<Session>{
     fun create(dto : SessionCreateDTO): Session {
         try {
              return   Session.new {
-                    user = User[dto.userId]
+                    user = if(dto.userId != null) User[dto.userId] else null
                     provider = User[dto.providerId]
                     date = LocalDate.parse(dto.date)
                     start = LocalTime.parse(dto.start)

@@ -1,18 +1,18 @@
-package de.thm.mni.tuthor.user
+package de.thm.mni.tuthor.user.basic.models
 
 
 import de.thm.mni.tuthor.course.models.Course
-import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudy
-import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyResponseDTO
-import de.thm.mni.tuthor.fieldOfStudy.FieldsOfStudy
-import de.thm.mni.tuthor.helpers.HashingUtils
+import de.thm.mni.tuthor.course.models.CourseDomain
+import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudy
+import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
+import de.thm.mni.tuthor.fieldOfStudy.models.FieldsOfStudy
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.skills.models.Skill
+import de.thm.mni.tuthor.skills.models.SkillDomain
 import de.thm.mni.tuthor.university.models.Universities
 import de.thm.mni.tuthor.university.models.University
-import de.thm.mni.tuthor.university.models.UniversityResponseDTO
-import kotlinx.serialization.Serializable
+import de.thm.mni.tuthor.university.models.UniversityDomain
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
@@ -51,29 +51,18 @@ class User(id: EntityID<Int>) : IntEntity(id) {
 
     companion object : IntEntityClass<User>(Users)
 
-    fun toResponseDTO(): UserResponseDTO {
-        return UserResponseDTO(
-            name = name,
-            university = university.toResponseDTO(),
-            id = id.value,
-            email = email,
-            hourlyRate = hourlyRate ,
-            fieldOfStudy = fieldOfStudy.toResponseDTO()
-        )
-    }
-
 }
+data class UserDomain(
+    val id: Int,
+    val name: String,
+    val email: String,
+    val university: UniversityDomain,
+    val fieldOfStudy: FieldOfStudyDomain,
+    val hourlyRate: Int?,
+    val profilePicturePath: String?,
+    val role: String,
+    val skills: List<SkillDomain>,
+    val courses: List<CourseDomain>
+)
 
-
-@Serializable
-data class UserResponseDTO(val id : Int, val university : UniversityResponseDTO, val name : String, val email : String, val hourlyRate : Int?, val fieldOfStudy : FieldOfStudyResponseDTO)
-@Serializable
-data class UserCreateDTO(val name : String, val university : Int, val email : String, val password : String, val fieldOfStudy : Int){
-    fun hashPassword(): UserCreateDTO{
-        return UserCreateDTO(this.name, this.university, this.email, HashingUtils.hashPW(this.password), this.fieldOfStudy)
-
-    }
-}
-@Serializable
-data class UserUpdateDTO(val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null, val hourlyRate: Int? = null, val profilePicture : Boolean?)
 

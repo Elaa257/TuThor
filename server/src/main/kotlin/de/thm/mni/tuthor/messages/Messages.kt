@@ -4,9 +4,8 @@ package de.thm.mni.tuthor.messages
 import de.thm.mni.tuthor.chat.Chat
 //import de.thm.mni.tuthor.chat.ChatResponseDTO
 import de.thm.mni.tuthor.chat.Chats
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.Users
-import kotlinx.datetime.LocalDateTime
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.Users
 import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
@@ -21,6 +20,7 @@ object Messages : IntIdTable("messages") {
     val content = text("content")
     val timestamp = datetime("timestamp")
     val isRequest = bool("is_request")
+    val isRead = bool("is_read")
 }
 class Message(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<Message>(Messages)
@@ -29,6 +29,7 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
     var chat by Chat referencedOn Messages.chatId
     var timeStamp by Messages.timestamp
     var isRequest by Messages.isRequest
+    var isRead by Messages.isRead
 
 
     fun toResponseDTO() : MessageResponseDTO {

@@ -3,16 +3,18 @@ package de.thm.mni.tuthor.chat
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.messages.Message
 import de.thm.mni.tuthor.messages.Messages
-import de.thm.mni.tuthor.user.User
+import de.thm.mni.tuthor.user.basic.models.User
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.neq
 import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.dao.load
 import org.jetbrains.exposed.v1.jdbc.SizedIterable
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import org.jetbrains.exposed.v1.jdbc.update
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
@@ -56,4 +58,14 @@ class ChatRepo{
             .sortedByDescending { getLastMessage(it.id.value)?.timeStamp}
         return chats
     }
+    fun markChatAsRead(chatId : Int, userId : Int){
+        Messages.update({
+            (Messages.chatId eq chatId) and
+                    (Messages.senderId neq userId) and
+                    (Messages.isRead eq false)
+        }) {
+            it[isRead] = true
+        }
+    }
 }
+

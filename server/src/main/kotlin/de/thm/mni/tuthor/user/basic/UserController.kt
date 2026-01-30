@@ -1,12 +1,14 @@
-package de.thm.mni.tuthor.user
+package de.thm.mni.tuthor.user.basic
 
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.helpers.getById
+import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
+import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.plugins.*
 import io.ktor.server.request.*
-import io.ktor.server.response.*
+import io.ktor.server.response.respond
 import io.ktor.server.routing.*
 
 class UserController(val route: Route) {
@@ -30,7 +32,7 @@ class UserController(val route: Route) {
             /**
              * Create a new user
              * @body application/json [UserCreateDTO] The user data
-             * @response 201 [UserResponseDTO] User created
+             * @response 201 [de.thm.mni.tuthor.user.basic.models.UserResponseDTO] User created
              * @response 400 The request was invalid
              * @tag User
              */
@@ -48,17 +50,11 @@ class UserController(val route: Route) {
         route.route(path) {
             /**
              * Get all users
-             * @query name Filter users by name
-             * @response 200 [UserResponseDTO] A list of users
+             * @response 200 [de.thm.mni.tuthor.user.basic.models.UserResponseDTO] A list of users
              * @tag User
              */
             get {
-                val name = call.request.queryParameters["name"]
-                val users = if (name == null) {
-                    service.getAllUsers()
-                } else {
-                    service.findByName(name)
-                }
+                val users = service.getAllUsers()
 
                 call.respond(HttpStatusCode.OK, users)
             }
@@ -72,7 +68,7 @@ class UserController(val route: Route) {
              * Get a single user
              * @path id The ID of the user
              * @response 404 The user was not found
-             * @response 200 [UserResponseDTO] The user
+             * @response 200 [de.thm.mni.tuthor.user.basic.models.UserResponseDTO] The user
              * @tag User
              */
             get("/{id}") {
@@ -92,7 +88,7 @@ class UserController(val route: Route) {
                 /**
                  * Update an existing user
                  * @body application/json [UserUpdateDTO] The update data
-                 * @response 200 [UserResponseDTO] User updated
+                 * @response 200 [de.thm.mni.tuthor.user.basic.models.UserResponseDTO] User updated
                  * @response 400 The update request was empty or invalid
                  * @tag User
                  */

@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.auth
 
-import de.thm.mni.tuthor.user.UserResponseDTO
+import de.thm.mni.tuthor.user.basic.models.UserResponseDTO
 import kotlinx.serialization.Serializable
 
 

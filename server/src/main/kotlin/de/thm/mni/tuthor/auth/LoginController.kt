@@ -3,11 +3,11 @@ package de.thm.mni.tuthor.auth
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.helpers.HashingUtils
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.UserCreateDTO
-import de.thm.mni.tuthor.user.UserRepo
-import de.thm.mni.tuthor.user.UserService
-import de.thm.mni.tuthor.user.Users
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
+import de.thm.mni.tuthor.user.basic.UserRepo
+import de.thm.mni.tuthor.user.basic.UserService
+import de.thm.mni.tuthor.user.basic.models.Users
 import io.ktor.http.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*

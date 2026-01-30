@@ -2,8 +2,8 @@ package de.thm.mni.tuthor.rating
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.Repository
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.Users
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.Users
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 

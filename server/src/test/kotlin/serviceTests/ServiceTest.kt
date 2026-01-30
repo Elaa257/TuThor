@@ -1,6 +1,6 @@
 package serviceTests
 
-import de.thm.mni.tuthor.user.User
+import de.thm.mni.tuthor.user.basic.models.User
 
 import kotlin.test.*
 import org.jetbrains.exposed.v1.jdbc.Database

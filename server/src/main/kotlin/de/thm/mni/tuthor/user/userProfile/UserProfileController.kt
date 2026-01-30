@@ -1,8 +1,8 @@
-package de.thm.mni.tuthor.userProfile
+package de.thm.mni.tuthor.user.userProfile
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
-import de.thm.mni.tuthor.user.UserRepo
+import de.thm.mni.tuthor.user.basic.UserRepo
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.plugins.*
