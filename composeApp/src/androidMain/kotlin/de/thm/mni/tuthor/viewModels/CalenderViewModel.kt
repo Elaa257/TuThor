@@ -2,9 +2,9 @@ package de.thm.mni.tuthor.viewModels
 
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.dto.SessionCreateDTO
+import de.thm.mni.tuthor.dto.SessionsByDate
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.SessionRepository
-import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -122,7 +122,6 @@ class CalendarViewModel(
                         date = date,
                         start = start,
                         end = end,
-                        free = true,
                         series = false,
                         userId = null
                     )

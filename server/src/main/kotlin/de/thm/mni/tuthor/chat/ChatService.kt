@@ -37,10 +37,10 @@ class ChatService {
 
         }
     }
-    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int) = transaction{
+    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int, isRequestMessage: Boolean = false) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages) ?: throw IdNotFoundException(chatId, "Chat")
         requireMemberOrAdmin(user, chat)
-        return@transaction repository.createMessage(messageContent = message, sender = user.id, chatId = chatId).toResponseDTO()
+        return@transaction repository.createMessage(messageContent = message, sender = user.id, chatId = chatId, isRequestMessage = isRequestMessage).toResponseDTO()
     }
     fun getChatMessages(user : AuthenticatedUser, chatId : Int) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages, Chat::user1, Chat::user2) ?: throw IdNotFoundException(chatId, "Chat")

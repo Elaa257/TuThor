@@ -5,7 +5,7 @@ import de.thm.mni.tuthor.dto.SessionCreateDTO
 import de.thm.mni.tuthor.dto.SessionCreateRequestResponseDTO
 import de.thm.mni.tuthor.dto.SessionRequestCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
-import de.thm.mni.tuthor.types.SessionsByDate
+import de.thm.mni.tuthor.dto.SessionsByDate
 
 /**
  * Repository implementation for session-related API operations.

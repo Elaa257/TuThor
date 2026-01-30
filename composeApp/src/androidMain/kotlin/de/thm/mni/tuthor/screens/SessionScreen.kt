@@ -73,7 +73,10 @@ fun SessionScreen(
 
     val hasAnyFilteredSessions = sessionsByDate.any { (_, sessions) ->
         sessions.any { session ->
-            if (showBookedSessions) !session.free else session.free
+            if (showBookedSessions)
+                !session.sessionIsFree(session.userId)
+            else
+                session.sessionIsFree(session.userId)
         }
     }
 
@@ -134,7 +137,10 @@ fun SessionScreen(
 
                     val sortedDates = sessionsByDate.toSortedMap().filter { (_, sessions) ->
                         sessions.any { session ->
-                            if (showBookedSessions) !session.free else session.free
+                            if (showBookedSessions)
+                                !session.sessionIsFree(session.userId)
+                            else
+                                session.sessionIsFree(session.userId)
                         }
                     }.toList()
 
@@ -142,7 +148,10 @@ fun SessionScreen(
                         val localDate = LocalDate.parse(date)
 
                         val filteredSessions = sessions.filter { session ->
-                            if (showBookedSessions) !session.free else session.free
+                            if (showBookedSessions)
+                                !session.sessionIsFree(session.userId)
+                            else
+                                session.sessionIsFree(session.userId)
                         }.sortedBy { it.start }
 
                         if (filteredSessions.isEmpty()) return@forEachIndexed

@@ -36,10 +36,11 @@ class KtorSessionApi (): SessionApi {
     }
 
     override suspend fun createSession(dto: SessionCreateDTO): SessionResponseDTO {
-        return client.post("$baseUrl/sessions") {
+        val response = client.post("$baseUrl/sessions") {
             contentType(ContentType.Application.Json)
             setBody(dto)
-        }.body()
+        }
+        return response.body<SessionResponseDTO>()
     }
 
     override suspend fun bookSession(sessionId: Int, userId: Int) {
@@ -49,10 +50,13 @@ class KtorSessionApi (): SessionApi {
     override suspend fun createSessionRequest(
         dto: SessionRequestCreateDTO
     ): SessionCreateRequestResponseDTO {
-        return client.post("$baseUrl/session-request") {
+        Log.d("booking", "$dto")
+        val response = client.post("$baseUrl/session-request") {
             contentType(ContentType.Application.Json)
             setBody(dto)
-        }.body()
+        }
+        Log.d("booking", "$response")
+        return response.body()
     }
 
     override suspend fun getSessionById(

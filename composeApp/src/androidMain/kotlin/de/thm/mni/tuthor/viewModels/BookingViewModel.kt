@@ -1,13 +1,14 @@
 package de.thm.mni.tuthor.viewModels
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.dto.SelectedSession
 import de.thm.mni.tuthor.dto.SessionResponseDTO
+import de.thm.mni.tuthor.dto.SessionsByDate
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
 import de.thm.mni.tuthor.repositories.SessionRepository
-import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -66,7 +67,7 @@ class BookingViewModel(
 
         loadItem(
             loader = { userRepository.getCurrentUser() },
-            target = _user,
+            target = _currentUser,
             onError = { throwable ->
                 _errorMessage.value = "Profil konnte nicht geladen werden"
             }
@@ -110,11 +111,22 @@ class BookingViewModel(
     fun sendBookingRequest(onSuccess: (Int) -> Unit) {
         viewModelScope.launch {
             try {
+                val selectedSlot = _selectedBookingSlot.value
+                val current = currentUser.value
 
-                val response = sessionRepository.createSessionRequest(_selectedBookingSlot.value!!.id, currentUser.value!!.id)
+                if (selectedSlot == null || current == null) {
+                    _errorMessage.value = "Slot oder User nicht ausgewählt"
+                    return@launch
+                }
+
+                val response = sessionRepository.createSessionRequest(
+                    selectedSlot.id,
+                    current.id
+                )
 
                 onSuccess(response.chatId)
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Log.e("booking", "Error", e)
                 _errorMessage.value = "Termin konnte nicht angefragt werden"
             }
         }

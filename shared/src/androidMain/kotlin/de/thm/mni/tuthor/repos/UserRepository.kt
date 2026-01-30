@@ -1,14 +1,15 @@
 package de.thm.mni.tuthor.repos
 
+import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import de.thm.mni.tuthor.api.UserApi
 import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.dto.SessionsByDate
 import de.thm.mni.tuthor.dto.UpdateUserDTO
 import de.thm.mni.tuthor.dto.toUser
 import de.thm.mni.tuthor.pager.UserPagingSource
 import de.thm.mni.tuthor.repositories.UserRepository
-import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.User
 
@@ -51,6 +52,7 @@ class UserRepositoryImpl(
 
     override suspend fun getFreeSessions(userId: Int): SessionsByDate {
         val sessionList = api.getFreeSessions(userId)
+        Log.d("sessions", "$sessionList")
         return sessionList.groupBy { it.date }
             .toSortedMap()
     }

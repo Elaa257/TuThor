@@ -36,12 +36,14 @@ class ChatRepo{
         chat.delete()
     }
     @OptIn(ExperimentalTime::class)
-    fun createMessage(chatId : Int, messageContent : String, sender : Int) : Message {
+    fun createMessage(chatId : Int, messageContent : String, sender : Int, isRequestMessage: Boolean = false) : Message {
         return Message.new{
             this.sender = User[sender]
             this.chat = Chat[chatId]
             this.content = messageContent
             this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
+            this.isRead = false
+            this.isRequest = isRequestMessage
         }
     }
     fun getMessages(chatId : Int): SizedIterable<Message> {

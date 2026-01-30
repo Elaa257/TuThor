@@ -10,29 +10,28 @@ data class SelectedSession (
     val date: String,
     val start: String,
     val end: String,
-    val free: Boolean = true,
     val series: Boolean = false
 )
 
 @Serializable
 data class SessionResponseDTO(
     val id: Int, val userId: Int?, val providerId: Int, val date: String,
-    val start: String, val end: String, val free: Boolean,
+    val start: String, val end: String,
     val series: Boolean
-)
+) {
+    fun sessionIsFree(userId: Int?): Boolean = userId == null
+}
 
 @Serializable
 data class SessionCreateDTO(
     val userId: Int?, val providerId: Int, val date: String,
-    val start: String, val end: String,
-    val free: Boolean, val series: Boolean
+    val start: String, val end: String, val series: Boolean
 )
 
 @Serializable
 data class SessionUpdateDTO(
     val id: Int, val userId: Int?, val providerId: Int?, val date: String?,
-    val start: String?, val end: String?,
-    val free: Boolean?, val series: Boolean?
+    val start: String?, val end: String?, val series: Boolean?
 )
 
 @Serializable
@@ -51,3 +50,5 @@ enum class Status {
     ACCEPTED,
     REJECTED
 }
+
+typealias SessionsByDate = Map<String, List<SessionResponseDTO>>

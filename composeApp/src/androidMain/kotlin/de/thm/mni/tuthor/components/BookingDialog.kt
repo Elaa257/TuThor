@@ -184,7 +184,7 @@ fun BookingDialog(
                             .padding(horizontal = 16.dp, vertical = 15.dp)
                     ) {
                         if (selectedSessions.isEmpty()) {
-                            TuThorText(text = "Keine Termine für den ausgewählten Tag verfügbar")
+                            TuThorText(text = "Keine Termine verfügbar", textAlign = TextAlign.Center)
                         } else {
                             val date = LocalDate.parse(selectedSessions.first().date)
                             val dayOfWeek = date.dayOfWeek.getDisplayName(

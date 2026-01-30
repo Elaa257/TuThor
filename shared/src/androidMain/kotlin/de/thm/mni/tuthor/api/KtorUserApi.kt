@@ -136,7 +136,7 @@ class KtorUserApi : UserApi {
 
     override suspend fun getFreeSessions(userId: Int): List<SessionResponseDTO> {
         return try {
-            val response = client.get("$baseUrl/$userId/sessions")
+            val response = client.get("$profileUrl/$userId/sessions")
 
             response.body()
         } catch (e: Exception) {

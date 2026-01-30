@@ -48,7 +48,7 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
                         "Ich möchte gerne den Termin **${session.date}, ${session.start} - ${session.end}** buchen.\n\n" +
                         "Passt dir dieser Termin?"
 
-            val message = chatService.addMessage(autoMessageText, user, chat.chatId)
+            val message = chatService.addMessage(autoMessageText, user, chat.chatId, isRequestMessage = true)
 
             createdMessage = message
             sessionRequest.toDTO()

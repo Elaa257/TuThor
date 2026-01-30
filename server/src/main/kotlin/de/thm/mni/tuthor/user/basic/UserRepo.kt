@@ -108,69 +108,72 @@ class UserRepo : IUserRepo {
     }
 
     override fun getFilteredUsers(filters : UserProfileFilterDTO, query : String?, user : AuthenticatedUser) : List<UserDomain> {
-        var condition: Op<Boolean> = Op.TRUE
-        if (!query.isNullOrBlank()) {
-            val search = "%${query.lowercase()}%"
+        return transaction {
+            var condition: Op<Boolean> = Op.TRUE
 
-            // 1. Matches user name
-            val nameMatch = Users.name.lowerCase() like search
+            if (!query.isNullOrBlank()) {
+                val search = "%${query.lowercase()}%"
 
-            // 2. Matches a skill name
-            val skillMatch = Users.id inSubQuery (
-                    (UserSkills innerJoin Skills)
-                        .select(UserSkills.user)
-                        .where { Skills.name.lowerCase() like search }
-                    )
+                // 1. Matches user name
+                val nameMatch = Users.name.lowerCase() like search
 
-            // 3. Matches a course name
-            val courseMatch = Users.id inSubQuery (
-                    (UserCourses innerJoin Courses)
-                        .select(UserCourses.user)
-                        .where { Courses.name.lowerCase() like search }
-                    )
+                // 2. Matches a skill name
+                val skillMatch = Users.id inSubQuery (
+                        (UserSkills innerJoin Skills)
+                            .select(UserSkills.user)
+                            .where { Skills.name.lowerCase() like search }
+                        )
 
-            // Combine with OR: "Name match OR Skill match OR Course match"
-            condition = condition and (nameMatch or skillMatch or courseMatch)
+                // 3. Matches a course name
+                val courseMatch = Users.id inSubQuery (
+                        (UserCourses innerJoin Courses)
+                            .select(UserCourses.user)
+                            .where { Courses.name.lowerCase() like search }
+                        )
+
+                // Combine with OR: "Name match OR Skill match OR Course match"
+                condition = condition and (nameMatch or skillMatch or courseMatch)
+            }
+            filters.universities?.let {
+                condition = condition and (Users.university inList it)
+
+            }
+            filters.hourlyRate?.let {
+                condition = condition and (Users.hourlyRate lessEq it)
+            }
+            filters.fieldsOfStudy?.let {
+                condition = condition and (Users.fieldOfStudy inList it)
+            }
+            // Updated Skills Filter
+            var skillFilter: Op<Boolean> = Op.FALSE
+            filters.skills?.let { skillIds ->
+                skillFilter = (Users.id inSubQuery (
+                        UserSkills
+                            .select(UserSkills.user) // Put the column directly here!
+                            .where { UserSkills.skill inList skillIds }
+                        ))
+            }
+
+            var courseFilter: Op<Boolean> = Op.FALSE
+            // Updated Courses Filter
+            filters.courses?.let { courseIds ->
+                courseFilter = (Users.id inSubQuery (
+                        UserCourses
+                            .select(UserCourses.user) // Put the column directly here!
+                            .where { UserCourses.course inList courseIds }
+                        ))
+            }
+            if (filters.courses == null && filters.skills == null) {
+                skillFilter = Op.TRUE
+                courseFilter = Op.TRUE
+            }
+
+            val notSelfCondition = Users.id neq user.id
+            condition = condition and notSelfCondition
+            condition = condition and (skillFilter or courseFilter)
+
+            return@transaction User.find { condition }.toList().map { it.toDomain() }
         }
-        filters.universities?.let {
-            condition = condition and (Users.university inList it)
-
-        }
-        filters.hourlyRate?.let {
-            condition = condition and (Users.hourlyRate lessEq it)
-        }
-        filters.fieldsOfStudy?.let {
-            condition = condition and (Users.fieldOfStudy inList it)
-        }
-        // Updated Skills Filter
-        var skillFilter: Op<Boolean> = Op.FALSE
-        filters.skills?.let { skillIds ->
-            skillFilter = (Users.id inSubQuery (
-                    UserSkills
-                        .select(UserSkills.user) // Put the column directly here!
-                        .where { UserSkills.skill inList skillIds }
-                    ))
-        }
-
-        var courseFilter: Op<Boolean> = Op.FALSE
-        // Updated Courses Filter
-        filters.courses?.let { courseIds ->
-            courseFilter = (Users.id inSubQuery (
-                    UserCourses
-                        .select(UserCourses.user) // Put the column directly here!
-                        .where { UserCourses.course inList courseIds }
-                    ))
-        }
-        if (filters.courses == null && filters.skills == null) {
-            skillFilter = Op.TRUE
-            courseFilter = Op.TRUE
-        }
-
-        val notSelfCondition = Users.id neq user.id
-        condition = condition and notSelfCondition
-        condition = condition and (skillFilter or courseFilter)
-
-        return User.find { condition}.toList().map{it.toDomain()}
     }
 
 }
