@@ -42,14 +42,14 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
         if (user.id != request.user.id && user.role != Role.ADMIN) throw NotAllowedException("Users can only delete their own requests.")
     return@transaction sessionRequestRepo.delete(id)
     }
+}
 
-    fun SessionRequestDomain.toDTO(): SessionRequestResponseDTO{
-        return SessionRequestResponseDTO(id = this.id, session = this.session, user = this.user.toResponseDTO(), status = this.status )
-    }
-    fun SessionRequestCreateDTO.toDomain() : SessionRequestCreate {
-        return SessionRequestCreate(this.session, this.user)
-    }
-    fun SessionRequestUpdateDTO.toDomain() : SessionRequestUpdate {
-        return SessionRequestUpdate(this.id,this.session, this.user)
-    }
+fun SessionRequestDomain.toDTO(): SessionRequestResponseDTO{
+    return SessionRequestResponseDTO(id = this.id, session = this.session, user = this.user.toResponseDTO(), status = this.status )
+}
+fun SessionRequestCreateDTO.toDomain() : SessionRequestCreate {
+    return SessionRequestCreate(this.session, this.user)
+}
+fun SessionRequestUpdateDTO.toDomain() : SessionRequestUpdate {
+    return SessionRequestUpdate(this.id,this.session, this.user)
 }
