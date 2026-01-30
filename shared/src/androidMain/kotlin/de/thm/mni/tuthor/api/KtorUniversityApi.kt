@@ -7,6 +7,12 @@ import de.thm.mni.tuthor.types.University
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 
+/**
+ * Ktor-based implementation of the [UniversityApi].
+ *
+ * This class retrieves university data from the backend using HTTP GET requests
+ * and maps the responses to [UniversityApi] objects.
+ */
 class KtorUniversityApi : UniversityApi {
 
     private val path = "$baseUrl/universities"
@@ -15,7 +21,6 @@ class KtorUniversityApi : UniversityApi {
         return try {
             val response = client.get(path) {}
 
-            Log.d("UniversityApi", "GET /universities → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("UniversityApi", "Failed to load universities", e)

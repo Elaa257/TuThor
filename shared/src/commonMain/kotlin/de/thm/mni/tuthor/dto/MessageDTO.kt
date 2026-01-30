@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.types
+package de.thm.mni.tuthor.dto
 
 import kotlinx.serialization.Serializable
 

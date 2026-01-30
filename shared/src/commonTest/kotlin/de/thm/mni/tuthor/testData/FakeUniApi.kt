@@ -13,13 +13,4 @@ class FakeUniApi : UniversityApi {
     override suspend fun getUniversities(): List<University> {
         return allUniversities
     }
-
-   /* override suspend fun getUniversitiesById(ids: List<Int>): List<University> {
-        val universities = allUniversities.filter { it.id in ids }
-        if (universities.size != ids.size) {
-            val missingIds = ids - universities.map { it.id }
-            error("Universities with ids $missingIds not found")
-        }
-        return universities
-    }*/
 }

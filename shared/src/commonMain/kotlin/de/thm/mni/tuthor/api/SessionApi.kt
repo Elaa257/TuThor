@@ -6,6 +6,9 @@ import de.thm.mni.tuthor.dto.SessionRequestCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.dto.SessionUpdateDTO
 
+/**
+ * Base interface for session api
+ */
 interface SessionApi {
 
     suspend fun getSessionsForUser(): List<SessionResponseDTO>

@@ -7,6 +7,11 @@ import de.thm.mni.tuthor.dto.SessionRequestCreateDTO
 import de.thm.mni.tuthor.dto.SessionResponseDTO
 import de.thm.mni.tuthor.types.SessionsByDate
 
+/**
+ * Repository implementation for session-related API operations.
+ *
+ * @property api The underlying [SessionApi] service for HTTP communication
+ */
 class SessionRepository (private val api: SessionApi) {
 
     suspend fun loadSessions(): SessionsByDate {

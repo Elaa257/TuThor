@@ -52,14 +52,7 @@ val appModule = module {
         AuthStorage(androidContext())
     }
 
-    // APIs /*TODO: use real api*/
-    //single<UserApi> { FakeUserApi() }
-    //single<UniversityApi> { FakeUniApi() }
-    //single<FieldOfStudyApi> { FakeFieldOfStudyApi() }
-    //single<ModuleApi> { FakeModuleApi() }
-    //single<SkillApi> { FakeSkillApi() }
-    //single<SessionApi> { FakeSessionApi() }
-
+    // APIs
     single<AuthApi> { KtorAuthApi() }
     single<UserApi> { KtorUserApi() }
     single<UniversityApi> { KtorUniversityApi() }

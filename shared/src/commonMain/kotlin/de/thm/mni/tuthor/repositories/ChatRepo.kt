@@ -1,11 +1,16 @@
 package de.thm.mni.tuthor.repositories
 
 import de.thm.mni.tuthor.api.ChatApi
-import de.thm.mni.tuthor.types.ChatFullViewResponseDTO
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.ChatViewResponseDTO
-import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.dto.ChatFullViewResponseDTO
+import de.thm.mni.tuthor.dto.ChatUiModel
+import de.thm.mni.tuthor.dto.ChatViewResponseDTO
+import de.thm.mni.tuthor.dto.Message
 
+/**
+ * Repository implementation for chat-related API operations.
+ *
+ * @property api The underlying [ChatApi] service for HTTP communication
+ */
 class ChatRepo(private val api: ChatApi) {
 
     suspend fun getMessages(chatId: Int): List<Message> {
