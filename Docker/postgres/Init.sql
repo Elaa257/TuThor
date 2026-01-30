@@ -122,6 +122,26 @@ create table messages
 alter table messages
     owner to myuser;
 
+create table if not exists session_requests
+(
+    id      serial
+        primary key,
+    session integer    not null
+        constraint fk_session_requests_session__id
+            references sessions
+            on update restrict on delete cascade,
+    user_id integer    not null
+        constraint fk_session_requests_user_id__id
+            references users
+            on update restrict on delete cascade,
+    status  varchar(8) not null
+);
+
+alter table sessionrequests
+    owner to myuser;
+
+
+
 
 
 -- DATA INSERTION
