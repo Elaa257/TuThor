@@ -14,6 +14,13 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 
+/**
+ * Ktor-based implementation of the [AuthApi].
+ *
+ * This class handles user authentication requests such as login and registration
+ * by sending HTTP requests to the backend API. It serializes request
+ * data as JSON and deserializes successful responses into their corresponding DTOs.
+ */
 class KtorAuthApi : AuthApi {
 
     private val loginUrl = "$baseUrl/login"

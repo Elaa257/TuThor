@@ -1,10 +1,13 @@
 package de.thm.mni.tuthor.api
 
-import de.thm.mni.tuthor.types.ChatFullViewResponseDTO
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.ChatViewResponseDTO
-import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.dto.ChatFullViewResponseDTO
+import de.thm.mni.tuthor.dto.ChatUiModel
+import de.thm.mni.tuthor.dto.ChatViewResponseDTO
+import de.thm.mni.tuthor.dto.Message
 
+/**
+ * Base interface for chat api
+ */
 interface ChatApi {
     suspend fun getMessages(chatId: Int): List<Message>
 

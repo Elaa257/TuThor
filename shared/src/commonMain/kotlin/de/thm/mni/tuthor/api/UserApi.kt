@@ -7,6 +7,9 @@ import de.thm.mni.tuthor.dto.UserDTO
 import de.thm.mni.tuthor.dto.UserProfileDTO
 import de.thm.mni.tuthor.dto.UserProfileFilterDTO
 
+/**
+ * Base interface for user api
+ */
 interface UserApi {
 
     suspend fun getCurrentUser(): UserProfileDTO?

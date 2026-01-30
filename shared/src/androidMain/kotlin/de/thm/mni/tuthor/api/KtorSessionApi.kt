@@ -17,12 +17,16 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
+/**
+ * Ktor-based implementation of the [SessionApi].
+ *
+ * This class handles session operations by using HTTP requests
+ * and maps the responses to [SessionApi] objects.
+ */
 class KtorSessionApi (): SessionApi {
     override suspend fun getSessionsForUser(): List<SessionResponseDTO>  {
         return try {
             val response = client.get("$baseUrl/sessions")
-
-            Log.d("SessionApi", "GET /sessions → ${response.status}")
 
             response.body()
         } catch (e: Exception) {

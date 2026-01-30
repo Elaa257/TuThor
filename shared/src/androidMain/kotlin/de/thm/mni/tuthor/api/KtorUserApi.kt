@@ -26,6 +26,12 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 
+/**
+ * Ktor-based implementation of the [UserApi].
+ *
+ * This class handles user and user profile operations by using HTTP requests
+ * and maps the responses to [UserApi] objects.
+ */
 class KtorUserApi : UserApi {
 
     private val usersUrl =  "$baseUrl/users"
@@ -131,8 +137,6 @@ class KtorUserApi : UserApi {
     override suspend fun getFreeSessions(userId: Int): List<SessionResponseDTO> {
         return try {
             val response = client.get("$baseUrl/$userId/sessions")
-
-            Log.d("SessionApi", "GET /$userId/sessions → ${response.status}")
 
             response.body()
         } catch (e: Exception) {

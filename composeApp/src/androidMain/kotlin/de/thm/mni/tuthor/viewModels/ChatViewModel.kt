@@ -5,8 +5,8 @@ import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.api.ChatSocketManager
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
-import de.thm.mni.tuthor.types.ChatFullViewResponseDTO
-import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.dto.ChatFullViewResponseDTO
+import de.thm.mni.tuthor.dto.Message
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

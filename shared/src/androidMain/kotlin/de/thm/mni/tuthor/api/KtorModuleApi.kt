@@ -7,6 +7,12 @@ import de.thm.mni.tuthor.types.Module
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 
+/**
+ * Ktor-based implementation of the [ModuleApi].
+ *
+ * This class retrieves module (course) data from the backend using HTTP GET requests
+ * and maps the responses to [ModuleApi] objects.
+ */
 class KtorModuleApi : ModuleApi {
 
     private val path = "$baseUrl/courses"
@@ -15,7 +21,6 @@ class KtorModuleApi : ModuleApi {
         return try {
             val response = client.get(path) {}
 
-            Log.d("CourseApi", "GET /courses → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("CourseApi", "Failed to load courses", e)

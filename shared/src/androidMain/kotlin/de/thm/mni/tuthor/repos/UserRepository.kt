@@ -12,6 +12,12 @@ import de.thm.mni.tuthor.types.SessionsByDate
 import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.User
 
+/**
+ * Repository implementation for user-related API operations.
+ *
+ * @property api The underlying [UserApi] service for HTTP communication
+ * @see UserRepository Base interface for user repository operations
+ */
 class UserRepositoryImpl(
     private val api: UserApi
 ) : UserRepository {

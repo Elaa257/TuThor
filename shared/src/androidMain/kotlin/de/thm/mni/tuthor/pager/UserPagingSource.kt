@@ -8,6 +8,11 @@ import de.thm.mni.tuthor.dto.toUser
 import de.thm.mni.tuthor.types.TuThorFilter
 import de.thm.mni.tuthor.types.User
 
+/**
+ * Paging implementation for searhUser() in the user repository.
+ *
+ * @property api The underlying [UserApi] service for HTTP communication
+ */
 class UserPagingSource(
     private val api: UserApi,
     private val query: String?,
