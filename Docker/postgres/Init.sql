@@ -101,27 +101,6 @@ create table chats
 alter table chats
     owner to myuser;
 
-create table messages
-(
-    id        serial
-        primary key,
-    sender_id integer   not null
-        constraint fk_messages_sender_id__id
-            references users
-            on update restrict on delete cascade,
-    chat_id   integer   not null
-        constraint fk_messages_chat_id__id
-            references chats
-            on update restrict on delete cascade,
-    content   text      not null,
-    timestamp timestamp not null,
-    is_request bool not null default false,
-    is_read bool not null default false
-);
-
-alter table messages
-    owner to myuser;
-
 create table if not exists session_requests
 (
     id      serial
@@ -137,8 +116,33 @@ create table if not exists session_requests
     status  varchar(8) not null
 );
 
-alter table sessionrequests
+alter table session_requests
     owner to myuser;
+
+create table messages
+(
+    id        serial
+        primary key,
+    sender_id integer   not null
+        constraint fk_messages_sender_id__id
+            references users
+            on update restrict on delete cascade,
+    chat_id   integer   not null
+        constraint fk_messages_chat_id__id
+            references chats
+            on update restrict on delete cascade,
+    content   text      not null,
+    timestamp timestamp not null,
+    request_id integer default null
+        constraint fk_messages_request_id__id
+        references session_requests on delete cascade,
+    is_read bool not null default false
+);
+
+alter table messages
+    owner to myuser;
+
+
 
 
 
