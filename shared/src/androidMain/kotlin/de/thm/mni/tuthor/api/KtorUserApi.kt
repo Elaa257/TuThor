@@ -1,6 +1,7 @@
 package de.thm.mni.tuthor.api
 
 import android.util.Log
+import de.thm.mni.tuthor.auth.AuthEventBus
 import de.thm.mni.tuthor.auth.AuthManager
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
@@ -36,6 +37,10 @@ class KtorUserApi : UserApi {
     override suspend fun getCurrentUser(): UserProfileDTO? {
         return try {
             val response = client.get("$baseUrl/me")
+
+            if (response.status == HttpStatusCode.NotFound) {
+                AuthEventBus.triggerLogout()
+            }
 
             response.body<UserProfileDTO?>()
         } catch (e: Exception) {

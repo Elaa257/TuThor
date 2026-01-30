@@ -4,6 +4,7 @@ import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.types.ChatFullViewResponseDTO
+import de.thm.mni.tuthor.types.ChatUiModel
 import de.thm.mni.tuthor.types.ChatViewResponseDTO
 import de.thm.mni.tuthor.types.Message
 import de.thm.mni.tuthor.types.MessageCreateDTO
@@ -43,7 +44,7 @@ class KtorChatApi : ChatApi{
         }
     }
 
-    override suspend fun createChat(user1Id: Int, user2Id: Int): Int? {
+    override suspend fun createChat(user1Id: Int, user2Id: Int): ChatUiModel? {
         return try {
             val response = client.post(path) {
                 contentType(ContentType.Application.Json)
