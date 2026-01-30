@@ -14,12 +14,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.thm.mni.tuthor.dto.Message
+import de.thm.mni.tuthor.util.MarkdownText
 import de.thm.mni.tuthor.util.formatTimeForDisplay
 
 @Composable
 fun MessageBubble(message: Message, currentUserId: Int) {
-    val backgroundColor = if(message.sender == currentUserId) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
-    val alignment = if (message.sender == currentUserId) Alignment.End else Alignment.Start
+    val isSender = message.sender == currentUserId
+
+    val backgroundColor = if(isSender) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
+    val alignment = if (isSender) Alignment.End else Alignment.Start
 
     Column(
         horizontalAlignment = alignment,
@@ -30,10 +33,35 @@ fun MessageBubble(message: Message, currentUserId: Int) {
                 .background(backgroundColor, RoundedCornerShape(12.dp))
                 .padding(12.dp)
         ) {
-            Text(
-                text = message.content,
-                fontSize = 16.sp
-            )
+
+            if (message.isRequest) {
+                Column {
+                    MarkdownText(text = message.content)
+                    if (!isSender) {
+                        //TODO ablehenen
+                        SmallButton(
+                            text = "Annehmen",
+                            onClick = { }//viewModel.confirmBooking(message.id) }
+                        )
+                    } else {
+                        //TODO: get sessionRequest
+                        /*
+                        val statusText = when(message.) {
+                            "booking_request" -> "Noch nicht angenommen"
+                            "booking_confirmed" -> "Anfrage angenommen"
+                            else -> ""
+                        }*/
+                        val statusText = "Noch nicht angenommen"
+                        TuThorText(text = statusText, textColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+
+            } else {
+                Text(
+                    text = message.content,
+                    fontSize = 16.sp
+                )
+            }
         }
         Text(
             text = formatTimeForDisplay(message.timeStamp),
@@ -42,28 +70,3 @@ fun MessageBubble(message: Message, currentUserId: Int) {
         )
     }
 }
-
-/*
-val isSender = message.sender == currentUserId
-
-if (message.type == "booking_request") {
-    if (!isSender) {
-        // Empfänger sieht Button
-        SmallButton(
-            text = "Annehmen",
-            onClick = { viewModel.confirmBooking(message.id) }
-        )
-    } else {
-        // Sender sieht Status
-        val statusText = when(message.type) {
-            "booking_request" -> "Noch nicht angenommen"
-            "booking_confirmed" -> "Anfrage angenommen"
-            else -> ""
-        }
-        TuThorText(text = statusText)
-    }
-} else {
-    // Normale Nachricht
-    TuThorText(text = message.content)
-}
- */

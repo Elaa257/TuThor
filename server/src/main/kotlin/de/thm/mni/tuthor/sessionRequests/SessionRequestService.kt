@@ -8,9 +8,18 @@ import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAllowedException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import de.thm.mni.tuthor.messages.MessageResponseDTO
-import de.thm.mni.tuthor.sessionRequests.models.*
+import de.thm.mni.tuthor.sessionRequests.models.SessionCreateRequestResponseDTO
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreate
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
 import de.thm.mni.tuthor.sessions.SessionRepo
 import de.thm.mni.tuthor.user.basic.toResponseDTO
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.format
+import kotlinx.datetime.format.byUnicodePattern
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val sessionRepo : SessionRepo) {
@@ -43,9 +52,13 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
             val chat = chatService.createChat(ChatCreateDTO(requesterId, providerId), user)
             chatId = chat.chatId
 
+            val sessionDate = session.date.format(LocalDate.Format {
+                byUnicodePattern("dd. MM. yyyy")
+            })
+
             val autoMessageText =
                 "**Neue Terminanfrage**\n\n" +
-                        "Ich möchte gerne den Termin **${session.date}, ${session.start} - ${session.end}** buchen.\n\n" +
+                        "Ich möchte gerne den Termin **${sessionDate}, ${session.start} - ${session.end}** buchen.\n\n" +
                         "Passt dir dieser Termin?"
 
             val message = chatService.addMessage(autoMessageText, user, chat.chatId, isRequestMessage = true)
