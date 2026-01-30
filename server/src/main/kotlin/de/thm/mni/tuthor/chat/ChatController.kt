@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.chat
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import de.thm.mni.tuthor.messages.MessageCreateDTO
+import de.thm.mni.tuthor.chat.models.MessageCreateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.plugins.*
@@ -130,9 +130,9 @@ class ChatController (val route : Route) {
         route.route(path) {
             authenticate {
                 /**
-                 * Get all messages from a chat
+                 * Get all models from a chat
                  * @path chatId The ID of the chat
-                 * @response 200 [List<MessageResponseDTO>] List of chat messages
+                 * @response 200 [List<MessageResponseDTO>] List of chat models
                  * @response 400 Invalid chatId
                  * @tag Chat
                  */

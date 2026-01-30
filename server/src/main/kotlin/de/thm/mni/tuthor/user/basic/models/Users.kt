@@ -64,5 +64,11 @@ data class UserDomain(
     val skills: List<SkillDomain>,
     val courses: List<CourseDomain>
 )
+data class UserLoginDomain(
+    val id : Int,
+    val passwordHash: String,
+    val role : String
+
+)
 
 

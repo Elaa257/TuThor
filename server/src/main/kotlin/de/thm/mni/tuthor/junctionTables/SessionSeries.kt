@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.junctionTables
 
-import de.thm.mni.tuthor.sessions.Sessions
+import de.thm.mni.tuthor.sessions.models.Sessions
 import de.thm.mni.tuthor.user.basic.models.User
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable

@@ -6,7 +6,8 @@ import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreate
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
-import de.thm.mni.tuthor.sessions.Session
+import de.thm.mni.tuthor.sessions.models.Session
+import de.thm.mni.tuthor.sessions.toDomain
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.toDomain
 import org.jetbrains.exposed.v1.core.and
@@ -70,7 +71,7 @@ override fun delete(id : Int) = transaction{
     return SessionRequestDomain(
         id = id.value,
         user = user.toDomain(),
-        session = session.toResponseDTO(),
+        session = session.toDomain(),
         status = status
     )
 }

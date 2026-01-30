@@ -4,7 +4,7 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
-import de.thm.mni.tuthor.messages.MessageResponseDTO
+import de.thm.mni.tuthor.chat.models.MessageResponseDTO
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.websocket.Frame
 import kotlinx.serialization.json.Json

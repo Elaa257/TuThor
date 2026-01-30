@@ -1,8 +1,9 @@
-package de.thm.mni.tuthor.sessions
+package de.thm.mni.tuthor.sessions.models
 
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.models.Users
-import kotlinx.serialization.Serializable
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -47,26 +48,5 @@ class Session(id: EntityID<Int>) : IntEntity(id) {
             series = series
         )
 }
-
-@Serializable
-data class SessionResponseDTO(
-    val id: Int, val userId: Int?, val providerId: Int, val date: String,
-    val start: String, val end: String,
-    val series: Boolean
-)
-
-@Serializable
-data class SessionCreateDTO(
-    val userId: Int? = null, val providerId: Int, val date: String,
-    val start: String, val end: String,
-    val free: Boolean, val series: Boolean
-)
-
-@Serializable
-data class SessionUpdateDTO(
-    val id: Int, val userId: Int? = null, val providerId: Int? = null, val date: String? = null,
-    val start: String? = null, val end: String? = null,
-    val series: Boolean? = null, val sessionRequest : Int? = null,
-    val accepted: Boolean? = null
-)
+data class SessionDomain(val id : Int, val userId: Int? = null, val providerId: Int, val date: LocalDate, val start: LocalTime, val end: LocalTime, val series: Boolean)
 

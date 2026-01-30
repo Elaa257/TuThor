@@ -10,10 +10,7 @@ data class UserResponseDTO(val id : Int, val university : UniversityResponseDTO,
 
 @Serializable
 data class UserCreateDTO(val name : String, val university : Int, val email : String, val password : String, val fieldOfStudy : Int){
-    fun hashPassword(): UserCreateDTO{
-        return UserCreateDTO(this.name, this.university, this.email, HashingUtils.Companion.hashPW(this.password), this.fieldOfStudy)
 
-    }
 }
 
 @Serializable

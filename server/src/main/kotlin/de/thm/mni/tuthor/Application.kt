@@ -16,7 +16,7 @@ import de.thm.mni.tuthor.helpers.KeyLoader.Companion.loadPublicKey
 import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
-import de.thm.mni.tuthor.messages.Messages
+import de.thm.mni.tuthor.chat.models.Messages
 import de.thm.mni.tuthor.profilePicture.ProfilePictureController
 import de.thm.mni.tuthor.rating.RatingController
 import de.thm.mni.tuthor.rating.Ratings
@@ -26,7 +26,7 @@ import de.thm.mni.tuthor.sessionRequests.SessionRequestService
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
 import de.thm.mni.tuthor.sessions.SessionController
 import de.thm.mni.tuthor.sessions.SessionRepo
-import de.thm.mni.tuthor.sessions.Sessions
+import de.thm.mni.tuthor.sessions.models.Sessions
 import de.thm.mni.tuthor.skills.SkillController
 import de.thm.mni.tuthor.skills.models.Skills
 import de.thm.mni.tuthor.university.models.Universities

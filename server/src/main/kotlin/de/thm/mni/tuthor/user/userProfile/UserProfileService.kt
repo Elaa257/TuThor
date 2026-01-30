@@ -4,7 +4,8 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.course.toResponseDTO
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.sessions.SessionRepo
-import de.thm.mni.tuthor.sessions.SessionResponseDTO
+import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
+import de.thm.mni.tuthor.sessions.toResponseDTO
 import de.thm.mni.tuthor.skills.toResponseDTO
 import de.thm.mni.tuthor.user.basic.IUserRepo
 import de.thm.mni.tuthor.user.basic.UserRepo
@@ -54,7 +55,7 @@ class UserProfileService(
     }
 
     fun getFreeSessions(userId: Int): List<SessionResponseDTO> {
-        return sessionRepo.getFreeForUser(userId)
+        return sessionRepo.getFreeForUser(userId).map{it.toResponseDTO()}
     }
 
     private fun requireUserById(id: Int): UserDomain {

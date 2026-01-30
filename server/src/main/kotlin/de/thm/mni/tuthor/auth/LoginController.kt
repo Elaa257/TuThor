@@ -19,6 +19,7 @@ import java.util.*
 
 class LoginController (val route : Route, val privateKey: RSAPrivateKey){
     val userService = UserService(UserRepo())
+    val loginService = LoginService()
     fun login() {
         /**
          * Log in as a user with email and password
@@ -28,44 +29,14 @@ class LoginController (val route : Route, val privateKey: RSAPrivateKey){
          */
             route.route("/login"){
                 post{
-                    val request = try {
-                        call.receive<LoginDTO>()
-                    } catch (e: Exception) {
-                        println("Serialization Error: ${e.message}")
-                        null
-                    }
-                    println(request is LoginDTO)
+                    val request = call.receive<LoginDTO>()
+                    val token = loginService.login(request, privateKey)
+                        ?: call.respond(HttpStatusCode.Unauthorized, "Invalid email or password")
 
-            // 1. Find user by email
-            val userRecord = transaction {
-                User.find{Users.email eq request!!.email}
-                    .map {
-                        object {
-                            val id = it.id.value
-                            val hashedPassword = it.passwordHash
-                            val role = it.role
-                        }
-                    }
-                    .singleOrNull()
-            }
-
-            // 2. Check password with BCrypt
-            if (userRecord != null && HashingUtils.comparePW(request!!.password, userRecord.hashedPassword) ){
-
-                // 3. Create the JWT
-                val token = JWT.create()
-                    .withIssuer("de.thm.mni.tuthor")
-                    .withAudience("tuthor-users")
-                    .withClaim("userId", userRecord.id.toString())
-                    .withClaim("role", userRecord.role)
-                    .withExpiresAt(Date(System.currentTimeMillis() + 3_600_000)) // 1 hour TODO maybe refresh tokens
-                    .sign(Algorithm.RSA256(null, privateKey))
-                call.respond(HttpStatusCode.OK, LoginResponseDTO(token))
-            } else {
-                call.respond(HttpStatusCode.Unauthorized, "Invalid email or password")
+                call.respond(HttpStatusCode.OK, token)
             }
         }
-    }
+
     }
     fun register(){//TODO change in the great refactoring
         route.route(
@@ -78,17 +49,8 @@ class LoginController (val route : Route, val privateKey: RSAPrivateKey){
             "/register"){
             post{
                 val requestDTO = call.receive<UserCreateDTO>()
-                val createdUser = userService.create(requestDTO)
-                val token = JWT.create()
-                    .withIssuer("de.thm.mni.tuthor")
-                    .withAudience("tuthor-users")
-                    .withClaim("userId", createdUser.id.toString())
-                    .withClaim("role", Role.USER.value)
-                    .withExpiresAt(Date(System.currentTimeMillis() + 3_600_000)) // 1 hour TODO maybe refresh tokens
-                    .sign(Algorithm.RSA256(null, privateKey))
-
-                val responseDTO = UserRegisterDTO(createdUser, token)
-                call.respond(responseDTO)
+                val response = loginService.register(requestDTO, privateKey)
+                call.respond(response)
 
             }
         }

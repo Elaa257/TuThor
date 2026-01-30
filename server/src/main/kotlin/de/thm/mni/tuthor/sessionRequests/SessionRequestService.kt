@@ -13,6 +13,7 @@ import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
 import de.thm.mni.tuthor.sessions.SessionRepo
+import de.thm.mni.tuthor.sessions.toResponseDTO
 import de.thm.mni.tuthor.user.basic.toResponseDTO
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
@@ -20,7 +21,7 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
     fun findById(id : Int, user : AuthenticatedUser) : SessionRequestResponseDTO =transaction{
         val response = sessionRequestRepo.getById(id)?.toDTO() ?: throw IdNotFoundException(id, "SessionRequest")
         val session = sessionRepo.getById(response.session.id)
-        if (response.user.id != user.id && session!!.provider.id.value != user.id && user.role != Role.ADMIN) {
+        if (response.user.id != user.id && session!!.providerId != user.id && user.role != Role.ADMIN) {
             throw NotAuthorizedException("User is neither an admin nor related to this resource")
         }
         return@transaction response
@@ -29,8 +30,8 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
         val session = sessionRepo.getById(sessionRequestDTO.session) ?: throw IdNotFoundException(sessionRequestDTO.session, "Session")
         if(sessionRequestDTO.user != user.id && user.role != Role.ADMIN) {throw NotAuthorizedException("User is requesting a session for a different user.")
         }
-        if (session.provider.id.value == sessionRequestDTO.user) throw NotAllowedException("Users cannot book sessions from themselves.")
-        if(session.user !=null ) throw NotAllowedException("Session is already Booked")
+        if (session.providerId == sessionRequestDTO.user) throw NotAllowedException("Users cannot book sessions from themselves.")
+        if(session.userId !=null ) throw NotAllowedException("Session is already Booked")
         return@transaction sessionRequestRepo.create(sessionRequestDTO.toDomain()).toDTO()
     }
     fun update(dto : SessionRequestUpdateDTO, user : AuthenticatedUser) : SessionRequestResponseDTO =transaction{
@@ -44,7 +45,7 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
     }
 
     fun SessionRequestDomain.toDTO(): SessionRequestResponseDTO{
-        return SessionRequestResponseDTO(id = this.id, session = this.session, user = this.user.toResponseDTO(), status = this.status )
+        return SessionRequestResponseDTO(id = this.id, session = this.session.toResponseDTO(), user = this.user.toResponseDTO(), status = this.status )
     }
     fun SessionRequestCreateDTO.toDomain() : SessionRequestCreate {
         return SessionRequestCreate(this.session, this.user)

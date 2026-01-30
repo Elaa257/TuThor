@@ -14,6 +14,7 @@ import io.ktor.server.routing.route
 class ProfilePictureController(val route : Route) {
     val path = "/profile-picture"
     val service = ProfilePictureService()
+    //Deleting a picture is done via user update
     fun upload(){
         route.route(path){
             authenticate {
@@ -39,10 +40,6 @@ class ProfilePictureController(val route : Route) {
                         call.respond(HttpStatusCode.BadRequest, "No file found in request")
                     }
                 }
-
-
-
-
             }
         }
     }

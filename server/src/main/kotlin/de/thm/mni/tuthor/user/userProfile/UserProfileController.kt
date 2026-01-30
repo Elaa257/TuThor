@@ -11,7 +11,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.course.models.CourseResponseDTO
-import de.thm.mni.tuthor.sessions.SessionResponseDTO
+import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
 
 class UserProfileController(private val route : Route) {
     private val path = "/user-profile"

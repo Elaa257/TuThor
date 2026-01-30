@@ -1,9 +1,8 @@
 package de.thm.mni.tuthor.sessionRequests.models
 
-import de.thm.mni.tuthor.sessions.Session
-import de.thm.mni.tuthor.sessions.Sessions
+import de.thm.mni.tuthor.sessions.models.Session
+import de.thm.mni.tuthor.sessions.models.Sessions
 import de.thm.mni.tuthor.user.basic.models.User
-import de.thm.mni.tuthor.user.basic.models.UserResponseDTO
 import de.thm.mni.tuthor.user.basic.models.Users
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.dao.id.EntityID

@@ -2,12 +2,16 @@ package de.thm.mni.tuthor.auth
 
 
 
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.helpers.NotAuthenticatedException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.routing.*
 import io.ktor.server.websocket.DefaultWebSocketServerSession
+import java.security.interfaces.RSAPrivateKey
+import java.util.Date
 
 
 data class AuthenticatedUser(val id: Int, val role: Role)
@@ -68,7 +72,7 @@ fun DefaultWebSocketServerSession.getAuthenticatedUser(): AuthenticatedUser  {
     return AuthenticatedUser(userId, Role.from(role))
 }
 
-fun RoutingContext.requireSameIdOrAdmin( ids : List<Int>){
+fun RoutingContext.requireSameIdOrAdmin( ids : List<Int> , message : String? = null) {
     val principal = call.principal<JWTPrincipal>()
     ?: throw NotAuthenticatedException()
     val role = principal.payload.getClaim("role").asString()
@@ -78,7 +82,17 @@ fun RoutingContext.requireSameIdOrAdmin( ids : List<Int>){
     if(userId in ids || role == Role.ADMIN.value){
         return
     }
-    throw NotAuthorizedException()
+    throw NotAuthorizedException(message)
 
 
+}
+
+fun createJWT(userId : Int, role : String, privateKey: RSAPrivateKey) : String {
+    return JWT.create()
+        .withIssuer("de.thm.mni.tuthor")
+        .withAudience("tuthor-users")
+        .withClaim("userId", userId.toString())
+        .withClaim("role", role)
+        .withExpiresAt(Date(System.currentTimeMillis() + 3_600_000)) // 1 hour TODO maybe refresh tokens
+        .sign(Algorithm.RSA256(null, privateKey))
 }

@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.junctionTables
 
-import de.thm.mni.tuthor.sessions.Sessions
+import de.thm.mni.tuthor.sessions.models.Sessions
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.models.Users
 import org.jetbrains.exposed.v1.core.ReferenceOption

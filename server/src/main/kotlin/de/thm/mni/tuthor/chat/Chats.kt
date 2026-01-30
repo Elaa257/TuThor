@@ -1,8 +1,8 @@
 package de.thm.mni.tuthor.chat
 
-import de.thm.mni.tuthor.messages.Message
-import de.thm.mni.tuthor.messages.MessageResponseDTO
-import de.thm.mni.tuthor.messages.Messages
+import de.thm.mni.tuthor.chat.models.Message
+import de.thm.mni.tuthor.chat.models.MessageResponseDTO
+import de.thm.mni.tuthor.chat.models.Messages
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.models.Users
 import kotlinx.serialization.Serializable
