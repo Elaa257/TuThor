@@ -13,7 +13,7 @@ import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 
 private const val STATUS_LENGTH = 8
-object SessionRequests : IntIdTable() {
+object SessionRequests : IntIdTable("session_requests") {
     val session = reference("session", Sessions, ReferenceOption.CASCADE)
     val user = reference("user_id", Users, onDelete = ReferenceOption.CASCADE)
     val status  = enumerationByName("status", STATUS_LENGTH , Status::class)
