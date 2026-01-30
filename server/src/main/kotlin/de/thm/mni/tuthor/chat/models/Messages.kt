@@ -1,11 +1,10 @@
 package de.thm.mni.tuthor.chat.models
 
 
-import de.thm.mni.tuthor.chat.Chat
-//import de.thm.mni.tuthor.chat.ChatResponseDTO
-import de.thm.mni.tuthor.chat.Chats
+//import de.thm.mni.tuthor.chat.models.ChatResponseDTO
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.models.Users
+import kotlinx.datetime.LocalDateTime
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -35,4 +34,6 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
        return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString())
     }
 }
+data class MessageDomain(val id : Int, val sender : Int, val chat : Int, val content : String,
+                         val timestamp : LocalDateTime,val isRead : Boolean, val isRequest: Boolean )
 

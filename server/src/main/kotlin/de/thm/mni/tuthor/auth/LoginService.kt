@@ -9,8 +9,8 @@ import java.security.interfaces.RSAPrivateKey
 class LoginService {
     val userRepo : UserRepo = UserRepo()
     fun login(loginDTO : LoginDTO, privateKey: RSAPrivateKey) : LoginResponseDTO? {
-        val user = userRepo.getByEmailLogin(loginDTO.toString()) ?: return null
-        if (!HashingUtils.comparePW(loginDTO.password, user.passwordHash) ) return null
+        val user = userRepo.getByEmailLogin(loginDTO.email) ?: return null
+        if (!HashingUtils.comparePW(loginDTO.password, user.passwordHash) ) {print("wrong password"); return null}
         val token = createJWT(user.id, user.role, privateKey)
         return LoginResponseDTO(
             token = token

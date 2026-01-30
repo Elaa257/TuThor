@@ -5,7 +5,7 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.chat.ChatController
-import de.thm.mni.tuthor.chat.Chats
+import de.thm.mni.tuthor.chat.models.Chats
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.models.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
@@ -19,7 +19,7 @@ import de.thm.mni.tuthor.junctionTables.UserSkills
 import de.thm.mni.tuthor.chat.models.Messages
 import de.thm.mni.tuthor.profilePicture.ProfilePictureController
 import de.thm.mni.tuthor.rating.RatingController
-import de.thm.mni.tuthor.rating.Ratings
+import de.thm.mni.tuthor.rating.models.Ratings
 import de.thm.mni.tuthor.sessionRequests.SessionRequestController
 import de.thm.mni.tuthor.sessionRequests.SessionRequestRepo
 import de.thm.mni.tuthor.sessionRequests.SessionRequestService

@@ -1,6 +1,7 @@
 package de.thm.mni.tuthor.chat
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
+import de.thm.mni.tuthor.chat.models.ChatCreateDTO
 import de.thm.mni.tuthor.chat.models.MessageCreateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -38,7 +39,7 @@ class ChatController (val route : Route) {
                     return@webSocket
                 }
 
-                service.join(chatId, user.id, this)
+                service.join(chatId, this)
                 service.markChatAsRead(chatId, user.id)
 
                 try {
@@ -88,7 +89,7 @@ class ChatController (val route : Route) {
                 /**
                  * Create a new chat between two users
                  * @body application/json [ChatCreateDTO] The chat creation data
-                 * @response 200 [ChatResponseDTO] Chat created
+                 * @response 200 [de.thm.mni.tuthor.chat.models.ChatResponseDTO] Chat created
                  * @response 400 The request was invalid
                  * @tag Chat
                  */
@@ -146,7 +147,7 @@ class ChatController (val route : Route) {
                 /**
                  * Get chat details
                  * @path chatId The ID of the chat
-                 * @response 200 [ChatResponseDTO] Chat details
+                 * @response 200 [de.thm.mni.tuthor.chat.models.ChatResponseDTO] Chat details
                  * @response 400 Invalid chatId
                  * @tag Chat
                  */
