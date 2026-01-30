@@ -8,7 +8,9 @@ data class Message(
     val chatId: Int,
     val sender: Int,
     val content: String,
-    val timeStamp: String)
+    val timeStamp: String,
+    val isRequest: Boolean,
+    val isRead: Boolean)
 
 @Serializable
 data class MessageCreateDTO(val content : String)

@@ -33,11 +33,11 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
 
 
     fun toResponseDTO() : MessageResponseDTO {
-       return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString())
+       return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString(), isRequest = isRequest, isRead = isRead)
     }
 }
 
 @Serializable
-data class MessageResponseDTO(val id :Int ,val sender : Int, val chatId : Int , val content : String, val timeStamp : String)
+data class MessageResponseDTO(val id :Int ,val sender : Int, val chatId : Int , val content : String, val timeStamp : String, val isRequest: Boolean, val isRead: Boolean)
 @Serializable
 data class MessageCreateDTO(val content : String)
