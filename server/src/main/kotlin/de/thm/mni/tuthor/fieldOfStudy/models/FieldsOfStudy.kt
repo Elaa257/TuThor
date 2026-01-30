@@ -1,8 +1,7 @@
-package de.thm.mni.tuthor.fieldOfStudy
+package de.thm.mni.tuthor.fieldOfStudy.models
 
 
 
-import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -24,10 +23,9 @@ class FieldOfStudy(id: EntityID<Int>) : IntEntity(id) {
 
 
 }
-@Serializable
-data class FieldOfStudyResponseDTO(val id : Int, val name : String)
-@Serializable
-data class FieldOfStudyCreateDTO(val name : String)
-@Serializable
-data class FieldOfStudyUpdateDTO(val id : Int, val name : String? = null)
+
+data class FieldOfStudyDomain(
+    val id: Int,
+    val name: String
+)
 

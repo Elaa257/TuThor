@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.sessionRequests.models
 
 import de.thm.mni.tuthor.sessions.SessionResponseDTO
-import de.thm.mni.tuthor.user.UserResponseDTO
+import de.thm.mni.tuthor.user.basic.models.UserResponseDTO
 import kotlinx.serialization.Serializable
 
 @Serializable

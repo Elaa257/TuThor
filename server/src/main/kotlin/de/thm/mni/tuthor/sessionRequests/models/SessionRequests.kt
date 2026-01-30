@@ -1,15 +1,13 @@
 package de.thm.mni.tuthor.sessionRequests.models
 
 import de.thm.mni.tuthor.sessions.Session
-import de.thm.mni.tuthor.sessions.SessionResponseDTO
 import de.thm.mni.tuthor.sessions.Sessions
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.UserResponseDTO
-import de.thm.mni.tuthor.user.Users
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.UserResponseDTO
+import de.thm.mni.tuthor.user.basic.models.Users
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
-import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
@@ -33,4 +31,5 @@ enum class Status {
     ACCEPTED,
     REJECTED
 }
+
 

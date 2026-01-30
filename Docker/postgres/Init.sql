@@ -50,8 +50,8 @@ alter sequence skills_id_seq owned by skills.id;
 create table ratings (
                          id integer default nextval('ratings_id_seq'::regclass) not null primary key,
                          description varchar(128) not null,
-                         rater_id integer not null constraint fk_ratings_rater_id__id references users on delete restrict,
-                         ratee_id integer not null constraint fk_ratings_ratee_id__id references users on delete restrict,
+                         rater_id integer not null constraint fk_ratings_rater_id__id references users on delete cascade,
+                         ratee_id integer not null constraint fk_ratings_ratee_id__id references users on delete cascade,
                          rating integer not null constraint check_ratings_0 check (rating >= 1 AND rating <= 5)
 );
 alter sequence ratings_id_seq owned by ratings.id;
@@ -73,8 +73,8 @@ create table user_courses (
 -- 10. Sessions
 create table sessions (
                           id integer default nextval('sessions_id_seq'::regclass) not null primary key,
-                          user_id integer constraint fk_sessions_user_id__id references users on delete restrict,
-                          provider_id integer not null constraint fk_sessions_provider_id__id references users on delete restrict,
+                          user_id integer constraint fk_sessions_user_id__id references users on delete set null,
+                          provider_id integer not null constraint fk_sessions_provider_id__id references users on delete cascade,
                           date date not null,
                           start_time time not null,
                           end_time time not null,
@@ -91,11 +91,11 @@ create table chats
     user1 integer not null
         constraint fk_chats_user1__id
             references users
-            on update restrict on delete restrict,
+            on update restrict on delete cascade,
     user2 integer not null
         constraint fk_chats_user2__id
             references users
-            on update restrict on delete restrict
+            on update restrict on delete cascade
 );
 
 alter table chats
@@ -108,14 +108,15 @@ create table messages
     sender_id integer   not null
         constraint fk_messages_sender_id__id
             references users
-            on update restrict on delete restrict,
+            on update restrict on delete cascade,
     chat_id   integer   not null
         constraint fk_messages_chat_id__id
             references chats
-            on update restrict on delete restrict,
+            on update restrict on delete cascade,
     content   text      not null,
     timestamp timestamp not null,
-    is_request bool not null default false
+    is_request bool not null default false,
+    is_read bool not null default false
 );
 
 alter table messages

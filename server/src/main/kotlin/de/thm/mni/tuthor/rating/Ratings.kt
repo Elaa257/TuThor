@@ -3,8 +3,8 @@ package de.thm.mni.tuthor.rating
 
 
 
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.Users
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.Users
 import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.between
 import org.jetbrains.exposed.v1.core.dao.id.EntityID

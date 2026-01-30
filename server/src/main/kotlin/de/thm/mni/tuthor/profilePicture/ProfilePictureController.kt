@@ -1,8 +1,6 @@
 package de.thm.mni.tuthor.profilePicture
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.UserRepo
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.content.PartData
 import io.ktor.http.content.forEachPart
@@ -12,7 +10,6 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class ProfilePictureController(val route : Route) {
     val path = "/profile-picture"

@@ -1,7 +1,7 @@
 package de.thm.mni.tuthor.sessions
 
-import de.thm.mni.tuthor.user.User
-import de.thm.mni.tuthor.user.Users
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.models.Users
 import kotlinx.serialization.Serializable
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
@@ -57,7 +57,7 @@ data class SessionResponseDTO(
 
 @Serializable
 data class SessionCreateDTO(
-    val userId: Int, val providerId: Int, val date: String,
+    val userId: Int? = null, val providerId: Int, val date: String,
     val start: String, val end: String,
     val free: Boolean, val series: Boolean
 )

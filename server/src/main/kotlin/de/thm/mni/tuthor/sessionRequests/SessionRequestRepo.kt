@@ -3,14 +3,12 @@ package de.thm.mni.tuthor.sessionRequests
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreate
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequests.status
 import de.thm.mni.tuthor.sessions.Session
-import de.thm.mni.tuthor.user.User
+import de.thm.mni.tuthor.user.basic.models.User
+import de.thm.mni.tuthor.user.basic.toDomain
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
@@ -68,10 +66,10 @@ override fun delete(id : Int) = transaction{
 
 }
 
-internal fun SessionRequest.toDomain() : SessionRequestDomain {
+ fun SessionRequest.toDomain() : SessionRequestDomain {
     return SessionRequestDomain(
         id = id.value,
-        user = user.toResponseDTO(),
+        user = user.toDomain(),
         session = session.toResponseDTO(),
         status = status
     )

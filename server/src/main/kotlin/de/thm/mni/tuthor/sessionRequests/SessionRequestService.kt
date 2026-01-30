@@ -13,6 +13,7 @@ import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
 import de.thm.mni.tuthor.sessions.SessionRepo
+import de.thm.mni.tuthor.user.basic.toResponseDTO
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val sessionRepo : SessionRepo) {
@@ -43,7 +44,7 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
     }
 
     fun SessionRequestDomain.toDTO(): SessionRequestResponseDTO{
-        return SessionRequestResponseDTO(id = this.id, session = this.session, user = this.user, status = this.status )
+        return SessionRequestResponseDTO(id = this.id, session = this.session, user = this.user.toResponseDTO(), status = this.status )
     }
     fun SessionRequestCreateDTO.toDomain() : SessionRequestCreate {
         return SessionRequestCreate(this.session, this.user)
