@@ -9,7 +9,7 @@ data class Message(
     val sender: Int,
     val content: String,
     val timeStamp: String,
-    val isRequest: Boolean,
+    val request : SessionRequestResponseDTO? = null,
     val isRead: Boolean)
 
 @Serializable

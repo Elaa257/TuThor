@@ -19,7 +19,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-19",
                 start = "14:00",
                 end = "16:00",
-                free = true,
                 series = false
             ),
             SessionResponseDTO(
@@ -29,7 +28,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-19",
                 start = "14:00",
                 end = "16:00",
-                free = true,
                 series = false
             ),
             SessionResponseDTO(
@@ -39,7 +37,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-19",
                 start = "16:30",
                 end = "17:30",
-                free = false,
                 series = false
             ),
             SessionResponseDTO(
@@ -49,7 +46,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-20",
                 start = "10:00",
                 end = "12:00",
-                free = false,
                 series = false
             ),
             SessionResponseDTO(
@@ -59,7 +55,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-20",
                 start = "13:00",
                 end = "15:00",
-                free = true,
                 series = false
             ),
             SessionResponseDTO(
@@ -69,7 +64,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-20",
                 start = "15:30",
                 end = "17:00",
-                free = false,
                 series = false
             ),
             SessionResponseDTO(
@@ -79,7 +73,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-21",
                 start = "08:00",
                 end = "09:30",
-                free = true,
                 series = false
             ),
             SessionResponseDTO(
@@ -89,7 +82,6 @@ class FakeSessionApi: SessionApi {
                 date = "2026-01-21",
                 start = "10:00",
                 end = "11:30",
-                free = true,
                 series = false
             )
     )
@@ -106,7 +98,6 @@ class FakeSessionApi: SessionApi {
                     date = date,
                     start = "10:00",
                     end = "11:00",
-                    free = true,
                     series = false
                 )
             )
@@ -132,17 +123,12 @@ class FakeSessionApi: SessionApi {
             date = dto.date,
             start = dto.start,
             end = dto.end,
-            free = dto.free,
             series = dto.series
             )
 
         sessionsForTestUser.add(createdSession)
 
         return createdSession
-    }
-
-    override suspend fun bookSession(sessionId: Int, userId: Int) {
-        TODO("Not yet implemented")
     }
 
     override suspend fun updateSession(dto: SessionUpdateDTO): SessionResponseDTO {

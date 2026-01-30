@@ -15,8 +15,6 @@ interface SessionApi {
 
     suspend fun createSession(dto: SessionCreateDTO): SessionResponseDTO
 
-    suspend fun bookSession(sessionId: Int, userId: Int)
-
     suspend fun updateSession(dto: SessionUpdateDTO): SessionResponseDTO
 
     suspend fun deleteSession(id: Int)

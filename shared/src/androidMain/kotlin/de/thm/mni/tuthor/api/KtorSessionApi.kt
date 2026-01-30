@@ -43,10 +43,6 @@ class KtorSessionApi (): SessionApi {
         return response.body<SessionResponseDTO>()
     }
 
-    override suspend fun bookSession(sessionId: Int, userId: Int) {
-        TODO("Not yet implemented")
-    }
-
     override suspend fun createSessionRequest(
         dto: SessionRequestCreateDTO
     ): SessionCreateRequestResponseDTO {

@@ -21,7 +21,7 @@ fun ImageUploader(
 
     Spacer(Modifier.height(20.dp))
 
-    SmallButton("Profilbild hochladen", onClick = {
+    SmallButton(text = "Profilbild hochladen", onClick = {
         imagePickerLauncher.launch("image/*")
     })
 

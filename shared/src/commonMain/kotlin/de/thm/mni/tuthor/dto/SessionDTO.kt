@@ -30,16 +30,16 @@ data class SessionCreateDTO(
 
 @Serializable
 data class SessionUpdateDTO(
-    val id: Int, val userId: Int?, val providerId: Int?, val date: String?,
-    val start: String?, val end: String?, val series: Boolean?
+    val id: Int, val userId: Int? = null, val providerId: Int? = null, val date: String? = null,
+    val start: String? = null, val end: String? = null,
+    val series: Boolean? = null, val sessionRequest : Int? = null,
+    val accepted: Boolean? = null
 )
 
 @Serializable
 data class SessionRequestResponseDTO(val id : Int, val session : SessionResponseDTO, val user : UserDTO, val status : Status)
 @Serializable
 data class SessionRequestCreateDTO(val session : Int, val user : Int)
-@Serializable
-data class SessionRequestUpdateDTO(val id : Int, val session : Int? = null, val user : Int? = null)
 
 
 @Serializable
