@@ -103,8 +103,18 @@ class ProfileViewModel(
 
     fun onPayPerHourChange(input: String) {
         clearError()
+        if (input.isBlank()) {
+            payPerHourInput = null
+            _workingUser.value?.let {
+                _workingUser.value = it.copy(payPerHour = null)
+            }
+            return
+        }
         if (input.all { it.isDigit() }) {
             payPerHourInput = input
+            _workingUser.value?.let {
+                _workingUser.value = it.copy(payPerHour = input.toInt())
+            }
         }
     }
 
@@ -206,7 +216,7 @@ class ProfileViewModel(
             try {
                 _workingUser.value?.let { user ->
                     val updatedUser = user.copy(
-                        payPerHour = payPerHourInput?.takeIf { it.isNotBlank() }?.toIntOrNull() ?: user.payPerHour
+                        payPerHour = if(payPerHourInput == null) null else user.payPerHour
                     )
                     var hasImage: Boolean? = null
                     _updatedProfileImage.value?.let { image ->
