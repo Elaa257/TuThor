@@ -74,11 +74,7 @@ class KtorSessionApi (): SessionApi {
         client.delete("$baseUrl/sessions/$id")
     }
 
-    override suspend fun deleteSessionsForDate(date: String) {
-        TODO("Not yet implemented")
-    }
-
     override suspend fun deleteSessionsForCurrentUser() {
-        TODO("Not yet implemented")
+        client.delete("$baseUrl/sessions")
     }
 }

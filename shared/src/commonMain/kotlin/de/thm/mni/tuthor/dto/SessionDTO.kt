@@ -24,7 +24,7 @@ data class SessionResponseDTO(
 
 @Serializable
 data class SessionCreateDTO(
-    val userId: Int?, val providerId: Int, val date: String,
+    val userId: Int? = null, val providerId: Int, val date: String,
     val start: String, val end: String, val series: Boolean
 )
 

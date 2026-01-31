@@ -19,8 +19,6 @@ interface SessionApi {
 
     suspend fun deleteSession(id: Int)
 
-    suspend fun deleteSessionsForDate(date: String)
-
     suspend fun deleteSessionsForCurrentUser()
 
     suspend fun getSessionById(id: Int): SessionResponseDTO
