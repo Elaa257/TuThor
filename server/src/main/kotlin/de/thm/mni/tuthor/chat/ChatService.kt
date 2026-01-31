@@ -99,8 +99,6 @@ class ChatService {
 
             val chat = getChat(chatId, user)
 
-
-
             val overviewUpdate = ChatViewResponseDTO(
                 otherUser = chat.otherUser,
                 chatId = chatId,
@@ -112,7 +110,7 @@ class ChatService {
         }
     }
 
-    fun markChatAsRead(chatId: Int, userId : Int){
+    fun markChatAsRead(chatId: Int, userId : Int) = transaction{
         repository.markChatAsRead(chatId, userId)
     }
 

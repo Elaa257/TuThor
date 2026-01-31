@@ -52,8 +52,6 @@ class ChatController (val route : Route) {
                                 message = content
                             )
 
-                            println(message.toString())
-
                             service.broadcast(chatId, message)
                             service.broadcastChatOverviewUpdate(user, chatId, message)
                         }
