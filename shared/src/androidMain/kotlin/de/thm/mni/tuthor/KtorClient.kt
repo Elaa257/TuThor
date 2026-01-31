@@ -12,7 +12,14 @@ import io.ktor.client.request.header
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 
-
+/**
+ * Global HTTP client configuration for API communication with automatic authentication and logout handling.
+ *
+ * Configured with JSON serialization, WebSocket support, automatic Bearer token injection from [AuthManager],
+ * and automatic logout trigger on 401 Unauthorized responses via [AuthEventBus].
+ *
+ * Singleton instance - reuse across the application for connection pooling.
+ */
 val client = HttpClient(CIO) {
     install(ContentNegotiation) { json() }
 

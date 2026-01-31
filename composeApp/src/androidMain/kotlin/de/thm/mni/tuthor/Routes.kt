@@ -4,75 +4,49 @@ import androidx.navigation.NavController
 import de.thm.mni.tuthor.types.SelectionType
 import kotlinx.serialization.Serializable
 
+/**
+ * Sealed interface defining all navigation routes in the TuThor application.
+ *
+ * Uses Kotlin serialization for deep link support and navigation state persistence.
+ *
+ */
 @Serializable
-sealed interface Route {
-    val requiresAuth: Boolean
-}
+sealed interface Route
 
-@Serializable object Home : Route {
-    override val requiresAuth = false
-}
+@Serializable object Home : Route
 
-@Serializable object Login : Route {
-    override val requiresAuth = false
-}
+@Serializable object Login : Route
 
-@Serializable object Register : Route {
-    override val requiresAuth = false
-}
+@Serializable object Register : Route
 
-@Serializable object Search : Route {
-    override val requiresAuth = false
-}
+@Serializable object Search : Route
 
-@Serializable object Filter : Route {
-    override val requiresAuth = false
-}
+@Serializable object Filter : Route
 
-@Serializable object Messages : Route {
-    override val requiresAuth = true
-}
+@Serializable object Messages : Route
 
-@Serializable object PrivateUser : Route {
-    override val requiresAuth = true
-}
+@Serializable object PrivateUser : Route
 
-@Serializable object EditTuthorInfo : Route {
-    override val requiresAuth = true
-}
+@Serializable object EditTuthorInfo : Route
 
-@Serializable object Sessions : Route {
-    override val requiresAuth = true
-}
+@Serializable object Sessions : Route
 
-@Serializable object EditProfileInfo : Route {
-    override val requiresAuth = true
-}
+@Serializable object EditProfileInfo : Route
 
 @Serializable
-data class Booking(val userId: Int) : Route {
-    override val requiresAuth = true
-}
+data class Booking(val userId: Int) : Route
 
 @Serializable
-data class FilterDetails(val type: SelectionType) : Route {
-    override val requiresAuth = false
-}
+data class FilterDetails(val type: SelectionType) : Route
 
 @Serializable
-data class InfoDetails(val type: SelectionType) : Route {
-    override val requiresAuth = true
-}
+data class InfoDetails(val type: SelectionType) : Route
 
 @Serializable
-data class PublicUser(val userId: Int) : Route {
-    override val requiresAuth = true
-}
+data class PublicUser(val userId: Int) : Route
 
 @Serializable
-data class Chat(val chatId: Int) : Route {
-    override val requiresAuth = true
-}
+data class Chat(val chatId: Int) : Route
 
 fun NavController.navigateTopLevel(route: Route) {
     navigate(route) {

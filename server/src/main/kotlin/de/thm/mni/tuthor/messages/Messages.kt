@@ -43,6 +43,10 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
 }
 
 @Serializable
-data class MessageResponseDTO(val id :Int ,val sender : Int, val chatId : Int , val content : String, val timeStamp : String, val isRead : Boolean, val request : SessionRequestResponseDTO? =null)
+data class MessageResponseDTO(
+    val id :Int ,val sender : Int,
+    val chatId : Int , val content : String,
+    val timeStamp : String, val isRead : Boolean,
+    val request : SessionRequestResponseDTO? =null)
 @Serializable
 data class MessageCreateDTO(val content : String)

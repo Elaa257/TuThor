@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.chat
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.messages.Message
 import de.thm.mni.tuthor.messages.Messages
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
 import de.thm.mni.tuthor.user.basic.models.User
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -32,16 +33,18 @@ class ChatRepo{
         .or((Chats.user2 eq user2).and(Chats.user1 eq user1))  }.firstOrNull()
 
     fun delete(id : Int) {
-      val chat =  Chat.findById(id) ?: throw IdNotFoundException(id, "Chat")
+        val chat =  Chat.findById(id) ?: throw IdNotFoundException(id, "Chat")
         chat.delete()
     }
     @OptIn(ExperimentalTime::class)
-    fun createMessage(chatId : Int, messageContent : String, sender : Int) : Message {
+    fun createMessage(chatId : Int, messageContent : String, sender : Int,  sessionRequestId: Int? = null) : Message {
         return Message.new{
             this.sender = User[sender]
             this.chat = Chat[chatId]
             this.content = messageContent
             this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
+            this.isRead = false
+            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null
         }
     }
     fun getMessages(chatId : Int): SizedIterable<Message> {
@@ -58,7 +61,7 @@ class ChatRepo{
             .sortedByDescending { getLastMessage(it.id.value)?.timeStamp}
         return chats
     }
-    fun markChatAsRead(chatId : Int, userId : Int){
+    fun markChatAsRead(chatId : Int, userId : Int) = transaction {
         Messages.update({
             (Messages.chatId eq chatId) and
                     (Messages.senderId neq userId) and

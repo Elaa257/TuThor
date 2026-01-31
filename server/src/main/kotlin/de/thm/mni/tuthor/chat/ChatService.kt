@@ -37,10 +37,10 @@ class ChatService {
 
         }
     }
-    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int) = transaction{
+    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int, sessionRequestId: Int? = null) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages) ?: throw IdNotFoundException(chatId, "Chat")
         requireMemberOrAdmin(user, chat)
-        return@transaction repository.createMessage(messageContent = message, sender = user.id, chatId = chatId).toResponseDTO()
+        return@transaction repository.createMessage(messageContent = message, sender = user.id, chatId = chatId, sessionRequestId = sessionRequestId).toResponseDTO()
     }
     fun getChatMessages(user : AuthenticatedUser, chatId : Int) = transaction{
         val chat = repository.getById(chatId)?.load(Chat::messages, Chat::user1, Chat::user2) ?: throw IdNotFoundException(chatId, "Chat")
@@ -99,8 +99,6 @@ class ChatService {
 
             val chat = getChat(chatId, user)
 
-
-
             val overviewUpdate = ChatViewResponseDTO(
                 otherUser = chat.otherUser,
                 chatId = chatId,
@@ -112,7 +110,7 @@ class ChatService {
         }
     }
 
-    fun markChatAsRead(chatId: Int, userId : Int){
+    fun markChatAsRead(chatId: Int, userId : Int) = transaction{
         repository.markChatAsRead(chatId, userId)
     }
 

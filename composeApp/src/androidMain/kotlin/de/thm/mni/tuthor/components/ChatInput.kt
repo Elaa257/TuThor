@@ -18,7 +18,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -34,8 +33,7 @@ fun ChatInput(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(8.dp)
             ) {
                 TextField(
                     value = text,
@@ -59,6 +57,7 @@ fun ChatInput(
                             }) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Send,
+                                tint = if (text.isNotBlank()) MaterialTheme.colorScheme.primary else TextFieldDefaults.colors().unfocusedPlaceholderColor,
                                 contentDescription = "Nachricht senden"
                             )
                         }

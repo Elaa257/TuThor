@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun SmallButton(
+    modifier: Modifier = Modifier,
     text: String = "",
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
     shape: CornerBasedShape = MaterialTheme.shapes.small,
@@ -37,7 +38,7 @@ fun SmallButton(
         else MaterialTheme.colorScheme.onSurfaceVariant
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .sizeIn(minWidth = 130.dp)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
