@@ -96,10 +96,21 @@ fun BookingDialog(
                                     modifier = Modifier
                                         .padding(8.dp)
                                         .fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    horizontalArrangement = Arrangement.Center,
                                     verticalAlignment = Alignment.CenterVertically,
                                     contentPadding = PaddingValues(horizontal = 8.dp)
                                 ) {
+                                    val visibleSlots = 5
+                                    val totalDates = sessionsByDate.toSortedMap().toList().size
+
+                                    val totalPlaceholders = (visibleSlots - totalDates).coerceAtLeast(0)
+                                    val placeholdersPerSide = totalPlaceholders / 2
+                                    val extraPlaceholder = if (totalPlaceholders % 2 == 1) 1 else 0
+
+                                    items(placeholdersPerSide) {
+                                        PlaceholderSlotBox()
+                                    }
+
                                     itemsIndexed(
                                         sessionsByDate.toSortedMap().toList()
                                     ) { index, (date, sessions) ->
@@ -140,6 +151,10 @@ fun BookingDialog(
                                                 )
                                             }
                                         }
+                                    }
+
+                                    items(placeholdersPerSide + extraPlaceholder) {
+                                        PlaceholderSlotBox()
                                     }
                                 }
                                 val surfaceColor = MaterialTheme.colorScheme.surfaceVariant
@@ -184,7 +199,7 @@ fun BookingDialog(
                             .padding(horizontal = 16.dp, vertical = 15.dp)
                     ) {
                         if (selectedSessions.isEmpty()) {
-                            TuThorText(text = "Keine Termine für den ausgewählten Tag verfügbar")
+                            TuThorText(text = "Keine Termine verfügbar", textAlign = TextAlign.Center)
                         } else {
                             val date = LocalDate.parse(selectedSessions.first().date)
                             val dayOfWeek = date.dayOfWeek.getDisplayName(

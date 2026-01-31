@@ -1,6 +1,9 @@
 package de.thm.mni.tuthor.chat
 
-import de.thm.mni.tuthor.chat.models.*
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.messages.Message
+import de.thm.mni.tuthor.messages.Messages
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.toDomain
 import kotlinx.datetime.TimeZone
@@ -41,33 +44,21 @@ class ChatRepo : IChatRepo {
             }.toDomain()
     }
 
-    override fun delete(id: Int): Boolean = transaction {
-        Chat.findById(id)?.let {
-            it.delete()
-            true
-        } ?: false
+    fun delete(id : Int) {
+      val chat =  Chat.findById(id) ?: throw IdNotFoundException(id, "Chat")
+        chat.delete()
     }
 
     @OptIn(ExperimentalTime::class)
-    override fun createMessage(
-        chatId: Int,
-        senderId: Int,
-        content: String
-    ): MessageDomain = transaction {
-
-        Message.new {
-            sender = User[senderId]
-            chat = Chat[chatId]
-            this.content = content
-            timeStamp =
-                Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
-        }.toDomain()
-    }
-
-    override fun getMessages(chatId: Int): List<MessageDomain> = transaction {
-        Message.find { Messages.chatId eq chatId }
-            .orderBy(Messages.id to SortOrder.ASC)
-            .map { it.toDomain() }
+    fun createMessage(chatId : Int, messageContent : String, sender : Int) : Message {
+        return Message.new{
+            this.sender = User[sender]
+            this.chat = Chat[chatId]
+            this.content = messageContent
+            this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
+            this.isRead = false,
+            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null)
+        }
     }
 
     override fun getLastMessage(chatId: Int): MessageDomain? = transaction {
@@ -85,16 +76,13 @@ class ChatRepo : IChatRepo {
             chat.toOverviewDomain()
         }
     }
-
-    override fun markChatAsRead(chatId: Int, userId: Int) {
-        transaction {
-            Messages.update({
-                (Messages.chatId eq chatId) and
-                        (Messages.senderId neq userId) and
-                        (Messages.isRead eq false)
-            }) {
-                it[isRead] = true
-            }
+    fun markChatAsRead(chatId : Int, userId : Int){
+        Messages.update({
+            (Messages.chatId eq chatId) and
+                    (Messages.senderId neq userId) and
+                    (Messages.isRead eq false)
+        }) {
+            it[isRead] = true
         }
     }
 }

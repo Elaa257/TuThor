@@ -39,21 +39,24 @@ import de.thm.mni.tuthor.components.TuthorAlertDialog
 import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
 fun EditProfileInformationScreen(
     onBack: () -> Unit,
     authViewModel: AuthViewModel = koinInject(),
-    profileViewModel: ProfileViewModel = koinViewModel()
+    profileViewModel: ProfileViewModel = koinInject()
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
 
-    LaunchedEffect(editingUser) {
+    val newProfileImage = profileViewModel.updatedProfileImage.collectAsState()
+
+    LaunchedEffect(Unit) {
+        profileViewModel.startEditing()
+        /*
         if (editingUser == null) {
             profileViewModel.startEditing()
-        }
+        }*/
     }
 
     val universities by profileViewModel.universities.collectAsState()
@@ -103,7 +106,8 @@ fun EditProfileInformationScreen(
                 // profile image
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     ProfileImage(
-                        imageUrl = user.profileImageUrl
+                        imageUrl = user.profileImageUrl,
+                        isNewImage = newProfileImage.value != null
                     )
 
                     Row(

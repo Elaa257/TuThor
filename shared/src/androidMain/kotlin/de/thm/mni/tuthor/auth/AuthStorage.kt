@@ -10,6 +10,15 @@ val Context.dataStore by preferencesDataStore("auth_prefs")
 
 private val TOKEN_KEY = stringPreferencesKey("jwt_token")
 
+/**
+ * Persistent storage for authentication tokens using Android DataStore Preferences.
+ *
+ * Handles secure storage, retrieval, and clearing of JWT tokens in the app's private storage.
+ * Provides coroutine-based suspend functions for async DataStore operations.
+ *
+ * @param context Application context for accessing [dataStore]
+ * @see Context.dataStore Extension property for DataStore instance
+ */
 class AuthStorage(
     context: Context
 ) {

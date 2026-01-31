@@ -36,17 +36,19 @@ import de.thm.mni.tuthor.util.rememberImeVisible
 import de.thm.mni.tuthor.viewModels.ChatViewModel
 
 
-/*TODO: use real data*/
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChatScreen(
     chatViewModel: ChatViewModel,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onTopBarClick: (Int) -> Unit
 ) {
     ClearSearchOnEnter()
 
     val messages = chatViewModel.messages.collectAsState().value
     val currentUser = chatViewModel.user.collectAsState().value
+
+    val chat = chatViewModel.chat.collectAsState().value
 
     val listState = rememberLazyListState()
     var initialScrollDone by remember { mutableStateOf(false) }
@@ -89,8 +91,13 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             TuThorTopBar(
-                text = "Rick", /*TODO get name*/
-                onIconClick = onBack
+                text = chat?.otherUser?.name ?: "",
+                onIconClick = onBack,
+                onClick = {
+                    chat?.let {
+                        onTopBarClick(it.otherUser.id)
+                    }
+                }
             )
         },
 
@@ -105,7 +112,7 @@ fun ChatScreen(
         ) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp, bottom = 4.dp),
+                modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 6.dp),
                 reverseLayout = false
             ) {
                 currentUser?.let { user ->
@@ -113,7 +120,24 @@ fun ChatScreen(
                         messages,
                         key = { it.id }
                     ) { message ->
-                        MessageBubble(message, user.id)
+                        MessageBubble(
+                            message, user.id,
+                            onAccept = {
+                                chatViewModel.updateRequest(
+                                    sessionId = message.request?.session?.id,
+                                    bookingUserId = message.sender,
+                                    sessionRequestId = message.request?.id,
+                                    accepted = true
+                                )
+                            },
+                            onDecline = {
+                                chatViewModel.updateRequest(
+                                sessionId = message.request?.session?.id,
+                                bookingUserId = message.sender,
+                                sessionRequestId = message.request?.id,
+                                accepted = false
+                            )}
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
                     }
                 }

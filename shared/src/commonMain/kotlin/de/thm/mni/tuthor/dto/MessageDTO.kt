@@ -1,4 +1,4 @@
-package de.thm.mni.tuthor.types
+package de.thm.mni.tuthor.dto
 
 import kotlinx.serialization.Serializable
 
@@ -8,7 +8,9 @@ data class Message(
     val chatId: Int,
     val sender: Int,
     val content: String,
-    val timeStamp: String)
+    val timeStamp: String,
+    val request : SessionRequestResponseDTO? = null,
+    val isRead: Boolean)
 
 @Serializable
 data class MessageCreateDTO(val content : String)

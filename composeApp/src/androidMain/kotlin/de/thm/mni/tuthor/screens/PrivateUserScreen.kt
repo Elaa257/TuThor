@@ -28,8 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import de.thm.mni.tuthor.auth.AuthState
 import de.thm.mni.tuthor.R
+import de.thm.mni.tuthor.auth.AuthState
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow
@@ -42,7 +42,6 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
@@ -51,7 +50,7 @@ fun PrivateUserScreen(
     onSessionsClick: () -> Unit,
     onEditTuThorInfo: () -> Unit,
     authViewModel: AuthViewModel = koinInject(),
-    profileViewModel: ProfileViewModel = koinViewModel()
+    profileViewModel: ProfileViewModel = koinInject()
 ) {
     val errorMessage by profileViewModel.errorMessage.collectAsState()
 

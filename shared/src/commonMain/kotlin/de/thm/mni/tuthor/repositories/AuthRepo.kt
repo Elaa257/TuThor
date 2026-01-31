@@ -6,6 +6,12 @@ import de.thm.mni.tuthor.dto.CreateUserDTO
 import de.thm.mni.tuthor.dto.LoginResponseDTO
 import de.thm.mni.tuthor.dto.UserRegisterDTO
 
+/**
+ * Repository implementation for auth-related API operations.
+ *
+ * @property userApi The underlying [UserApi] service for HTTP communication
+ * @property authApi The underlying [AuthApi] service for HTTP communication
+ */
 class AuthRepo(
     private val authApi: AuthApi,
     private val userApi: UserApi

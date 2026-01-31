@@ -23,6 +23,9 @@ class PublicProfileViewModel(
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user.asStateFlow()
 
+    private val _currentUser = MutableStateFlow<User?>(null)
+    val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
+
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
@@ -34,13 +37,23 @@ class PublicProfileViewModel(
                 _errorMessage.value = "Nutzer konnte nicht geladen werden"
             }
         )
+
+        loadItem(
+            loader = { userRepository.getCurrentUser() },
+            target = _currentUser,
+            onError = { throwable ->
+                _errorMessage.value = "Profil konnte nicht geladen werden"
+            }
+        )
     }
 
     fun createOrGetChat(otherUserId: Int, onSuccess: (Int) -> Unit) {
         viewModelScope.launch {
             try {
-                val chatId = chatRepository.getOrCreateChat(otherUserId)
-                onSuccess(chatId)
+                val chat = chatRepository.createChat(currentUser.value!!.id, otherUserId)
+                if(chat != null) {
+                    onSuccess(chat.chatId)
+                }
             } catch (_: Exception) {
                 _errorMessage.value = "Chat konnte nicht erstellt werden"
             }

@@ -3,16 +3,25 @@ package de.thm.mni.tuthor.api
 import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.ChatViewResponseDTO
-import de.thm.mni.tuthor.types.Message
-import de.thm.mni.tuthor.types.MessageCreateDTO
+import de.thm.mni.tuthor.dto.ChatFullViewResponseDTO
+import de.thm.mni.tuthor.dto.ChatUiModel
+import de.thm.mni.tuthor.dto.ChatViewResponseDTO
+import de.thm.mni.tuthor.dto.Message
+import de.thm.mni.tuthor.dto.MessageCreateDTO
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.*
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 
+/**
+ * Ktor-based implementation of the [ChatApi].
+ *
+ * This class provides methods for interacting with chat-related backend endpoints,
+ * including loading messages, sending messages, creating chats, and retrieving
+ * chat and chat overview data.
+ */
 class KtorChatApi : ChatApi{
 
     private val path = "$baseUrl/chat"
@@ -20,7 +29,6 @@ class KtorChatApi : ChatApi{
     override suspend fun getMessages(chatId: Int): List<Message> {
         return try {
             val response = client.get("$path/$chatId/messages") {}
-            Log.d("ChatApi", "GET /chat/$chatId/messages → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("ChatApi", "Failed to load messages for chat $chatId", e)
@@ -34,7 +42,6 @@ class KtorChatApi : ChatApi{
                 contentType(ContentType.Application.Json)
                 setBody(MessageCreateDTO(content))
             }
-            Log.d("ChatApi", "POST /chat/$chatId/message → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("ChatApi", "Failed to send message to chat $chatId", e)
@@ -42,13 +49,12 @@ class KtorChatApi : ChatApi{
         }
     }
 
-    override suspend fun createChat(user1Id: Int, user2Id: Int): Int? {
+    override suspend fun createChat(user1Id: Int, user2Id: Int): ChatUiModel? {
         return try {
             val response = client.post(path) {
                 contentType(ContentType.Application.Json)
                 setBody(mapOf("user1" to user1Id, "user2" to user2Id))
             }
-            Log.d("ChatApi", "POST /chat → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("ChatApi", "Failed to create chat", e)
@@ -56,11 +62,10 @@ class KtorChatApi : ChatApi{
         }
     }
 
-    override suspend fun getChat(chatId: Int): ChatUiModel? {
+    override suspend fun getChat(chatId: Int): ChatFullViewResponseDTO? {
         return try {
             val response = client.get("$path/$chatId")
 
-            Log.d("ChatApi", "GET /chat/$chatId → ${response.status}")
             response.body()
         } catch (e: Exception) {
             Log.e("ChatApi", "Failed to load chat", e)
@@ -72,7 +77,6 @@ class KtorChatApi : ChatApi{
         return try {
             val response = client.get(path)
 
-            Log.d("ChatApi", "GET /chat → ${response}")
             response.body()
         } catch (e: Exception) {
             Log.e("ChatApi", "Failed to load user chats", e)

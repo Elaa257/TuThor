@@ -1,6 +1,6 @@
 package de.thm.mni.tuthor.components
 
-import android.net.Uri
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,24 +14,46 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.rememberAsyncImagePainter
+import de.thm.mni.tuthor.baseUrl
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.URL
 
 @Composable
 fun ProfileImage(
-    imageUri : Uri? = null,
     imageUrl: String? = null,
+    isNewImage: Boolean = false
 ) {
-    val painter = when {
-        imageUri != null -> rememberAsyncImagePainter(imageUri)
-        imageUrl != null -> rememberAsyncImagePainter(imageUrl)
-        else -> null
+    var bitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+
+    LaunchedEffect(imageUrl) {
+        bitmap = null
+        if(imageUrl != null && !isNewImage) {
+            val bmp = withContext(Dispatchers.IO) {
+                try {
+                    val inputStream = URL("${baseUrl}/${imageUrl}").openStream()
+                    BitmapFactory.decodeStream(inputStream)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    null
+                }
+            }
+            bitmap = bmp
+        }
     }
 
     Box(
@@ -76,9 +98,19 @@ fun ProfileImage(
         )
 
         // profile image
-        if (painter != null) {
+        if (bitmap != null && !isNewImage) {
             Image(
-                painter = painter,
+                bitmap = bitmap!!.asImageBitmap(),
+                contentDescription = "Profilbild",
+                modifier = Modifier
+                    .size(130.dp)
+                    .clip(CircleShape)
+                    .align(Alignment.Center),
+                contentScale = ContentScale.Crop
+            )
+        } else if(isNewImage && imageUrl != null) {
+            Image(
+                painter = rememberAsyncImagePainter(imageUrl),
                 contentDescription = "Profilbild",
                 modifier = Modifier
                     .size(130.dp)

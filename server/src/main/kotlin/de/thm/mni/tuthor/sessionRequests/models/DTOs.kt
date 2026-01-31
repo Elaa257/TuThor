@@ -10,3 +10,6 @@ data class SessionRequestResponseDTO(val id : Int, val session : SessionResponse
 data class SessionRequestCreateDTO(val session : Int, val user : Int)
 @Serializable
 data class SessionRequestUpdateDTO(val id : Int, val session : Int? = null, val user : Int? = null)
+
+@Serializable
+data class SessionCreateRequestResponseDTO(val sessionRequestResponseDTO: SessionRequestResponseDTO, val chatId: Int)

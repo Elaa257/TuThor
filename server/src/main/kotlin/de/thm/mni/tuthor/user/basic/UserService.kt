@@ -30,7 +30,7 @@ class UserService(
 
     fun update(dto: UserUpdateDTO): UserResponseDTO {
 
-        if (dto.profilePicture == true) {
+        if(dto.profilePicture != null && !dto.profilePicture) {
             Files.deleteIfExists(Path("uploads/${dto.id}/profileImage.jpg"))
         }
 

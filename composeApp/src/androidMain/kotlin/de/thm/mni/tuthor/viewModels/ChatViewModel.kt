@@ -5,8 +5,9 @@ import androidx.lifecycle.viewModelScope
 import de.thm.mni.tuthor.api.ChatSocketManager
 import de.thm.mni.tuthor.repos.UserRepositoryImpl
 import de.thm.mni.tuthor.repositories.ChatRepo
-import de.thm.mni.tuthor.types.ChatUiModel
-import de.thm.mni.tuthor.types.Message
+import de.thm.mni.tuthor.dto.ChatFullViewResponseDTO
+import de.thm.mni.tuthor.dto.Message
+import de.thm.mni.tuthor.repositories.SessionRepository
 import de.thm.mni.tuthor.types.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,6 +17,7 @@ class ChatViewModel(
     savedStateHandle: SavedStateHandle,
     private val chatRepository: ChatRepo,
     private val userRepository: UserRepositoryImpl,
+    private val sessionRepository: SessionRepository
 ) : BaseViewModel() {
 
     private val chatId: Int = checkNotNull(
@@ -25,8 +27,8 @@ class ChatViewModel(
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
 
-    private val _chat = MutableStateFlow<ChatUiModel?>( null)
-    val chat: StateFlow<ChatUiModel?> = _chat
+    private val _chat = MutableStateFlow<ChatFullViewResponseDTO?>( null)
+    val chat: StateFlow<ChatFullViewResponseDTO?> = _chat
 
     private val _messages = MutableStateFlow<List<Message>> (emptyList())
 
@@ -95,4 +97,27 @@ class ChatViewModel(
         }
     }
 
+    fun updateRequest(sessionId: Int?, bookingUserId: Int, sessionRequestId: Int?, accepted: Boolean) {
+        _errorMessage.value = null
+        if(sessionId == null || sessionRequestId == null) {
+            _errorMessage.value = if(accepted) "Anfrage konnte nicht bestätigt werden" else "Anfrage konnte nicht abgelehnt werden"
+            return
+        }
+        viewModelScope.launch {
+            showLoading()
+            try {
+                sessionRepository.updateSession(
+                    sessionId = sessionId,
+                    bookingUserId = bookingUserId,
+                    sessionRequestId = sessionRequestId,
+                    accepted = accepted
+                )
+                loadMessages()
+            } catch (_: Exception) {
+                _errorMessage.value = if(accepted) "Anfrage konnte nicht bestätigt werden" else "Anfrage konnte nicht abgelehnt werden"
+            } finally {
+                hideLoading()
+            }
+        }
+    }
 }
