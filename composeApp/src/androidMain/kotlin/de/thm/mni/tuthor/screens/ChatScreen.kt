@@ -74,7 +74,7 @@ fun ChatScreen(
             )
         },
         contentWindowInsets = WindowInsets.ime
-            .exclude(WindowInsets.systemBars).exclude(WindowInsets.navigationBars) //.union(WindowInsets.navigationBars)
+            .exclude(WindowInsets.systemBars).exclude(WindowInsets.navigationBars)
     ) { paddingValues ->
         Column(
             modifier = Modifier

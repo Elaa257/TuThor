@@ -49,7 +49,7 @@ fun MessageBubble(
             horizontalArrangement = if (isSender) Arrangement.End else Arrangement.Start
         ) {
             Box(
-                modifier = Modifier.widthIn(max = 280.dp)
+                modifier = Modifier.widthIn(min = 35.dp,max = 280.dp)
                     .background(backgroundColor, if (isSender) ChatBubbleShape.End else ChatBubbleShape.Start)
                     .padding(12.dp)
             ) {
@@ -126,16 +126,16 @@ fun MessageBubble(
 
 private val ChatBubbleShape = object {
     val Start = RoundedCornerShape(
-        topStart = 4.dp,
-        topEnd = 12.dp,
-        bottomStart = 12.dp,
-        bottomEnd = 12.dp
+        topStart = 18.dp,
+        topEnd = 18.dp,
+        bottomStart = 4.dp,
+        bottomEnd = 18.dp
     )
 
     val End = RoundedCornerShape(
-        topStart = 12.dp,
-        topEnd = 4.dp,
-        bottomStart = 12.dp,
-        bottomEnd = 12.dp
+        topStart = 18.dp,
+        topEnd = 18.dp,
+        bottomStart = 18.dp,
+        bottomEnd = 4.dp
     )
 }

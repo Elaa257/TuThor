@@ -37,4 +37,4 @@
 
 ## List of known bugs
 
-- wrong padding for the user input in the chatscreen
+- Orientation of profile image is wrong after upload when using 3:4 format. 4:3 and other formats work normally. Did not fix because could not find a working solution. Tried with coil first, but coil could not reach our server. Then tried to find an own solution with BitmapFactory, but were not succesful.
