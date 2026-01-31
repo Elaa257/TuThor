@@ -41,6 +41,7 @@ import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import org.koin.compose.koinInject
 
@@ -50,7 +51,8 @@ fun PrivateUserScreen(
     onSessionsClick: () -> Unit,
     onEditTuThorInfo: () -> Unit,
     authViewModel: AuthViewModel = koinInject(),
-    profileViewModel: ProfileViewModel = koinInject()
+    profileViewModel: ProfileViewModel = koinInject(),
+    calendarViewModel: CalendarViewModel = koinInject()
 ) {
     val errorMessage by profileViewModel.errorMessage.collectAsState()
 
@@ -65,6 +67,8 @@ fun PrivateUserScreen(
     }
 
     val currentUser by profileViewModel.user.collectAsState()
+
+    val hasSessions = calendarViewModel.sessionsByDate.collectAsState().value.isNotEmpty()
 
     errorMessage?.let {
         TuThorText(modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp), text = it, textColor = MaterialTheme.colorScheme.error,
@@ -129,7 +133,7 @@ fun PrivateUserScreen(
                             textAlign = TextAlign.Center
                         )
 
-                        if(user.isTuThor()) {
+                        if(user.isTuThor() || hasSessions) {
                             Spacer(modifier = Modifier.height(20.dp))
 
                             Column(
