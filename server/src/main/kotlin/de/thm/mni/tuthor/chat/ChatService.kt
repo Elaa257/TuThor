@@ -56,17 +56,15 @@ class ChatService(
         repository.delete(chatId)
     }
 
-    fun addMessage(
-        message: String,
-        user: AuthenticatedUser,
-        chatId: Int
-    ): MessageResponseDTO {
-        val chat = requireChat(chatId)
+    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int, sessionRequestId: Int? = null) : MessageResponseDTO {
+        val chat = repository.getById(chatId) ?: throw IdNotFoundException(chatId, "Chat")
         requireMemberOrAdmin(user, chat)
-
-        return repository
-            .createMessage(chatId, user.id, message)
-            .toResponseDTO()
+        return repository.createMessage(
+            chatId = chat.id,
+            messageContent = message,
+            sender = user.id,
+            sessionRequestId = sessionRequestId
+        ).toResponseDTO()
     }
 
     fun getChatMessages(
@@ -194,7 +192,8 @@ fun MessageDomain.toResponseDTO(): MessageResponseDTO =
         sender = sender,
         chatId = chat,
         content = content,
-        timeStamp = timestamp.toString()
+        timeStamp = timestamp.toString(),
+        isRead = isRead
     )
 fun UserDomain.toChatViewDTO(): UserChatViewDTO {
     return UserChatViewDTO(

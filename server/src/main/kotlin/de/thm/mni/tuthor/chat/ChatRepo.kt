@@ -1,9 +1,15 @@
 package de.thm.mni.tuthor.chat
 
+import de.thm.mni.tuthor.chat.models.Chat
+import de.thm.mni.tuthor.chat.models.ChatDomain
+import de.thm.mni.tuthor.chat.models.ChatOverviewDomain
+import de.thm.mni.tuthor.chat.models.Chats
+import de.thm.mni.tuthor.chat.models.Message
+import de.thm.mni.tuthor.chat.models.MessageDomain
+import de.thm.mni.tuthor.chat.models.Messages
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.messages.Message
-import de.thm.mni.tuthor.messages.Messages
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
+import de.thm.mni.tuthor.sessionRequests.toDomain
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.toDomain
 import kotlinx.datetime.TimeZone
@@ -14,12 +20,13 @@ import org.jetbrains.exposed.v1.jdbc.update
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
+
 interface IChatRepo {
     fun getById(id: Int): ChatDomain?
     fun getOrCreate(user1: Int, user2: Int): ChatDomain
     fun delete(id: Int): Boolean
 
-    fun createMessage(chatId: Int, senderId: Int, content: String): MessageDomain
+    fun createMessage(chatId : Int, messageContent : String, sender : Int,  sessionRequestId: Int? = null): MessageDomain
     fun getMessages(chatId: Int): List<MessageDomain>
     fun getLastMessage(chatId: Int): MessageDomain?
 
@@ -44,20 +51,30 @@ class ChatRepo : IChatRepo {
             }.toDomain()
     }
 
-    fun delete(id : Int) {
-      val chat =  Chat.findById(id) ?: throw IdNotFoundException(id, "Chat")
-        chat.delete()
+    override fun delete(id : Int): Boolean {
+        return transaction {
+            val chat = Chat.findById(id) ?: return@transaction false
+            chat.delete()
+            return@transaction true
+        }
     }
 
+
     @OptIn(ExperimentalTime::class)
-    fun createMessage(chatId : Int, messageContent : String, sender : Int) : Message {
-        return Message.new{
+    override fun createMessage(chatId : Int, messageContent : String, sender : Int,  sessionRequestId: Int?) : MessageDomain {
+        return transaction{ Message.new{
             this.sender = User[sender]
             this.chat = Chat[chatId]
             this.content = messageContent
             this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
-            this.isRead = false,
-            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null)
+            this.isRead = false
+            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null
+        }.toDomain()}
+    }
+
+    override fun getMessages(chatId: Int): List<MessageDomain> {
+        return transaction {
+            Chat.findById(chatId)?.messages?.map { it.toDomain() } ?: emptyList()
         }
     }
 
@@ -76,15 +93,19 @@ class ChatRepo : IChatRepo {
             chat.toOverviewDomain()
         }
     }
-    fun markChatAsRead(chatId : Int, userId : Int){
-        Messages.update({
-            (Messages.chatId eq chatId) and
-                    (Messages.senderId neq userId) and
-                    (Messages.isRead eq false)
-        }) {
-            it[isRead] = true
+    override fun markChatAsRead(chatId : Int, userId : Int){
+        transaction {
+            Messages.update({
+                (Messages.chatId eq chatId) and
+                        (Messages.senderId neq userId) and
+                        (Messages.isRead eq false)
+            }) {
+                it[isRead] = true
+            }
         }
     }
+
+
 }
 
 /* =========================
@@ -103,7 +124,7 @@ fun Chat.toDomain(): ChatDomain = ChatDomain(
     id = id.value,
     user1 = user1.toDomain(),
     user2 = user2.toDomain(),
-    messages = messages.map{it->it.toDomain()}
+    messages = messages.orderBy(Messages.id to SortOrder.DESC).map{ it->it.toDomain()}
 )
 
 
@@ -114,7 +135,7 @@ fun Message.toDomain(): MessageDomain {
         chat = chat.id.value,
         content = content,
         timestamp = timeStamp ,
-        isRequest = isRequest,
-        isRead = isRead
+        isRead = isRead,
+        request = request?.toDomain()
     )
 }

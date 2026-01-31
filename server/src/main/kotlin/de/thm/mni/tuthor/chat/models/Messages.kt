@@ -2,6 +2,9 @@ package de.thm.mni.tuthor.chat.models
 
 
 //import de.thm.mni.tuthor.chat.models.ChatResponseDTO
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
+import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.models.Users
 import kotlinx.datetime.LocalDateTime
@@ -12,12 +15,12 @@ import org.jetbrains.exposed.v1.dao.IntEntityClass
 import org.jetbrains.exposed.v1.datetime.datetime
 
 
-object Messages : IntIdTable("models") {
+object Messages : IntIdTable("messages") {
     val senderId = reference("sender_id", Users)
     val chatId = reference("chat_id", Chats)
     val content = text("content")
     val timestamp = datetime("timestamp")
-    val isRequest = bool("is_request")
+    val request = optReference("request_id", SessionRequests)
     val isRead = bool("is_read")
 }
 class Message(id: EntityID<Int>) : IntEntity(id) {
@@ -26,14 +29,14 @@ class Message(id: EntityID<Int>) : IntEntity(id) {
     var content by  Messages.content
     var chat by Chat referencedOn Messages.chatId
     var timeStamp by Messages.timestamp
-    var isRequest by Messages.isRequest
+    var request by SessionRequest optionalReferencedOn Messages.request
     var isRead by Messages.isRead
 
 
     fun toResponseDTO() : MessageResponseDTO {
-       return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString())
+       return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString(), isRead)
     }
 }
 data class MessageDomain(val id : Int, val sender : Int, val chat : Int, val content : String,
-                         val timestamp : LocalDateTime,val isRead : Boolean, val isRequest: Boolean )
+                         val timestamp : LocalDateTime,val isRead : Boolean, val request : SessionRequestDomain? )
 

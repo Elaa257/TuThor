@@ -5,7 +5,7 @@ import de.thm.mni.tuthor.user.basic.models.UserDomain
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class MessageResponseDTO(val id :Int ,val sender : Int, val chatId : Int , val content : String, val timeStamp : String)
+data class MessageResponseDTO(val id :Int ,val sender : Int, val chatId : Int , val content : String, val timeStamp : String, val isRead : Boolean)
 
 @Serializable
 data class MessageCreateDTO(val content : String)
