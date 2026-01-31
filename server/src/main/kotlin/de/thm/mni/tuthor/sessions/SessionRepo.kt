@@ -53,9 +53,10 @@ class SessionRepo : Repository<Session>{
         }?:throw IdNotFoundException(dto.id, entityName)
 
     }
-    fun deleteForUser(userId: Int){transaction {
-        Session.find { Sessions.providerId eq userId }.map { it.delete() }
-    }
+    fun deleteForUser(userId: Int): Boolean = transaction {
+        val sessions = Session.find { Sessions.providerId eq userId }
+        sessions.forEach { it.delete() }
+        true
     }
     fun getFreeForUser(userId: Int) : List<SessionResponseDTO> {
       return transaction {

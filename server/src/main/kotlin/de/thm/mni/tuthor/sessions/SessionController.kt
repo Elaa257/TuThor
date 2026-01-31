@@ -143,6 +143,7 @@ class SessionController(val route: Route) {
                 delete {
                     val user = getAuthenticatedUser()
                     service.deleteAllForUser(user)
+                    call.respond(HttpStatusCode.NoContent)
                 }
             }
         }

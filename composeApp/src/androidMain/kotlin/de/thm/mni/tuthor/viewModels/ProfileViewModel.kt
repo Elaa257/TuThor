@@ -43,8 +43,6 @@ class ProfileViewModel(
     var payPerHourInput by mutableStateOf<String?>(null)
         private set
 
-    private val _isDeletingTuThor = MutableStateFlow(false)
-
     private val _updatedProfileImage = MutableStateFlow<String?>(null)
     val updatedProfileImage: StateFlow<String?> = _updatedProfileImage
 
@@ -97,7 +95,6 @@ class ProfileViewModel(
         clearError()
         _workingUser.value = null
         payPerHourInput = null
-        _isDeletingTuThor.value = false
         _updatedProfileImage.value = null
     }
 
@@ -174,31 +171,34 @@ class ProfileViewModel(
         return fields.firstOrNull { it.second.isBlank() }?.first
     }
 
-    fun deleteAllSessionsForCurrentUser(onSuccess: (() -> Unit)? = null) {
+    fun removeTuThor(onSuccess: (() -> Unit)? = null) {
+        clearError()
         viewModelScope.launch {
             showLoading()
+            _errorMessage.value = null
             try {
-                _user.value?.let { user ->
-
-                    sessionRepository.deleteSessionsForCurrentUser()
-
-                    onSuccess?.invoke()
+                _workingUser.value?.let { user ->
+                    val updatedUser = user.copy(
+                        commonSkills = emptyList(),
+                        modules = emptyList(),
+                        payPerHour = null
+                    )
+                    _user.value = userRepository.updateUser(updatedUser, null)
                 }
+
+                sessionRepository.deleteSessionsForCurrentUser()
+
+                _workingUser.value = null
+                payPerHourInput = null
+                _updatedProfileImage.value = null
+
+                onSuccess?.invoke()
             } catch (_: Exception) {
                 _errorMessage.value = "TuThor-Angaben konnten nicht vollständig gelöscht werden"
-            }finally {
+            } finally {
                 hideLoading()
             }
         }
-    }
-
-    fun removeTuThor() {
-        _workingUser.value = _workingUser.value?.copy(
-            commonSkills = emptyList(),
-            modules = emptyList(),
-            payPerHour = null
-        )
-        _isDeletingTuThor.value = true
     }
 
     fun saveProfile(onSuccess: (() -> Unit)? = null) {
@@ -232,13 +232,10 @@ class ProfileViewModel(
                     _user.value = newUser
                 }
 
-                if(_isDeletingTuThor.value) {
-                    deleteAllSessionsForCurrentUser()
-                }
-
                 _workingUser.value = null
                 payPerHourInput = null
                 _updatedProfileImage.value = null
+
                 onSuccess?.invoke()
             } catch (_: Exception) {
                 _errorMessage.value = "Änderungen konnten nicht gespeichert werden"
