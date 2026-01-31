@@ -53,10 +53,6 @@ fun EditProfileInformationScreen(
 
     LaunchedEffect(Unit) {
         profileViewModel.startEditing()
-        /*
-        if (editingUser == null) {
-            profileViewModel.startEditing()
-        }*/
     }
 
     val universities by profileViewModel.universities.collectAsState()

@@ -28,7 +28,6 @@ interface ISessionRepo {
     fun delete(id: Int): Boolean
 }
 
-
 class SessionRepo : ISessionRepo {
 
     override fun create(dto: SessionCreateDTO): SessionDomain = transaction {
@@ -44,8 +43,10 @@ class SessionRepo : ISessionRepo {
         } catch (_: IllegalArgumentException) {
             throw IllegalArgumentException("Illegal input on date or time")
         }
+        catch(_ : IllegalArgumentException){
+            throw IllegalAccessException("Illegal input on date or time")
+        }
     }
-
     override fun getById(id: Int): SessionDomain? = transaction {
         Session.findById(id)?.toDomain()
     }

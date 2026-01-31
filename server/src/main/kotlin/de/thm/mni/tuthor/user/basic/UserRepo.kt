@@ -75,7 +75,10 @@ class UserRepo : IUserRepo {
                     ?: throw IdNotFoundException(u, "University")
             }
             dto.fieldOfStudy?.let { f -> it.fieldOfStudy = FieldOfStudy[f] }
-            dto.hourlyRate?.let { r -> it.hourlyRate = r }
+
+            it.hourlyRate = dto.hourlyRate
+
+            //dto.hourlyRate?.let { r -> it.hourlyRate = r }
             dto.profilePicture?.let { p -> it.hasProfilePicture = p }
         }?.toDomain() ?: throw IdNotFoundException(dto.id, "User")
     }

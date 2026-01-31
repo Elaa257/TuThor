@@ -57,6 +57,10 @@ class AuthViewModel(
         hideLoading()
     }
 
+    fun clearError() {
+        errorMessage = null
+    }
+
     fun login(
         email: String,
         password: String,
@@ -69,7 +73,7 @@ class AuthViewModel(
 
         viewModelScope.launch {
             showLoading()
-            errorMessage = null
+            clearError()
 
             try {
                 val response = authRepository.login(email, password)
@@ -82,8 +86,11 @@ class AuthViewModel(
 
                     onSuccess?.invoke()
                 }
+            } catch (e: IllegalStateException) {
+                errorMessage = e.message ?: "Login fehlgeschlagen"
+                _authState.value = AuthState.LoggedOut
             } catch (_: Exception) {
-                errorMessage = "Login fehlgeschlagen"
+                errorMessage = "Unbekannter Fehler - versuche es später"
                 _authState.value = AuthState.LoggedOut
             } finally {
                 hideLoading()
@@ -93,7 +100,7 @@ class AuthViewModel(
 
     fun register(request: CreateUserDTO, imageUrl: String?, onSuccess: (() -> Unit)? = null) {
         viewModelScope.launch {
-            errorMessage = null
+            clearError()
             showLoading()
             try {
                 val response = authRepository.register(request)
@@ -110,8 +117,11 @@ class AuthViewModel(
 
                     onSuccess?.invoke()
                 }
+            } catch (e: IllegalStateException) {
+                errorMessage = e.message ?: "Registrierung fehlgeschlagen"
+                _authState.value = AuthState.LoggedOut
             } catch (_: Exception) {
-                errorMessage = "Registrierung fehlgeschlagen"
+                errorMessage = "Unbekannter Fehler - versuche es später"
                 _authState.value = AuthState.LoggedOut
             } finally {
                 hideLoading()

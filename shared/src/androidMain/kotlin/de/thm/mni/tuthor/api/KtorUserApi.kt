@@ -74,7 +74,6 @@ class KtorUserApi : UserApi {
         }
     }
 
-    /*use as register*/
     override suspend fun createUser(request: CreateUserDTO): UserProfileDTO =
         client.post(usersUrl) {
             contentType(ContentType.Application.Json)
