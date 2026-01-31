@@ -171,7 +171,10 @@ fun RegisterScreenMultiStep(
                         TuThorText(
                             text = "Anmelden",
                             textColor = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable {onLoginClick()}
+                            modifier = Modifier.clickable {
+                                authViewModel.clearError()
+                                onLoginClick()
+                            }
                         )
                     }
                 }

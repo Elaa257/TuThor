@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +42,8 @@ fun MessagesScreen(
     messagesViewModel: MessagesOverviewViewModel = koinViewModel()
 ) {
     val chats = messagesViewModel.chats.collectAsState().value
+
+    val currentUser by messagesViewModel.user.collectAsState()
 
     LaunchedEffect(Unit) {
         messagesViewModel.startListeningOverview()
@@ -99,7 +102,7 @@ fun MessagesScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (chat.lastMessage?.isRead != null && chat.lastMessage?.isRead == false) {
+                                if (chat.lastMessage?.sender != currentUser?.id && chat.lastMessage?.isRead != null && chat.lastMessage?.isRead == false) {
                                     Box(
                                         modifier = Modifier.padding(end = 8.dp,top = 10.dp)
                                     ) {

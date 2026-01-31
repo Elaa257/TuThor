@@ -42,7 +42,6 @@ fun LoginScreen(
     val email = viewModel.email
     val password = viewModel.password
     val passwordVisible = viewModel.passwordVisible
-    val errorMessage = viewModel.errorMessage
     val authErrorMessage = authViewModel.errorMessage
 
     val isLoading by viewModel.isLoading.collectAsState()
@@ -115,10 +114,6 @@ fun LoginScreen(
 
             Spacer(Modifier.height(30.dp))
 
-            errorMessage?.let {
-                Text(it, color = MaterialTheme.colorScheme.error)
-            }
-
             authErrorMessage?.let {
                 Text(it, color = MaterialTheme.colorScheme.error)
             }
@@ -144,7 +139,9 @@ fun LoginScreen(
                 TuThorText(
                     text = "Konto erstellen",
                     textColor = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable {onRegisterClick()}
+                    modifier = Modifier.clickable {
+                        authViewModel.clearError()
+                        onRegisterClick()}
                 )
             }
         }

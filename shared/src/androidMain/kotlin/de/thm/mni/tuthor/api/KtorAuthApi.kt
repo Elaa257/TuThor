@@ -1,6 +1,5 @@
 package de.thm.mni.tuthor.api
 
-import android.util.Log
 import de.thm.mni.tuthor.baseUrl
 import de.thm.mni.tuthor.client
 import de.thm.mni.tuthor.dto.CreateUserDTO
@@ -32,15 +31,23 @@ class KtorAuthApi : AuthApi {
                 setBody(LoginDTO(email, password))
             }
 
-            return if (response.status.isSuccess()) {
+            if (response.status.isSuccess()) {
                 response.body<LoginResponseDTO>()
             } else {
-                val errorBody = response.body<String>()
+                val errorBody = try {
+                    response.body<String>()
+                } catch (_: Exception) {
+                    "Server Fehler (${response.status.value})"
+                }
                 throw IllegalStateException(errorBody)
             }
         } catch (e: Exception) {
-            Log.d("AuthViewModel","Login failed: ${e.message}")
-            null
+            when {
+                e.message?.contains("Invalid") == true -> "Falsche E-Mail oder Passwort"
+                else -> "Login fehlgeschlagen"
+            }.let { errorMsg ->
+                throw IllegalStateException(errorMsg)
+            }
         }
     }
 
@@ -51,15 +58,23 @@ class KtorAuthApi : AuthApi {
                 setBody(request)
             }
 
-            return if (response.status.isSuccess()) {
+            if (response.status.isSuccess()) {
                 response.body<UserRegisterDTO>()
             } else {
-                val errorBody = response.body<String>()
+                val errorBody = try {
+                    response.body<String>()
+                } catch (_: Exception) {
+                    "Server Fehler (${response.status.value})"
+                }
                 throw IllegalStateException(errorBody)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
-            null
+            when {
+                e.message?.contains("Unique constraint") == true -> "Email bereits registriert"
+                else -> "Registrieren fehlgeschlagen"
+            }.let { errorMsg ->
+                throw IllegalStateException(errorMsg)
+            }
         }
     }
 }

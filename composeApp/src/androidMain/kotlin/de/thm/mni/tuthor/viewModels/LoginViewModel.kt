@@ -14,9 +14,6 @@ class LoginViewModel: BaseViewModel() {
     var passwordVisible by mutableStateOf(false)
         private set
 
-    var errorMessage by mutableStateOf<String?>(null)
-        private set
-
 
     fun onEmailChange(newEmail: String) {
         email = newEmail

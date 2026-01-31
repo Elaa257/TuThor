@@ -1,50 +1,40 @@
-To start the backend, first run the clean task, then build and then run ./gradlew :server:buildOpenApi . THen Run ApplicationKt 
+# TuThor
 
+## Start the Application
 
+### Backend
 
-This is a Kotlin Multiplatform project targeting Android, Server.
+1. Start the database using `docker compose up -d` in the main directory.
+2. Start the test database with 'docker compose up -d' in `server/src/test/resources`.
+3. Run gradle task `:server:clean`.
+4. Run gradle task `:server:build`.
+5. Create the swagger documentation using `./gradlew :server:buildOpenApi`. If you want to test protected routes in swagger, you need to add the following code block to `open-api.json` in the build directory.
+```    
+"security": [
+  {
+    "bearerAuth": []
+  }
+],
+```
+6. Run `Application.kt` to start the server.
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+### Frontend
 
-* [/server](./server/src/main/kotlin) is for the Ktor server application.
+1. Run `adb reverse tcp:8080 tcp:8080` when testing on local hardware.
+2. Run `composeApp` to start the frontend.
 
-* [/shared](./shared/src) is for the code that will be shared between all targets in the project.
-  The most important subfolder is [commonMain](./shared/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+## Testdata
 
-### Build and Run Android Application
+### Testusers
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+`string` is the password for all test users.
 
-### Build and Run Server
+- Alice Freeman alice.f@stud.thm.de 
+- Bob Builder bob.b@stud.thm.de 
+- Charlie Root charlie.r@uni-giessen.de 
+- Diana Prince diana.p@uni-marburg.de 
+- Edward Norton ed.n@stud.thm.de
 
-To build and run the development version of the server, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :server:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :server:run
-  ```
+## List of known bugs
 
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+- wrong padding for the user input in the chatscreen
