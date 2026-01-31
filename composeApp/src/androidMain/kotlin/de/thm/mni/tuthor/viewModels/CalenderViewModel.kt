@@ -44,10 +44,17 @@ class CalendarViewModel(
             }
         )
 
-        loadItems(
-            loader = sessionRepository::loadSessions, _sessionsByDate
-        )
+        loadSessions()
+    }
 
+    fun loadSessions() {
+        viewModelScope.launch {
+            try {
+                _sessionsByDate.value = sessionRepository.loadSessions()
+            } catch (_: Exception) {
+                _errorMessage.value = "Termine konnten nicht geladen werden"
+            }
+        }
     }
 
     fun startAddingSession(date: String? = null) {
@@ -128,9 +135,7 @@ class CalendarViewModel(
 
                     sessionRepository.createSession(newSession)
 
-                    loadItems(
-                        loader = sessionRepository::loadSessions, _sessionsByDate
-                    )
+                    loadSessions()
 
                     cancelAddingSession()
                     onSuccess?.invoke()

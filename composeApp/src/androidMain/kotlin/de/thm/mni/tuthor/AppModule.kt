@@ -105,7 +105,7 @@ val appModule = module {
             savedStateHandle = handle,
             chatRepository = get()
         ) }
-    viewModel { MessagesOverviewViewModel(get()) }
+    viewModel { MessagesOverviewViewModel(get(), get()) }
     viewModel { LoginViewModel() }
     viewModel { RegisterViewModel(get(), get()) }
     viewModel { HomeViewModel(get()) }

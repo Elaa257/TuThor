@@ -48,8 +48,10 @@ class SessionService(
             sessionRepo.delete(id)
         }
     }
-    fun deleteAllForUser(user: AuthenticatedUser) {
-        sessionRepo.deleteForUser(user.id)
+    fun deleteAllForUser(user: AuthenticatedUser): Boolean {
+        return transaction {
+            sessionRepo.deleteForUser(user.id)
+        }
     }
 
     fun getAllFromProvider(user : AuthenticatedUser) : List<SessionResponseDTO>{

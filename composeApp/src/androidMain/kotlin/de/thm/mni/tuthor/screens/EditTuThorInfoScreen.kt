@@ -43,6 +43,7 @@ import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.components.TuthorAlertDialog
 import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.types.SelectionType
+import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import org.koin.compose.koinInject
 
@@ -51,7 +52,8 @@ fun EditTuThorInfoScreen(
     onBack: () -> Unit,
     onSessionsClick: () -> Unit,
     onInfoDetailsClick: (SelectionType) -> Unit,
-    profileViewModel: ProfileViewModel = koinInject()
+    profileViewModel: ProfileViewModel = koinInject(),
+    calendarViewModel: CalendarViewModel = koinInject()
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
 
@@ -252,11 +254,14 @@ fun EditTuThorInfoScreen(
             }
         }
 
-        if (user.isTuThor() && showConfirm) {
+        if (showConfirm) {
             TuthorAlertDialog(
                 onConfirm = {
-                    profileViewModel.removeTuThor()
                     showConfirm = false
+                    profileViewModel.removeTuThor {
+                        calendarViewModel.loadSessions()
+                    }
+                    onBack()
                 },
                 onDismiss = { showConfirm = false },
                 title = "TuThor-Einträge löschen",

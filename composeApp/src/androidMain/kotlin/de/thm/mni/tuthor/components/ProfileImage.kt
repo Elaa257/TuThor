@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.components
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -38,12 +39,12 @@ fun ProfileImage(
     imageUrl: String? = null,
     isNewImage: Boolean = false
 ) {
-    var bitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var bitmap by remember { mutableStateOf<Bitmap?>(null) }
 
     LaunchedEffect(imageUrl) {
         bitmap = null
         if(imageUrl != null && !isNewImage) {
-            val bmp = withContext(Dispatchers.IO) {
+            bitmap = withContext(Dispatchers.IO) {
                 try {
                     val inputStream = URL("${baseUrl}/${imageUrl}").openStream()
                     BitmapFactory.decodeStream(inputStream)
@@ -52,7 +53,6 @@ fun ProfileImage(
                     null
                 }
             }
-            bitmap = bmp
         }
     }
 
