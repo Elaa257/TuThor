@@ -11,6 +11,7 @@ import io.ktor.server.auth.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import de.thm.mni.tuthor.fieldOfStudy.models.*
 
 class FieldOfStudyController(val route: Route) {
 
@@ -33,8 +34,8 @@ class FieldOfStudyController(val route: Route) {
 
                 /**
                  * Create a new field of study
-                 * @body application/json [de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyCreateDTO] The field of study data
-                 * @response 201 [de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyResponseDTO] FieldOfStudy created
+                 * @body application/json [FieldOfStudyCreateDTO] The field of study data
+                 * @response 201 [FieldOfStudyResponseDTO] FieldOfStudy created
                  * @response 400 The request was invalid
                  * @tag FieldOfStudy
                  */
@@ -56,7 +57,7 @@ class FieldOfStudyController(val route: Route) {
             /**
              * Get all fields of study
              * @query name Filter fields of study by name
-             * @response 200 [de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyResponseDTO] A list of fields of study
+             * @response 200 [FieldOfStudyResponseDTO] A list of fields of study
              * @tag FieldOfStudy
              */
             get {
@@ -79,7 +80,7 @@ class FieldOfStudyController(val route: Route) {
              * Get a single field of study
              * @path id The ID of the field of study
              * @response 404 The field of study was not found
-             * @response 200 [de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyResponseDTO] The field of study
+             * @response 200 [FieldOfStudyResponseDTO] The field of study
              * @tag FieldOfStudy
              */
             get("/{id}") {
@@ -98,8 +99,8 @@ class FieldOfStudyController(val route: Route) {
             authenticate {
                 /**
                  * Update an existing field of study
-                 * @body application/json [de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyUpdateDTO] The update data
-                 * @response 200 [de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyResponseDTO] FieldOfStudy updated
+                 * @body application/json [FieldOfStudyUpdateDTO] The update data
+                 * @response 200 [FieldOfStudyResponseDTO] FieldOfStudy updated
                  * @response 400 The update request was empty or invalid
                  * @tag FieldOfStudy
                  */
