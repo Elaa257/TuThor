@@ -17,7 +17,7 @@ import io.ktor.serialization.kotlinx.json.json
  * Global HTTP client configuration for API communication with automatic authentication and logout handling.
  *
  * Configured with JSON serialization, WebSocket support, automatic Bearer token injection from [AuthManager],
- * and automatic logout trigger on 401 Unauthorized responses via [AuthEventBus].
+ * automatic connection check via [ConnectivityEventBus] and automatic logout trigger on 401 Unauthorized responses via [AuthEventBus].
  *
  * Singleton instance - reuse across the application for connection pooling.
  */
@@ -62,5 +62,3 @@ suspend fun isServerReachable(): Boolean {
 val baseUrl = "http://localhost:8080"
 
 val socketBaseUrl = "ws://localhost:8080"
-
-val baseUrlEmulator = "http://10.0.2.2:8080"

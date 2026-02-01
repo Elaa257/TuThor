@@ -123,6 +123,10 @@ class RegisterViewModel(
         )
     }
 
+    private fun isNameNumeric(name: String): Boolean {
+        return name.all { it.isDigit() }
+    }
+
     fun togglePasswordVisibility() {
         passwordVisible = !passwordVisible
     }
@@ -164,6 +168,10 @@ class RegisterViewModel(
         val emptyField = getFirstEmptyField()
         if (emptyField != null) {
             errorMessage = "$emptyField darf nicht leer sein"
+            return
+        }
+        if (isNameNumeric(firstName) || isNameNumeric(lastName)) {
+            errorMessage = "Name darf keine Zahl sein"
             return
         }
 
