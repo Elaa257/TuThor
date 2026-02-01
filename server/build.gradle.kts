@@ -49,7 +49,7 @@ dependencies {
     implementation("io.ktor:ktor-server-websockets")
 
 
-
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
     testImplementation(libs.ktor.serverTestHost)
     testImplementation(libs.kotlin.testJunit)
     implementation(libs.exposed.core)

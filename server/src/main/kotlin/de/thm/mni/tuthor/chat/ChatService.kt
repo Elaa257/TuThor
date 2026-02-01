@@ -5,6 +5,7 @@ import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.chat.models.*
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
+import de.thm.mni.tuthor.sessionRequests.toDTO
 import de.thm.mni.tuthor.user.basic.IUserRepo
 import de.thm.mni.tuthor.user.basic.UserRepo
 import de.thm.mni.tuthor.user.basic.models.UserDomain
@@ -193,7 +194,8 @@ fun MessageDomain.toResponseDTO(): MessageResponseDTO =
         chatId = chat,
         content = content,
         timeStamp = timestamp.toString(),
-        isRead = isRead
+        isRead = isRead,
+        request = request?.toDTO()
     )
 fun UserDomain.toChatViewDTO(): UserChatViewDTO {
     return UserChatViewDTO(

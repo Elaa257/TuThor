@@ -68,19 +68,19 @@ class ChatRepo : IChatRepo {
             this.content = messageContent
             this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
             this.isRead = false
-            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null
+            this.request = sessionRequestId?.let{ SessionRequest.findById(sessionRequestId)}
         }.toDomain()}
     }
 
     override fun getMessages(chatId: Int): List<MessageDomain> {
         return transaction {
-            Chat.findById(chatId)?.messages?.map { it.toDomain() } ?: emptyList()
+            Chat.findById(chatId)?.messages?.orderBy(Messages.timestamp to SortOrder.ASC)?.map { it.toDomain() } ?: emptyList()
         }
     }
 
     override fun getLastMessage(chatId: Int): MessageDomain? = transaction {
         Message.find { Messages.chatId eq chatId }
-            .orderBy(Messages.id to SortOrder.DESC)
+            .orderBy(Messages.timestamp to SortOrder.ASC)
             .limit(1)
             .firstOrNull()
             ?.toDomain()
@@ -91,7 +91,7 @@ class ChatRepo : IChatRepo {
             (Chats.user1 eq userId) or (Chats.user2 eq userId)
         }.map { chat ->
             chat.toOverviewDomain()
-        }
+        }.sortedByDescending{it.lastMessage?.timestamp}
     }
     override fun markChatAsRead(chatId : Int, userId : Int){
         transaction {
@@ -108,23 +108,20 @@ class ChatRepo : IChatRepo {
 
 }
 
-/* =========================
-   Mapping (top-level, public)
-   ========================= */
 
 fun Chat.toOverviewDomain(): ChatOverviewDomain {
     return ChatOverviewDomain(
         id = id.value,
         user1 = user1.id.value,
         user2 = user2.id.value,
-        lastMessage = messages.orderBy(Messages.id to SortOrder.DESC).firstOrNull()?.toDomain(),
+        lastMessage = messages.orderBy(Messages.timestamp to SortOrder.DESC).firstOrNull()?.toDomain(),
     )
 }
 fun Chat.toDomain(): ChatDomain = ChatDomain(
     id = id.value,
     user1 = user1.toDomain(),
     user2 = user2.toDomain(),
-    messages = messages.orderBy(Messages.id to SortOrder.DESC).map{ it->it.toDomain()}
+    messages = messages.orderBy(Messages.timestamp to SortOrder.ASC).map{ it->it.toDomain()}
 )
 
 

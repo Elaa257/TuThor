@@ -22,7 +22,7 @@ interface ISessionRepo {
     fun create(dto: SessionCreateDTO): SessionDomain
     fun getById(id: Int): SessionDomain?
     fun update(dto: SessionUpdateDTO): SessionDomain
-    fun deleteForUser(userId: Int)
+    fun deleteForUser(userId: Int): Boolean
     fun getFreeForUser(userId: Int): List<SessionDomain>
     fun getAllFromProvider(providerId: Int): List<SessionDomain>
     fun delete(id: Int): Boolean
@@ -82,6 +82,7 @@ class SessionRepo : ISessionRepo {
     override fun deleteForUser(userId: Int) = transaction {
         Session.find { Sessions.providerId eq userId }
             .forEach { it.delete() }
+        true
     }
 
     override fun getFreeForUser(userId: Int): List<SessionDomain> = transaction {

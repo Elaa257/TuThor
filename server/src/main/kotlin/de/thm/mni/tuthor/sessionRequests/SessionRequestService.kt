@@ -52,7 +52,7 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
                     "Ich möchte gerne den Termin **${sessionDate}, ${session.start} - ${session.end}** buchen.\n\n" +
                     "Passt dir dieser Termin?"
 
-        chatRepo.createMessage(chat.id, autoMessageText, user.id)
+        chatRepo.createMessage(chat.id, autoMessageText, user.id,session.id)
         return SessionCreateRequestResponseDTO(
             sessionRequestResponseDTO = request,
             chatId = chat.id
@@ -68,13 +68,13 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
     return@transaction sessionRequestRepo.delete(id)
     }
 
-    fun SessionRequestDomain.toDTO(): SessionRequestResponseDTO{
-        return SessionRequestResponseDTO(id = this.id, session = this.session.toResponseDTO(), user = this.user.toResponseDTO(), status = this.status )
-    }
     fun SessionRequestCreateDTO.toDomain() : SessionRequestCreate {
         return SessionRequestCreate(this.session, this.user)
     }
     fun SessionRequestUpdateDTO.toDomain() : SessionRequestUpdate {
         return SessionRequestUpdate(this.id,this.session, this.user)
     }
+}
+fun SessionRequestDomain.toDTO(): SessionRequestResponseDTO{
+    return SessionRequestResponseDTO(id = this.id, session = this.session.toResponseDTO(), user = this.user.toResponseDTO(), status = this.status )
 }
