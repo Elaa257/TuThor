@@ -143,18 +143,20 @@ class ChatService(
         chatId: Int,
         message: MessageResponseDTO
     ) {
-        if (!userIsInChat(chatId, user.id)) return
+        overviewSessions.forEach { session ->
+            if (!userIsInChat(chatId, user.id)) return@forEach
 
-        val chat = getChat(chatId, user)
+            val chat = getChat(chatId, user)
 
-        val update = ChatViewResponseDTO(
-            otherUser = chat.otherUser,
-            chatId = chatId,
-            lastMessage = message
-        )
+            val overviewUpdate = ChatViewResponseDTO(
+                otherUser = chat.otherUser,
+                chatId = chatId,
+                lastMessage = message
+            )
 
-        val json = Json.encodeToString(update)
-        overviewSessions.forEach { it.send(Frame.Text(json)) }
+            val json = Json.encodeToString(overviewUpdate)
+            session.send(Frame.Text(json))
+        }
     }
 
     /* =========================
