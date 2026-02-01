@@ -148,8 +148,11 @@ class ChatService(
 
             val chat = getChat(chatId, user)
 
+            val otherUser = if(user.id == chat.chat.user1.id) chat.chat.user1
+            else{chat.chat.user2}
+
             val overviewUpdate = ChatViewResponseDTO(
-                otherUser = chat.otherUser,
+                otherUser = otherUser,
                 chatId = chatId,
                 lastMessage = message
             )
