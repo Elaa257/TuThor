@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.users
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.HashingUtils
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.integrationTestBase.ServiceTestIntegration
 import de.thm.mni.tuthor.university.UniversityService
 import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
@@ -182,7 +183,7 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
             password = "pw",
             fieldOfStudy = 1
         )
-        assertFailsWith<Exception> { // adjust exception type if your service throws specific one
+        assertFailsWith<Exception> {
             userService.create(dto)
         }
         rollback()
@@ -230,7 +231,21 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
         assertEquals("IdTest", fetched.name)
         rollback()
     }
+    @Test
+    fun syncUserSkillsOverwritesExisting() = transaction {
+        val userId = 1
 
+        val profile = userProfileService.syncUserSkills(userId, listOf(2))
 
+        assertEquals(1, profile.skills.size)
+        assertEquals(2, profile.skills.first().id)
+        rollback()
+    }
 
+    @Test
+    fun invalidUserIdsFail(){
+        assertFailsWith<IdNotFoundException>{userProfileService.getUserProfile(-1)}
+        assertFailsWith<IdNotFoundException>{userProfileService.getUserProfile(1111111111)}
+    }
 }
+

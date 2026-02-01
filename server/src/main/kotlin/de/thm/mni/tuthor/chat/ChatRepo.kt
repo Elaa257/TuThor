@@ -80,7 +80,7 @@ class ChatRepo : IChatRepo {
 
     override fun getLastMessage(chatId: Int): MessageDomain? = transaction {
         Message.find { Messages.chatId eq chatId }
-            .orderBy(Messages.timestamp to SortOrder.ASC)
+            .orderBy(Messages.timestamp to SortOrder.DESC)
             .limit(1)
             .firstOrNull()
             ?.toDomain()
@@ -121,7 +121,7 @@ fun Chat.toDomain(): ChatDomain = ChatDomain(
     id = id.value,
     user1 = user1.toDomain(),
     user2 = user2.toDomain(),
-    messages = messages.orderBy(Messages.timestamp to SortOrder.ASC).map{ it->it.toDomain()}
+    messages = messages.map{ it->it.toDomain()}.sortedBy{it.timestamp}
 )
 
 
