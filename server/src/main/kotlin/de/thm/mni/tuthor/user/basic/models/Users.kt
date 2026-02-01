@@ -29,7 +29,7 @@ object Users : IntIdTable("users") {
     )
     val email = varchar("email", 255)
     val passwordHash = varchar("password_hash", 64)
-    val hourlyRate = integer("hourly_rate",).nullable()
+    val hourlyRate = integer("hourly_rate").nullable()
     val fieldOfStudy = reference("field_of_studies", FieldsOfStudy.id, ReferenceOption.CASCADE)
     val role = varchar("role", 255)
         .default("user")
@@ -47,11 +47,12 @@ class User(id: EntityID<Int>) : IntEntity(id) {
     var skills by Skill via UserSkills
     var hasProfilePicture by Users.hasProfilePicture
     var courses by Course via UserCourses
-    var fieldOfStudy  by FieldOfStudy referencedOn Users.fieldOfStudy
+    var fieldOfStudy by FieldOfStudy referencedOn Users.fieldOfStudy
 
     companion object : IntEntityClass<User>(Users)
 
 }
+
 data class UserDomain(
     val id: Int,
     val name: String,
@@ -64,10 +65,11 @@ data class UserDomain(
     val skills: List<SkillDomain>,
     val courses: List<CourseDomain>
 )
+
 data class UserLoginDomain(
-    val id : Int,
+    val id: Int,
     val passwordHash: String,
-    val role : String
+    val role: String
 
 )
 

@@ -19,7 +19,7 @@ interface IChatRepo {
     fun getOrCreate(user1: Int, user2: Int): ChatDomain
     fun delete(id: Int): Boolean
 
-    fun createMessage(chatId : Int, messageContent : String, sender : Int,  sessionRequestId: Int? = null): MessageDomain
+    fun createMessage(chatId: Int, messageContent: String, sender: Int, sessionRequestId: Int? = null): MessageDomain
     fun getMessages(chatId: Int): List<MessageDomain>
     fun getLastMessage(chatId: Int): MessageDomain?
 
@@ -44,7 +44,7 @@ class ChatRepo : IChatRepo {
             }.toDomain()
     }
 
-    override fun delete(id : Int): Boolean {
+    override fun delete(id: Int): Boolean {
         return transaction {
             val chat = Chat.findById(id) ?: return@transaction false
             chat.delete()
@@ -54,20 +54,29 @@ class ChatRepo : IChatRepo {
 
 
     @OptIn(ExperimentalTime::class)
-    override fun createMessage(chatId : Int, messageContent : String, sender : Int,  sessionRequestId: Int?) : MessageDomain {
-        return transaction{ Message.new{
-            this.sender = User[sender]
-            this.chat = Chat[chatId]
-            this.content = messageContent
-            this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
-            this.isRead = false
-            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null
-        }.toDomain()}
+    override fun createMessage(
+        chatId: Int,
+        messageContent: String,
+        sender: Int,
+        sessionRequestId: Int?
+    ): MessageDomain {
+        return transaction {
+            Message.new {
+                this.sender = User[sender]
+                this.chat = Chat[chatId]
+                this.content = messageContent
+                this.timeStamp =
+                    Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+                this.isRead = false
+                this.request = if (sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null
+            }.toDomain()
+        }
     }
 
     override fun getMessages(chatId: Int): List<MessageDomain> {
         return transaction {
-            Chat.findById(chatId)?.messages?.orderBy(Messages.timestamp to SortOrder.ASC)?.map { it.toDomain() } ?: emptyList()
+            Chat.findById(chatId)?.messages?.orderBy(Messages.timestamp to SortOrder.ASC)?.map { it.toDomain() }
+                ?: emptyList()
         }
     }
 
@@ -84,9 +93,10 @@ class ChatRepo : IChatRepo {
             ((Chats.user1 eq userId) or (Chats.user2 eq userId))
         }.map { chat ->
             chat.toOverviewDomain()
-        }.sortedByDescending{it.lastMessage?.timestamp}.filter{it.lastMessage != null}
+        }.sortedByDescending { it.lastMessage?.timestamp }.filter { it.lastMessage != null }
     }
-    override fun markChatAsRead(chatId : Int, userId : Int): Boolean =
+
+    override fun markChatAsRead(chatId: Int, userId: Int): Boolean =
         transaction {
             var wasRead = false
             Messages.update({
@@ -110,11 +120,12 @@ fun Chat.toOverviewDomain(): ChatOverviewDomain {
         lastMessage = messages.orderBy(Messages.timestamp to SortOrder.DESC).firstOrNull()?.toDomain(),
     )
 }
+
 fun Chat.toDomain(): ChatDomain = ChatDomain(
     id = id.value,
     user1 = user1.toDomain(),
     user2 = user2.toDomain(),
-    messages = messages.map{it.toDomain()}.sortedBy{it.timestamp}
+    messages = messages.map { it.toDomain() }.sortedBy { it.timestamp }
 )
 
 
@@ -124,7 +135,7 @@ fun Message.toDomain(): MessageDomain {
         sender = sender.id.value,
         chat = chat.id.value,
         content = content,
-        timestamp = timeStamp ,
+        timestamp = timeStamp,
         isRead = isRead,
         request = request?.toDomain()
     )

@@ -1,8 +1,6 @@
 package de.thm.mni.tuthor.rating.models
 
 
-
-
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.models.UserDomain
 import de.thm.mni.tuthor.user.basic.models.Users
@@ -17,7 +15,7 @@ object Ratings : IntIdTable("ratings") {
     val description = varchar("description", 128)
     val raterId = integer("rater_id").references(Users.id)
     val rateeId = integer("ratee_id").references(Users.id)
-    var rating = integer("rating").check{it.between(1,5)}
+    var rating = integer("rating").check { it.between(1, 5) }
 }
 
 class Rating(id: EntityID<Int>) : IntEntity(id) {
@@ -29,13 +27,21 @@ class Rating(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<Rating>(Ratings)
 
     fun toResponseDTO(): RatingResponseDTO {
-        return RatingResponseDTO( id = id.value, description = description, raterId = rater.id.value, rateeId = ratee.id.value, rating = rating )
+        return RatingResponseDTO(
+            id = id.value,
+            description = description,
+            raterId = rater.id.value,
+            rateeId = ratee.id.value,
+            rating = rating
+        )
     }
 }
+
 data class RatingDomain(
-    val id : Int,
+    val id: Int,
     val description: String,
-                         val rating: Int,
-                         val rater : UserDomain,
-                         val ratee : UserDomain)
+    val rating: Int,
+    val rater: UserDomain,
+    val ratee: UserDomain
+)
 

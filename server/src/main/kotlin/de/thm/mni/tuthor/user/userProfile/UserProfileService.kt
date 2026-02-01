@@ -54,7 +54,7 @@ class UserProfileService(
     }
 
     fun getFreeSessions(userId: Int): List<SessionResponseDTO> {
-        return sessionRepo.getFreeForUser(userId).map{it.toResponseDTO()}
+        return sessionRepo.getFreeForUser(userId).map { it.toResponseDTO() }
     }
 
     private fun requireUserById(id: Int): UserDomain {
@@ -64,13 +64,12 @@ class UserProfileService(
 }
 
 
-
-fun UserDomain.toProfileResponseDTO() : UserProfileResponseDTO {
-        return UserProfileResponseDTO(
-            user = this.toResponseDTO(),
-            skills = skills.map{it.toResponseDTO()},
-            courses = courses.map{it.toResponseDTO() },
-            profilePic = profilePicturePath
-        )
-    }
+fun UserDomain.toProfileResponseDTO(): UserProfileResponseDTO {
+    return UserProfileResponseDTO(
+        user = this.toResponseDTO(),
+        skills = skills.map { it.toResponseDTO() },
+        courses = courses.map { it.toResponseDTO() },
+        profilePic = profilePicturePath
+    )
+}
 

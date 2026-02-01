@@ -98,6 +98,7 @@ class ChatServiceIntegrationTest : ServiceTestIntegration() {
         assertTrue(messages.filter { it.sender != 2 }.all { it.isRead })
         rollback()
     }
+
     @Test
     fun getUserChatsIsSortedByNewestMessage() = transaction {
         val alice = AuthenticatedUser(1, Role.USER)
@@ -123,10 +124,11 @@ class ChatServiceIntegrationTest : ServiceTestIntegration() {
         assertFailsWith<IdNotFoundException> { chatService.getChat(1, alice) }
 
         // Verify messages are gone from DB (using DSL since service will now fail)
-        val messageCount = Message.find{Messages.chatId eq 1}.count()
+        val messageCount = Message.find { Messages.chatId eq 1 }.count()
         assertEquals(0, messageCount)
         rollback()
     }
+
     @Test
     fun createChatWithSelfThrowsException() = transaction {
         val alice = AuthenticatedUser(1, Role.USER)

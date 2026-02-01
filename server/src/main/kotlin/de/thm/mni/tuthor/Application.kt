@@ -83,7 +83,7 @@ fun main() {
         SchemaUtils.create(SessionRequests)
     }
 
-        embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
+    embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
 
 
@@ -110,6 +110,7 @@ fun Application.module() {
                 root.message?.contains("duplicate key") == true -> {
                     call.respond(HttpStatusCode.Conflict, "Request violates Unique constraint.")
                 }
+
                 else -> {
                     call.respond(HttpStatusCode.InternalServerError, "Database error: ${root.message}")
                 }
@@ -118,7 +119,7 @@ fun Application.module() {
 
         exception<HttpException> { call, ex ->
             call.response.status(ex.statusCode)
-            call.respond( "Error: ${ex.message}")
+            call.respond("Error: ${ex.message}")
         }
         exception<Throwable> { call, ex ->
             call.respond(HttpStatusCode.InternalServerError, "Unexpected error: ${ex.message}")
@@ -186,7 +187,7 @@ fun Application.module() {
         ratingController.routes()
         val sessionController = SessionController(this)
         sessionController.routes()
-        val loginController = LoginController(this,privateKey)
+        val loginController = LoginController(this, privateKey)
         loginController.login()
         loginController.register()
         val userProfileController = UserProfileController(this)
@@ -195,9 +196,12 @@ fun Application.module() {
         chatController.routes()
         val profilePictureController = ProfilePictureController(this)
         profilePictureController.upload()
-        val sessionRequestController = SessionRequestController(this, SessionRequestService(SessionRequestRepo(),
-            SessionRepo(), ChatRepo()
-        ))
+        val sessionRequestController = SessionRequestController(
+            this, SessionRequestService(
+                SessionRequestRepo(),
+                SessionRepo(), ChatRepo()
+            )
+        )
         sessionRequestController.routes()
         staticFiles("/profile-pics", File("uploads"))
 
@@ -205,15 +209,15 @@ fun Application.module() {
 
 
 
-            get("/") {
-                call.respondText("Ktor: ${Greeting().greet()}")
-            }
+        get("/") {
+            call.respondText("Ktor: ${Greeting().greet()}")
+        }
 
-       route("{...}"){
-           handle{
-               throw PathNotFoundException(call.request.path())
-           }
-       }
+        route("{...}") {
+            handle {
+                throw PathNotFoundException(call.request.path())
+            }
+        }
 
 
     }

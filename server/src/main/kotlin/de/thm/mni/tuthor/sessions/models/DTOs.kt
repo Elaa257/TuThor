@@ -20,6 +20,6 @@ data class SessionCreateDTO(
 data class SessionUpdateDTO(
     val id: Int, val userId: Int? = null, val providerId: Int? = null, val date: String? = null,
     val start: String? = null, val end: String? = null,
-    val series: Boolean? = null, val sessionRequest : Int? = null,
+    val series: Boolean? = null, val sessionRequest: Int? = null,
     val accepted: Boolean? = null
 )

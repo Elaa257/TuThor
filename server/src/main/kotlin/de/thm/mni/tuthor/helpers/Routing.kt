@@ -5,7 +5,8 @@ import io.ktor.server.application.*
 import io.ktor.server.response.*
 
 
-suspend fun <T> ApplicationCall.getById(entityName : String,
+suspend fun <T> ApplicationCall.getById(
+    entityName: String,
     find: suspend (Int) -> T
 ) {
     val id = parameters["id"]?.toIntOrNull()
@@ -14,8 +15,9 @@ suspend fun <T> ApplicationCall.getById(entityName : String,
     val entity = find(id)
         ?: throw IdNotFoundException(id, entityName)
 
-   return respond(entity)
+    return respond(entity)
 }
+
 suspend fun ApplicationCall.deleteById(
     entityName: String,
     delete: suspend (Int) -> Boolean
@@ -25,7 +27,7 @@ suspend fun ApplicationCall.deleteById(
 
     val deleted = delete(id)
     if (!deleted) {
-        throw IdNotFoundException(id,entityName)
+        throw IdNotFoundException(id, entityName)
     } else {
         respond(HttpStatusCode.OK, "$entityName $id deleted")
     }

@@ -4,7 +4,7 @@ import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.requireRole
 import de.thm.mni.tuthor.helpers.deleteById
 import de.thm.mni.tuthor.helpers.getById
-import de.thm.mni.tuthor.skills.models.SkillCreateDTO
+import de.thm.mni.tuthor.skills.models.*
 import de.thm.mni.tuthor.skills.models.SkillUpdateDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -33,8 +33,8 @@ class SkillController(val route: Route) {
             authenticate {
                 /**
                  * Create a new skill
-                 * @body application/json [de.thm.mni.tuthor.skills.models.SkillCreateDTO] The skill data
-                 * @response 201 [de.thm.mni.tuthor.skills.models.SkillResponseDTO] Skill created
+                 * @body application/json [SkillCreateDTO] The skill data
+                 * @response 201 [SkillResponseDTO] Skill created
                  * @response 400 The request was invalid
                  * @tag Skill
                  */
@@ -56,11 +56,11 @@ class SkillController(val route: Route) {
             /**
              * Get all skills
              * @query name Filter skills by name
-             * @response 200 [de.thm.mni.tuthor.skills.models.SkillResponseDTO] A list of skills
+             * @response 200 [SkillResponseDTO] A list of skills
              * @tag Skill
              */
             get {
-                
+
                 val skills = service.getAll()
                 call.respond(HttpStatusCode.OK, skills)
             }
@@ -74,7 +74,7 @@ class SkillController(val route: Route) {
              * Get a single skill
              * @path id The ID of the skill
              * @response 404 The skill was not found
-             * @response 200 [de.thm.mni.tuthor.skills.models.SkillResponseDTO] The skill
+             * @response 200 [SkillResponseDTO] The skill
              * @tag Skill
              */
             get("/{id}") {
@@ -94,8 +94,8 @@ class SkillController(val route: Route) {
             authenticate {
                 /**
                  * Update an existing skill
-                 * @body application/json [de.thm.mni.tuthor.skills.models.SkillUpdateDTO] The update data
-                 * @response 200 [de.thm.mni.tuthor.skills.models.SkillResponseDTO] Skill updated
+                 * @body application/json [SkillUpdateDTO] The update data
+                 * @response 200 [SkillResponseDTO] Skill updated
                  * @response 400 The update request was empty or invalid
                  * @tag Skill
                  */

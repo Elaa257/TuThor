@@ -11,7 +11,7 @@ import java.nio.file.Files
 import kotlin.io.path.Path
 
 class UserService(
-     val userRepo: IUserRepo = UserRepo()
+    val userRepo: IUserRepo = UserRepo()
 ) {
 
     fun getById(id: Int): UserResponseDTO {
@@ -30,7 +30,7 @@ class UserService(
 
     fun update(dto: UserUpdateDTO): UserResponseDTO {
 
-        if(dto.profilePicture != null && !dto.profilePicture) {
+        if (dto.profilePicture != null && !dto.profilePicture) {
             Files.deleteIfExists(Path("uploads/${dto.id}/profileImage.jpg"))
         }
 
@@ -41,6 +41,7 @@ class UserService(
         return userRepo.delete(id)
     }
 }
+
 fun UserDomain.toResponseDTO(): UserResponseDTO {
     return UserResponseDTO(
         id = this.id,

@@ -4,6 +4,7 @@ import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.sessions.models.SessionCreateDTO
 import de.thm.mni.tuthor.sessions.models.SessionUpdateDTO
+import de.thm.mni.tuthor.sessions.models.*
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.request.*
@@ -30,14 +31,17 @@ class SessionController(val route: Route) {
             authenticate {
                 /**
                  * Create a new session
-                 * @body application/json [de.thm.mni.tuthor.sessions.models.SessionCreateDTO] The session data
-                 * @response 201 [de.thm.mni.tuthor.sessions.models.SessionResponseDTO] Session created
+                 * @body application/json [SessionCreateDTO] The session data
+                 * @response 201 [SessionResponseDTO] Session created
                  * @response 400 The request was invalid
                  * @tag Session
                  */
                 post {
                     val requestDTO = call.receive<SessionCreateDTO>()
-                    requireSameIdOrAdmin(listOf(requestDTO.providerId), "Users can only Create Sessions in which they are the provider")
+                    requireSameIdOrAdmin(
+                        listOf(requestDTO.providerId),
+                        "Users can only Create Sessions in which they are the provider"
+                    )
                     val createdDTO = service.create(requestDTO)
 
                     call.respond(HttpStatusCode.Created, createdDTO)
@@ -52,7 +56,7 @@ class SessionController(val route: Route) {
                 /**
                  * Get all sessions for the user currently logged in.
 
-                 * @response 200 [de.thm.mni.tuthor.sessions.models.SessionResponseDTO] A list of sessions
+                 * @response 200 [SessionResponseDTO] A list of sessions
                  * @tag Session
                  */
                 get {
@@ -72,14 +76,14 @@ class SessionController(val route: Route) {
                  * Get a single session
                  * @path id The ID of the session
                  * @response 404 The session was not found
-                 * @response 200 [de.thm.mni.tuthor.sessions.models.SessionResponseDTO] The session
+                 * @response 200 [SessionResponseDTO] The session
                  * @tag Session
                  */
                 get("/{id}") {
                     val id = call.parameters["id"]?.toIntOrNull()
                         ?: call.respond(HttpStatusCode.BadRequest)
                     val user = getAuthenticatedUser()
-                    service.getById(id as Int,  user)
+                    service.getById(id as Int, user)
 
                 }
             }
@@ -92,8 +96,8 @@ class SessionController(val route: Route) {
             authenticate {
                 /**
                  * Update an existing session
-                 * @body application/json [de.thm.mni.tuthor.sessions.models.SessionUpdateDTO] The update data
-                 * @response 200 [de.thm.mni.tuthor.sessions.models.SessionResponseDTO] Session updated
+                 * @body application/json [SessionUpdateDTO] The update data
+                 * @response 200 [SessionResponseDTO] Session updated
                  * @response 400 The update request was empty or invalid
                  * @tag Session
                  */
@@ -122,14 +126,14 @@ class SessionController(val route: Route) {
                     val id = call.parameters["id"]?.toIntOrNull()
                         ?: call.respond(HttpStatusCode.BadRequest)
                     val user = getAuthenticatedUser()
-                    service.delete(id as Int,  user)
+                    service.delete(id as Int, user)
                     call.respond(HttpStatusCode.OK)
                 }
             }
         }
     }
 
-    fun deleteAll(){
+    fun deleteAll() {
         route.route(path) {
             authenticate {
                 /**

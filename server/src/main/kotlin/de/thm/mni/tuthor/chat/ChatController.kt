@@ -3,6 +3,8 @@ package de.thm.mni.tuthor.chat
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.chat.models.ChatCreateDTO
 import de.thm.mni.tuthor.chat.models.MessageCreateDTO
+import de.thm.mni.tuthor.chat.models.ChatViewResponseDTO
+import de.thm.mni.tuthor.chat.models.ChatResponseDTO
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.plugins.*
@@ -12,7 +14,7 @@ import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import io.ktor.websocket.*
 
-class ChatController (val route : Route) {
+class ChatController(val route: Route) {
     val service = ChatService()
     val path = "/chat"
 
@@ -42,7 +44,7 @@ class ChatController (val route : Route) {
                 service.join(chatId, this)
                 val wasRead = service.markChatAsRead(chatId, user.id)
 
-                if(wasRead) {
+                if (wasRead) {
                     service.broadcastChatAsRead(chatId, user)
                 }
 
@@ -112,7 +114,7 @@ class ChatController (val route : Route) {
                  * Send a message to a chat
                  * @path chatId The ID of the chat
                  * @body application/json [MessageCreateDTO] The message content
-                 * @response 200 [MessageResponseDTO] Message sent
+                 * @response 200 [de.thm.mni.tuthor.chat.models.MessageResponseDTO] Message sent
                  * @response 400 Invalid chatId or request body
                  * @tag Chat
                  */
@@ -137,7 +139,7 @@ class ChatController (val route : Route) {
                 /**
                  * Get all messages from a chat
                  * @path chatId The ID of the chat
-                 * @response 200 [List<MessageResponseDTO>] List of chat messages
+                 * @response 200  [de.thm.mni.tuthor.chat.models.MessageResponseDTO] List of chat messages
                  * @response 400 Invalid chatId
                  * @tag Chat
                  */
@@ -183,12 +185,13 @@ class ChatController (val route : Route) {
             }
         }
     }
-    fun getUserChats(){
+
+    fun getUserChats() {
         route.route(path) {
             authenticate {
                 /**
                  * get all chats belonging to the logged in user
-                 * @response 200 [List<ChatViewResponseDTO>] List of all the users Chats, sorted by most recent message
+                 * @response 200 [ChatViewResponseDTO] List of all the users Chats, sorted by most recent message
                  * @tag Chat
                  */
                 get {

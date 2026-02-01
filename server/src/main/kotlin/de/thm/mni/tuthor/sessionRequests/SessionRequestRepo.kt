@@ -10,34 +10,36 @@ import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
-interface ISessionRequestRepo{
-    fun create(request : SessionRequestCreate) : SessionRequestDomain
-    fun getById(id : Int) : SessionRequestDomain?
-    fun update( request : SessionRequestUpdate) : SessionRequestDomain
-    fun delete(id : Int) : Boolean
-    fun getByUserId(userId : Int) : List<SessionRequestDomain>
+interface ISessionRequestRepo {
+    fun create(request: SessionRequestCreate): SessionRequestDomain
+    fun getById(id: Int): SessionRequestDomain?
+    fun update(request: SessionRequestUpdate): SessionRequestDomain
+    fun delete(id: Int): Boolean
+    fun getByUserId(userId: Int): List<SessionRequestDomain>
 }
+
 class SessionRequestRepo : ISessionRequestRepo {
-    override fun create(request : SessionRequestCreate)= transaction{
-        SessionRequest.find{ (SessionRequests.user eq request.user) and (SessionRequests.session eq request.session)}.firstOrNull()?.toDomain()?:
-        SessionRequest.new{
-        this.user = User.findById(request.user) ?: throw IdNotFoundException(request.user,"User")
-        this.session = Session.findById(request.session) ?: throw IdNotFoundException(request.session,"Session")
-        this.status = request.status
-    }.toDomain()
+    override fun create(request: SessionRequestCreate) = transaction {
+        SessionRequest.find { (SessionRequests.user eq request.user) and (SessionRequests.session eq request.session) }
+            .firstOrNull()?.toDomain() ?: SessionRequest.new {
+            this.user = User.findById(request.user) ?: throw IdNotFoundException(request.user, "User")
+            this.session = Session.findById(request.session) ?: throw IdNotFoundException(request.session, "Session")
+            this.status = request.status
+        }.toDomain()
     }
 
-    override fun getById(id : Int) =
-        transaction{
+    override fun getById(id: Int) =
+        transaction {
             SessionRequest.findById(id)?.toDomain()
         }
 
-    override fun getByUserId(userId : Int) =
-        transaction{
-        SessionRequest.find { SessionRequests.user eq userId }.map { it.toDomain() }
-    }
-    override fun update(request : SessionRequestUpdate) = transaction{
-        SessionRequest.findByIdAndUpdate(request.id){
+    override fun getByUserId(userId: Int) =
+        transaction {
+            SessionRequest.find { SessionRequests.user eq userId }.map { it.toDomain() }
+        }
+
+    override fun update(request: SessionRequestUpdate) = transaction {
+        SessionRequest.findByIdAndUpdate(request.id) {
             request.user?.let { userId ->
                 it.user = User.findById(userId) ?: throw IdNotFoundException(userId, "User")
             }
@@ -48,12 +50,12 @@ class SessionRequestRepo : ISessionRequestRepo {
                 it.status = status
             }
 
-        }?.toDomain() ?: throw IdNotFoundException(request.id,"Session Request")
+        }?.toDomain() ?: throw IdNotFoundException(request.id, "Session Request")
     }
 
-override fun delete(id : Int) = transaction{
+    override fun delete(id: Int) = transaction {
         val toDelete = SessionRequest.findById(id)
-        toDelete?.let{
+        toDelete?.let {
             it.delete()
             true
         } ?: false
@@ -62,7 +64,7 @@ override fun delete(id : Int) = transaction{
 
 }
 
- fun SessionRequest.toDomain() : SessionRequestDomain {
+fun SessionRequest.toDomain(): SessionRequestDomain {
     return SessionRequestDomain(
         id = id.value,
         user = user.toDomain(),

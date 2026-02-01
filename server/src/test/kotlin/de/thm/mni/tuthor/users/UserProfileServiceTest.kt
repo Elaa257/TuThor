@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.users
 
 
-
 import de.thm.mni.tuthor.course.models.CourseDomain
 import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
 import de.thm.mni.tuthor.helpers.IdNotFoundException
@@ -36,7 +35,8 @@ class UserProfileServiceTest {
         skills = listOf(SkillDomain(1, "Kotlin")),
         courses = listOf(CourseDomain(1, "OOP"))
     )
-    private fun sampleSkillDomains() : List<SkillDomain> = listOf(
+
+    private fun sampleSkillDomains(): List<SkillDomain> = listOf(
         SkillDomain(1, "Kotlin"),
         SkillDomain(2, "Databases")
     )
@@ -86,22 +86,33 @@ class UserProfileServiceTest {
     @Test
     fun syncUserSkills_calls_repo_and_returns_profile() {
         whenever(userRepo.getById(1)).thenReturn(sampleUserDomain())
-        whenever(userRepo.syncUserSkills(1, listOf(1, 2))).thenReturn(sampleUserDomain().copy(skills = sampleSkillDomains()))
+        whenever(
+            userRepo.syncUserSkills(
+                1,
+                listOf(1, 2)
+            )
+        ).thenReturn(sampleUserDomain().copy(skills = sampleSkillDomains()))
 
         val result = service.syncUserSkills(1, listOf(1, 2))
 
         assertEquals(2, result.skills.size)
         verify(userRepo).syncUserSkills(1, listOf(1, 2))
     }
-   @Test
+
+    @Test
     fun syncUserCourses_calls_repo_and_returns_profile() {
-        val sampleCourseDomains = listOf(CourseDomain(1,"OOP"), CourseDomain(2,"CS"))
+        val sampleCourseDomains = listOf(CourseDomain(1, "OOP"), CourseDomain(2, "CS"))
 
         whenever(userRepo.getById(1)).thenReturn(sampleUserDomain())
-       whenever(userRepo.syncUserCourses(1, listOf(1, 2))).thenReturn(sampleUserDomain().copy(courses = sampleCourseDomains))
-       val result = service.syncUserCourses(1, listOf(1, 2))
+        whenever(
+            userRepo.syncUserCourses(
+                1,
+                listOf(1, 2)
+            )
+        ).thenReturn(sampleUserDomain().copy(courses = sampleCourseDomains))
+        val result = service.syncUserCourses(1, listOf(1, 2))
 
-       assertEquals(2, result.courses.size)
+        assertEquals(2, result.courses.size)
         verify(userRepo).syncUserCourses(1, listOf(1, 2))
     }
 }

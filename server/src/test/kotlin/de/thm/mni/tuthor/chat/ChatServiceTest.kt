@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.chat
 
 
-
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.chat.models.ChatCreateDTO

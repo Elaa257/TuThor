@@ -1,20 +1,20 @@
 package de.thm.mni.tuthor.skills.models
 
 
-
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
 
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
-object Skills : IntIdTable("skills") { 
+object Skills : IntIdTable("skills") {
     val name = varchar("name", 128).uniqueIndex()
 
 }
 
 class Skill(id: EntityID<Int>) : IntEntity(id) {
     var name by Skills.name
+
     companion object : IntEntityClass<Skill>(Skills)
 
     fun toResponseDTO(): SkillResponseDTO {
@@ -22,4 +22,4 @@ class Skill(id: EntityID<Int>) : IntEntity(id) {
     }
 }
 
-data class SkillDomain(val id : Int, val name : String)
+data class SkillDomain(val id: Int, val name: String)

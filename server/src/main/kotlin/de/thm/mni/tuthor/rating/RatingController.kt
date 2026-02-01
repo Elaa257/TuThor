@@ -6,6 +6,7 @@ import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
 import de.thm.mni.tuthor.helpers.getById
 import de.thm.mni.tuthor.rating.models.RatingCreateDTO
 import de.thm.mni.tuthor.rating.models.RatingUpdateDTO
+import de.thm.mni.tuthor.rating.models.*
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.plugins.*
@@ -35,7 +36,7 @@ class RatingController(val route: Route) {
                 /**
                  * Create a new rating
                  * @body application/json [RatingCreateDTO] The rating data
-                 * @response 201 [de.thm.mni.tuthor.rating.models.RatingResponseDTO] Rating created
+                 * @response 201 [RatingResponseDTO] Rating created
                  * @response 400 The request was invalid
                  * @tag Rating
                  */
@@ -57,15 +58,15 @@ class RatingController(val route: Route) {
             authenticate {
                 /**
                  * Get all ratings, optionally filtered by name
-                 * @response 200 [de.thm.mni.tuthor.rating.models.RatingResponseDTO] A list of all ratings
+                 * @response 200 [RatingResponseDTO] A list of all ratings
                  * @tag Rating
                  */
                 get {
                     val user = getAuthenticatedUser()
                     val ratings = if (user.role == Role.ADMIN) {
                         service.getAll()
-                    } else{
-                        service.getAll().filter{it.raterId == user.id}
+                    } else {
+                        service.getAll().filter { it.raterId == user.id }
                     }
 
 
@@ -82,7 +83,7 @@ class RatingController(val route: Route) {
              * Get a single rating
              * @path id The ID of the rating
              * @response 404 The rating was not found
-             * @response 200 [de.thm.mni.tuthor.rating.models.RatingResponseDTO] The rating
+             * @response 200 [RatingResponseDTO] The rating
              * @tag Rating
              */
             get("/{id}") {
@@ -103,19 +104,19 @@ class RatingController(val route: Route) {
                 /**
                  * Update an existing rating
                  * @body application/json [RatingUpdateDTO] The update data
-                 * @response 200 [de.thm.mni.tuthor.rating.models.RatingResponseDTO] Rating updated
+                 * @response 200 [RatingResponseDTO] Rating updated
                  * @response 400 The update request was empty or invalid
                  * @tag Rating
                  */
-            patch {
-                val request = call.receive<RatingUpdateDTO>()
-                val user = getAuthenticatedUser()
-                val updatedDTO = service.update(request,user)
+                patch {
+                    val request = call.receive<RatingUpdateDTO>()
+                    val user = getAuthenticatedUser()
+                    val updatedDTO = service.update(request, user)
 
-                call.respond(HttpStatusCode.OK, updatedDTO)
+                    call.respond(HttpStatusCode.OK, updatedDTO)
+                }
             }
         }
-    }
     }
 
 
@@ -134,7 +135,7 @@ class RatingController(val route: Route) {
                     val rating = service.getById(id)
                     requireSameIdOrAdmin(listOf(rating.raterId))
                     val user = getAuthenticatedUser()
-                   service.delete(id, user)
+                    service.delete(id, user)
                 }
             }
         }

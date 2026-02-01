@@ -57,6 +57,7 @@ class UniversityRepo : IUniversityRepo {
 
 
 }
+
 fun University.toDomain(): UniversityDomain {
     return UniversityDomain(
         id = id.value,

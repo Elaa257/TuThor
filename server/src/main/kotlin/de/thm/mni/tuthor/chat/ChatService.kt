@@ -30,7 +30,7 @@ class ChatService(
         ) {
             throw NotAuthorizedException()
         }
-        if(dto.user1 == dto.user2){
+        if (dto.user1 == dto.user2) {
             throw NotAllowedException("Chats cannot have the same user twice")
         }
 
@@ -61,7 +61,12 @@ class ChatService(
         repository.delete(chatId)
     }
 
-    fun addMessage(message :String, user : AuthenticatedUser, chatId : Int, sessionRequestId: Int? = null) : MessageResponseDTO {
+    fun addMessage(
+        message: String,
+        user: AuthenticatedUser,
+        chatId: Int,
+        sessionRequestId: Int? = null
+    ): MessageResponseDTO {
         val chat = repository.getById(chatId) ?: throw IdNotFoundException(chatId, "Chat")
         requireMemberOrAdmin(user, chat)
         return repository.createMessage(
@@ -91,7 +96,7 @@ class ChatService(
             .map { overview ->
                 val otherUserId =
                     if (overview.user1 == user.id) overview.user2 else overview.user1
-                    val otherUser = userRepository.getById(otherUserId)
+                val otherUser = userRepository.getById(otherUserId)
                 ChatViewResponseDTO(
                     otherUser = otherUser!!.toChatViewDTO(),
                     chatId = overview.id,
@@ -152,8 +157,10 @@ class ChatService(
 
             val chat = getChat(chatId, user)
 
-            val otherUser = if(user.id == chat.chat.user1.id) chat.chat.user1
-            else{chat.chat.user2}
+            val otherUser = if (user.id == chat.chat.user1.id) chat.chat.user1
+            else {
+                chat.chat.user2
+            }
 
             val overviewUpdate = ChatViewResponseDTO(
                 otherUser = otherUser,
@@ -223,6 +230,7 @@ fun MessageDomain.toResponseDTO(): MessageResponseDTO =
         isRead = isRead,
         request = request?.toDTO()
     )
+
 fun UserDomain.toChatViewDTO(): UserChatViewDTO {
     return UserChatViewDTO(
         name = name,

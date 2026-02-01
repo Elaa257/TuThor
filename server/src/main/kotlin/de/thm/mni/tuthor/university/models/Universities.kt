@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.university.models
 
 
-
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -21,5 +20,6 @@ class University(id: EntityID<Int>) : IntEntity(id) {
         return UniversityResponseDTO(name = name, id = id.value)
     }
 }
-data class UniversityDomain(val id : Int, val name: String)
+
+data class UniversityDomain(val id: Int, val name: String)
 

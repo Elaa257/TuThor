@@ -24,53 +24,65 @@ class SimpleServiceTest : ServiceTestIntegration() {
     val courseService = CourseService()
 
     @BeforeTest
-    override fun setup(){
+    override fun setup() {
         super.setup()
     }
+
     @Test
-    fun crudTest() { transaction{
-        val skillResponseDTO = skillService.create(SkillCreateDTO(name = "TestSkill"))
-        val universityResponseDTO = universityService.create(UniversityCreateDTO(name = "TestUniversity"))
-        val courseResponseDTO = courseService.create(CourseCreateDTO(name = "TestCourse"))
+    fun crudTest() {
+        transaction {
+            val skillResponseDTO = skillService.create(SkillCreateDTO(name = "TestSkill"))
+            val universityResponseDTO = universityService.create(UniversityCreateDTO(name = "TestUniversity"))
+            val courseResponseDTO = courseService.create(CourseCreateDTO(name = "TestCourse"))
 
-        //assertNotNull(skillService.findByName("TestSkill"))
-       // assertEquals(1, skillService.findByName("TestSkill").count())
-        assertEquals(skillResponseDTO, skillService.getById(skillResponseDTO.id))
-        assertEquals("somethingElse",skillService.update(SkillUpdateDTO(
-            name = "somethingElse",
-            id = skillResponseDTO.id)).name)
-        skillService.delete(skillResponseDTO.id)
-        assertFalse(skillService.delete(skillResponseDTO.id))
-        assertThrows<IdNotFoundException> { skillService.getById(skillResponseDTO.id) }
-
-
-        assertNotNull(universityService.findByName("TestUniversity"))
-        assertEquals(1, universityService.findByName("TestUniversity").count())
-        assertEquals(universityResponseDTO, universityService.getById(universityResponseDTO.id))
-        assertEquals("somethingElse",universityService.update(
-            UniversityUpdateDTO(
-                name = "somethingElse",
-                id = universityResponseDTO.id
-            )).name)
-        universityService.delete(universityResponseDTO.id)
-
-        assertFalse(universityService.delete(universityResponseDTO.id))
-        assertThrows<IdNotFoundException> { universityService.getById(universityResponseDTO.id) }
-
-        assertNotNull(courseService.findByName("TestCourse").count())
-        assertEquals(1, courseService.findByName("TestCourse").count())
-        assertEquals(courseResponseDTO, courseService.getById(courseResponseDTO.id))
-        assertEquals("somethingElse",courseService.update(
-            CourseUpdateDTO(
-                name = "somethingElse",
-                id = skillResponseDTO.id
+            //assertNotNull(skillService.findByName("TestSkill"))
+            // assertEquals(1, skillService.findByName("TestSkill").count())
+            assertEquals(skillResponseDTO, skillService.getById(skillResponseDTO.id))
+            assertEquals(
+                "somethingElse", skillService.update(
+                    SkillUpdateDTO(
+                        name = "somethingElse",
+                        id = skillResponseDTO.id
+                    )
+                ).name
             )
-        ).name)
-        courseService.delete(courseResponseDTO.id)
-        assertFalse(courseService.delete(courseResponseDTO.id))
-        assertThrows<IdNotFoundException> { courseService.getById(courseResponseDTO.id) }
+            skillService.delete(skillResponseDTO.id)
+            assertFalse(skillService.delete(skillResponseDTO.id))
+            assertThrows<IdNotFoundException> { skillService.getById(skillResponseDTO.id) }
 
-        rollback()
-    }
+
+            assertNotNull(universityService.findByName("TestUniversity"))
+            assertEquals(1, universityService.findByName("TestUniversity").count())
+            assertEquals(universityResponseDTO, universityService.getById(universityResponseDTO.id))
+            assertEquals(
+                "somethingElse", universityService.update(
+                    UniversityUpdateDTO(
+                        name = "somethingElse",
+                        id = universityResponseDTO.id
+                    )
+                ).name
+            )
+            universityService.delete(universityResponseDTO.id)
+
+            assertFalse(universityService.delete(universityResponseDTO.id))
+            assertThrows<IdNotFoundException> { universityService.getById(universityResponseDTO.id) }
+
+            assertNotNull(courseService.findByName("TestCourse").count())
+            assertEquals(1, courseService.findByName("TestCourse").count())
+            assertEquals(courseResponseDTO, courseService.getById(courseResponseDTO.id))
+            assertEquals(
+                "somethingElse", courseService.update(
+                    CourseUpdateDTO(
+                        name = "somethingElse",
+                        id = skillResponseDTO.id
+                    )
+                ).name
+            )
+            courseService.delete(courseResponseDTO.id)
+            assertFalse(courseService.delete(courseResponseDTO.id))
+            assertThrows<IdNotFoundException> { courseService.getById(courseResponseDTO.id) }
+
+            rollback()
+        }
     }
 }
