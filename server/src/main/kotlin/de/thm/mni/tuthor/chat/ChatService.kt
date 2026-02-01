@@ -4,6 +4,7 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.chat.models.*
 import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.helpers.NotAllowedException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import de.thm.mni.tuthor.sessionRequests.toDTO
 import de.thm.mni.tuthor.user.basic.IUserRepo
@@ -28,6 +29,9 @@ class ChatService(
             dto.user2 != user.id
         ) {
             throw NotAuthorizedException()
+        }
+        if(dto.user1 == dto.user2){
+            throw NotAllowedException("Chats cannot have the same user twice")
         }
 
         return repository
