@@ -37,15 +37,13 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.components.TuthorAlertDialog
 import de.thm.mni.tuthor.types.MenuItem
-import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun EditProfileInformationScreen(
     onBack: () -> Unit,
-    authViewModel: AuthViewModel = koinInject(),
-    profileViewModel: ProfileViewModel = koinInject()
+    onDeleteProfile: (Int) -> Unit,
+    profileViewModel: ProfileViewModel
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
 
@@ -199,9 +197,7 @@ fun EditProfileInformationScreen(
         if (showDeleteDialog) {
             TuthorAlertDialog(
                 onConfirm = {
-                    authViewModel.deleteProfile(editingUser.id) {
-                        showDeleteDialog = false
-                    }
+                    onDeleteProfile(editingUser.id)
                 },
                 onDismiss = { showDeleteDialog = false },
                 title = "Account löschen",

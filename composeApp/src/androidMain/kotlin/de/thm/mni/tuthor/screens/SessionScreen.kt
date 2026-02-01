@@ -46,7 +46,6 @@ import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.util.formatDateForDisplay
 import de.thm.mni.tuthor.util.formatToISODate
 import de.thm.mni.tuthor.viewModels.CalendarViewModel
-import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -55,7 +54,7 @@ import java.util.Locale
 @Composable
 fun SessionScreen(
     onBack: () -> Unit,
-    calendarViewModel: CalendarViewModel = koinInject()
+    calendarViewModel: CalendarViewModel
 ) {
     val sessionsByDate by calendarViewModel.sessionsByDate.collectAsState()
 

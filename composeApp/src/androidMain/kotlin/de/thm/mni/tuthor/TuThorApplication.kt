@@ -11,7 +11,7 @@ class TuThorApplication : Application() {
 
         startKoin {
             androidContext(this@TuThorApplication)
-            modules(appModule)
+            modules(appModule, userModule)
         }
     }
 }

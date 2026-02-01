@@ -33,13 +33,12 @@ import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.util.plainText
 import de.thm.mni.tuthor.viewModels.MessagesOverviewViewModel
-import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun MessagesScreen(
     onChatClick: (Int) -> Unit,
     onSearchTuThorClick: () ->Unit,
-    messagesViewModel: MessagesOverviewViewModel = koinViewModel()
+    messagesViewModel: MessagesOverviewViewModel
 ) {
     val chats = messagesViewModel.chats.collectAsState().value
 

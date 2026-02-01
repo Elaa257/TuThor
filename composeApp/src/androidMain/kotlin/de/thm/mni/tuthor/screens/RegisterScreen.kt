@@ -50,7 +50,6 @@ import de.thm.mni.tuthor.types.PasswordRule
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.RegisterViewModel
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,7 +57,7 @@ fun RegisterScreenMultiStep(
     onLoginClick: () -> Unit,
     onRegisterSuccess: (CreateUserDTO, String?) -> Unit,
     viewModel : RegisterViewModel = koinViewModel(),
-    authViewModel: AuthViewModel = koinInject()
+    authViewModel: AuthViewModel
 ) {
     var step by remember { mutableStateOf(1) }
 

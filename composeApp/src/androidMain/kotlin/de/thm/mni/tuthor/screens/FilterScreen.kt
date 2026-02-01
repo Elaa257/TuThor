@@ -32,15 +32,14 @@ import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
-import org.koin.compose.koinInject
 
 
 @Composable
 fun FilterScreen (
     onBack: () -> Unit,
     onItemClick: (SelectionType) -> Unit,
-    viewModel: FilterViewModel = koinInject(),
-    searchViewModel: SearchViewModel = koinInject()
+    viewModel: FilterViewModel,
+    searchViewModel: SearchViewModel
 ) {
     val loadedFilter = viewModel.workingFilter.collectAsState().value
     val errorMessage by viewModel.errorMessage.collectAsState()

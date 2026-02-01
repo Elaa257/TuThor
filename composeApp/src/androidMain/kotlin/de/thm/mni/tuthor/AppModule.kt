@@ -44,6 +44,7 @@ import de.thm.mni.tuthor.viewModels.SearchViewModel
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val appModule = module {
@@ -76,22 +77,10 @@ val appModule = module {
 
     // ViewModels
     single { AuthViewModel(get(), get(), get()) }
-    single { FilterViewModel() }
-    single { SearchViewModel(get(), get()) }
-    single { SelectionViewModel(get(), get(), get(), get()) }
-    single { ProfileViewModel(get(), get(), get(), get(), get()) }
-    single { CalendarViewModel(
-        get(),
-        sessionRepository = get()
-    ) }
 
-    viewModel { (handle: SavedStateHandle) ->
-        ChatViewModel(
-            savedStateHandle = handle,
-            chatRepository = get(),
-            userRepository = get(),
-            sessionRepository = get()
-        ) }
+    viewModel { LoginViewModel() }
+    viewModel { RegisterViewModel(get(), get()) }
+    viewModel { HomeViewModel(get()) }
     viewModel { (handle: SavedStateHandle) ->
         BookingViewModel(
             userRepository = get(),
@@ -105,8 +94,27 @@ val appModule = module {
             savedStateHandle = handle,
             chatRepository = get()
         ) }
-    viewModel { MessagesOverviewViewModel(get(), get()) }
-    viewModel { LoginViewModel() }
-    viewModel { RegisterViewModel(get(), get()) }
-    viewModel { HomeViewModel(get()) }
+}
+
+val userModule = module {
+
+    scope(named("USER_SCOPE")) {
+        scoped { FilterViewModel() }
+        scoped { SearchViewModel(get(), get()) }
+        scoped { SelectionViewModel(get(), get(), get(), get()) }
+        scoped { ProfileViewModel(get(), get(), get(), get(), get()) }
+        scoped { CalendarViewModel(
+            get(),
+            sessionRepository = get()
+        ) }
+
+        viewModel { (handle: SavedStateHandle) ->
+            ChatViewModel(
+                savedStateHandle = handle,
+                chatRepository = get(),
+                userRepository = get(),
+                sessionRepository = get()
+            ) }
+        viewModel { MessagesOverviewViewModel(get(), get()) }
+    }
 }
