@@ -45,15 +45,14 @@ import de.thm.mni.tuthor.types.MenuItem
 import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun EditTuThorInfoScreen(
     onBack: () -> Unit,
     onSessionsClick: () -> Unit,
     onInfoDetailsClick: (SelectionType) -> Unit,
-    profileViewModel: ProfileViewModel = koinInject(),
-    calendarViewModel: CalendarViewModel = koinInject()
+    profileViewModel: ProfileViewModel,
+    calendarViewModel: CalendarViewModel
 ) {
     val editingUser = profileViewModel.workingUser.collectAsState().value
 
