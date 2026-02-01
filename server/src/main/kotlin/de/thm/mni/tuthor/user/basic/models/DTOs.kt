@@ -14,4 +14,4 @@ data class UserCreateDTO(val name : String, val university : Int, val email : St
 }
 
 @Serializable
-data class UserUpdateDTO(val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null, val hourlyRate: Int? = null, val profilePicture : Boolean?)
+data class UserUpdateDTO(val id : Int, val name : String? = null, val university : Int? = null, val fieldOfStudy : Int? = null, val hourlyRate: Int? = null, val profilePicture : Boolean? = null)

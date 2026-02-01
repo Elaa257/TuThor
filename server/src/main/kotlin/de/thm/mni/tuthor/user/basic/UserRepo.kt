@@ -121,6 +121,8 @@ class UserRepo : IUserRepo {
     override fun getFilteredUsers(filters : UserProfileFilterDTO, query : String?, user : AuthenticatedUser) : List<UserDomain> {
         return transaction {
             var condition: Op<Boolean> = Op.TRUE
+            val tuThorCondition : Op<Boolean> = (Users.hourlyRate neq null) and
+                    (Users.id inSubQuery(UserSkills.select(UserSkills.user)))and (Users.id inSubQuery(UserCourses.select(UserCourses.user)))
             if (!query.isNullOrBlank()) {
                 val search = "%${query.lowercase()}%"
 

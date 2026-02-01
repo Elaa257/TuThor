@@ -1,4 +1,4 @@
-package serviceTests
+package de.thm.mni.tuthor.integrationTestBase
 
 import de.thm.mni.tuthor.user.basic.models.User
 
@@ -6,7 +6,7 @@ import kotlin.test.*
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
-open class ServiceTest {
+open class ServiceTestIntegration {
     companion object {
         lateinit var db: Database
         var initialized = false

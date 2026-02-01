@@ -25,7 +25,7 @@ create table users (
                        university integer not null constraint fk_users_university__id references universities on delete restrict,
                        email varchar(255) unique not null,
                        password_hash varchar(64) not null,
-                       hourly_rate numeric(10, 2),
+                       hourly_rate integer,
                        field_of_studies integer not null constraint fk_users_field_of_studies__id references fields_of_studies on delete cascade,
                        role varchar(255) default 'user' not null constraint chk_role_valid check (role IN ('admin', 'user')),
                        has_profile_picture boolean default false not null
@@ -165,11 +165,11 @@ INSERT INTO fields_of_studies (name) VALUES
 
 -- Added field_of_studies ID (the 6th value) to match the table schema
 INSERT INTO users (name, university, email, password_hash, hourly_rate, field_of_studies, role) VALUES
-                                                                                                    ('Alice Freeman', 1, 'alice.f@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi',15.00, 1, 'user'),
-                                                                                                    ('Bob Builder', 1, 'bob.b@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 18.50, 2, 'user'),
-                                                                                                    ('Charlie Root', 2, 'charlie.r@uni-giessen.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 0.00, 1, 'admin'),
-                                                                                                    ('Diana Prince', 3, 'diana.p@uni-marburg.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 22.00, 5, 'user'),
-                                                                                                    ('Edward Norton', 1, 'ed.n@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 12.00, 2, 'user');
+                                                                                                    ('Alice Freeman', 1, 'alice.f@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi',15, 1, 'user'),
+                                                                                                    ('Bob Builder', 1, 'bob.b@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 18, 2, 'user'),
+                                                                                                    ('Charlie Root', 2, 'charlie.r@uni-giessen.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', null, 1, 'admin'),
+                                                                                                    ('Diana Prince', 3, 'diana.p@uni-marburg.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 22, 5, 'user'),
+                                                                                                    ('Edward Norton', 1, 'ed.n@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 12, 2, 'user');
 
 INSERT INTO courses (name) VALUES
                                ('Programmieren 1'), ('Datenbanken'), ('Diskrete Mathematik'), ('Algorithmen & Datenstrukturen'), ('Netzwerktechnik');

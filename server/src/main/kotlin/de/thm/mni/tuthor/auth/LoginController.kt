@@ -19,7 +19,7 @@ import java.util.*
 
 class LoginController (val route : Route, val privateKey: RSAPrivateKey){
     val userService = UserService(UserRepo())
-    val loginService = LoginService()
+    val loginService = LoginService(UserRepo())
     fun login() {
         /**
          * Log in as a user with email and password

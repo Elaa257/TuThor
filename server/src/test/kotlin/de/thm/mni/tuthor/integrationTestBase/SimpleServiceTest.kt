@@ -1,4 +1,4 @@
-package serviceTests
+package de.thm.mni.tuthor.integrationTestBase
 
 import de.thm.mni.tuthor.course.models.CourseCreateDTO
 import de.thm.mni.tuthor.course.CourseService
@@ -18,7 +18,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
-class SimpleServiceTest : ServiceTest() {
+class SimpleServiceTest : ServiceTestIntegration() {
     val skillService = SkillService()
     val universityService = UniversityService()
     val courseService = CourseService()

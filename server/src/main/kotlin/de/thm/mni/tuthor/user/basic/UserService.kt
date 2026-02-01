@@ -11,7 +11,7 @@ import java.nio.file.Files
 import kotlin.io.path.Path
 
 class UserService(
-    private val userRepo: IUserRepo = UserRepo()
+     val userRepo: IUserRepo = UserRepo()
 ) {
 
     fun getById(id: Int): UserResponseDTO {
