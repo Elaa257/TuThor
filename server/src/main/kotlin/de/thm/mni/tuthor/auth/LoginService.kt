@@ -2,7 +2,6 @@ package de.thm.mni.tuthor.auth
 
 import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.user.basic.IUserRepo
-import de.thm.mni.tuthor.user.basic.UserRepo
 import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
 import de.thm.mni.tuthor.user.basic.toResponseDTO
 import java.security.interfaces.RSAPrivateKey

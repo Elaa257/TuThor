@@ -5,7 +5,6 @@ import de.thm.mni.tuthor.skills.models.SkillCreateDTO
 import de.thm.mni.tuthor.skills.models.SkillDomain
 import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.skills.models.SkillUpdateDTO
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 
 class SkillService(

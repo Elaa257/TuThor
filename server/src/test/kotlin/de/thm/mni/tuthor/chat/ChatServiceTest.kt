@@ -4,13 +4,18 @@ package de.thm.mni.tuthor.chat
 
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
-import de.thm.mni.tuthor.chat.models.*
+import de.thm.mni.tuthor.chat.models.ChatCreateDTO
+import de.thm.mni.tuthor.chat.models.ChatDomain
+import de.thm.mni.tuthor.chat.models.ChatOverviewDomain
+import de.thm.mni.tuthor.chat.models.MessageDomain
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import de.thm.mni.tuthor.user.basic.IUserRepo
 import de.thm.mni.tuthor.user.basic.models.UserDomain
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
 import kotlin.test.*
-import org.mockito.kotlin.*
 
 class ChatServiceTest {
 

@@ -6,8 +6,8 @@ import de.thm.mni.tuthor.chat.models.ChatCreateDTO
 import de.thm.mni.tuthor.chat.models.Message
 import de.thm.mni.tuthor.chat.models.Messages
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.integrationTestBase.ServiceTestIntegration
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
+import de.thm.mni.tuthor.integrationTestBase.ServiceTestIntegration
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.test.*

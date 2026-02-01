@@ -5,18 +5,17 @@ import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.integrationTestBase.ServiceTestIntegration
-import de.thm.mni.tuthor.university.UniversityService
-import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
+
+import de.thm.mni.tuthor.user.basic.UserRepo
 import de.thm.mni.tuthor.user.basic.UserService
+import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
 import de.thm.mni.tuthor.user.userProfile.UserProfileFilterDTO
 import de.thm.mni.tuthor.user.userProfile.UserProfileService
-import de.thm.mni.tuthor.user.basic.UserRepo
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.test.*
 
 class UserServiceTestIntegration : ServiceTestIntegration() {
     val userService = UserService()
-    val universityService = UniversityService()
     val userProfileService = UserProfileService(UserRepo())
 
     @BeforeTest

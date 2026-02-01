@@ -10,11 +10,8 @@ import de.thm.mni.tuthor.sessionRequests.SessionRequestRepo
 import de.thm.mni.tuthor.sessionRequests.SessionRequestService
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
 import de.thm.mni.tuthor.sessions.SessionRepo
-import de.thm.mni.tuthor.sessions.models.SessionCreateDTO
-import kotlinx.datetime.LocalDate
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.test.*
-import kotlin.time.Instant
 
 class SessionRequestServiceIntegrationTest : ServiceTestIntegration() {
     // Injects the real repositories into the service

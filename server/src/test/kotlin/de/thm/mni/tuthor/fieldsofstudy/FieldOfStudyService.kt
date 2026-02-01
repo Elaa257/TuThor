@@ -2,10 +2,16 @@ package de.thm.mni.tuthor.fieldsofstudy
 
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyService
 import de.thm.mni.tuthor.fieldOfStudy.IFieldOfStudyRepo
+import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyCreateDTO
+import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
+import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyUpdateDTO
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.fieldOfStudy.models.*
-import kotlin.test.*
-import org.mockito.kotlin.*
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.whenever
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class FieldOfStudyServiceTest {
 

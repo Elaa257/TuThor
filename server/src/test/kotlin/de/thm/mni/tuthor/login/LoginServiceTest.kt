@@ -6,12 +6,11 @@ import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
 import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.university.models.UniversityDomain
 import de.thm.mni.tuthor.user.basic.UserRepo
-import de.thm.mni.tuthor.user.basic.models.UserDomain
 import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
+import de.thm.mni.tuthor.user.basic.models.UserDomain
 import de.thm.mni.tuthor.user.basic.models.UserLoginDomain
 import org.junit.Before
 import org.junit.Test
-import org.mockito.Mock
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import java.security.KeyPairGenerator

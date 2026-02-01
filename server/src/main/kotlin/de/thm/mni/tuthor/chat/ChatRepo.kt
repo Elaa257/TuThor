@@ -1,23 +1,13 @@
 package de.thm.mni.tuthor.chat
 
-import de.thm.mni.tuthor.chat.models.Chat
-import de.thm.mni.tuthor.chat.models.ChatDomain
-import de.thm.mni.tuthor.chat.models.ChatOverviewDomain
-import de.thm.mni.tuthor.chat.models.Chats
-import de.thm.mni.tuthor.chat.models.Message
-import de.thm.mni.tuthor.chat.models.MessageDomain
-import de.thm.mni.tuthor.chat.models.Messages
+import de.thm.mni.tuthor.chat.models.*
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
 import de.thm.mni.tuthor.sessionRequests.toDomain
 import de.thm.mni.tuthor.user.basic.models.User
 import de.thm.mni.tuthor.user.basic.toDomain
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import org.jetbrains.exposed.v1.core.SortOrder
-import org.jetbrains.exposed.v1.core.and
-import org.jetbrains.exposed.v1.core.eq
-import org.jetbrains.exposed.v1.core.neq
-import org.jetbrains.exposed.v1.core.or
+import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.jdbc.update
 import kotlin.time.Clock
@@ -124,7 +114,7 @@ fun Chat.toDomain(): ChatDomain = ChatDomain(
     id = id.value,
     user1 = user1.toDomain(),
     user2 = user2.toDomain(),
-    messages = messages.map{ it->it.toDomain()}.sortedBy{it.timestamp}
+    messages = messages.map{it.toDomain()}.sortedBy{it.timestamp}
 )
 
 

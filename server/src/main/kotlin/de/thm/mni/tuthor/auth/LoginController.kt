@@ -1,24 +1,14 @@
 package de.thm.mni.tuthor.auth
 
-import com.auth0.jwt.JWT
-import com.auth0.jwt.algorithms.Algorithm
-import de.thm.mni.tuthor.helpers.HashingUtils
-import de.thm.mni.tuthor.user.basic.models.User
-import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
 import de.thm.mni.tuthor.user.basic.UserRepo
-import de.thm.mni.tuthor.user.basic.UserService
-import de.thm.mni.tuthor.user.basic.models.Users
+import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
 import io.ktor.http.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import org.jetbrains.exposed.v1.core.eq
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.security.interfaces.RSAPrivateKey
-import java.util.*
 
 class LoginController (val route : Route, val privateKey: RSAPrivateKey){
-    val userService = UserService(UserRepo())
     val loginService = LoginService(UserRepo())
     fun login() {
         /**

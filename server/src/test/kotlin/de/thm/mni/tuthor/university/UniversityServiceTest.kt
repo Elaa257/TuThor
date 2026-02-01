@@ -1,9 +1,15 @@
 package de.thm.mni.tuthor.university
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.university.models.*
-import kotlin.test.*
-import org.mockito.kotlin.*
+import de.thm.mni.tuthor.university.models.UniversityCreateDTO
+import de.thm.mni.tuthor.university.models.UniversityDomain
+import de.thm.mni.tuthor.university.models.UniversityUpdateDTO
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.whenever
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class UniversityServiceTest {
 

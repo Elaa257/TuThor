@@ -1,8 +1,7 @@
 package de.thm.mni.tuthor.chat.models
 
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
-import de.thm.mni.tuthor.user.basic.models.User
-import de.thm.mni.tuthor.user.basic.models.UserDomain
+
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -26,6 +25,3 @@ data class ChatFullViewResponseDTO(val otherUser : UserChatViewDTO,val chat : Ch
 @Serializable
 data class UserChatViewDTO(val name: String, val id : Int, val profilePicture : String? = null)
 
-fun UserDomain.toChatViewDTO() : UserChatViewDTO {
-    return UserChatViewDTO(this.name, this.id, profilePicturePath )
-}

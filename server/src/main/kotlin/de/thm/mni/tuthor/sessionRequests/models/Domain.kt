@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.sessionRequests.models
 
 import de.thm.mni.tuthor.sessions.models.SessionDomain
-import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
 import de.thm.mni.tuthor.user.basic.models.UserDomain
 
 data class SessionRequestDomain(val id : Int, val session : SessionDomain, val user : UserDomain, val status : Status  )

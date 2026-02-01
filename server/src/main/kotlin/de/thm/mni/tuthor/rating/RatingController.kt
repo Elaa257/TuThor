@@ -3,7 +3,6 @@ package de.thm.mni.tuthor.rating
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
-import de.thm.mni.tuthor.helpers.deleteById
 import de.thm.mni.tuthor.helpers.getById
 import de.thm.mni.tuthor.rating.models.RatingCreateDTO
 import de.thm.mni.tuthor.rating.models.RatingUpdateDTO

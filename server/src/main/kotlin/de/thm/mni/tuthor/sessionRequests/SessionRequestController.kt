@@ -4,17 +4,12 @@ import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.sessionRequests.models.SessionCreateRequestResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.auth.authenticate
-import io.ktor.server.plugins.BadRequestException
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
-import io.ktor.server.routing.Routing
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.patch
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.plugins.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
 
 
 class SessionRequestController(val route : Routing, val service : SessionRequestService) {

@@ -9,9 +9,9 @@ import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.routing.*
-import io.ktor.server.websocket.DefaultWebSocketServerSession
+import io.ktor.server.websocket.*
 import java.security.interfaces.RSAPrivateKey
-import java.util.Date
+import java.util.*
 
 
 data class AuthenticatedUser(val id: Int, val role: Role)

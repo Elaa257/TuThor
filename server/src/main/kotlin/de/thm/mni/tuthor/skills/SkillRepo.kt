@@ -4,10 +4,6 @@ import de.thm.mni.tuthor.skills.models.Skill
 import de.thm.mni.tuthor.skills.models.SkillCreateDTO
 import de.thm.mni.tuthor.skills.models.SkillDomain
 import de.thm.mni.tuthor.skills.models.SkillUpdateDTO
-import de.thm.mni.tuthor.skills.models.Skills
-import org.jetbrains.exposed.v1.core.SortOrder
-import org.jetbrains.exposed.v1.core.like
-import org.jetbrains.exposed.v1.core.lowerCase
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 interface ISkillRepo{

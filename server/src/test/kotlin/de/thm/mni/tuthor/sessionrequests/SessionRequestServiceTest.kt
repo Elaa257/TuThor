@@ -7,7 +7,9 @@ import de.thm.mni.tuthor.chat.ChatRepo
 import de.thm.mni.tuthor.chat.models.ChatDomain
 import de.thm.mni.tuthor.course.models.CourseDomain
 import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
-import de.thm.mni.tuthor.helpers.*
+import de.thm.mni.tuthor.helpers.IdNotFoundException
+import de.thm.mni.tuthor.helpers.NotAllowedException
+import de.thm.mni.tuthor.helpers.NotAuthorizedException
 import de.thm.mni.tuthor.sessionRequests.ISessionRequestRepo
 import de.thm.mni.tuthor.sessionRequests.SessionRequestService
 import de.thm.mni.tuthor.sessionRequests.models.*
@@ -16,12 +18,16 @@ import de.thm.mni.tuthor.sessions.models.SessionDomain
 import de.thm.mni.tuthor.skills.models.SkillDomain
 import de.thm.mni.tuthor.university.models.UniversityDomain
 import de.thm.mni.tuthor.user.basic.models.UserDomain
-import kotlinx.datetime.*
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.format
 import kotlinx.datetime.format.FormatStringsInDatetimeFormats
 import kotlinx.datetime.format.byUnicodePattern
 import org.mockito.Mockito.mock
+import org.mockito.kotlin.doReturn
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
 import kotlin.test.*
-import org.mockito.kotlin.*
 
 class SessionRequestServiceTest {
 

@@ -15,12 +15,7 @@ import de.thm.mni.tuthor.skills.models.Skills
 import de.thm.mni.tuthor.skills.toDomain
 import de.thm.mni.tuthor.university.models.University
 import de.thm.mni.tuthor.university.toDomain
-import de.thm.mni.tuthor.user.basic.models.User
-import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
-import de.thm.mni.tuthor.user.basic.models.UserDomain
-import de.thm.mni.tuthor.user.basic.models.UserLoginDomain
-import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
-import de.thm.mni.tuthor.user.basic.models.Users
+import de.thm.mni.tuthor.user.basic.models.*
 import de.thm.mni.tuthor.user.userProfile.UserProfileFilterDTO
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.batchInsert
@@ -123,6 +118,8 @@ class UserRepo : IUserRepo {
             var condition: Op<Boolean> = Op.TRUE
             val tuThorCondition : Op<Boolean> = (Users.hourlyRate neq null) and
                     (Users.id inSubQuery(UserSkills.select(UserSkills.user)))and (Users.id inSubQuery(UserCourses.select(UserCourses.user)))
+
+            condition = condition and tuThorCondition
             if (!query.isNullOrBlank()) {
                 val search = "%${query.lowercase()}%"
 

@@ -1,11 +1,7 @@
 package de.thm.mni.tuthor.sessionRequests
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreate
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
+import de.thm.mni.tuthor.sessionRequests.models.*
 import de.thm.mni.tuthor.sessions.models.Session
 import de.thm.mni.tuthor.sessions.toDomain
 import de.thm.mni.tuthor.user.basic.models.User
@@ -42,7 +38,6 @@ class SessionRequestRepo : ISessionRequestRepo {
     }
     override fun update(request : SessionRequestUpdate) = transaction{
         SessionRequest.findByIdAndUpdate(request.id){
-           it->
             request.user?.let { userId ->
                 it.user = User.findById(userId) ?: throw IdNotFoundException(userId, "User")
             }

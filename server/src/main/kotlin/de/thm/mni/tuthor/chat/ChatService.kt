@@ -10,10 +10,10 @@ import de.thm.mni.tuthor.sessionRequests.toDTO
 import de.thm.mni.tuthor.user.basic.IUserRepo
 import de.thm.mni.tuthor.user.basic.UserRepo
 import de.thm.mni.tuthor.user.basic.models.UserDomain
-import io.ktor.server.websocket.DefaultWebSocketServerSession
-import io.ktor.websocket.Frame
+import io.ktor.server.websocket.*
+import io.ktor.websocket.*
 import kotlinx.serialization.json.Json
-import java.util.Collections
+import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 
 class ChatService(

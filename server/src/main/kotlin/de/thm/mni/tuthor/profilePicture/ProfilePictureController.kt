@@ -1,15 +1,12 @@
 package de.thm.mni.tuthor.profilePicture
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
-import io.ktor.http.HttpStatusCode
-import io.ktor.http.content.PartData
-import io.ktor.http.content.forEachPart
-import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receiveMultipart
-import io.ktor.server.response.respond
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
+import io.ktor.http.*
+import io.ktor.http.content.*
+import io.ktor.server.auth.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
 
 class ProfilePictureController(val route : Route) {
     val path = "/profile-picture"

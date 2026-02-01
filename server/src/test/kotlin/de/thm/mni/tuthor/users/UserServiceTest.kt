@@ -1,20 +1,23 @@
 package de.thm.mni.tuthor.users
 
+
 import de.thm.mni.tuthor.course.models.CourseDomain
 import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
+import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.skills.models.SkillDomain
 import de.thm.mni.tuthor.university.models.UniversityDomain
 import de.thm.mni.tuthor.user.basic.IUserRepo
 import de.thm.mni.tuthor.user.basic.UserService
-
-
-import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.user.basic.models.*
-
-import kotlin.test.*
-import org.mockito.kotlin.*
-import java.nio.file.Files
-import kotlin.io.path.Path
+import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
+import de.thm.mni.tuthor.user.basic.models.UserDomain
+import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class UserServiceTest {
 

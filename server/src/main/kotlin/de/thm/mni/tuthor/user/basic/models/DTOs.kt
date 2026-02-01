@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.user.basic.models
 
 import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyResponseDTO
-import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.university.models.UniversityResponseDTO
 import kotlinx.serialization.Serializable
 

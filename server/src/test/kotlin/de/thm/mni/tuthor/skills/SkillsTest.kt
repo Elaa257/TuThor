@@ -1,9 +1,15 @@
 package de.thm.mni.tuthor.skills
 
 import de.thm.mni.tuthor.helpers.IdNotFoundException
-import de.thm.mni.tuthor.skills.models.*
-import kotlin.test.*
-import org.mockito.kotlin.*
+import de.thm.mni.tuthor.skills.models.SkillCreateDTO
+import de.thm.mni.tuthor.skills.models.SkillDomain
+import de.thm.mni.tuthor.skills.models.SkillUpdateDTO
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.whenever
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class SkillServiceTest {
 

@@ -3,9 +3,8 @@ package de.thm.mni.tuthor.profilePicture
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.user.basic.UserRepo
 import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
-import io.ktor.utils.io.ByteReadChannel
-import io.ktor.utils.io.jvm.javaio.copyTo
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import io.ktor.utils.io.*
+import io.ktor.utils.io.jvm.javaio.*
 import java.io.File
 import java.nio.file.Files
 import kotlin.io.path.Path

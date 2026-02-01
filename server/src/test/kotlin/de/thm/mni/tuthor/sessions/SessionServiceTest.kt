@@ -4,10 +4,18 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
-import de.thm.mni.tuthor.sessions.models.*
-import kotlinx.datetime.*
-import kotlin.test.*
-import org.mockito.kotlin.*
+import de.thm.mni.tuthor.sessions.models.SessionCreateDTO
+import de.thm.mni.tuthor.sessions.models.SessionDomain
+import de.thm.mni.tuthor.sessions.models.SessionUpdateDTO
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class SessionServiceTest {
 

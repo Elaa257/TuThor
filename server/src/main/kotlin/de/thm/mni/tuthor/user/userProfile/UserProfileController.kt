@@ -2,6 +2,9 @@ package de.thm.mni.tuthor.user.userProfile
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
+import de.thm.mni.tuthor.course.models.CourseResponseDTO
+import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
+import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.user.basic.UserRepo
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -9,9 +12,6 @@ import io.ktor.server.plugins.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import de.thm.mni.tuthor.skills.models.SkillResponseDTO
-import de.thm.mni.tuthor.course.models.CourseResponseDTO
-import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
 
 class UserProfileController(private val route : Route) {
     private val path = "/user-profile"

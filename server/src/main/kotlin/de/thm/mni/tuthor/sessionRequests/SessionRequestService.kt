@@ -2,28 +2,18 @@ package de.thm.mni.tuthor.sessionRequests
 
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
-import de.thm.mni.tuthor.chat.ChatRepo
 import de.thm.mni.tuthor.chat.IChatRepo
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAllowedException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
-import de.thm.mni.tuthor.sessionRequests.models.SessionCreateRequestResponseDTO
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequest
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreate
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestCreateDTO
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
-import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
+import de.thm.mni.tuthor.sessionRequests.models.*
 import de.thm.mni.tuthor.sessions.ISessionRepo
-import de.thm.mni.tuthor.sessions.SessionRepo
 import de.thm.mni.tuthor.sessions.toResponseDTO
 import de.thm.mni.tuthor.user.basic.toResponseDTO
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format
 import kotlinx.datetime.format.FormatStringsInDatetimeFormats
 import kotlinx.datetime.format.byUnicodePattern
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val sessionRepo : ISessionRepo, val chatRepo: IChatRepo) {
     fun findById(id : Int, user : AuthenticatedUser) : SessionRequestResponseDTO {
