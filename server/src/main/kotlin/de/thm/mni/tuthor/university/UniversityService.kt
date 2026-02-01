@@ -45,6 +45,7 @@ class UniversityService(
         return universityRepo.delete(id)
     }
 }
+
 fun UniversityDomain.toResponseDTO(): UniversityResponseDTO {
     return UniversityResponseDTO(
         id = this.id,

@@ -15,9 +15,11 @@ object Chats : IntIdTable("chats") {
 
 class Chat(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<Chat>(Chats)
+
     var user1 by User referencedOn Chats.user1
     var user2 by User referencedOn Chats.user2
     val messages by Message referrersOn Messages.chatId
 }
-data class ChatDomain(val id : Int, val user1 : UserDomain, val user2 : UserDomain, val messages : List<MessageDomain>)
-data class ChatOverviewDomain(val id : Int, val user1 : Int, val user2 : Int, val lastMessage : MessageDomain?)
+
+data class ChatDomain(val id: Int, val user1: UserDomain, val user2: UserDomain, val messages: List<MessageDomain>)
+data class ChatOverviewDomain(val id: Int, val user1: Int, val user2: Int, val lastMessage: MessageDomain?)

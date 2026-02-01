@@ -55,7 +55,7 @@ class SessionService(
     }
 
     fun deleteAllForUser(user: AuthenticatedUser): Boolean {
-            return sessionRepo.deleteForUser(user.id)
+        return sessionRepo.deleteForUser(user.id)
 
     }
 

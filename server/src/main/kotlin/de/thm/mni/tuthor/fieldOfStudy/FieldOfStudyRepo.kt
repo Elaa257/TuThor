@@ -55,10 +55,11 @@ class FieldOfStudyRepo : IFieldOfStudyRepo {
         } ?: false
     }
 }
-    fun FieldOfStudy.toDomain(): FieldOfStudyDomain {
-        return FieldOfStudyDomain(
-            id = id.value,
-            name = name
-        )
-    }
+
+fun FieldOfStudy.toDomain(): FieldOfStudyDomain {
+    return FieldOfStudyDomain(
+        id = id.value,
+        name = name
+    )
+}
 

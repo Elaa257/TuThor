@@ -50,7 +50,8 @@ class LoginServiceTest {
             courses = emptyList()
         )
     }
-    private fun sampleUserLoginDomain() : UserLoginDomain {
+
+    private fun sampleUserLoginDomain(): UserLoginDomain {
         return UserLoginDomain(
             id = 1,
             passwordHash = HashingUtils.hashPW("password"),

@@ -8,7 +8,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import java.security.interfaces.RSAPrivateKey
 
-class LoginController (val route : Route, val privateKey: RSAPrivateKey){
+class LoginController(val route: Route, val privateKey: RSAPrivateKey) {
     val loginService = LoginService(UserRepo())
     fun login() {
         /**
@@ -17,18 +17,19 @@ class LoginController (val route : Route, val privateKey: RSAPrivateKey){
          * @response 201 [LoginResponseDTO] Login successful
          * @response 400 The request was invalid
          */
-            route.route("/login"){
-                post{
-                    val request = call.receive<LoginDTO>()
-                    val token = loginService.login(request, privateKey)
-                        ?: call.respond(HttpStatusCode.Unauthorized, "Invalid email or password")
+        route.route("/login") {
+            post {
+                val request = call.receive<LoginDTO>()
+                val token = loginService.login(request, privateKey)
+                    ?: call.respond(HttpStatusCode.Unauthorized, "Invalid email or password")
 
                 call.respond(HttpStatusCode.OK, token)
             }
         }
 
     }
-    fun register(){//TODO change in the great refactoring
+
+    fun register() {
         route.route(
             /**
              * Register a new user with email and password
@@ -36,8 +37,9 @@ class LoginController (val route : Route, val privateKey: RSAPrivateKey){
              * @response 201 [UserRegisterDTO] User successfully registered and logged in
              * @response 400 The request was invalid
              */
-            "/register"){
-            post{
+            "/register"
+        ) {
+            post {
                 val requestDTO = call.receive<UserCreateDTO>()
                 val response = loginService.register(requestDTO, privateKey)
                 call.respond(response)

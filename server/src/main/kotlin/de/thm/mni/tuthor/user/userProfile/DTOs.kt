@@ -5,9 +5,6 @@ import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.user.basic.models.UserResponseDTO
 import kotlinx.serialization.Serializable
 
-class DTOs {
-
-}
 
 @Serializable
 data class UserProfileResponseDTO(
@@ -19,15 +16,15 @@ data class UserProfileResponseDTO(
 
 @Serializable
 data class UserProfileFilterDTO(
-    val universities: List<Int> ? = null,
-    val skills: List<Int> ? = null,
-    val courses: List<Int> ? = null,
-    val fieldsOfStudy: List<Int> ? = null,
+    val universities: List<Int>? = null,
+    val skills: List<Int>? = null,
+    val courses: List<Int>? = null,
+    val fieldsOfStudy: List<Int>? = null,
     val hourlyRate: Int? = null
 )
 
 @Serializable
-data class UserSkillsDTO(val skills : List<Int>)
+data class UserSkillsDTO(val skills: List<Int>)
 
 @Serializable
-data class UserCoursesDTO(val courses : List<Int>)
+data class UserCoursesDTO(val courses: List<Int>)

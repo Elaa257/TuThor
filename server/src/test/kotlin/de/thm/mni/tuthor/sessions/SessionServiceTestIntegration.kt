@@ -79,6 +79,7 @@ class SessionServiceIntegrationTest : ServiceTestIntegration() {
         assertTrue(freeSessions.any { it.start.contains("09:00") })
         rollback()
     }
+
     @Test
     fun deleteAllForUser_removes_all_provided_sessions() = transaction {
         val alice = AuthenticatedUser(1, Role.USER)

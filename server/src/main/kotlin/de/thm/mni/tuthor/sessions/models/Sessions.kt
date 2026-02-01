@@ -15,7 +15,7 @@ import org.jetbrains.exposed.v1.datetime.time
 object Sessions : IntIdTable("sessions") {
 
     val userId = optReference("user_id", Users)
-    val providerId = reference ("provider_id", Users)
+    val providerId = reference("provider_id", Users)
     val date = date("date")
     val startTime = time("start_time")
     val endTime = time("end_time")
@@ -48,5 +48,14 @@ class Session(id: EntityID<Int>) : IntEntity(id) {
             series = series
         )
 }
-data class SessionDomain(val id : Int, val userId: Int? = null, val providerId: Int, val date: LocalDate, val start: LocalTime, val end: LocalTime, val series: Boolean)
+
+data class SessionDomain(
+    val id: Int,
+    val userId: Int? = null,
+    val providerId: Int,
+    val date: LocalDate,
+    val start: LocalTime,
+    val end: LocalTime,
+    val series: Boolean
+)
 

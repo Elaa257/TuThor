@@ -135,7 +135,13 @@ class SessionRequestServiceTest {
 
         val autoMessageText =
             "**Neue Terminanfrage**\n\n" +
-                    "Ich möchte gerne den Termin **${sampleSessionDomain().date.format(LocalDate.Format{byUnicodePattern("dd. MM. yyyy")})}," +
+                    "Ich möchte gerne den Termin **${
+                        sampleSessionDomain().date.format(LocalDate.Format {
+                            byUnicodePattern(
+                                "dd. MM. yyyy"
+                            )
+                        })
+                    }," +
                     " ${sampleSessionDomain().start} - ${sampleSessionDomain().end}** buchen.\n\n" +
                     "Passt dir dieser Termin?"
 

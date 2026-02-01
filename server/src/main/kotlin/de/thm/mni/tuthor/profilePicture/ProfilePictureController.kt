@@ -8,15 +8,16 @@ import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
-class ProfilePictureController(val route : Route) {
+class ProfilePictureController(val route: Route) {
     val path = "/profile-picture"
     val service = ProfilePictureService()
+
     //Deleting a picture is done via user update
-    fun upload(){
-        route.route(path){
+    fun upload() {
+        route.route(path) {
             authenticate {
                 post() {
-                   val userId = getAuthenticatedUser().id
+                    val userId = getAuthenticatedUser().id
                     val multipart = call.receiveMultipart()
                     var success = false
 

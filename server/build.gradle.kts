@@ -27,7 +27,7 @@ group = "de.thm.mni.tuthor"
 version = "1.0.0"
 application {
     mainClass.set("de.thm.mni.tuthor.ApplicationKt")
-    
+
     val isDevelopment: Boolean = project.ext.has("development")
     applicationDefaultJvmArgs = listOf("-Dio.ktor.development=$isDevelopment")
 }
@@ -59,9 +59,6 @@ dependencies {
     implementation(libs.postgresql)
     implementation(libs.ktor.server.auth)
     implementation(libs.ktor.server.auth.jwt)
-
-
-
 
 
 }

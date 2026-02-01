@@ -12,18 +12,18 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
 
-class SessionRequestController(val route : Routing, val service : SessionRequestService) {
+class SessionRequestController(val route: Routing, val service: SessionRequestService) {
     val path = "/session-request"
 
-    fun routes(){
+    fun routes() {
         create()
         delete()
         getById()
         update()
     }
 
-    fun create(){
-        route.route(path){
+    fun create() {
+        route.route(path) {
             authenticate {
 
                 /**
@@ -41,8 +41,9 @@ class SessionRequestController(val route : Routing, val service : SessionRequest
             }
         }
     }
-    fun delete(){
-        route.route(path){
+
+    fun delete() {
+        route.route(path) {
             authenticate {
                 /**
                  * Delete a single sessionRequest by ID
@@ -51,20 +52,19 @@ class SessionRequestController(val route : Routing, val service : SessionRequest
                  * @response 200 The session was deleted
                  * @tag SessionRequest
                  */
-                delete("/{id}"){
-                    val id = call.parameters["id"]?.toInt()?:
-                    throw BadRequestException("Bad Request : Id missing")
+                delete("/{id}") {
+                    val id = call.parameters["id"]?.toInt() ?: throw BadRequestException("Bad Request : Id missing")
                     val user = getAuthenticatedUser()
-                    if(service.delete(id, user)){
+                    if (service.delete(id, user)) {
                         call.respond(HttpStatusCode.OK, "User $id deleted successfully")
-                    }
-                    else call.respond(HttpStatusCode.OK)
+                    } else call.respond(HttpStatusCode.OK)
                 }
             }
         }
     }
-    fun getById(){
-        route.route(path){
+
+    fun getById() {
+        route.route(path) {
             authenticate {
                 /**
                  * Get a single sessionRequest by ID
@@ -73,7 +73,7 @@ class SessionRequestController(val route : Routing, val service : SessionRequest
                  * @response 200 The sessionRequest was found
                  * @tag SessionRequest
                  */
-                get("/{id}"){
+                get("/{id}") {
                     val id = call.parameters["id"]?.toInt() ?: throw BadRequestException("Bad Request : Id missing")
                     val user = getAuthenticatedUser()
                     val response = service.findById(id, user)
@@ -82,8 +82,9 @@ class SessionRequestController(val route : Routing, val service : SessionRequest
             }
         }
     }
-    fun update(){
-        route.route(path){
+
+    fun update() {
+        route.route(path) {
             authenticate {
                 /**
                  * Patch a single sessionRequest
@@ -92,7 +93,7 @@ class SessionRequestController(val route : Routing, val service : SessionRequest
                  * @response 200 The sessionRequest was successfully updated
                  * @tag SessionRequest
                  */
-                patch{
+                patch {
                     val request = call.receive<SessionRequestUpdateDTO>()
                     val user = getAuthenticatedUser()
                     call.respond(service.update(request, user))

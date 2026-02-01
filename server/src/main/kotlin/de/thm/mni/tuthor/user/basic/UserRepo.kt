@@ -108,16 +108,22 @@ class UserRepo : IUserRepo {
     }
 
     override fun getByEmailLogin(email: String): UserLoginDomain? {
-        return transaction{
-            User.find{ Users.email eq email }.firstOrNull()?.toLoginDomain()
+        return transaction {
+            User.find { Users.email eq email }.firstOrNull()?.toLoginDomain()
         }
     }
 
-    override fun getFilteredUsers(filters : UserProfileFilterDTO, query : String?, user : AuthenticatedUser) : List<UserDomain> {
+    override fun getFilteredUsers(
+        filters: UserProfileFilterDTO,
+        query: String?,
+        user: AuthenticatedUser
+    ): List<UserDomain> {
         return transaction {
             var condition: Op<Boolean> = Op.TRUE
-            val tuThorCondition : Op<Boolean> = (Users.hourlyRate neq null) and
-                    (Users.id inSubQuery(UserSkills.select(UserSkills.user)))and (Users.id inSubQuery(UserCourses.select(UserCourses.user)))
+            val tuThorCondition: Op<Boolean> = (Users.hourlyRate neq null) and
+                    (Users.id inSubQuery (UserSkills.select(UserSkills.user))) and (Users.id inSubQuery (UserCourses.select(
+                UserCourses.user
+            )))
 
             condition = condition and tuThorCondition
             if (!query.isNullOrBlank()) {
@@ -202,6 +208,7 @@ fun User.toDomain(): UserDomain {
         profilePicturePath = if (hasProfilePicture) "profile-pics/$id/profileImage.jpg" else null
     )
 }
+
 fun User.toLoginDomain(): UserLoginDomain = UserLoginDomain(
     passwordHash = passwordHash,
     role = role,

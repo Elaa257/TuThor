@@ -36,11 +36,11 @@ class SessionRepo : ISessionRepo {
             }.toDomain()
         } catch (_: IllegalArgumentException) {
             throw IllegalArgumentException("Illegal input on date or time")
-        }
-        catch(_ : IllegalArgumentException){
+        } catch (_: IllegalArgumentException) {
             throw IllegalAccessException("Illegal input on date or time")
         }
     }
+
     override fun getById(id: Int): SessionDomain? = transaction {
         Session.findById(id)?.toDomain()
     }
@@ -90,6 +90,7 @@ class SessionRepo : ISessionRepo {
         Session.find { Sessions.providerId eq providerId }
             .map { it.toDomain() }
     }
+
     override fun delete(id: Int) = transaction {
         val session = Session.findById(id)
         if (session != null) {
@@ -100,12 +101,12 @@ class SessionRepo : ISessionRepo {
     }
 }
 
-fun Session.toDomain(): SessionDomain  {
+fun Session.toDomain(): SessionDomain {
     return SessionDomain(
         id = this.id.value,
         userId = user?.id?.value,
-        providerId =provider.id.value,
-        date = date ,
+        providerId = provider.id.value,
+        date = date,
         start = start,
         end = end,
         series = series

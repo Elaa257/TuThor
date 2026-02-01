@@ -41,7 +41,6 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
     }
 
 
-
     @Test
     fun userProfileLoadsProperties() = transaction {
         // Alice (id=1) has seeded skills and courses
@@ -74,6 +73,7 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
         assert(filteredUsers.none { it.user.id == createdUser.id }) { "Filtered users should not include self" }
         rollback()
     }
+
     @Test
     fun combinedFiltersExcludeSelf() = transaction {
         val user = userService.create(
@@ -99,7 +99,6 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
         assertTrue(results.none { it.user.id == user.id })
         rollback()
     }
-
 
 
     @Test
@@ -172,6 +171,7 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
         assertTrue(results.any { it.user.name.contains("Alice") })
         rollback()
     }
+
     @Test
     fun creatingUserWithExistingEmailFails() = transaction {
         val existingEmail = "alice.f@stud.thm.de" // seeded Alice
@@ -230,6 +230,7 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
         assertEquals("IdTest", fetched.name)
         rollback()
     }
+
     @Test
     fun syncUserSkillsOverwritesExisting() = transaction {
         val userId = 1
@@ -242,9 +243,9 @@ class UserServiceTestIntegration : ServiceTestIntegration() {
     }
 
     @Test
-    fun invalidUserIdsFail(){
-        assertFailsWith<IdNotFoundException>{userProfileService.getUserProfile(-1)}
-        assertFailsWith<IdNotFoundException>{userProfileService.getUserProfile(1111111111)}
+    fun invalidUserIdsFail() {
+        assertFailsWith<IdNotFoundException> { userProfileService.getUserProfile(-1) }
+        assertFailsWith<IdNotFoundException> { userProfileService.getUserProfile(1111111111) }
     }
 }
 

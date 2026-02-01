@@ -23,20 +23,25 @@ object Messages : IntIdTable("messages") {
     val request = optReference("request_id", SessionRequests)
     val isRead = bool("is_read")
 }
+
 class Message(id: EntityID<Int>) : IntEntity(id) {
     companion object : IntEntityClass<Message>(Messages)
+
     var sender by User referencedOn Messages.senderId
-    var content by  Messages.content
+    var content by Messages.content
     var chat by Chat referencedOn Messages.chatId
     var timeStamp by Messages.timestamp
     var request by SessionRequest optionalReferencedOn Messages.request
     var isRead by Messages.isRead
 
 
-    fun toResponseDTO() : MessageResponseDTO {
-       return MessageResponseDTO (id.value ,sender.id.value, chat.id.value, content, timeStamp.toString(), isRead)
+    fun toResponseDTO(): MessageResponseDTO {
+        return MessageResponseDTO(id.value, sender.id.value, chat.id.value, content, timeStamp.toString(), isRead)
     }
 }
-data class MessageDomain(val id : Int, val sender : Int, val chat : Int, val content : String,
-                         val timestamp : LocalDateTime,val isRead : Boolean, val request : SessionRequestDomain? )
+
+data class MessageDomain(
+    val id: Int, val sender: Int, val chat: Int, val content: String,
+    val timestamp: LocalDateTime, val isRead: Boolean, val request: SessionRequestDomain?
+)
 
