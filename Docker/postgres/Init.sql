@@ -238,6 +238,36 @@ INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series) 
 (NULL, 5, '2026-03-01', '11:00:00', '12:00:00', false),
 (NULL, 5, '2026-03-01', '12:00:00', '13:00:00', false);
 
+-- DATA INSERTION: 2 Free Sessions per day for 10 days per Tutor (Total 80 new sessions)
+-- Dates: 2026-03-01 to 2026-03-10
+
+-- ALICE (Provider 1)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 1, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('09:00:00'::time, '10:00:00'::time), ('10:00:00'::time, '11:00:00'::time)) AS t(start, "end");
+
+-- BOB (Provider 2)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 2, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('13:00:00'::time, '14:00:00'::time), ('14:00:00'::time, '15:00:00'::time)) AS t(start, "end");
+
+-- DIANA (Provider 4)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 4, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('15:00:00'::time, '16:00:00'::time), ('16:00:00'::time, '17:00:00'::time)) AS t(start, "end");
+
+-- EDWARD (Provider 5)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 5, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('11:00:00'::time, '12:00:00'::time), ('12:00:00'::time, '13:00:00'::time)) AS t(start, "end");
+
+-- SYNC SEQUENCES
+SELECT setval('sessions_id_seq', (SELECT MAX(id) FROM sessions));
+
 -- SYNC SEQUENCES (Always do this after manual INSERTS)
 SELECT setval('sessions_id_seq', (SELECT MAX(id) FROM sessions));
 

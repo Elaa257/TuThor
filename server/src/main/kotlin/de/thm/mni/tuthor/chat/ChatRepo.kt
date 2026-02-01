@@ -81,10 +81,10 @@ class ChatRepo : IChatRepo {
 
     override fun getUserChats(userId: Int): List<ChatOverviewDomain> = transaction {
         Chat.find {
-            (Chats.user1 eq userId) or (Chats.user2 eq userId)
+            ((Chats.user1 eq userId) or (Chats.user2 eq userId))
         }.map { chat ->
             chat.toOverviewDomain()
-        }.sortedByDescending{it.lastMessage?.timestamp}
+        }.sortedByDescending{it.lastMessage?.timestamp}.filter{it.lastMessage != null}
     }
     override fun markChatAsRead(chatId : Int, userId : Int): Boolean =
         transaction {
