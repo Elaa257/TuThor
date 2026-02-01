@@ -4,57 +4,82 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import de.thm.mni.tuthor.sessions.models.SessionCreateDTO
+import de.thm.mni.tuthor.sessions.models.SessionDomain
+import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
+import de.thm.mni.tuthor.sessions.models.SessionUpdateDTO
 
 class SessionService(
-    private val sessionRepo: SessionRepo = SessionRepo()
+    private val sessionRepo: ISessionRepo = SessionRepo()
 ) {
 
     fun getById(id: Int, user: AuthenticatedUser): SessionResponseDTO {
-         return transaction {
-            val session = sessionRepo.getById(id)?.toResponseDTO() ?: throw IdNotFoundException(id,"Session")
-             if(session.providerId != user.id && session.userId != user.id && user.role != Role.ADMIN){
-                 throw NotAuthorizedException()
-             }
-             return@transaction session
+        val session = sessionRepo.getById(id)
+            ?: throw IdNotFoundException(id, "Session")
+
+        if (
+            session.providerId != user.id &&
+            session.userId != user.id &&
+            user.role != Role.ADMIN
+        ) {
+            throw NotAuthorizedException()
         }
+
+        return session.toResponseDTO()
     }
 
     fun create(dto: SessionCreateDTO): SessionResponseDTO {
-        return transaction {
-            sessionRepo.create(dto).toResponseDTO()
-        }
+        return sessionRepo.create(dto).toResponseDTO()
     }
 
-    fun getAll(): List<SessionResponseDTO> {
-        return transaction {
-            sessionRepo.getAll().map { it.toResponseDTO() }
+    fun update(dto: SessionUpdateDTO, user: AuthenticatedUser): SessionResponseDTO {
+        val existing = sessionRepo.getById(dto.id)
+            ?: throw IdNotFoundException(dto.id, "Session")
+
+        if (existing.providerId != user.id && user.role != Role.ADMIN) {
+            throw NotAuthorizedException("User does not have access to this resource")
         }
+
+        return sessionRepo.update(dto).toResponseDTO()
     }
 
-    fun update(dto: SessionUpdateDTO, user : AuthenticatedUser): SessionResponseDTO {
-        return transaction {
-            val session = sessionRepo.getById(dto.id)?.toResponseDTO()
-            if(session != null && session.providerId != user.id &&user.role != Role.ADMIN){ throw NotAuthorizedException("User does not have access to this resource")
+    fun delete(id: Int, user: AuthenticatedUser): Boolean {
+        val existing = sessionRepo.getById(id)
+            ?: throw IdNotFoundException(id, "Session")
 
-            }
-            sessionRepo.update(dto).toResponseDTO()
+        if (existing.providerId != user.id && user.role != Role.ADMIN) {
+            throw NotAuthorizedException("User does not have access to this resource")
         }
+
+        return sessionRepo.delete(id)
     }
 
-    fun delete(id: Int, user : AuthenticatedUser): Boolean {
-        return transaction {
-
-            sessionRepo.delete(id)
-        }
-    }
     fun deleteAllForUser(user: AuthenticatedUser): Boolean {
-        return transaction {
-            sessionRepo.deleteForUser(user.id)
-        }
+        return sessionRepo.deleteForUser(user.id)
+
     }
 
-    fun getAllFromProvider(user : AuthenticatedUser) : List<SessionResponseDTO>{
-        return sessionRepo.getAllFromProvider(user.id)
+    fun getFreeForUser(userId: Int): List<SessionResponseDTO> {
+        return sessionRepo
+            .getFreeForUser(userId)
+            .map { it.toResponseDTO() }
     }
+
+    fun getAllFromProvider(user: AuthenticatedUser): List<SessionResponseDTO> {
+        return sessionRepo
+            .getAllFromProvider(user.id)
+            .map { it.toResponseDTO() }
+    }
+}
+
+fun SessionDomain.toResponseDTO(): SessionResponseDTO {
+    return SessionResponseDTO(
+        id = id,
+        providerId = providerId,
+        userId = userId,
+        date = date.toString(),
+        start = start.toString(),
+        end = end.toString(),
+        series = series
+    )
 }

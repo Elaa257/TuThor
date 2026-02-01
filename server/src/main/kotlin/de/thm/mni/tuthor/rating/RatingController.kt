@@ -3,8 +3,10 @@ package de.thm.mni.tuthor.rating
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
-import de.thm.mni.tuthor.helpers.deleteById
 import de.thm.mni.tuthor.helpers.getById
+import de.thm.mni.tuthor.rating.models.RatingCreateDTO
+import de.thm.mni.tuthor.rating.models.RatingUpdateDTO
+import de.thm.mni.tuthor.rating.models.*
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.plugins.*
@@ -63,8 +65,8 @@ class RatingController(val route: Route) {
                     val user = getAuthenticatedUser()
                     val ratings = if (user.role == Role.ADMIN) {
                         service.getAll()
-                    } else{
-                        service.getAll().filter{it.raterId == user.id}
+                    } else {
+                        service.getAll().filter { it.raterId == user.id }
                     }
 
 
@@ -106,15 +108,15 @@ class RatingController(val route: Route) {
                  * @response 400 The update request was empty or invalid
                  * @tag Rating
                  */
-            patch {
-                val request = call.receive<RatingUpdateDTO>()
-                val user = getAuthenticatedUser()
-                val updatedDTO = service.update(request,user)
+                patch {
+                    val request = call.receive<RatingUpdateDTO>()
+                    val user = getAuthenticatedUser()
+                    val updatedDTO = service.update(request, user)
 
-                call.respond(HttpStatusCode.OK, updatedDTO)
+                    call.respond(HttpStatusCode.OK, updatedDTO)
+                }
             }
         }
-    }
     }
 
 
@@ -132,10 +134,8 @@ class RatingController(val route: Route) {
                     val id = call.parameters["id"]?.toInt() ?: throw BadRequestException("Missing id parameter")
                     val rating = service.getById(id)
                     requireSameIdOrAdmin(listOf(rating.raterId))
-                    call.deleteById(
-                        entityName = entityName,
-                        delete = service::delete
-                    )
+                    val user = getAuthenticatedUser()
+                    service.delete(id, user)
                 }
             }
         }

@@ -25,7 +25,7 @@ create table users (
                        university integer not null constraint fk_users_university__id references universities on delete restrict,
                        email varchar(255) unique not null,
                        password_hash varchar(64) not null,
-                       hourly_rate numeric(10, 2),
+                       hourly_rate integer,
                        field_of_studies integer not null constraint fk_users_field_of_studies__id references fields_of_studies on delete cascade,
                        role varchar(255) default 'user' not null constraint chk_role_valid check (role IN ('admin', 'user')),
                        has_profile_picture boolean default false not null
@@ -165,11 +165,11 @@ INSERT INTO fields_of_studies (name) VALUES
 
 -- Added field_of_studies ID (the 6th value) to match the table schema
 INSERT INTO users (name, university, email, password_hash, hourly_rate, field_of_studies, role) VALUES
-                                                                                                    ('Alice Freeman', 1, 'alice.f@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi',15.00, 1, 'user'),
-                                                                                                    ('Bob Builder', 1, 'bob.b@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 18.50, 2, 'user'),
-                                                                                                    ('Charlie Root', 2, 'charlie.r@uni-giessen.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 0.00, 1, 'admin'),
-                                                                                                    ('Diana Prince', 3, 'diana.p@uni-marburg.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 22.00, 5, 'user'),
-                                                                                                    ('Edward Norton', 1, 'ed.n@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 12.00, 2, 'user');
+                                                                                                    ('Alice Freeman', 1, 'alice.f@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi',15, 1, 'user'),
+                                                                                                    ('Bob Builder', 1, 'bob.b@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 18, 2, 'user'),
+                                                                                                    ('Charlie Root', 2, 'charlie.r@uni-giessen.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', null, 1, 'admin'),
+                                                                                                    ('Diana Prince', 3, 'diana.p@uni-marburg.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 22, 5, 'user'),
+                                                                                                    ('Edward Norton', 1, 'ed.n@stud.thm.de', '$2a$10$vnsnvhoI7frIkKjbdrtWG.FRmSXmZ/hOxWpvr7MWYVK3xyw95O/Xi', 12, 2, 'user');
 
 INSERT INTO courses (name) VALUES
                                ('Programmieren 1'), ('Datenbanken'), ('Diskrete Mathematik'), ('Algorithmen & Datenstrukturen'), ('Netzwerktechnik');
@@ -187,6 +187,89 @@ INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series) 
                                                                                     (1, 4, '2026-02-03', '09:00:00', '11:00:00', false),
                                                                                     (5, 2, '2026-02-04', '16:00:00', '18:00:00', false),
                                                                                     (1, 2, '2026-02-05', '13:00:00', '14:00:00', true);
+
+
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series) VALUES
+-- ALICE (Provider 1) - 10 New Free Sessions
+(NULL, 1, '2026-02-20', '09:00:00', '10:00:00', false),
+(NULL, 1, '2026-02-20', '10:00:00', '11:00:00', false),
+(NULL, 1, '2026-02-21', '09:00:00', '10:00:00', false),
+(NULL, 1, '2026-02-21', '10:00:00', '11:00:00', false),
+(NULL, 1, '2026-02-22', '09:00:00', '10:00:00', false),
+(NULL, 1, '2026-02-22', '10:00:00', '11:00:00', false),
+(NULL, 1, '2026-02-23', '09:00:00', '10:00:00', false),
+(NULL, 1, '2026-02-23', '10:00:00', '11:00:00', false),
+(NULL, 1, '2026-02-24', '09:00:00', '10:00:00', false),
+(NULL, 1, '2026-02-24', '10:00:00', '11:00:00', false),
+
+-- BOB (Provider 2) - 10 New Free Sessions
+(NULL, 2, '2026-02-20', '14:00:00', '15:00:00', false),
+(NULL, 2, '2026-02-20', '15:00:00', '16:00:00', false),
+(NULL, 2, '2026-02-21', '14:00:00', '15:00:00', false),
+(NULL, 2, '2026-02-21', '15:00:00', '16:00:00', false),
+(NULL, 2, '2026-02-22', '14:00:00', '15:00:00', false),
+(NULL, 2, '2026-02-22', '15:00:00', '16:00:00', false),
+(NULL, 2, '2026-02-23', '14:00:00', '15:00:00', false),
+(NULL, 2, '2026-02-23', '15:00:00', '16:00:00', false),
+(NULL, 2, '2026-02-24', '14:00:00', '15:00:00', false),
+(NULL, 2, '2026-02-24', '15:00:00', '16:00:00', false),
+
+-- DIANA (Provider 4) - 10 New Free Sessions
+(NULL, 4, '2026-02-25', '08:00:00', '09:00:00', false),
+(NULL, 4, '2026-02-25', '09:00:00', '10:00:00', false),
+(NULL, 4, '2026-02-26', '08:00:00', '09:00:00', false),
+(NULL, 4, '2026-02-26', '09:00:00', '10:00:00', false),
+(NULL, 4, '2026-02-27', '08:00:00', '09:00:00', false),
+(NULL, 4, '2026-02-27', '09:00:00', '10:00:00', false),
+(NULL, 4, '2026-02-28', '08:00:00', '09:00:00', false),
+(NULL, 4, '2026-02-28', '09:00:00', '10:00:00', false),
+(NULL, 4, '2026-03-01', '08:00:00', '09:00:00', false),
+(NULL, 4, '2026-03-01', '09:00:00', '10:00:00', false),
+
+-- EDWARD (Provider 5) - 10 New Free Sessions
+(NULL, 5, '2026-02-25', '11:00:00', '12:00:00', false),
+(NULL, 5, '2026-02-25', '12:00:00', '13:00:00', false),
+(NULL, 5, '2026-02-26', '11:00:00', '12:00:00', false),
+(NULL, 5, '2026-02-26', '12:00:00', '13:00:00', false),
+(NULL, 5, '2026-02-27', '11:00:00', '12:00:00', false),
+(NULL, 5, '2026-02-27', '12:00:00', '13:00:00', false),
+(NULL, 5, '2026-02-28', '11:00:00', '12:00:00', false),
+(NULL, 5, '2026-02-28', '12:00:00', '13:00:00', false),
+(NULL, 5, '2026-03-01', '11:00:00', '12:00:00', false),
+(NULL, 5, '2026-03-01', '12:00:00', '13:00:00', false);
+
+-- DATA INSERTION: 2 Free Sessions per day for 10 days per Tutor (Total 80 new sessions)
+-- Dates: 2026-03-01 to 2026-03-10
+
+-- ALICE (Provider 1)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 1, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('09:00:00'::time, '10:00:00'::time), ('10:00:00'::time, '11:00:00'::time)) AS t(start, "end");
+
+-- BOB (Provider 2)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 2, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('13:00:00'::time, '14:00:00'::time), ('14:00:00'::time, '15:00:00'::time)) AS t(start, "end");
+
+-- DIANA (Provider 4)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 4, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('15:00:00'::time, '16:00:00'::time), ('16:00:00'::time, '17:00:00'::time)) AS t(start, "end");
+
+-- EDWARD (Provider 5)
+INSERT INTO sessions (user_id, provider_id, date, start_time, end_time, series)
+SELECT NULL, 5, d::date, t.start, t.end, false
+FROM generate_series('2026-03-01'::date, '2026-03-10'::date, '1 day'::interval) d
+         CROSS JOIN (VALUES ('11:00:00'::time, '12:00:00'::time), ('12:00:00'::time, '13:00:00'::time)) AS t(start, "end");
+
+-- SYNC SEQUENCES
+SELECT setval('sessions_id_seq', (SELECT MAX(id) FROM sessions));
+
+-- SYNC SEQUENCES (Always do this after manual INSERTS)
+SELECT setval('sessions_id_seq', (SELECT MAX(id) FROM sessions));
 
 INSERT INTO ratings (description, rater_id, ratee_id, rating) VALUES
                                                                   ('Great explanation!', 5, 1, 5), ('Very patient', 2, 4, 4), ('Expert level', 1, 4, 5), ('Helpful', 5, 2, 4), ('Exam prep', 1, 2, 5);

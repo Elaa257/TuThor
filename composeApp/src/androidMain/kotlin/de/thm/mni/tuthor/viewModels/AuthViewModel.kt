@@ -4,11 +4,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
+import de.thm.mni.tuthor.ConnectivityEventBus
 import de.thm.mni.tuthor.auth.AuthEventBus
 import de.thm.mni.tuthor.auth.AuthManager
 import de.thm.mni.tuthor.auth.AuthState
 import de.thm.mni.tuthor.auth.AuthStorage
 import de.thm.mni.tuthor.dto.CreateUserDTO
+import de.thm.mni.tuthor.isServerReachable
 import de.thm.mni.tuthor.repositories.AuthRepo
 import de.thm.mni.tuthor.repositories.ImageUploadRepo
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +32,8 @@ class AuthViewModel(
         private set
 
     init {
+        checkConnection()
+
         viewModelScope.launch {
             AuthEventBus.logout.collect {
                 performLogout()
@@ -38,6 +42,14 @@ class AuthViewModel(
 
         viewModelScope.launch {
             loadTokenOnAppStart()
+        }
+    }
+
+    fun checkConnection() {
+        viewModelScope.launch {
+            if (!isServerReachable()) {
+                ConnectivityEventBus.triggerServerOffline()
+            }
         }
     }
 

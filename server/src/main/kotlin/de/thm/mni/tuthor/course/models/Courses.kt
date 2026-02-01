@@ -1,7 +1,6 @@
 package de.thm.mni.tuthor.course.models
 
 
-
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.dao.IntEntity
@@ -17,5 +16,6 @@ class Course(id: EntityID<Int>) : IntEntity(id) {
 
     companion object : IntEntityClass<Course>(Courses)
 }
+
 data class CourseDomain(val id: Int, val name: String)
 

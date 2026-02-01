@@ -2,6 +2,9 @@ package de.thm.mni.tuthor.user.userProfile
 
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
+import de.thm.mni.tuthor.course.models.CourseResponseDTO
+import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
+import de.thm.mni.tuthor.skills.models.SkillResponseDTO
 import de.thm.mni.tuthor.user.basic.UserRepo
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -9,11 +12,8 @@ import io.ktor.server.plugins.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import de.thm.mni.tuthor.skills.models.SkillResponseDTO
-import de.thm.mni.tuthor.course.models.CourseResponseDTO
-import de.thm.mni.tuthor.sessions.SessionResponseDTO
 
-class UserProfileController(private val route : Route) {
+class UserProfileController(private val route: Route) {
     private val path = "/user-profile"
     private val service = UserProfileService(UserRepo())
 
@@ -22,7 +22,7 @@ class UserProfileController(private val route : Route) {
         getFullUserInfo()
         patchUserInfo()
         getFilteredUsers()
-        getCurrentUser( )
+        getCurrentUser()
     }
 
     fun getCurrentUser() {
@@ -42,13 +42,13 @@ class UserProfileController(private val route : Route) {
          * Filter user profiles by courses, skills, hourly rate, universities and fields of study.
          * Returns users tuThoring in the set skills or courses with each of the other filters applied as a logical and.
          *
-         * @response 200 [List<UserProfileResponseDTO>] containing the fitting users
+         * @response 200 [UserProfileResponseDTO] A list containing the fitting users
          * @response 400 Bad request
          * @tag UserProfile
          * */
 
-            route.route(path) {
-                authenticate{
+        route.route(path) {
+            authenticate {
                 post {
                     val filters = call.receive<UserProfileFilterDTO>()
                     val queries = call.request.queryParameters
@@ -59,6 +59,7 @@ class UserProfileController(private val route : Route) {
             }
         }
     }
+
     fun getFullUserInfo() {
         route.route(path) {
             /**
@@ -106,13 +107,14 @@ class UserProfileController(private val route : Route) {
              * @response 400 Bad request
              * @tag UserProfile
              * */
-            get("/{userId}/sessions"){
+            get("/{userId}/sessions") {
                 val id = call.parameters["userId"]?.toInt() ?: throw BadRequestException("Bad Request: Id missing")
                 val sessions = service.getFreeSessions(id)
                 call.respond(HttpStatusCode.OK, sessions)
             }
         }
     }
+
     fun patchUserInfo() {
         route.route("$path/{userId}") {
             authenticate {
@@ -155,4 +157,4 @@ class UserProfileController(private val route : Route) {
         }
     }
 
-    }
+}

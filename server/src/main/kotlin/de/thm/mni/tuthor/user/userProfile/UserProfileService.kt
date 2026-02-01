@@ -4,7 +4,8 @@ import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.course.toResponseDTO
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.sessions.SessionRepo
-import de.thm.mni.tuthor.sessions.SessionResponseDTO
+import de.thm.mni.tuthor.sessions.models.SessionResponseDTO
+import de.thm.mni.tuthor.sessions.toResponseDTO
 import de.thm.mni.tuthor.skills.toResponseDTO
 import de.thm.mni.tuthor.user.basic.IUserRepo
 import de.thm.mni.tuthor.user.basic.UserRepo
@@ -34,13 +35,12 @@ class UserProfileService(
 
 
     fun syncUserSkills(userId: Int, skillIds: List<Int>): UserProfileResponseDTO {
-        userRepo.syncUserSkills(userId, skillIds)
-        return getUserProfile(userId)
+        return userRepo.syncUserSkills(userId, skillIds).toProfileResponseDTO()
+
     }
 
     fun syncUserCourses(userId: Int, courseIds: List<Int>): UserProfileResponseDTO {
-        userRepo.syncUserCourses(userId, courseIds)
-        return getUserProfile(userId)
+        return userRepo.syncUserCourses(userId, courseIds).toProfileResponseDTO()
     }
 
     fun getByFilters(
@@ -54,7 +54,7 @@ class UserProfileService(
     }
 
     fun getFreeSessions(userId: Int): List<SessionResponseDTO> {
-        return sessionRepo.getFreeForUser(userId)
+        return sessionRepo.getFreeForUser(userId).map { it.toResponseDTO() }
     }
 
     private fun requireUserById(id: Int): UserDomain {
@@ -64,13 +64,12 @@ class UserProfileService(
 }
 
 
-
-fun UserDomain.toProfileResponseDTO() : UserProfileResponseDTO {
-        return UserProfileResponseDTO(
-            user = this.toResponseDTO(),
-            skills = skills.map{it.toResponseDTO()},
-            courses = courses.map{it.toResponseDTO() },
-            profilePic = profilePicturePath
-        )
-    }
+fun UserDomain.toProfileResponseDTO(): UserProfileResponseDTO {
+    return UserProfileResponseDTO(
+        user = this.toResponseDTO(),
+        skills = skills.map { it.toResponseDTO() },
+        courses = courses.map { it.toResponseDTO() },
+        profilePic = profilePicturePath
+    )
+}
 

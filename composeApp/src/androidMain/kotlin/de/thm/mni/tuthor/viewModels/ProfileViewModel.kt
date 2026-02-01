@@ -17,7 +17,6 @@ import de.thm.mni.tuthor.types.User
 import de.thm.mni.tuthor.util.toggleItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class ProfileViewModel(
@@ -43,11 +42,11 @@ class ProfileViewModel(
     var payPerHourInput by mutableStateOf<String?>(null)
         private set
 
-    private val _updatedProfileImage = MutableStateFlow<String?>(null)
-    val updatedProfileImage: StateFlow<String?> = _updatedProfileImage
+    private val _updatedProfileImage = MutableStateFlow<Boolean>(false)
+    val updatedProfileImage: StateFlow<Boolean> = _updatedProfileImage
 
     private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+    val errorMessage: StateFlow<String?> = _errorMessage
 
     init {
         loadItem(
@@ -79,7 +78,7 @@ class ProfileViewModel(
         clearError()
         _workingUser.value = null
         payPerHourInput = null
-        _updatedProfileImage.value = null
+        _updatedProfileImage.value = false
     }
 
     fun onPayPerHourChange(input: String) {
@@ -121,9 +120,9 @@ class ProfileViewModel(
     }
 
     fun updateProfileImage(newImageUrl: String?) {
+        _updatedProfileImage.value = true
         _workingUser.value?.let {
             _workingUser.value = it.copy(profileImageUrl = newImageUrl)
-            _updatedProfileImage.value = newImageUrl
         }
     }
 
@@ -174,7 +173,7 @@ class ProfileViewModel(
 
                 _workingUser.value = null
                 payPerHourInput = null
-                _updatedProfileImage.value = null
+                _updatedProfileImage.value = false
 
                 onSuccess?.invoke()
             } catch (_: Exception) {
@@ -202,12 +201,18 @@ class ProfileViewModel(
                     val updatedUser = user.copy(
                         payPerHour = if(payPerHourInput == null) null else user.payPerHour
                     )
+
                     var hasImage: Boolean? = null
-                    _updatedProfileImage.value?.let { image ->
-                        imageUploadRepo.uploadImage(image)
-                        hasImage = true
+
+
+                    if(_updatedProfileImage.value && user.profileImageUrl != null) {
+                        user.profileImageUrl.let { image ->
+                            imageUploadRepo.uploadImage(image!!)
+
+                            hasImage = true
+                        }
                     }
-                    if(_updatedProfileImage.value == null && _user.value?.profileImageUrl != null) {
+                    if(_updatedProfileImage.value && user.profileImageUrl == null) {
                         hasImage = false
                     }
 
@@ -218,7 +223,7 @@ class ProfileViewModel(
 
                 _workingUser.value = null
                 payPerHourInput = null
-                _updatedProfileImage.value = null
+                _updatedProfileImage.value = false
 
                 onSuccess?.invoke()
             } catch (_: Exception) {

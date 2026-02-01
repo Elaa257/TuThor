@@ -5,7 +5,9 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import de.thm.mni.tuthor.auth.LoginController
 import de.thm.mni.tuthor.chat.ChatController
-import de.thm.mni.tuthor.chat.Chats
+import de.thm.mni.tuthor.chat.ChatRepo
+import de.thm.mni.tuthor.chat.models.Chats
+import de.thm.mni.tuthor.chat.models.Messages
 import de.thm.mni.tuthor.course.CourseController
 import de.thm.mni.tuthor.course.models.Courses
 import de.thm.mni.tuthor.fieldOfStudy.FieldOfStudyController
@@ -16,21 +18,20 @@ import de.thm.mni.tuthor.helpers.KeyLoader.Companion.loadPublicKey
 import de.thm.mni.tuthor.helpers.PathNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
-import de.thm.mni.tuthor.messages.Messages
 import de.thm.mni.tuthor.profilePicture.ProfilePictureController
 import de.thm.mni.tuthor.rating.RatingController
-import de.thm.mni.tuthor.rating.Ratings
+import de.thm.mni.tuthor.rating.models.Ratings
 import de.thm.mni.tuthor.sessionRequests.SessionRequestController
 import de.thm.mni.tuthor.sessionRequests.SessionRequestRepo
 import de.thm.mni.tuthor.sessionRequests.SessionRequestService
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequests
 import de.thm.mni.tuthor.sessions.SessionController
 import de.thm.mni.tuthor.sessions.SessionRepo
-import de.thm.mni.tuthor.sessions.Sessions
+import de.thm.mni.tuthor.sessions.models.Sessions
 import de.thm.mni.tuthor.skills.SkillController
 import de.thm.mni.tuthor.skills.models.Skills
-import de.thm.mni.tuthor.university.models.Universities
 import de.thm.mni.tuthor.university.UniversityController
+import de.thm.mni.tuthor.university.models.Universities
 import de.thm.mni.tuthor.user.basic.UserController
 import de.thm.mni.tuthor.user.basic.models.Users
 import de.thm.mni.tuthor.user.userProfile.UserProfileController
@@ -82,7 +83,7 @@ fun main() {
         SchemaUtils.create(SessionRequests)
     }
 
-        embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
+    embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
 
 
@@ -109,6 +110,7 @@ fun Application.module() {
                 root.message?.contains("duplicate key") == true -> {
                     call.respond(HttpStatusCode.Conflict, "Request violates Unique constraint.")
                 }
+
                 else -> {
                     call.respond(HttpStatusCode.InternalServerError, "Database error: ${root.message}")
                 }
@@ -117,7 +119,7 @@ fun Application.module() {
 
         exception<HttpException> { call, ex ->
             call.response.status(ex.statusCode)
-            call.respond( "Error: ${ex.message}")
+            call.respond("Error: ${ex.message}")
         }
         exception<Throwable> { call, ex ->
             call.respond(HttpStatusCode.InternalServerError, "Unexpected error: ${ex.message}")
@@ -185,7 +187,7 @@ fun Application.module() {
         ratingController.routes()
         val sessionController = SessionController(this)
         sessionController.routes()
-        val loginController = LoginController(this,privateKey)
+        val loginController = LoginController(this, privateKey)
         loginController.login()
         loginController.register()
         val userProfileController = UserProfileController(this)
@@ -194,9 +196,12 @@ fun Application.module() {
         chatController.routes()
         val profilePictureController = ProfilePictureController(this)
         profilePictureController.upload()
-        val sessionRequestController = SessionRequestController(this, SessionRequestService(SessionRequestRepo(),
-            SessionRepo()
-        ))
+        val sessionRequestController = SessionRequestController(
+            this, SessionRequestService(
+                SessionRequestRepo(),
+                SessionRepo(), ChatRepo()
+            )
+        )
         sessionRequestController.routes()
         staticFiles("/profile-pics", File("uploads"))
 
@@ -204,15 +209,15 @@ fun Application.module() {
 
 
 
-            get("/") {
-                call.respondText("Ktor: ${Greeting().greet()}")
-            }
+        get("/") {
+            call.respondText("Ktor: ${Greeting().greet()}")
+        }
 
-       route("{...}"){
-           handle{
-               throw PathNotFoundException(call.request.path())
-           }
-       }
+        route("{...}") {
+            handle {
+                throw PathNotFoundException(call.request.path())
+            }
+        }
 
 
     }

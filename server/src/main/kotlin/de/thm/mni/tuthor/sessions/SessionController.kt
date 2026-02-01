@@ -1,24 +1,20 @@
 package de.thm.mni.tuthor.sessions
 
-import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.auth.getAuthenticatedUser
 import de.thm.mni.tuthor.auth.requireSameIdOrAdmin
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.patch
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
+import de.thm.mni.tuthor.sessions.models.SessionCreateDTO
+import de.thm.mni.tuthor.sessions.models.SessionUpdateDTO
+import de.thm.mni.tuthor.sessions.models.*
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
 
 class SessionController(val route: Route) {
 
     private val service = SessionService()
     private val path = "/sessions"
-    private val entityName = "Session"
 
     fun routes() {
         create()
@@ -42,7 +38,10 @@ class SessionController(val route: Route) {
                  */
                 post {
                     val requestDTO = call.receive<SessionCreateDTO>()
-                    requireSameIdOrAdmin(listOf(requestDTO.providerId))
+                    requireSameIdOrAdmin(
+                        listOf(requestDTO.providerId),
+                        "Users can only Create Sessions in which they are the provider"
+                    )
                     val createdDTO = service.create(requestDTO)
 
                     call.respond(HttpStatusCode.Created, createdDTO)
@@ -55,17 +54,14 @@ class SessionController(val route: Route) {
         route.route(path) {
             authenticate {
                 /**
-                 * Get all sessions.
-                 * @query name Filter sessions by name
+                 * Get all sessions for the user currently logged in.
+
                  * @response 200 [SessionResponseDTO] A list of sessions
                  * @tag Session
                  */
                 get {
                     val user = getAuthenticatedUser()
-
-                    val sessions = if (user.role == Role.ADMIN) {
-                        service.getAll()
-                    } else service.getAllFromProvider(user)
+                    val sessions = service.getAllFromProvider(user)
                     call.respond(status = HttpStatusCode.OK, message = sessions)
                 }
             }
@@ -87,7 +83,7 @@ class SessionController(val route: Route) {
                     val id = call.parameters["id"]?.toIntOrNull()
                         ?: call.respond(HttpStatusCode.BadRequest)
                     val user = getAuthenticatedUser()
-                    service.getById(id as Int,  user)
+                    service.getById(id as Int, user)
 
                 }
             }
@@ -130,20 +126,25 @@ class SessionController(val route: Route) {
                     val id = call.parameters["id"]?.toIntOrNull()
                         ?: call.respond(HttpStatusCode.BadRequest)
                     val user = getAuthenticatedUser()
-                    service.delete(id as Int,  user)
+                    service.delete(id as Int, user)
                     call.respond(HttpStatusCode.OK)
                 }
             }
         }
     }
 
-    fun deleteAll(){
+    fun deleteAll() {
         route.route(path) {
             authenticate {
+                /**
+                 * Deletes all session for the current user.
+                 * @response 200 The session was deleted
+                 * @tag Session
+                 */
                 delete {
                     val user = getAuthenticatedUser()
                     service.deleteAllForUser(user)
-                    call.respond(HttpStatusCode.NoContent)
+                    call.respond(HttpStatusCode.OK)
                 }
             }
         }

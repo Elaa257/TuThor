@@ -1,10 +1,6 @@
 package de.thm.mni.tuthor.fieldOfStudy
 
-import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudy
-import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyCreateDTO
-import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyDomain
-import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudyUpdateDTO
-import de.thm.mni.tuthor.fieldOfStudy.models.FieldsOfStudy
+import de.thm.mni.tuthor.fieldOfStudy.models.*
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.like
@@ -59,10 +55,11 @@ class FieldOfStudyRepo : IFieldOfStudyRepo {
         } ?: false
     }
 }
-    fun FieldOfStudy.toDomain(): FieldOfStudyDomain {
-        return FieldOfStudyDomain(
-            id = id.value,
-            name = name
-        )
-    }
+
+fun FieldOfStudy.toDomain(): FieldOfStudyDomain {
+    return FieldOfStudyDomain(
+        id = id.value,
+        name = name
+    )
+}
 

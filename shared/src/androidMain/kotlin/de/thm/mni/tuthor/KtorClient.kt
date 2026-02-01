@@ -8,6 +8,7 @@ import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.websocket.WebSockets
+import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -16,7 +17,7 @@ import io.ktor.serialization.kotlinx.json.json
  * Global HTTP client configuration for API communication with automatic authentication and logout handling.
  *
  * Configured with JSON serialization, WebSocket support, automatic Bearer token injection from [AuthManager],
- * and automatic logout trigger on 401 Unauthorized responses via [AuthEventBus].
+ * automatic connection check via [ConnectivityEventBus] and automatic logout trigger on 401 Unauthorized responses via [AuthEventBus].
  *
  * Singleton instance - reuse across the application for connection pooling.
  */
@@ -33,6 +34,10 @@ val client = HttpClient(CIO) {
         }
     }
 
+    engine {
+        requestTimeout = 5_000
+    }
+
     HttpResponseValidator {
         validateResponse { response ->
             if (response.status == HttpStatusCode.Unauthorized) {
@@ -42,10 +47,18 @@ val client = HttpClient(CIO) {
     }
 }
 
+suspend fun isServerReachable(): Boolean {
+    return try {
+        client.get("$baseUrl/") {}
+        true
+    } catch (_: Exception) {
+        false
+    }
+}
+
+
 //Port-Forwarding
 //adb reverse tcp:8080 tcp:8080
 val baseUrl = "http://localhost:8080"
 
 val socketBaseUrl = "ws://localhost:8080"
-
-val baseUrlEmulator = "http://10.0.2.2:8080"

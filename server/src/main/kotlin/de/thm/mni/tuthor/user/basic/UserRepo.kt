@@ -6,6 +6,7 @@ import de.thm.mni.tuthor.course.models.Courses
 import de.thm.mni.tuthor.course.toDomain
 import de.thm.mni.tuthor.fieldOfStudy.models.FieldOfStudy
 import de.thm.mni.tuthor.fieldOfStudy.toDomain
+import de.thm.mni.tuthor.helpers.HashingUtils
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.junctionTables.UserCourses
 import de.thm.mni.tuthor.junctionTables.UserSkills
@@ -14,11 +15,7 @@ import de.thm.mni.tuthor.skills.models.Skills
 import de.thm.mni.tuthor.skills.toDomain
 import de.thm.mni.tuthor.university.models.University
 import de.thm.mni.tuthor.university.toDomain
-import de.thm.mni.tuthor.user.basic.models.User
-import de.thm.mni.tuthor.user.basic.models.UserCreateDTO
-import de.thm.mni.tuthor.user.basic.models.UserDomain
-import de.thm.mni.tuthor.user.basic.models.UserUpdateDTO
-import de.thm.mni.tuthor.user.basic.models.Users
+import de.thm.mni.tuthor.user.basic.models.*
 import de.thm.mni.tuthor.user.userProfile.UserProfileFilterDTO
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.batchInsert
@@ -32,7 +29,7 @@ interface IUserRepo {
     fun getAll(): List<UserDomain>
     fun update(dto: UserUpdateDTO): UserDomain
     fun delete(id: Int): Boolean
-
+    fun getByEmailLogin(email: String): UserLoginDomain?
     fun syncUserSkills(userId: Int, skillIds: List<Int>): UserDomain
     fun syncUserCourses(userId: Int, courseIds: List<Int>): UserDomain
 
@@ -46,27 +43,27 @@ interface IUserRepo {
 class UserRepo : IUserRepo {
 
     override fun create(dto: UserCreateDTO): UserDomain = transaction {
-        val hashed = dto.hashPassword()
+        val hashedPW = HashingUtils.hashPW(dto.password)
 
-        User.Companion.new {
-            name = hashed.name
-            email = hashed.email
-            passwordHash = hashed.password
-            university = University[hashed.university]
-            fieldOfStudy = FieldOfStudy[hashed.fieldOfStudy]
+        User.new {
+            name = dto.name
+            email = dto.email
+            passwordHash = hashedPW
+            university = University[dto.university]
+            fieldOfStudy = FieldOfStudy[dto.fieldOfStudy]
         }.toDomain()
     }
 
     override fun getById(id: Int): UserDomain? = transaction {
-        User.Companion.findById(id)?.toDomain()
+        User.findById(id)?.toDomain()
     }
 
     override fun getAll(): List<UserDomain> = transaction {
-        User.Companion.all().map { it.toDomain() }
+        User.all().map { it.toDomain() }
     }
 
     override fun update(dto: UserUpdateDTO): UserDomain = transaction {
-        User.Companion.findByIdAndUpdate(dto.id) {
+        User.findByIdAndUpdate(dto.id) {
             dto.name?.let { n -> it.name = n }
             dto.university?.let { u ->
                 it.university = University.findById(u)
@@ -82,7 +79,7 @@ class UserRepo : IUserRepo {
     }
 
     override fun delete(id: Int): Boolean = transaction {
-        User.Companion.findById(id)?.let {
+        User.findById(id)?.let {
             it.delete()
             true
         } ?: false
@@ -90,7 +87,7 @@ class UserRepo : IUserRepo {
 
     override fun syncUserSkills(userId: Int, skillIds: List<Int>): UserDomain {
         return transaction {
-            val user = User.Companion.findById(userId) ?: throw IdNotFoundException(userId, "User")
+            val user = User.findById(userId) ?: throw IdNotFoundException(userId, "User")
             UserSkills.deleteWhere { UserSkills.user eq userId }
             UserSkills.batchInsert(skillIds) { skillId ->
                 this[UserSkills.user] = userId
@@ -101,7 +98,7 @@ class UserRepo : IUserRepo {
     }
 
     override fun syncUserCourses(userId: Int, courseIds: List<Int>) = transaction {
-        val user = User.Companion.findById(userId) ?: throw IdNotFoundException(userId, "User")
+        val user = User.findById(userId) ?: throw IdNotFoundException(userId, "User")
         UserCourses.deleteWhere { UserCourses.user eq userId }
         UserCourses.batchInsert(courseIds) { courseId ->
             this[UserCourses.user] = userId
@@ -110,10 +107,25 @@ class UserRepo : IUserRepo {
         return@transaction user.toDomain()
     }
 
-    override fun getFilteredUsers(filters : UserProfileFilterDTO, query : String?, user : AuthenticatedUser) : List<UserDomain> {
+    override fun getByEmailLogin(email: String): UserLoginDomain? {
+        return transaction {
+            User.find { Users.email eq email }.firstOrNull()?.toLoginDomain()
+        }
+    }
+
+    override fun getFilteredUsers(
+        filters: UserProfileFilterDTO,
+        query: String?,
+        user: AuthenticatedUser
+    ): List<UserDomain> {
         return transaction {
             var condition: Op<Boolean> = Op.TRUE
+            val tuThorCondition: Op<Boolean> = (Users.hourlyRate neq null) and
+                    (Users.id inSubQuery (UserSkills.select(UserSkills.user))) and (Users.id inSubQuery (UserCourses.select(
+                UserCourses.user
+            )))
 
+            condition = condition and tuThorCondition
             if (!query.isNullOrBlank()) {
                 val search = "%${query.lowercase()}%"
 
@@ -196,4 +208,10 @@ fun User.toDomain(): UserDomain {
         profilePicturePath = if (hasProfilePicture) "profile-pics/$id/profileImage.jpg" else null
     )
 }
+
+fun User.toLoginDomain(): UserLoginDomain = UserLoginDomain(
+    passwordHash = passwordHash,
+    role = role,
+    id = id.value
+)
 

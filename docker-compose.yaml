@@ -1,9 +1,9 @@
 version: "3.9"
 
 services:
-  postgres:
+  postgres1:
     image: postgres:16
-    container_name: my-postgres
+    container_name: postgres_5432
     restart: always
     environment:
       POSTGRES_USER: myuser
@@ -14,6 +14,23 @@ services:
     volumes:
       - ./docker/postgres:/docker-entrypoint-initdb.d
       - ./user_uploads:/app/uploads/profiles
+      - pgdata1:/var/lib/postgresql/data
+
+  postgresTest:
+    image: postgres:16
+    container_name: postgres_5433
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    ports:
+      - "5433:5432"   # host:container → container always 5432
+    volumes:
+      - ./docker/postgres:/docker-entrypoint-initdb.d  # same init scripts
+      - ./user_uploads:/app/uploads/profiles
+      - pgdata2:/var/lib/postgresql/data
 
 volumes:
-  pgdata:
+  pgdata1:
+  pgdata2:

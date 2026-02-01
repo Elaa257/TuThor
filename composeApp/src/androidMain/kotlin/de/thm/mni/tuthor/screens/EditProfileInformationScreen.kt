@@ -1,5 +1,6 @@
 package de.thm.mni.tuthor.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,11 @@ fun EditProfileInformationScreen(
     onDeleteProfile: (Int) -> Unit,
     profileViewModel: ProfileViewModel
 ) {
+    BackHandler {
+        profileViewModel.discardChanges()
+        onBack()
+    }
+
     val editingUser = profileViewModel.workingUser.collectAsState().value
 
     val newProfileImage = profileViewModel.updatedProfileImage.collectAsState()
@@ -101,7 +107,7 @@ fun EditProfileInformationScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     ProfileImage(
                         imageUrl = user.profileImageUrl,
-                        isNewImage = newProfileImage.value != null
+                        isNewImage = newProfileImage.value
                     )
 
                     Row(
