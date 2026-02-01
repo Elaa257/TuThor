@@ -3,6 +3,7 @@ package de.thm.mni.tuthor.sessionRequests
 import de.thm.mni.tuthor.auth.AuthenticatedUser
 import de.thm.mni.tuthor.auth.Role
 import de.thm.mni.tuthor.chat.ChatRepo
+import de.thm.mni.tuthor.chat.IChatRepo
 import de.thm.mni.tuthor.helpers.IdNotFoundException
 import de.thm.mni.tuthor.helpers.NotAllowedException
 import de.thm.mni.tuthor.helpers.NotAuthorizedException
@@ -14,6 +15,7 @@ import de.thm.mni.tuthor.sessionRequests.models.SessionRequestDomain
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestResponseDTO
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdate
 import de.thm.mni.tuthor.sessionRequests.models.SessionRequestUpdateDTO
+import de.thm.mni.tuthor.sessions.ISessionRepo
 import de.thm.mni.tuthor.sessions.SessionRepo
 import de.thm.mni.tuthor.sessions.toResponseDTO
 import de.thm.mni.tuthor.user.basic.toResponseDTO
@@ -23,14 +25,14 @@ import kotlinx.datetime.format.FormatStringsInDatetimeFormats
 import kotlinx.datetime.format.byUnicodePattern
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
-class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val sessionRepo : SessionRepo, val chatRepo: ChatRepo) {
-    fun findById(id : Int, user : AuthenticatedUser) : SessionRequestResponseDTO =transaction{
+class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val sessionRepo : ISessionRepo, val chatRepo: IChatRepo) {
+    fun findById(id : Int, user : AuthenticatedUser) : SessionRequestResponseDTO {
         val response = sessionRequestRepo.getById(id)?.toDTO() ?: throw IdNotFoundException(id, "SessionRequest")
         val session = sessionRepo.getById(response.session.id)
         if (response.user.id != user.id && session!!.providerId != user.id && user.role != Role.ADMIN) {
             throw NotAuthorizedException("User is neither an admin nor related to this resource")
         }
-        return@transaction response
+        return response
     }
     @OptIn(FormatStringsInDatetimeFormats::class)
     fun create(sessionRequestDTO : SessionRequestCreateDTO, user : AuthenticatedUser) : SessionCreateRequestResponseDTO {
@@ -58,14 +60,14 @@ class SessionRequestService(val sessionRequestRepo : ISessionRequestRepo, val se
             chatId = chat.id
         )
     }
-    fun update(dto : SessionRequestUpdateDTO, user : AuthenticatedUser) : SessionRequestResponseDTO =transaction{
+    fun update(dto : SessionRequestUpdateDTO, user : AuthenticatedUser) : SessionRequestResponseDTO {
         if (user.id != dto.user && user.role != Role.ADMIN) throw NotAllowedException("User is neither an admin nor related to this resource.")
-        return@transaction sessionRequestRepo.update(dto.toDomain()).toDTO()
+        return sessionRequestRepo.update(dto.toDomain()).toDTO()
     }
-    fun delete(id : Int, user : AuthenticatedUser) : Boolean =transaction {
-        val request = sessionRequestRepo.getById(id) ?: return@transaction true
+    fun delete(id : Int, user : AuthenticatedUser) : Boolean  {
+        val request = sessionRequestRepo.getById(id) ?: return false
         if (user.id != request.user.id && user.role != Role.ADMIN) throw NotAllowedException("Users can only delete their own requests.")
-    return@transaction sessionRequestRepo.delete(id)
+    return sessionRequestRepo.delete(id)
     }
 
     fun SessionRequestCreateDTO.toDomain() : SessionRequestCreate {

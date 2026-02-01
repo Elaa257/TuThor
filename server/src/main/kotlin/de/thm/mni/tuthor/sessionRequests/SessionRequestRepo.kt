@@ -59,7 +59,7 @@ class SessionRequestRepo : ISessionRequestRepo {
 override fun delete(id : Int) = transaction{
         val toDelete = SessionRequest.findById(id)
         toDelete?.let{
-            it-> it.delete()
+            it.delete()
             true
         } ?: false
     }
