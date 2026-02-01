@@ -46,7 +46,6 @@ fun MessagesScreen(
 
     LaunchedEffect(Unit) {
         messagesViewModel.startListeningOverview()
-        messagesViewModel.loadChats()
     }
 
 

@@ -96,8 +96,8 @@ class ChatService(
             }
     }
 
-    fun markChatAsRead(chatId: Int, userId: Int) {
-        repository.markChatAsRead(chatId, userId)
+    fun markChatAsRead(chatId: Int, userId: Int): Boolean {
+        return repository.markChatAsRead(chatId, userId)
     }
 
     fun userIsInChat(chatId: Int, userId: Int): Boolean {
@@ -159,6 +159,23 @@ class ChatService(
 
             val json = Json.encodeToString(overviewUpdate)
             session.send(Frame.Text(json))
+        }
+    }
+
+    suspend fun broadcastChatAsRead(chatId: Int, user: AuthenticatedUser) {
+        overviewSessions.forEach {
+            if (!userIsInChat(chatId, user.id)) return@forEach
+
+            val chat = getChat(chatId, user)
+
+            val readUpdate = ChatViewResponseDTO(
+                chatId = chatId,
+                lastMessage = chat.chat.messages.last(),
+                otherUser = chat.otherUser
+            )
+
+            val json = Json.encodeToString(readUpdate)
+            it.send(Frame.Text(json))
         }
     }
 

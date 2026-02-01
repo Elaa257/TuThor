@@ -40,7 +40,11 @@ class ChatController (val route : Route) {
                 }
 
                 service.join(chatId, this)
-                service.markChatAsRead(chatId, user.id)
+                val wasRead = service.markChatAsRead(chatId, user.id)
+
+                if(wasRead) {
+                    service.broadcastChatAsRead(chatId, user)
+                }
 
                 try {
                     for (frame in incoming) {
