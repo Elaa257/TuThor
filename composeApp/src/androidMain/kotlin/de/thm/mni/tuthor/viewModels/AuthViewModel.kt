@@ -14,6 +14,8 @@ import de.thm.mni.tuthor.repositories.ImageUploadRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.koin.core.context.GlobalContext
+import org.koin.core.qualifier.named
 
 class AuthViewModel(
     private val authRepository: AuthRepo,
@@ -57,6 +59,13 @@ class AuthViewModel(
         hideLoading()
     }
 
+    private fun openUserScope() {
+        val koin = GlobalContext.get()
+        if (koin.getScopeOrNull("user_scope") == null) {
+            koin.createScope("user_scope", named("USER_SCOPE"))
+        }
+    }
+
     fun clearError() {
         errorMessage = null
     }
@@ -82,6 +91,7 @@ class AuthViewModel(
                     AuthManager.token = response.token
                     authStorage.saveToken(response.token)
 
+                    openUserScope()
                     _authState.value = AuthState.LoggedIn
 
                     onSuccess?.invoke()
@@ -109,6 +119,7 @@ class AuthViewModel(
                     AuthManager.token = response.token
                     authStorage.saveToken(response.token)
 
+                    openUserScope()
                     _authState.value = AuthState.LoggedIn
 
                     if(imageUrl != null) {
@@ -131,11 +142,14 @@ class AuthViewModel(
 
     fun logout() {
         viewModelScope.launch {
+            val koin = GlobalContext.get()
+            koin.getScopeOrNull("user_scope")?.close()
+
             performLogout()
         }
     }
 
-    fun deleteProfile(userId: Int, onSuccess: () -> Unit) {
+    fun deleteProfile(userId: Int) {
         viewModelScope.launch {
             showLoading()
             errorMessage = null
@@ -143,7 +157,6 @@ class AuthViewModel(
                 val response = authRepository.deleteUser(userId)
                 if (response) {
                     logout()
-                    onSuccess()
                 }
             } catch (_: Exception) {
                 errorMessage = "Account konnte nicht gelöscht werden"

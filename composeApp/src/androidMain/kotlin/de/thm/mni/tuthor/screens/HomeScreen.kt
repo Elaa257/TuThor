@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,7 +30,6 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.R
-import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.SmallButton
 import de.thm.mni.tuthor.components.TuThorButton
 import de.thm.mni.tuthor.components.TuThorText
@@ -37,17 +37,20 @@ import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.HomeViewModel
 import de.thm.mni.tuthor.viewModels.SearchViewModel
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 
 @Composable
 fun HomeScreen(
     onSearchClick: () -> Unit,
-    filterViewModel: FilterViewModel = koinInject(),
-    searchViewModel: SearchViewModel = koinInject(),
+    filterViewModel: FilterViewModel,
+    searchViewModel: SearchViewModel,
     homeViewModel: HomeViewModel = koinViewModel()
 ) {
-    ClearSearchOnEnter()
+    LaunchedEffect(Unit) {
+        searchViewModel.clearQuery()
+        searchViewModel.clearFilter()
+        filterViewModel.reset()
+    }
 
     val mostSearchedModules = homeViewModel.modules.collectAsState()
 

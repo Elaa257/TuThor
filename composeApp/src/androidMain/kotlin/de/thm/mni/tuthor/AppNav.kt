@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -28,17 +29,31 @@ import de.thm.mni.tuthor.screens.PublicUserScreen
 import de.thm.mni.tuthor.screens.SearchScreen
 import de.thm.mni.tuthor.screens.SessionScreen
 import de.thm.mni.tuthor.viewModels.AuthViewModel
+import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ChatViewModel
+import de.thm.mni.tuthor.viewModels.FilterViewModel
+import de.thm.mni.tuthor.viewModels.MessagesOverviewViewModel
+import de.thm.mni.tuthor.viewModels.ProfileViewModel
+import de.thm.mni.tuthor.viewModels.SearchViewModel
+import de.thm.mni.tuthor.viewModels.SelectionViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.getKoin
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
+import org.koin.core.qualifier.named
 
 @Composable
 @Preview
 fun AppNav(authViewModel: AuthViewModel) {
-        val navController = rememberNavController()
+    val navController = rememberNavController()
 
-        Scaffold(
+    val koin = getKoin()
+    val userScope = remember {
+        koin.getOrCreateScope("user_scope", named("USER_SCOPE"))
+    }
+
+    Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
                 BottomNavBar(
@@ -59,13 +74,26 @@ fun AppNav(authViewModel: AuthViewModel) {
             ) {
 
                 composable<Home> {
+
+                    val filterViewModel: FilterViewModel =
+                        koinInject(scope = userScope)
+
+                    val searchViewModel: SearchViewModel =
+                        koinInject(scope = userScope)
+
                     HomeScreen(
+                        filterViewModel = filterViewModel,
+                        searchViewModel = searchViewModel,
                         onSearchClick = { navController.navigate(Search) },
                     )
                 }
 
                 composable<Search> {
+                    val viewModel: SearchViewModel =
+                        koinInject(scope = userScope)
+
                     SearchScreen(
+                        viewModel = viewModel,
                         onBack = {
                             navController.popBackStack()
                         },
@@ -77,7 +105,15 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
 
                 composable<Filter> { backStackEntry ->
+                    val viewModel: FilterViewModel =
+                        koinInject(scope = userScope)
+
+                    val searchViewModel: SearchViewModel =
+                        koinInject(scope = userScope)
+
                     FilterScreen(
+                        viewModel = viewModel,
+                        searchViewModel = searchViewModel,
                         onBack = { navController.popBackStack() },
                         onItemClick = { filterType ->
                             navController.navigate(FilterDetails(filterType))
@@ -88,14 +124,26 @@ fun AppNav(authViewModel: AuthViewModel) {
                 composable<FilterDetails> { entry ->
                     val route = entry.toRoute<FilterDetails>()
 
+                    val viewModel: FilterViewModel =
+                        koinInject(scope = userScope)
+
+                    val selectionViewModel: SelectionViewModel =
+                        koinInject(scope = userScope)
+
                     FilterDetailsScreen(
+                        viewModel = viewModel,
+                        selectionViewModel = selectionViewModel,
                         onBack = { navController.popBackStack() },
                         type = route.type
                     )
                 }
 
                 composable<Messages> {
+                    val messagesViewModel: MessagesOverviewViewModel =
+                        koinViewModel(scope = userScope)
+
                     MessagesScreen(
+                        messagesViewModel= messagesViewModel,
                         onChatClick = { chatId ->
                             navController.navigate(Chat(chatId))
                         },
@@ -104,16 +152,32 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
 
                 composable<PrivateUser> {
+                    val profileViewModel: ProfileViewModel =
+                        koinInject(scope = userScope)
+
+                    val calendarViewModel: CalendarViewModel =
+                        koinInject(scope = userScope)
+
                     PrivateUserScreen(
-                        authViewModel = authViewModel,
+                        profileViewModel = profileViewModel,
+                        calendarViewModel = calendarViewModel,
                         onEditProfile = { navController.navigate(EditProfileInfo) },
                         onSessionsClick = { navController.navigate(Sessions) },
-                        onEditTuThorInfo = { navController.navigate(EditTuthorInfo) }
+                        onEditTuThorInfo = { navController.navigate(EditTuthorInfo) },
+                        onLogout = { authViewModel.logout() }
                     )
                 }
 
                 composable<EditTuthorInfo> {
+                    val profileViewModel: ProfileViewModel =
+                        koinInject(scope = userScope)
+
+                    val calendarViewModel: CalendarViewModel =
+                        koinInject(scope = userScope)
+
                     EditTuThorInfoScreen(
+                        profileViewModel = profileViewModel,
+                        calendarViewModel = calendarViewModel,
                         onBack = { navController.popBackStack() },
                         onSessionsClick = { navController.navigate(Sessions) },
                         onInfoDetailsClick = { selectionType ->
@@ -123,7 +187,11 @@ fun AppNav(authViewModel: AuthViewModel) {
                 }
 
                 composable<Sessions> {
+                    val calendarViewModel: CalendarViewModel =
+                        koinInject(scope = userScope)
+
                     SessionScreen(
+                        calendarViewModel = calendarViewModel,
                         onBack = { navController.popBackStack() }
                     )
                 }
@@ -131,14 +199,29 @@ fun AppNav(authViewModel: AuthViewModel) {
                 composable<InfoDetails> { entry ->
                     val route = entry.toRoute<InfoDetails>()
 
+                    val viewModel: ProfileViewModel =
+                        koinInject(scope = userScope)
+
+                    val selectionViewModel: SelectionViewModel =
+                        koinInject(scope = userScope)
+
                     InfoDetailsScreen(
+                        viewModel = viewModel,
+                        selectionViewModel = selectionViewModel,
                         onBack = { navController.popBackStack() },
                         type = route.type
                     )
                 }
 
                 composable<EditProfileInfo> {
+                    val profileViewModel: ProfileViewModel =
+                        koinInject(scope = userScope)
+
                     EditProfileInformationScreen(
+                        profileViewModel = profileViewModel,
+                        onDeleteProfile = {userId ->
+                            authViewModel.deleteProfile(userId)
+                        },
                         onBack = { navController.popBackStack() }
                     )
                 }
@@ -166,6 +249,7 @@ fun AppNav(authViewModel: AuthViewModel) {
 
                 composable<Chat> { entry ->
                     val chatViewModel: ChatViewModel = koinViewModel(
+                        scope = userScope,
                         parameters = { parametersOf(entry.savedStateHandle) }
                     )
 

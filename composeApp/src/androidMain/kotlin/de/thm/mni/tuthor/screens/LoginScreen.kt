@@ -30,14 +30,13 @@ import de.thm.mni.tuthor.components.TuThorTextField
 import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.LoginViewModel
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun LoginScreen(
     onRegisterClick: () -> Unit,
     onLoginSuccess: (email: String, password: String) -> Unit,
     viewModel: LoginViewModel = koinViewModel(),
-    authViewModel: AuthViewModel = koinInject()
+    authViewModel: AuthViewModel
 ) {
     val email = viewModel.email
     val password = viewModel.password

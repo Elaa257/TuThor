@@ -31,16 +31,14 @@ import de.thm.mni.tuthor.components.SmallProfileImage
 import de.thm.mni.tuthor.components.TuThorCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.viewModels.SearchViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun SearchScreen(
     onBack: () -> Unit,
     onFilterClick: () -> Unit,
     onUserClick: (Int) -> Unit,
-    viewModel: SearchViewModel = koinInject()
+    viewModel: SearchViewModel
 ) {
-
     val query by viewModel.query.collectAsState()
 
     val users = viewModel.users.collectAsLazyPagingItems()

@@ -22,7 +22,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.components.ChatInput
-import de.thm.mni.tuthor.components.ClearSearchOnEnter
 import de.thm.mni.tuthor.components.MessageBubble
 import de.thm.mni.tuthor.components.TuThorTopBar
 import de.thm.mni.tuthor.viewModels.ChatViewModel
@@ -35,8 +34,6 @@ fun ChatScreen(
     onBack: () -> Unit,
     onTopBarClick: (Int) -> Unit
 ) {
-    ClearSearchOnEnter()
-
     val messages = chatViewModel.messages.collectAsState().value.reversed()
     val currentUser = chatViewModel.user.collectAsState().value
 

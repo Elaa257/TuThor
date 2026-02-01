@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -29,7 +28,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.thm.mni.tuthor.R
-import de.thm.mni.tuthor.auth.AuthState
 import de.thm.mni.tuthor.components.ProfileImage
 import de.thm.mni.tuthor.components.SkillCardColumn
 import de.thm.mni.tuthor.components.SkillCardFlowRow
@@ -40,31 +38,19 @@ import de.thm.mni.tuthor.components.TuThorMenu
 import de.thm.mni.tuthor.components.TuThorOutlinedCard
 import de.thm.mni.tuthor.components.TuThorText
 import de.thm.mni.tuthor.types.MenuItem
-import de.thm.mni.tuthor.viewModels.AuthViewModel
 import de.thm.mni.tuthor.viewModels.CalendarViewModel
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun PrivateUserScreen(
     onEditProfile: () -> Unit,
     onSessionsClick: () -> Unit,
     onEditTuThorInfo: () -> Unit,
-    authViewModel: AuthViewModel = koinInject(),
-    profileViewModel: ProfileViewModel = koinInject(),
-    calendarViewModel: CalendarViewModel = koinInject()
+    onLogout: () -> Unit,
+    profileViewModel: ProfileViewModel,
+    calendarViewModel: CalendarViewModel,
 ) {
     val errorMessage by profileViewModel.errorMessage.collectAsState()
-
-    val authState by authViewModel.authState.collectAsState()
-
-    LaunchedEffect(authState) {
-        when (authState) {
-            AuthState.LoggedIn -> profileViewModel.loadProfile()
-            AuthState.LoggedOut -> profileViewModel.clear()
-            else -> Unit
-        }
-    }
 
     val currentUser by profileViewModel.user.collectAsState()
 
@@ -107,7 +93,7 @@ fun PrivateUserScreen(
                                             onEditProfile()
                                         },
                                         MenuItem("Abmelden") {
-                                            authViewModel.logout()
+                                            onLogout()
                                         })
 
                                 )

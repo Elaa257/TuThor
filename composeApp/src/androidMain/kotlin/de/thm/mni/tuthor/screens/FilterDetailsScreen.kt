@@ -19,14 +19,13 @@ import de.thm.mni.tuthor.types.Skill
 import de.thm.mni.tuthor.types.University
 import de.thm.mni.tuthor.viewModels.FilterViewModel
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun FilterDetailsScreen (
     onBack: () -> Unit,
     type: SelectionType,
-    viewModel: FilterViewModel = koinInject(),
-    selectionViewModel: SelectionViewModel = koinInject()
+    viewModel: FilterViewModel,
+    selectionViewModel: SelectionViewModel
 ) {
     val filter by viewModel.workingFilter.collectAsState()
 

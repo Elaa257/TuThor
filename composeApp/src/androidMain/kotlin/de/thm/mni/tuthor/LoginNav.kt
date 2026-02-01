@@ -28,6 +28,7 @@ fun LoginNav(authViewModel: AuthViewModel) {
             ) {
                 composable<Login> {
                     LoginScreen(
+                        authViewModel = authViewModel,
                         onLoginSuccess = { email, password ->
                             authViewModel.login(email, password)
                         },
@@ -37,6 +38,7 @@ fun LoginNav(authViewModel: AuthViewModel) {
 
                 composable<Register> {
                     RegisterScreenMultiStep(
+                        authViewModel = authViewModel,
                         onRegisterSuccess = { input, url ->
                             authViewModel.register(input, url)
                         },

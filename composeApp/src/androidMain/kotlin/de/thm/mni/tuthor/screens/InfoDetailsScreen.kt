@@ -17,14 +17,13 @@ import de.thm.mni.tuthor.types.SelectionType
 import de.thm.mni.tuthor.types.Skill
 import de.thm.mni.tuthor.viewModels.ProfileViewModel
 import de.thm.mni.tuthor.viewModels.SelectionViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun InfoDetailsScreen (
     onBack: () -> Unit,
     type: SelectionType,
-    viewModel: ProfileViewModel = koinInject(),
-    selectionViewModel: SelectionViewModel = koinInject()
+    viewModel: ProfileViewModel,
+    selectionViewModel: SelectionViewModel
 ) {
     val currentUser = viewModel.workingUser.collectAsState().value
 
