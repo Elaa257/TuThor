@@ -8,6 +8,7 @@ import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.websocket.WebSockets
+import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -33,6 +34,10 @@ val client = HttpClient(CIO) {
         }
     }
 
+    engine {
+        requestTimeout = 5_000
+    }
+
     HttpResponseValidator {
         validateResponse { response ->
             if (response.status == HttpStatusCode.Unauthorized) {
@@ -41,6 +46,16 @@ val client = HttpClient(CIO) {
         }
     }
 }
+
+suspend fun isServerReachable(): Boolean {
+    return try {
+        client.get("$baseUrl/") {}
+        true
+    } catch (_: Exception) {
+        false
+    }
+}
+
 
 //Port-Forwarding
 //adb reverse tcp:8080 tcp:8080
