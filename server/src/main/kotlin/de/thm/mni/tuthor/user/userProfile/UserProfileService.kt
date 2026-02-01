@@ -35,13 +35,12 @@ class UserProfileService(
 
 
     fun syncUserSkills(userId: Int, skillIds: List<Int>): UserProfileResponseDTO {
-        userRepo.syncUserSkills(userId, skillIds)
-        return getUserProfile(userId)
+        return userRepo.syncUserSkills(userId, skillIds).toProfileResponseDTO()
+
     }
 
     fun syncUserCourses(userId: Int, courseIds: List<Int>): UserProfileResponseDTO {
-        userRepo.syncUserCourses(userId, courseIds)
-        return getUserProfile(userId)
+        return userRepo.syncUserCourses(userId, courseIds).toProfileResponseDTO()
     }
 
     fun getByFilters(

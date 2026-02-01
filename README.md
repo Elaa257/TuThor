@@ -37,4 +37,7 @@
 
 ## List of known bugs
 
-- Orientation of profile image is wrong after upload when using 3:4 format. 4:3 and other formats work normally. Did not fix because could not find a working solution. Tried with coil first, but coil could not reach our server. Then tried to find an own solution with BitmapFactory, but were not succesful.
+- Orientation of profile image is wrong after upload when using 3:4 format. 4:3 and other formats work normally. Did not fix because could not find a working solution. Tried with coil first, but coil could not reach our server. Then tried to find an own solution with BitmapFactory, but were not succesful.  
+- Sessions can have a later start time than end time. This was kept in on purpose to allow for night time sessions.  
+- A single user can create multiple overlapping sessions for themselves. This could be reworked into group sessions later. 
+- 

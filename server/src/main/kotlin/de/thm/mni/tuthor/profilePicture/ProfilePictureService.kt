@@ -16,9 +16,8 @@ class ProfilePictureService {
     private val storagePath = "uploads"
 
     suspend fun saveImage(userId: Int, channel: ByteReadChannel) {
-        transaction{
             userRepo.getById(userId)?: throw IdNotFoundException(userId, "User")
-        }
+
         Files.deleteIfExists(Path("uploads/${userId}/profileImage.jpg"))
 
         val rootDir = File(storagePath, userId.toString())

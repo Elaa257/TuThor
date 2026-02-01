@@ -68,7 +68,7 @@ class ChatRepo : IChatRepo {
             this.content = messageContent
             this.timeStamp = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) //TODO handle time zones?
             this.isRead = false
-            this.request = sessionRequestId?.let{ SessionRequest.findById(sessionRequestId)}
+            this.request = if(sessionRequestId != null) SessionRequest.findById(sessionRequestId) else null
         }.toDomain()}
     }
 

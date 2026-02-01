@@ -20,7 +20,6 @@ class SessionController(val route: Route) {
 
     private val service = SessionService()
     private val path = "/sessions"
-    private val entityName = "Session"
 
     fun routes() {
         create()
@@ -57,7 +56,7 @@ class SessionController(val route: Route) {
         route.route(path) {
             authenticate {
                 /**
-                 * Get all sessions.
+                 * Get all sessions for the user currently logged in.
 
                  * @response 200 [de.thm.mni.tuthor.sessions.models.SessionResponseDTO] A list of sessions
                  * @tag Session
@@ -139,10 +138,15 @@ class SessionController(val route: Route) {
     fun deleteAll(){
         route.route(path) {
             authenticate {
+                /**
+                 * Deletes all session for the current user.
+                 * @response 200 The session was deleted
+                 * @tag Session
+                 */
                 delete {
                     val user = getAuthenticatedUser()
                     service.deleteAllForUser(user)
-                    call.respond(HttpStatusCode.NoContent)
+                    call.respond(HttpStatusCode.OK)
                 }
             }
         }
